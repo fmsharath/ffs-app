@@ -1,0 +1,138 @@
+{
+  "theme": "LIGHT",
+  "archetype": "1_ORGANIC_AND_EARTHY",
+  "mood": "Trust-building, calm, premium, approachable, grounded",
+  "domain": "Financial Wellness / Health",
+  "colors": {
+    "primary": {
+      "hex": "#1A3626",
+      "tailwind": "bg-[#1A3626] text-[#1A3626]",
+      "name": "Deep Forest Green",
+      "usage": "Primary text, main buttons, active states, progress bar fills"
+    },
+    "secondary": {
+      "hex": "#C86B53",
+      "tailwind": "bg-[#C86B53] text-[#C86B53]",
+      "name": "Terracotta",
+      "usage": "Quiz accents, social share buttons, highlight data points in charts"
+    },
+    "background": {
+      "hex": "#F9F8F6",
+      "tailwind": "bg-[#F9F8F6]",
+      "name": "Bone White",
+      "usage": "Main application background, quiz wrapper"
+    },
+    "surface": {
+      "hex": "#EFECE5",
+      "tailwind": "bg-[#EFECE5]",
+      "name": "Warm Sand",
+      "usage": "Cards, input fields, subtle unselected options"
+    },
+    "neutral": {
+      "light": "#D8D6D0",
+      "medium": "#A1A39D",
+      "dark": "#4A4D4A",
+      "usage": "Borders, inactive states, secondary text"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Cabinet Grotesk",
+      "body": "Manrope",
+      "mono": "IBM Plex Mono"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl tracking-tight leading-none text-[#1A3626]",
+      "h2": "text-2xl md:text-3xl lg:text-4xl tracking-tight text-[#1A3626]",
+      "h3": "text-xl md:text-2xl tracking-tight text-[#1A3626]",
+      "h4": "text-lg md:text-xl font-medium text-[#1A3626]",
+      "body": "text-base leading-relaxed text-[#4A4D4A]",
+      "small": "text-sm text-[#A1A39D]",
+      "overline": "text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]"
+    },
+    "rules": [
+      "No Inter or standard sans-serif for headings.",
+      "Variable weights: Use font-light or font-black for tension.",
+      "Headings strictly left-aligned unless centralized in Quiz focus mode."
+    ]
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous spacing. Use p-8, p-12, or p-16 for card padding instead of p-4.",
+    "marketing_page": {
+      "grid": "grid-cols-1 md:grid-cols-12 gap-8 md:gap-12",
+      "strategy": "Asymmetric Bento. Mix 3+ shapes. Leave breathing room."
+    },
+    "quiz_interface": {
+      "grid": "grid-cols-1 max-w-2xl mx-auto",
+      "strategy": "Focus mode. Extreme vertical padding (py-24). One question per screen. Clean progress indicator.",
+      "components": "Options should be large clickable blocks with hover lifts and Terracotta selection borders."
+    },
+    "admin_dashboard": {
+      "grid": "grid-cols-1 md:grid-cols-4 gap-6",
+      "strategy": "Control room density. Flat surfaces, minimal borders. 1px solid strokes, no soft shadows."
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "bg-[#EFECE5] border border-[#D8D6D0] rounded-2xl p-8 hover:-translate-y-1 hover:border-[#1A3626] transition-all duration-300 shadow-none"
+    },
+    "buttons": {
+      "primary": "bg-[#1A3626] text-white rounded-full px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors",
+      "secondary": "border border-[#1A3626] text-[#1A3626] bg-transparent rounded-full px-8 py-4 font-medium hover:bg-[#EFECE5] transition-colors"
+    },
+    "inputs": {
+      "style": "bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] rounded-none px-0 py-3 text-lg outline-none transition-colors w-full"
+    },
+    "charts": {
+      "library": "recharts",
+      "style": "Minimal axes, solid fill using Terracotta (#C86B53) and Forest Green (#1A3626). No tooltips unless necessary."
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5, consistent sizing."
+    }
+  },
+  "motion_and_interactions": {
+    "quiz_transitions": "Use framer-motion AnimatePresence. Slide left to right with opacity fade (x: 20 -> 0, opacity: 0 -> 1). Duration 0.3s.",
+    "hover_states": "All buttons and selectable cards must have scale or color transition (transition-all duration-200).",
+    "accessibility": "Respect prefers-reduced-motion."
+  },
+  "testing": {
+    "rules": [
+      "All interactive and key informational elements MUST include a data-testid attribute.",
+      "Convention: kebab-case, role-based. e.g., data-testid='quiz-option-savings', data-testid='start-quiz-button'."
+    ]
+  },
+  "media": {
+    "strategy": "Natural, organic scenes focusing on calmness and stability.",
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/5a99630b-6e7c-49bd-8ba3-d35e2ddbe626/images/057bfe6c91ea75e507a98452466316e2e2d746144dddaf72d4f5697f369e945f.png",
+        "description": "Abstract organic background for the hero section."
+      },
+      {
+        "category": "lifestyle_wellness",
+        "url": "https://static.prod-images.emergentagent.com/jobs/5a99630b-6e7c-49bd-8ba3-d35e2ddbe626/images/531b73ab400c9ffea0b748d5dcd3334eb86658bd70cec6ee7c9f48b2a4c82a0d.png",
+        "description": "Premium lifestyle shot denoting wealth and calmness, used alongside text content."
+      },
+      {
+        "category": "sponsor_logos",
+        "urls": [
+          "https://images.unsplash.com/photo-1668064908555-d382af4f5686?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxjb21wYW55JTIwc3BvbnNvciUyMHBhcnRuZXIlMjBsb2dvJTIwbWluaW1hbCUyMGJsYWNrJTIwYW5kJTIwd2hpdGV8ZW58MHx8fHwxNzc5NDkxMTQzfDA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1515407541949-b7cf70832477?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxjb21wYW55JTIwc3BvbnNvciUyMHBhcnRuZXIlMjBsb2dvJTIwbWluaW1hbCUyMGJsYWNrJTIwYW5kJTIwd2hpdGV8ZW58MHx8fHwxNzc5NDkxMTQzfDA&ixlib=rb-4.1.0&q=85"
+        ],
+        "description": "Use these grayscale/minimal images to act as social proof or partner logos."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly apply the 'Organic & Earthy' color palette. Do not use generic purple or SaaS blue.",
+    "Implement the quiz using pure React state or Shadcn components combined with framer-motion for smooth slide transitions between the 16 questions.",
+    "Build the dashboard list using a table or dense card grid.",
+    "Ensure 'data-testid' is present on all buttons, forms, and key elements.",
+    "The UI must feel like a premium lifestyle brand, not a sterile bank interface. Generous padding is required.",
+    "Results page must have an overall score and 4 sub-score charts (Savings, Money Behaviour, Investments, Insurance) using Recharts.",
+    "Include Social Share buttons on the Results page."
+  ]
+}

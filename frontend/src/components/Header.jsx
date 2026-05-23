@@ -23,12 +23,19 @@ export default function Header({ minimal = false }) {
         </span>
       </Link>
       {!minimal && (
-        <nav className="flex items-center gap-6 text-sm">
+        <nav className="flex items-center gap-4 md:gap-6 text-sm">
+          <Link
+            to="/leaderboard"
+            data-testid="header-leaderboard-link"
+            className="hidden md:inline-flex items-center text-[#4A4D4A] hover:text-[#1A3626] font-medium transition-colors"
+          >
+            Leaderboard
+          </Link>
           {loc.pathname !== "/quiz" && (
             <Link
               to="/quiz"
               data-testid="header-start-quiz"
-              className="hidden md:inline-flex items-center rounded-full bg-[#1A3626] text-white px-5 py-2.5 font-medium hover:bg-[#1A3626]/90 transition-colors"
+              className="inline-flex items-center rounded-full bg-[#1A3626] text-white px-5 py-2.5 font-medium hover:bg-[#1A3626]/90 transition-colors"
             >
               Take the test
             </Link>

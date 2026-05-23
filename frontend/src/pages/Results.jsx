@@ -1,9 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { RadialBarChart, RadialBar, ResponsiveContainer, PolarAngleAxis } from "recharts";
-import { Download, Copy, Check, Sparkles, ArrowLeft } from "lucide-react";
+import {
+  RadialBarChart, RadialBar, ResponsiveContainer, PolarAngleAxis,
+  Radar, RadarChart, PolarGrid, PolarAngleAxis as RadarAxis, PolarRadiusAxis,
+} from "recharts";
+import {
+  Download, Copy, Check, Sparkles, ArrowLeft, Trophy, Users, Share2,
+  FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown,
+} from "lucide-react";
 import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 import { api, formatApiErrorDetail } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
@@ -16,35 +23,39 @@ const CAT_COLOR = {
 };
 
 function SocialIcon({ kind }) {
-  const common = "h-5 w-5";
+  const cls = "h-5 w-5";
   switch (kind) {
     case "whatsapp":
       return (
-        <svg className={common} viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-.607zM17.367 14.382c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.173.198-.297.297-.495.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.521.074-.793.372s-1.041 1.016-1.041 2.479 1.066 2.876 1.215 3.074c.149.198 2.097 3.2 5.078 4.487.71.306 1.263.489 1.695.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+        <svg className={cls} viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-.607zM17.367 14.382c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.173.198-.297.297-.495.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.521.074-.793.372s-1.041 1.016-1.041 2.479 1.066 2.876 1.215 3.074c.149.198 2.097 3.2 5.078 4.487.71.306 1.263.489 1.695.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
       );
     case "twitter":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      );
+      return (<svg className={cls} viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>);
     case "linkedin":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.778 13.019H3.555V9h3.56v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      );
+      return (<svg className={cls} viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.778 13.019H3.555V9h3.56v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>);
     case "facebook":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-      );
+      return (<svg className={cls} viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>);
+    case "instagram":
+      return (<svg className={cls} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>);
     default:
       return null;
   }
 }
+
+const TIER_BADGE = {
+  high: { label: "STRONG", cls: "bg-[#1A3626] text-white" },
+  mid: { label: "MEDIUM", cls: "bg-[#C86B53] text-white" },
+  low: { label: "FOCUS", cls: "bg-[#4A4D4A] text-white" },
+};
 
 export default function Results() {
   const { resultId } = useParams();
   const [data, setData] = useState(null);
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copiedRef, setCopiedRef] = useState(false);
   const cardRef = useRef(null);
+  const storyRef = useRef(null);
 
   useEffect(() => {
     api.get(`/results/${resultId}`)
@@ -53,23 +64,33 @@ export default function Results() {
   }, [resultId]);
 
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+  const referralUrl = useMemo(() => {
+    if (!data?.referral_code || typeof window === "undefined") return "";
+    return `${window.location.origin}/quiz?ref=${data.referral_code}`;
+  }, [data]);
+
   const shareText = data
-    ? `I scored ${data.result.overall_percent}/100 on the FynFit Financial Fitness test — "${data.result.verdict}". Take yours:`
+    ? `I scored ${data.result.overall_percent}/100 on the FynFit Financial Fitness test — "${data.result.verdict}". I'm ${data.result.archetype.label} 🎯 Top ${data.rank_top_pct}%. Beat my score:`
     : "Take the FynFit Financial Fitness test:";
 
-  const shareLinks = {
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`,
-    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
-  };
+  const shareLinks = useMemo(() => {
+    if (!data) return {};
+    const url = referralUrl || shareUrl;
+    return {
+      whatsapp: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}`,
+      twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+      instagram: null, // Instagram doesn't support direct URL share — handled via story-image download
+    };
+  }, [data, shareText, referralUrl, shareUrl]);
 
-  async function copyLink() {
+  async function copyLink(setFn = setCopied) {
     try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopied(true);
+      await navigator.clipboard.writeText(referralUrl || shareUrl);
+      setFn(true);
       toast.success("Link copied!");
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setFn(false), 1800);
     } catch {
       toast.error("Could not copy");
     }
@@ -78,15 +99,148 @@ export default function Results() {
   async function downloadCard() {
     if (!cardRef.current) return;
     try {
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: "#F9F8F6", scale: 2 });
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: "#1A3626", scale: 2, useCORS: true });
       const link = document.createElement("a");
       link.download = `fynfit-score-${data?.result.overall_percent || "card"}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
-      toast.success("Scorecard downloaded — share to Instagram!");
-    } catch (e) {
+      toast.success("Score card downloaded");
+    } catch {
       toast.error("Could not generate image");
     }
+  }
+
+  async function downloadStory() {
+    if (!storyRef.current) return;
+    try {
+      storyRef.current.style.display = "block";
+      await new Promise((r) => setTimeout(r, 80));
+      const canvas = await html2canvas(storyRef.current, { backgroundColor: "#1A3626", scale: 2, useCORS: true });
+      storyRef.current.style.display = "none";
+      const link = document.createElement("a");
+      link.download = `fynfit-story-${data?.result.overall_percent || "card"}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      toast.success("Story image downloaded — post it to Instagram!");
+    } catch {
+      toast.error("Could not generate story image");
+    }
+  }
+
+  async function downloadPDF() {
+    if (!data) return;
+    try {
+      const pdf = new jsPDF({ unit: "pt", format: "a4" });
+      const pageW = pdf.internal.pageSize.getWidth();
+      const margin = 40;
+      let y = 60;
+
+      // Cover
+      pdf.setFillColor(26, 54, 38);
+      pdf.rect(0, 0, pageW, 180, "F");
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(28);
+      pdf.text("FynFit", margin, 80);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(12);
+      pdf.text("Financial Fitness Report", margin, 105);
+      pdf.setFontSize(10);
+      pdf.text(new Date().toLocaleDateString(), margin, 130);
+
+      y = 220;
+      pdf.setTextColor(26, 54, 38);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(20);
+      pdf.text(`${data.name}'s Score`, margin, y);
+      y += 30;
+      pdf.setFontSize(64);
+      pdf.text(`${data.result.overall_percent}`, margin, y + 30);
+      pdf.setFontSize(14);
+      pdf.setFont("helvetica", "normal");
+      pdf.setTextColor(74, 77, 74);
+      pdf.text(`/ 100   •   ${data.result.verdict}   •   Top ${data.rank_top_pct}%`, margin + 110, y + 30);
+
+      y += 60;
+      pdf.setFontSize(11);
+      pdf.text(splitText(data.result.verdict_message, 90), margin, y);
+      y += 50;
+
+      // Archetype + Risk
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(14);
+      pdf.text(`Archetype: ${data.result.archetype.label}`, margin, y);
+      y += 16;
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      pdf.text(splitText(data.result.archetype.description, 100), margin, y);
+      y += 50;
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(14);
+      pdf.text(`Risk Profile: ${data.result.risk_profile.label}`, margin, y);
+      y += 16;
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      pdf.text(splitText(data.result.risk_profile.description, 100), margin, y);
+      y += 40;
+
+      // Category breakdown
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(14);
+      pdf.text("Category Breakdown", margin, y);
+      y += 20;
+      data.result.categories.forEach((c) => {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(12);
+        pdf.text(`${c.label}: ${c.percent}/100`, margin, y);
+        y += 14;
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+        const lines = pdf.splitTextToSize(c.tip, pageW - margin * 2);
+        pdf.text(lines, margin, y);
+        y += lines.length * 11 + 10;
+      });
+
+      // Top 3
+      if (y > 700) { pdf.addPage(); y = 60; }
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(14);
+      pdf.text("Your Top 3 Improvements", margin, y);
+      y += 20;
+      data.result.top_improvements.forEach((t, i) => {
+        if (y > 770) { pdf.addPage(); y = 60; }
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.text(`${i + 1}. ${t.section_label} — ${t.current}/${t.max}`, margin, y);
+        y += 14;
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+        const qLines = pdf.splitTextToSize(`Q: ${t.question}`, pageW - margin * 2);
+        pdf.text(qLines, margin, y);
+        y += qLines.length * 11 + 4;
+        const aLines = pdf.splitTextToSize(`Action: ${t.action}`, pageW - margin * 2);
+        pdf.setTextColor(200, 107, 83);
+        pdf.text(aLines, margin, y);
+        pdf.setTextColor(74, 77, 74);
+        y += aLines.length * 11 + 14;
+      });
+
+      // Footer
+      pdf.setFontSize(8);
+      pdf.setTextColor(161, 163, 157);
+      pdf.text("Generated by FynFit • fynfit.app • Share your score and challenge friends", margin, pdf.internal.pageSize.getHeight() - 30);
+
+      pdf.save(`fynfit-report-${data.name.replace(/\s+/g, "-")}.pdf`);
+      toast.success("PDF report downloaded");
+    } catch (e) {
+      toast.error("Could not generate PDF");
+    }
+  }
+
+  function splitText(s, n) {
+    if (!s) return "";
+    return s;
   }
 
   if (err) {
@@ -113,6 +267,7 @@ export default function Results() {
   }
 
   const { result, name } = data;
+  const radarData = result.categories.map((c) => ({ subject: c.label.split(" ")[0], A: c.percent, fullMark: 100 }));
 
   return (
     <div className="min-h-screen bg-[#F9F8F6]" data-testid="results-page">
@@ -120,7 +275,7 @@ export default function Results() {
 
       <section className="px-6 md:px-12 py-12 md:py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* SCORE CARD (also screenshot target) */}
+          {/* SCORE CARD (square — share to FB, X, LinkedIn) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -131,12 +286,17 @@ export default function Results() {
               <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-30 blur-3xl"
                    style={{ background: "radial-gradient(circle, #C86B53 0%, transparent 60%)" }} />
               <div className="relative">
-                <div className="flex items-center gap-2">
-                  <span className="inline-block h-7 w-7 rounded-full bg-[#F9F8F6]" />
-                  <span className="font-display text-xl font-bold">FynFit<span className="text-[#C86B53]">.</span></span>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-block h-7 w-7 rounded-full bg-[#F9F8F6]" />
+                    <span className="font-display text-xl font-bold">FynFit<span className="text-[#C86B53]">.</span></span>
+                  </div>
+                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/80 bg-[#C86B53] px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                    <Trophy className="h-3 w-3" /> Top {data.rank_top_pct}%
+                  </div>
                 </div>
                 <div className="mt-8 text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/70">
-                  {name}’s financial fitness score
+                  {name}'s financial fitness score
                 </div>
                 <div className="flex items-end gap-2 mt-3">
                   <div className="font-display text-8xl font-black leading-none" data-testid="overall-score">
@@ -144,11 +304,17 @@ export default function Results() {
                   </div>
                   <div className="text-2xl text-[#EFECE5]/60 pb-3">/100</div>
                 </div>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#C86B53] px-4 py-1.5">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span className="text-xs uppercase tracking-[0.15em] font-bold">{result.verdict}</span>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#C86B53] px-4 py-1.5">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span className="text-xs uppercase tracking-[0.15em] font-bold">{result.verdict}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#F9F8F6]/15 px-4 py-1.5 backdrop-blur">
+                    <Award className="h-3.5 w-3.5" />
+                    <span className="text-xs uppercase tracking-[0.15em] font-bold">{result.archetype.label}</span>
+                  </span>
                 </div>
-                <p className="mt-6 text-[#EFECE5]/85 leading-relaxed">{result.verdict_message}</p>
+                <p className="mt-6 text-[#EFECE5]/85 leading-relaxed text-sm">{result.verdict_message}</p>
 
                 <div className="mt-8 grid grid-cols-2 gap-3">
                   {result.categories.map((c) => (
@@ -158,32 +324,42 @@ export default function Results() {
                     </div>
                   ))}
                 </div>
-                <div className="mt-8 text-xs text-[#EFECE5]/50 font-mono-fynfit">fynfit.app</div>
+                <div className="mt-8 text-xs text-[#EFECE5]/50 font-mono-fynfit">fynfit.app · Beat my score</div>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            {/* Download buttons */}
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
               <button
                 onClick={downloadCard}
                 data-testid="download-card-button"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-5 py-3 text-sm font-medium hover:bg-[#1A3626]/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1A3626] text-white px-4 py-3 text-sm font-medium hover:bg-[#1A3626]/90 transition-colors"
               >
-                <Download className="h-4 w-4" /> Download card
+                <ImageIcon className="h-4 w-4" /> Card
               </button>
               <button
-                onClick={copyLink}
-                data-testid="copy-link-button"
-                className="inline-flex items-center gap-2 rounded-full border border-[#1A3626] text-[#1A3626] bg-transparent px-5 py-3 text-sm font-medium hover:bg-[#EFECE5] transition-colors"
+                onClick={downloadStory}
+                data-testid="download-story-button"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C86B53] text-white px-4 py-3 text-sm font-medium hover:bg-[#C86B53]/90 transition-colors"
               >
-                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                {copied ? "Copied" : "Copy link"}
+                <ImageIcon className="h-4 w-4" /> Story
+              </button>
+              <button
+                onClick={downloadPDF}
+                data-testid="download-pdf-button"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#1A3626] text-[#1A3626] px-4 py-3 text-sm font-medium hover:bg-[#EFECE5] transition-colors"
+              >
+                <FileText className="h-4 w-4" /> PDF
               </button>
             </div>
 
+            {/* Share buttons */}
             <div className="mt-6">
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-3">Share with friends</div>
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-3 flex items-center gap-2">
+                <Share2 className="h-3.5 w-3.5" /> Challenge friends to beat your score
+              </div>
               <div className="flex flex-wrap gap-2">
-                {Object.entries(shareLinks).map(([k, href]) => (
+                {Object.entries(shareLinks).filter(([, href]) => href).map(([k, href]) => (
                   <a
                     key={k}
                     href={href}
@@ -195,68 +371,220 @@ export default function Results() {
                     <SocialIcon kind={k} /> {k}
                   </a>
                 ))}
+                <button
+                  onClick={downloadStory}
+                  data-testid="share-instagram"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] hover:bg-[#C86B53] hover:text-white text-[#1A3626] px-4 py-2.5 text-sm font-medium transition-colors capitalize"
+                >
+                  <SocialIcon kind="instagram" /> Instagram
+                </button>
+                <button
+                  onClick={() => copyLink(setCopied)}
+                  data-testid="copy-link-button"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1A3626] text-[#1A3626] bg-transparent px-4 py-2.5 text-sm font-medium hover:bg-[#EFECE5] transition-colors"
+                >
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  {copied ? "Copied" : "Copy link"}
+                </button>
               </div>
               <div className="text-xs text-[#A1A39D] mt-3">
-                For Instagram, download the card and share to your Story.
+                Your referral link tracks who you've invited. For Instagram, download the Story image and post to your stories.
+              </div>
+            </div>
+
+            {/* Referral block */}
+            <div className="mt-6 rounded-2xl border-2 border-dashed border-[#C86B53] bg-[#C86B53]/5 p-5" data-testid="referral-block">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53]">Your referral link</div>
+              <div className="mt-2 flex items-center gap-2 flex-wrap">
+                <code className="flex-1 min-w-[200px] font-mono-fynfit text-sm text-[#1A3626] bg-[#F9F8F6] px-3 py-2 rounded-lg border border-[#D8D6D0] break-all" data-testid="referral-link">
+                  {referralUrl}
+                </code>
+                <button
+                  onClick={() => copyLink(setCopiedRef)}
+                  data-testid="copy-referral-button"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#1A3626] text-white px-4 py-2 text-sm hover:bg-[#1A3626]/90"
+                >
+                  {copiedRef ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                </button>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="rounded-xl bg-[#F9F8F6] px-3 py-2 border border-[#D8D6D0]">
+                  <div className="text-[10px] uppercase tracking-widest font-bold text-[#A1A39D]">Friends joined</div>
+                  <div className="font-display text-2xl font-black text-[#1A3626] mt-1" data-testid="friends-count">{data.friends_count}</div>
+                </div>
+                <Link
+                  to="/leaderboard"
+                  className="rounded-xl bg-[#1A3626] text-white px-3 py-2 hover:bg-[#1A3626]/90 flex flex-col justify-center"
+                  data-testid="view-leaderboard-link"
+                >
+                  <div className="text-[10px] uppercase tracking-widest font-bold opacity-70">View</div>
+                  <div className="font-display text-sm font-bold mt-0.5 flex items-center gap-1.5">
+                    <Crown className="h-3.5 w-3.5" /> Leaderboard
+                  </div>
+                </Link>
               </div>
             </div>
           </motion.div>
 
           {/* DETAIL */}
-          <div className="lg:col-span-7">
-            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-3">Your breakdown</div>
-            <h1 className="font-display text-3xl md:text-5xl font-black text-[#1A3626] tracking-tight">
-              Here’s where you stand, {name.split(" ")[0]}.
-            </h1>
-
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {result.categories.map((c, i) => (
-                <motion.div
-                  key={c.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6"
-                  data-testid={`category-detail-${c.id}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">{c.label}</div>
-                    <div className="text-xs font-mono-fynfit text-[#C86B53] uppercase">{c.tier}</div>
-                  </div>
-                  <div className="mt-4 h-32">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <RadialBarChart
-                        innerRadius="70%"
-                        outerRadius="100%"
-                        data={[{ name: c.label, value: c.percent, fill: CAT_COLOR[c.id] }]}
-                        startAngle={90}
-                        endAngle={-270}
-                      >
-                        <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
-                        <RadialBar background={{ fill: "#D8D6D0" }} dataKey="value" cornerRadius={20} />
-                      </RadialBarChart>
-                    </ResponsiveContainer>
-                    <div className="-mt-[88px] text-center pointer-events-none">
-                      <div className="font-display text-3xl font-black text-[#1A3626]">{c.percent}</div>
-                      <div className="text-[10px] uppercase tracking-[0.15em] text-[#A1A39D]">/ 100</div>
-                    </div>
-                  </div>
-                  <p className="mt-5 text-sm text-[#4A4D4A] leading-relaxed">{c.tip}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="mt-10 rounded-2xl bg-[#1A3626] text-[#F9F8F6] p-8" data-testid="next-steps">
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53]">Next step</div>
-              <h3 className="font-display text-2xl md:text-3xl font-bold mt-2">
-                Want a personalised action plan?
-              </h3>
-              <p className="mt-3 text-[#EFECE5]/85">
-                We’ve emailed your scorecard. Reply to that email and our money coach will reach out with a free 15-minute session.
+          <div className="lg:col-span-7 space-y-10">
+            <div>
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-3">Your breakdown</div>
+              <h1 className="font-display text-3xl md:text-5xl font-black text-[#1A3626] tracking-tight">
+                Here's where you stand, {name.split(" ")[0]}.
+              </h1>
+              <p className="mt-3 text-[#4A4D4A]">
+                You scored <b>{result.overall_percent}/100</b> — that's better than{" "}
+                <b>{data.percentile}%</b> of {data.total_leads} people who took the test.
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            {/* Archetype + Risk profile */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-2xl bg-[#1A3626] text-[#F9F8F6] p-6" data-testid="archetype-card">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] flex items-center gap-2">
+                  <Award className="h-3.5 w-3.5" /> Your archetype
+                </div>
+                <div className="font-display text-3xl font-black mt-3">{result.archetype.label}</div>
+                <div className="text-sm text-[#EFECE5]/85 mt-2 italic">"{result.archetype.tagline}"</div>
+                <p className="text-sm text-[#EFECE5]/85 leading-relaxed mt-4">{result.archetype.description}</p>
+              </div>
+              <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6" data-testid="risk-card">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] flex items-center gap-2">
+                  <Target className="h-3.5 w-3.5" /> Risk profile
+                </div>
+                <div className="font-display text-3xl font-black mt-3 text-[#1A3626]">{result.risk_profile.label}</div>
+                <div className="mt-3 h-1.5 bg-[#D8D6D0] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#C86B53]"
+                    style={{ width: `${result.risk_profile.percent}%` }}
+                  />
+                </div>
+                <div className="flex justify-between text-[10px] uppercase tracking-widest font-bold text-[#A1A39D] mt-1.5">
+                  <span>Conservative</span><span>Aggressive</span>
+                </div>
+                <p className="text-sm text-[#4A4D4A] leading-relaxed mt-4">{result.risk_profile.description}</p>
+              </div>
+            </div>
+
+            {/* Radar chart */}
+            <div className="rounded-2xl bg-[#F9F8F6] border border-[#D8D6D0] p-6" data-testid="radar-card">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-3 flex items-center gap-2">
+                <TrendingUp className="h-3.5 w-3.5" /> Your fitness shape
+              </div>
+              <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RadarChart data={radarData} outerRadius="75%">
+                    <PolarGrid stroke="#D8D6D0" />
+                    <RadarAxis dataKey="subject" tick={{ fill: "#1A3626", fontSize: 12, fontWeight: 700 }} />
+                    <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: "#A1A39D", fontSize: 10 }} />
+                    <Radar name="Score" dataKey="A" stroke="#1A3626" fill="#C86B53" fillOpacity={0.45} strokeWidth={2} />
+                  </RadarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            {/* Category gauges */}
+            <div>
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-4">Section by section</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {result.categories.map((c, i) => {
+                  const badge = TIER_BADGE[c.tier];
+                  return (
+                    <motion.div
+                      key={c.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: i * 0.06 }}
+                      className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6"
+                      data-testid={`category-detail-${c.id}`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">{c.label}</div>
+                        <div className={`text-[10px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full ${badge.cls}`}>{badge.label}</div>
+                      </div>
+                      <div className="mt-4 h-32 relative">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <RadialBarChart
+                            innerRadius="70%"
+                            outerRadius="100%"
+                            data={[{ name: c.label, value: c.percent, fill: CAT_COLOR[c.id] }]}
+                            startAngle={90}
+                            endAngle={-270}
+                          >
+                            <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                            <RadialBar background={{ fill: "#D8D6D0" }} dataKey="value" cornerRadius={20} />
+                          </RadialBarChart>
+                        </ResponsiveContainer>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                          <div className="font-display text-3xl font-black text-[#1A3626] leading-none">{c.percent}</div>
+                          <div className="text-[10px] uppercase tracking-[0.15em] text-[#A1A39D] mt-0.5">/ 100</div>
+                        </div>
+                      </div>
+                      <p className="mt-5 text-sm text-[#4A4D4A] leading-relaxed">{c.tip}</p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Top 3 improvements */}
+            <div className="rounded-2xl bg-[#1A3626] text-[#F9F8F6] p-6 md:p-8" data-testid="top-improvements">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] flex items-center gap-2">
+                <Target className="h-3.5 w-3.5" /> Your top 3 improvements
+              </div>
+              <h3 className="font-display text-2xl md:text-3xl font-bold mt-2">Do these three things this month.</h3>
+              <div className="mt-6 space-y-4">
+                {result.top_improvements.map((t, i) => (
+                  <div key={t.qid} className="rounded-xl bg-[#F9F8F6]/10 p-5 backdrop-blur" data-testid={`improvement-${t.qid}`}>
+                    <div className="flex items-start gap-4">
+                      <div className="font-display text-3xl font-black text-[#C86B53] leading-none w-8">{i + 1}</div>
+                      <div className="flex-1">
+                        <div className="text-[10px] uppercase tracking-widest font-bold text-[#EFECE5]/60">{t.section_label} · {t.current}/{t.max}</div>
+                        <div className="text-sm md:text-base text-[#EFECE5]/85 mt-1.5">{t.question}</div>
+                        <div className="mt-3 text-sm md:text-base font-medium text-[#F9F8F6]">
+                          <span className="text-[#C86B53] font-bold">Action:</span> {t.action}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Friends */}
+            {data.friends && data.friends.length > 0 && (
+              <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6" data-testid="friends-list">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] flex items-center gap-2 mb-4">
+                  <Users className="h-3.5 w-3.5" /> Friends you've invited
+                </div>
+                <div className="space-y-2">
+                  {data.friends.map((f, i) => (
+                    <div key={i} className="flex items-center justify-between bg-[#F9F8F6] rounded-xl px-4 py-3 border border-[#D8D6D0]">
+                      <div>
+                        <div className="text-[#1A3626] font-medium">{f.name}</div>
+                        {f.archetype && <div className="text-xs text-[#A1A39D]">{f.archetype}</div>}
+                      </div>
+                      <div className="text-right">
+                        <div className="font-display text-2xl font-black text-[#1A3626]">{f.score}<span className="text-xs text-[#A1A39D]">/100</span></div>
+                        <div className={`text-[10px] uppercase tracking-widest font-bold ${f.score > result.overall_percent ? "text-[#C86B53]" : "text-[#A1A39D]"}`}>
+                          {f.score > result.overall_percent ? "Beat you!" : "Below you"}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Link
+                to="/leaderboard"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-6 py-3 text-sm font-medium hover:bg-[#1A3626]/90 transition-colors"
+                data-testid="leaderboard-cta"
+              >
+                <Crown className="h-4 w-4" /> See the leaderboard
+              </Link>
               <Link
                 to="/quiz"
                 className="inline-flex items-center gap-2 text-sm text-[#4A4D4A] hover:text-[#1A3626]"
@@ -268,6 +596,59 @@ export default function Results() {
           </div>
         </div>
       </section>
+
+      {/* HIDDEN STORY IMAGE (9:16 for Instagram) */}
+      <div
+        ref={storyRef}
+        className="score-card"
+        style={{ display: "none", position: "fixed", top: 0, left: "-9999px", width: "540px", height: "960px" }}
+        aria-hidden
+      >
+        <div style={{
+          width: "540px", height: "960px",
+          background: "#1A3626", color: "#F9F8F6",
+          padding: "60px 50px", display: "flex", flexDirection: "column",
+          fontFamily: "Manrope, sans-serif",
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#F9F8F6" }} />
+            <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: "-0.02em" }}>
+              FynFit<span style={{ color: "#C86B53" }}>.</span>
+            </div>
+          </div>
+          <div style={{ marginTop: 90, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: "#EFECE5", opacity: 0.7, fontWeight: 700 }}>
+            {name}'s Financial Fitness
+          </div>
+          <div style={{ display: "flex", alignItems: "flex-end", marginTop: 10 }}>
+            <div style={{ fontSize: 220, fontWeight: 900, lineHeight: 0.85, letterSpacing: "-0.04em" }}>{result.overall_percent}</div>
+            <div style={{ fontSize: 48, color: "#EFECE5", opacity: 0.5, paddingBottom: 32 }}>/100</div>
+          </div>
+          <div style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <div style={{ background: "#C86B53", padding: "10px 18px", borderRadius: 999, fontSize: 14, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase" }}>
+              {result.verdict}
+            </div>
+            <div style={{ background: "rgba(249,248,246,0.18)", padding: "10px 18px", borderRadius: 999, fontSize: 14, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase" }}>
+              {result.archetype.label}
+            </div>
+          </div>
+          <div style={{ marginTop: 30, background: "rgba(249,248,246,0.12)", borderRadius: 16, padding: "16px 22px" }}>
+            <div style={{ fontSize: 12, color: "#EFECE5", opacity: 0.65, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>Percentile</div>
+            <div style={{ fontSize: 56, fontWeight: 900, marginTop: 4 }}>Top {data.rank_top_pct}%</div>
+          </div>
+          <div style={{ marginTop: 30, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            {result.categories.map((c) => (
+              <div key={c.id} style={{ background: "rgba(249,248,246,0.10)", borderRadius: 14, padding: "14px 18px" }}>
+                <div style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, color: "#EFECE5", opacity: 0.7 }}>{c.label}</div>
+                <div style={{ fontSize: 36, fontWeight: 900, marginTop: 6 }}>{c.percent}<span style={{ fontSize: 14, opacity: 0.6 }}>/100</span></div>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: "auto", paddingTop: 30 }}>
+            <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.01em" }}>Beat my score 👇</div>
+            <div style={{ fontSize: 14, fontFamily: "monospace", color: "#EFECE5", opacity: 0.6, marginTop: 6 }}>fynfit.app/quiz?ref={data.referral_code}</div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

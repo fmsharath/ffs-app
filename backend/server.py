@@ -384,24 +384,70 @@ PROFILE_OPTIONS = {
 }
 
 
+PRESCRIPTIVE_ACTIONS = {
+    "h1": "Take ownership of your money by reading one financial book this month — start with 'I Will Teach You to Be Rich' (Sethi) or 'Let's Talk Money' (Monika Halan).",
+    "h2": "Install a spending-tracker app (e.g., Money Manager, Walnut) and log every expense for 30 days — awareness is the first lever.",
+    "h3": "Apply a 48-hour cool-off rule on any purchase >5% of monthly income. Add the item to a wish-list and decide after 2 days.",
+    "h4": "List your next 3 large expenses (vacation, school fees, big purchase) and start a separate sinking-fund SIP for each.",
+    "h5": "Set auto-debit mandates for every recurring bill this week — utilities, EMIs, subscriptions, insurance premiums.",
+    "h6": "Move to a cards-paid-in-full model: set an auto-debit to clear the full statement balance by the due date every month.",
+    "h7": "Automate a fixed 20% monthly transfer to investments on payday — pay yourself first, before any other expense.",
+    "h8": "Create a one-page 'financial dossier' (accounts, policies, nominees, advisor contact) and share its location with your spouse / family.",
+    "p1": "Build an emergency fund of at least 6 months of expenses in a liquid mutual fund or sweep-in FD — start with 1 month and build monthly.",
+    "p2": "Restructure your highest-interest loans first (snowball / avalanche). Aim to keep total EMIs under 40% of take-home income.",
+    "p3": "Buy a pure-term life cover of at least 10–15× your annual income. Term plans cost a fraction of endowment policies.",
+    "p4": "Upgrade your family-floater health cover to at least ₹10L plus a ₹25L super top-up — the marginal premium is small.",
+    "p5": "Add a critical illness rider or standalone CI cover of at least ₹25L — it pays out a lump sum on diagnosis.",
+    "p6": "Audit every loan: rate, EMI, balance. Negotiate or refinance high-rate personal loans / credit-card debt this quarter.",
+    "p7": "Open the apps for every bank account, MF folio, insurance policy and demat — update the nominee on every single one this weekend.",
+    "p8": "Draft a basic will via Will.live, EZWill or a lawyer — it takes under an hour and protects your family from years of paperwork.",
+    "i1": "Build a second income stream this year — consulting, royalties, dividends, or a small side venture. Single-income households are fragile.",
+    "i2": "Calculate your net worth (assets − liabilities) today and re-check it every quarter — tracking is half the battle.",
+    "i3": "Write down your top 3 financial goals with the target amount, timeline, and a monthly SIP that gets you there.",
+    "i4": "Use a retirement calculator (FinCalC, ET retirement planner) to estimate your number — then start a dedicated retirement SIP.",
+    "i5": "Diversify across equity (60–70%), debt (20–30%) and gold (5–10%). Use index funds for low cost, broad coverage.",
+    "i6": "Add a quarterly portfolio review to your calendar. Rebalance to your target allocation; don't react to weekly noise.",
+    "i7": "Audit fund expense ratios, exit loads and lock-ins. Shift expensive funds to direct plans of equivalent index funds.",
+    "i8": "Plan your taxes in April, not March — spread your 80C, NPS and HRA strategies across the year for better cashflow.",
+    "m1": "Spend 30 minutes a week on financial education. Subscribe to one credible source (Zerodha Varsity, The Ken's Stock Story).",
+    "m2": "Write down 3 specific money worries today and the smallest next action for each — clarity dissolves anxiety.",
+    "m3": "Create a 1-page 5-year vision: career, income, lifestyle, family. Reverse-engineer monthly habits to match.",
+    "m4": "Make a 'pro-con + cost-of-doing-nothing' note for every big money decision — bias toward action over analysis-paralysis.",
+    "m5": "Take a risk-profile quiz on Value Research or Morningstar — then align your equity-debt ratio to your true risk capacity.",
+    "m6": "Pick one money book + one finance podcast this month. Compound knowledge beats compound interest, eventually.",
+    "m7": "If you ever borrow to invest, write the worst-case scenario down first. Borrow only when the return is contractual (not hopeful).",
+    "m8": "Book one paid session with a SEBI-registered financial advisor this quarter — a fresh outside view is high-leverage.",
+}
+
+
 def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
-    by_section: Dict[str, Dict[str, int]] = {s["id"]: {"score": 0, "max": 0} for s in SECTIONS}
+    by_section: Dict[str, Dict[str, Any]] = {s["id"]: {"score": 0, "max": 0, "q_gaps": []} for s in SECTIONS}
     answer_map = {a["question_id"]: a["option_id"] for a in answers}
 
+    # Aggregate scores per section + capture gaps for "top 3 improvements"
     for q in QUIZ_QUESTIONS:
         sec = q["section"]
         max_score = max(o["score"] for o in q["options"])
         by_section[sec]["max"] += max_score
         chosen = answer_map.get(q["id"])
-        if chosen is None:
-            continue
-        opt = next((o for o in q["options"] if o["id"] == chosen), None)
-        if opt:
-            by_section[sec]["score"] += opt["score"]
+        chosen_score = 0
+        if chosen:
+            opt = next((o for o in q["options"] if o["id"] == chosen), None)
+            if opt:
+                chosen_score = opt["score"]
+        by_section[sec]["score"] += chosen_score
+        by_section[sec]["q_gaps"].append({
+            "qid": q["id"],
+            "question": q["question"],
+            "section": sec,
+            "section_label": next(s["label"] for s in SECTIONS if s["id"] == sec),
+            "gap": max_score - chosen_score,
+            "chosen": chosen_score,
+            "max": max_score,
+        })
 
+    # Per-section percentage
     categories = []
-    overall_score_sum = 0
-    overall_max_sum = 0
     for s in SECTIONS:
         c = by_section[s["id"]]
         pct = round((c["score"] / c["max"]) * 100) if c["max"] else 0
@@ -413,30 +459,135 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
             "percent": pct, "tier": tier,
             "tip": CATEGORY_TIPS[s["id"]][tier],
         })
-        overall_score_sum += c["score"]
-        overall_max_sum += c["max"]
 
-    overall_percent = round((overall_score_sum / overall_max_sum) * 100) if overall_max_sum else 0
+    # Equal-weighted overall (each section contributes 25%)
+    overall_percent = round(sum(c["percent"] for c in categories) / len(categories)) if categories else 0
     overall_percent = max(0, min(100, overall_percent))
+
+    # Verdict / badge
     if overall_percent < 40:
-        verdict = "Financially Fragile"
-        verdict_message = "Your financial fitness needs attention — but small, consistent steps create massive change. Start with the lowest-scoring section."
+        verdict, verdict_message = "Financially Fragile", "Your financial fitness needs attention — but small, consistent steps create massive change. Start with the lowest-scoring section."
     elif overall_percent < 60:
-        verdict = "Getting in Shape"
-        verdict_message = "You've started moving in the right direction. Focus on your weakest two sections to level up fast."
+        verdict, verdict_message = "Getting in Shape", "You've started moving in the right direction. Focus on your weakest two sections to level up fast."
     elif overall_percent < 80:
-        verdict = "Financially Fit"
-        verdict_message = "Solid foundations across the board. Optimise the last 20% to compound your wealth."
+        verdict, verdict_message = "Financially Fit", "Solid foundations across the board. Optimise the last 20% to compound your wealth."
     else:
-        verdict = "Peak Financial Fitness"
-        verdict_message = "Exceptional discipline. You're in the top tier — focus on legacy planning and impact."
+        verdict, verdict_message = "Peak Financial Fitness", "Exceptional discipline. You're in the top tier — focus on legacy planning and impact."
+
+    # Archetype
+    cat_pct = {c["id"]: c["percent"] for c in categories}
+    archetype = derive_archetype(overall_percent, cat_pct)
+
+    # Risk profile (from m5, i5, i6, m7 — risk-appetite signals)
+    risk_profile = derive_risk_profile(answer_map)
+
+    # Top 3 improvements — highest gaps across all sections
+    all_gaps = [g for s in by_section.values() for g in s["q_gaps"]]
+    all_gaps.sort(key=lambda g: (-g["gap"], g["qid"]))
+    top3 = []
+    seen = set()
+    for g in all_gaps:
+        if g["gap"] <= 0:
+            continue
+        if g["qid"] in seen:
+            continue
+        seen.add(g["qid"])
+        top3.append({
+            "qid": g["qid"],
+            "question": g["question"],
+            "section": g["section"],
+            "section_label": g["section_label"],
+            "current": g["chosen"],
+            "max": g["max"],
+            "action": PRESCRIPTIVE_ACTIONS.get(g["qid"], "Review this area with a financial advisor."),
+        })
+        if len(top3) >= 3:
+            break
 
     return {
         "overall_percent": overall_percent,
         "verdict": verdict,
         "verdict_message": verdict_message,
         "categories": categories,
+        "archetype": archetype,
+        "risk_profile": risk_profile,
+        "top_improvements": top3,
     }
+
+
+ARCHETYPES = {
+    "visionary": {
+        "id": "visionary", "label": "The Visionary",
+        "tagline": "You see far and execute with intent.",
+        "description": "You combine strong habits, smart preparedness, disciplined investing, and a clear mindset. You're playing the long game — and winning.",
+    },
+    "steady_builder": {
+        "id": "steady_builder", "label": "The Steady Builder",
+        "tagline": "Discipline is your superpower.",
+        "description": "Strong day-to-day habits and a solid safety net. Your foundations are rock-solid — now turn up the dial on growth.",
+    },
+    "cautious_saver": {
+        "id": "cautious_saver", "label": "The Cautious Saver",
+        "tagline": "Protected — but money sitting still is money losing value.",
+        "description": "You've built a safety net, but your money isn't growing. Bring investing into your routine to make idle savings compound.",
+    },
+    "bold_investor": {
+        "id": "bold_investor", "label": "The Bold Investor",
+        "tagline": "High conviction, light armour.",
+        "description": "You invest aggressively but your safety net is thin. One emergency could derail your portfolio — fix the foundations first.",
+    },
+    "aspirant": {
+        "id": "aspirant", "label": "The Aspirant",
+        "tagline": "On the path, gathering momentum.",
+        "description": "You're aware, you're trying, you're making moves. Pick one area to systematise this quarter and you'll see compounding kick in.",
+    },
+    "drifter": {
+        "id": "drifter", "label": "The Drifter",
+        "tagline": "Money is happening to you — not by you.",
+        "description": "Without intent, money drifts away. The good news: you've taken the first step by measuring. Start with one tiny habit this week.",
+    },
+}
+
+
+def derive_archetype(overall: int, cat: Dict[str, int]) -> Dict[str, Any]:
+    h, p, i, m = cat.get("habits", 0), cat.get("preparedness", 0), cat.get("investing", 0), cat.get("mindset", 0)
+    if overall < 40:
+        return ARCHETYPES["drifter"]
+    if h >= 75 and p >= 75 and i >= 75 and m >= 75:
+        return ARCHETYPES["visionary"]
+    if i >= 75 and m >= 70 and p < 75:
+        return ARCHETYPES["bold_investor"]
+    if h >= 75 and p >= 75 and i < 75:
+        return ARCHETYPES["steady_builder"]
+    if p >= 70 and i < 50:
+        return ARCHETYPES["cautious_saver"]
+    return ARCHETYPES["aspirant"]
+
+
+def derive_risk_profile(answer_map: Dict[str, str]) -> Dict[str, Any]:
+    # Risk signal from m5 (risk approach), i5 (portfolio diversification), i6 (review frequency), m7 (leverage comfort)
+    signal_qs = ["m5", "i5", "i6", "m7"]
+    total, mx = 0, 0
+    for qid in signal_qs:
+        q = next((q for q in QUIZ_QUESTIONS if q["id"] == qid), None)
+        if not q:
+            continue
+        max_score = max(o["score"] for o in q["options"])
+        mx += max_score
+        chosen = answer_map.get(qid)
+        if chosen:
+            opt = next((o for o in q["options"] if o["id"] == chosen), None)
+            if opt:
+                total += opt["score"]
+    pct = round((total / mx) * 100) if mx else 0
+    if pct < 40:
+        return {"id": "conservative", "label": "Conservative", "percent": pct,
+                "description": "You prefer capital preservation over growth. Suitable allocation: ~30% equity, 60% debt, 10% gold."}
+    if pct < 70:
+        return {"id": "balanced", "label": "Balanced", "percent": pct,
+                "description": "You can stomach short-term volatility for long-term growth. Suitable allocation: ~60% equity, 30% debt, 10% gold."}
+    return {"id": "aggressive", "label": "Aggressive", "percent": pct,
+            "description": "You're comfortable with volatility and have a long horizon. Suitable allocation: ~80% equity, 15% debt/alts, 5% gold."}
 
 
 # ---------------------------------------------------------------------------
@@ -547,7 +698,26 @@ class LeadSubmission(BaseModel):
     family_status: Optional[str] = None
     challenges: List[str] = Field(default_factory=list)
     webinar_optin: Optional[str] = None
+    referred_by: Optional[str] = Field(default=None, max_length=20)
     answers: List[AnswerItem]
+
+
+def _gen_referral_code() -> str:
+    import secrets
+    import string
+    alphabet = string.ascii_uppercase + string.digits
+    return "".join(secrets.choice(alphabet) for _ in range(8))
+
+
+async def _compute_percentile(score: int) -> Dict[str, int]:
+    total = await db.leads.count_documents({})
+    if total <= 1:
+        return {"percentile": 99, "total_leads": total, "rank_top_pct": 1}
+    lower = await db.leads.count_documents({"result.overall_percent": {"$lt": score}})
+    # Percentile = % of users you scored above
+    percentile = round((lower / total) * 100)
+    rank_top_pct = max(1, 100 - percentile)
+    return {"percentile": percentile, "total_leads": total, "rank_top_pct": rank_top_pct}
 
 
 # ---------------------------------------------------------------------------
@@ -584,6 +754,12 @@ async def submit_lead(payload: LeadSubmission):
     result = compute_results([a.model_dump() for a in payload.answers])
 
     lead_id = str(uuid.uuid4())
+    # Generate unique referral code (retry on rare collision)
+    for _ in range(5):
+        ref_code = _gen_referral_code()
+        if not await db.leads.find_one({"referral_code": ref_code}):
+            break
+    referred_by = (payload.referred_by or "").strip().upper() or None
     doc = {
         "id": lead_id,
         "name": payload.name.strip(),
@@ -594,6 +770,8 @@ async def submit_lead(payload: LeadSubmission):
         "family_status": payload.family_status,
         "challenges": payload.challenges,
         "webinar_optin": payload.webinar_optin,
+        "referral_code": ref_code,
+        "referred_by": referred_by,
         "answers": [a.model_dump() for a in payload.answers],
         "result": result,
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -605,6 +783,7 @@ async def submit_lead(payload: LeadSubmission):
         "result_id": lead_id,
         "result": result,
         "name": doc["name"],
+        "referral_code": ref_code,
     }
 
 
@@ -617,12 +796,87 @@ async def get_result(result_id: str):
     )
     if not doc:
         raise HTTPException(status_code=404, detail="Result not found")
+
+    score = doc["result"]["overall_percent"]
+    perc = await _compute_percentile(score)
+
+    # Friend comparisons: who has joined via this user's referral code
+    friends = []
+    if doc.get("referral_code"):
+        cursor = db.leads.find(
+            {"referred_by": doc["referral_code"]},
+            {"_id": 0, "name": 1, "result.overall_percent": 1, "result.archetype.label": 1, "created_at": 1},
+        ).sort("created_at", -1).limit(20)
+        async for f in cursor:
+            friends.append({
+                "name": _anonymize_name(f.get("name", "")),
+                "score": f.get("result", {}).get("overall_percent", 0),
+                "archetype": (f.get("result", {}).get("archetype") or {}).get("label") if isinstance(f.get("result", {}).get("archetype"), dict) else None,
+                "created_at": f.get("created_at"),
+            })
+
     return {
         "result_id": doc["id"],
         "name": doc["name"],
         "result": doc["result"],
         "created_at": doc["created_at"],
+        "referral_code": doc.get("referral_code"),
+        "percentile": perc["percentile"],
+        "total_leads": perc["total_leads"],
+        "rank_top_pct": perc["rank_top_pct"],
+        "friends": friends,
+        "friends_count": len(friends),
     }
+
+
+def _anonymize_name(full_name: str) -> str:
+    parts = (full_name or "").strip().split()
+    if not parts:
+        return "Anonymous"
+    first = parts[0]
+    last_initial = parts[-1][0] + "." if len(parts) > 1 else ""
+    return f"{first} {last_initial}".strip()
+
+
+@api_router.get("/leaderboard")
+async def leaderboard(limit: int = 20):
+    limit = max(1, min(50, limit))
+    # Top scores
+    cursor = db.leads.find({}, {"_id": 0, "name": 1, "result.overall_percent": 1, "result.archetype": 1, "created_at": 1}) \
+        .sort("result.overall_percent", -1).limit(limit)
+    top_scorers = []
+    async for d in cursor:
+        top_scorers.append({
+            "name": _anonymize_name(d.get("name", "")),
+            "score": d.get("result", {}).get("overall_percent", 0),
+            "archetype": (d.get("result", {}).get("archetype") or {}).get("label"),
+            "created_at": d.get("created_at"),
+        })
+
+    # Top inviters (referrers who have brought in the most leads)
+    pipeline = [
+        {"$match": {"referred_by": {"$ne": None}}},
+        {"$group": {"_id": "$referred_by", "invites": {"$sum": 1}}},
+        {"$sort": {"invites": -1}},
+        {"$limit": limit},
+    ]
+    inviter_rows = []
+    async for d in db.leads.aggregate(pipeline):
+        inviter = await db.leads.find_one(
+            {"referral_code": d["_id"]},
+            {"_id": 0, "name": 1, "result.overall_percent": 1, "result.archetype.label": 1},
+        )
+        if inviter:
+            archetype_obj = inviter.get("result", {}).get("archetype")
+            inviter_rows.append({
+                "name": _anonymize_name(inviter.get("name", "")),
+                "invites": d["invites"],
+                "score": inviter.get("result", {}).get("overall_percent", 0),
+                "archetype": archetype_obj.get("label") if isinstance(archetype_obj, dict) else None,
+            })
+
+    total = await db.leads.count_documents({})
+    return {"top_scorers": top_scorers, "top_inviters": inviter_rows, "total_leads": total}
 
 
 @api_router.post("/auth/login")
@@ -701,6 +955,8 @@ async def startup_event():
         logger.info(f"Updated admin password for: {admin_email}")
     await db.users.create_index("email", unique=True)
     await db.leads.create_index("created_at")
+    await db.leads.create_index("referral_code", unique=False, sparse=True)
+    await db.leads.create_index("referred_by", sparse=True)
 
 
 @app.on_event("shutdown")

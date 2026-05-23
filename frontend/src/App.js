@@ -5,6 +5,7 @@ import Quiz from "./pages/Quiz";
 import Results from "./pages/Results";
 import AdminLogin from "./pages/AdminLogin";
 import AdminLeads from "./pages/AdminLeads";
+import Leaderboard from "./pages/Leaderboard";
 import { Toaster } from "sonner";
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/results/:resultId" element={<Results />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/leads" element={<AdminLeads />} />
           <Route path="*" element={<Navigate to="/" replace />} />

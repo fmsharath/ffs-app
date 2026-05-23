@@ -243,6 +243,7 @@ export default function Landing() {
       <footer className="px-6 md:px-12 py-10 border-t border-[#D8D6D0] flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#A1A39D]">
         <div>© {new Date().getFullYear()} FynFit. Built for better money lives.</div>
         <div className="flex items-center gap-6">
+          <Link to="/leaderboard" className="hover:text-[#1A3626]" data-testid="footer-leaderboard-link">Leaderboard</Link>
           <Link to="/admin/login" className="hover:text-[#1A3626]" data-testid="footer-admin-link">Admin</Link>
         </div>
       </footer>

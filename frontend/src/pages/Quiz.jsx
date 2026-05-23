@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Mail, User, Phone, CheckSquare, Square } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, User, Phone, CheckSquare, Square, Sparkles } from "lucide-react";
 import { api, formatApiErrorDetail } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
 
 export default function Quiz() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const refCode = (searchParams.get("ref") || "").trim().toUpperCase();
   // step: 'name' | 'section_intro' | 'question' | 'profile' | 'submitting'
   const [step, setStep] = useState("name");
   const [questions, setQuestions] = useState([]);
@@ -118,6 +120,7 @@ export default function Quiz() {
     try {
       const { data } = await api.post("/leads", {
         ...lead,
+        referred_by: refCode || undefined,
         answers: Object.entries(answers).map(([qid, oid]) => ({ question_id: qid, option_id: oid })),
       });
       navigate(`/results/${data.result_id}`, { replace: true });
@@ -170,6 +173,11 @@ export default function Quiz() {
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
                 Let's begin
               </div>
+              {refCode && (
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#C86B53]/10 border border-[#C86B53] px-4 py-2 text-sm text-[#C86B53] font-medium" data-testid="referral-banner">
+                  <Sparkles className="h-3.5 w-3.5" /> A friend challenged you · ref {refCode}
+                </div>
+              )}
               <h1 className="font-display text-4xl md:text-5xl font-black text-[#1A3626] tracking-tight">
                 First — what should we call you?
               </h1>

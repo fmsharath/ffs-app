@@ -6,9 +6,9 @@ import { api } from "../lib/api";
 import Header from "../components/Header";
 
 function rankBadge(i) {
-  if (i === 0) return { emoji: "🥇", cls: "text-[#C86B53]" };
-  if (i === 1) return { emoji: "🥈", cls: "text-[#1A3626]" };
-  if (i === 2) return { emoji: "🥉", cls: "text-[#C86B53]" };
+  if (i === 0) return { emoji: "🥇", cls: "text-[#001AB5]" };
+  if (i === 1) return { emoji: "🥈", cls: "text-[#001AB5]" };
+  if (i === 2) return { emoji: "🥉", cls: "text-[#001AB5]" };
   return { emoji: `#${i + 1}`, cls: "text-[#A1A39D]" };
 }
 
@@ -33,13 +33,13 @@ export default function Leaderboard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4 flex items-center gap-2">
+            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] mb-4 flex items-center gap-2">
               <Crown className="h-3.5 w-3.5" /> The Wall of Fit
             </div>
-            <h1 className="font-display text-4xl md:text-6xl font-black text-[#1A3626] tracking-tight">
+            <h1 className="font-display text-4xl md:text-6xl font-black text-[#001AB5] tracking-tight">
               Top fittest finances.
             </h1>
-            <p className="mt-4 text-lg text-[#4A4D4A] max-w-2xl">
+            <p className="mt-4 text-lg text-[#606D71] max-w-2xl">
               {data?.total_leads || 0} people have taken the test. Here are the top scorers and top inviters — anonymised, of course.
             </p>
           </motion.div>
@@ -47,10 +47,10 @@ export default function Leaderboard() {
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* TOP SCORERS */}
             <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6 md:p-8" data-testid="top-scorers-card">
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] flex items-center gap-2 mb-1">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] flex items-center gap-2 mb-1">
                 <Trophy className="h-3.5 w-3.5" /> Highest scores
               </div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-[#1A3626]">Top 20 fittest</h2>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-[#001AB5]">Top 20 fittest</h2>
 
               <div className="mt-6 space-y-2">
                 {loading && <div className="text-sm text-[#A1A39D]">Loading…</div>}
@@ -73,11 +73,11 @@ export default function Leaderboard() {
                       <div className="flex items-center gap-3 min-w-0">
                         <div className={`text-lg font-mono-fynfit font-bold w-10 shrink-0 ${b.cls}`}>{b.emoji}</div>
                         <div className="min-w-0">
-                          <div className="text-[#1A3626] font-medium truncate">{s.name}</div>
+                          <div className="text-[#001AB5] font-medium truncate">{s.name}</div>
                           {s.archetype && <div className="text-xs text-[#A1A39D] truncate">{s.archetype}</div>}
                         </div>
                       </div>
-                      <div className="font-display text-2xl font-black text-[#1A3626]">
+                      <div className="font-display text-2xl font-black text-[#001AB5]">
                         {s.score}<span className="text-xs text-[#A1A39D]">/100</span>
                       </div>
                     </motion.div>
@@ -87,8 +87,8 @@ export default function Leaderboard() {
             </div>
 
             {/* TOP INVITERS */}
-            <div className="rounded-2xl bg-[#1A3626] text-[#F9F8F6] p-6 md:p-8" data-testid="top-inviters-card">
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] flex items-center gap-2 mb-1">
+            <div className="rounded-2xl bg-[#001AB5] text-[#F9F8F6] p-6 md:p-8" data-testid="top-inviters-card">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] flex items-center gap-2 mb-1">
                 <Users className="h-3.5 w-3.5" /> Most viral
               </div>
               <h2 className="font-display text-2xl md:text-3xl font-bold">Top inviters</h2>
@@ -112,7 +112,7 @@ export default function Leaderboard() {
                       data-testid={`inviter-row-${i}`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className={`text-lg font-mono-fynfit font-bold w-10 shrink-0 ${i < 3 ? "text-[#C86B53]" : "text-[#EFECE5]/60"}`}>{b.emoji}</div>
+                        <div className={`text-lg font-mono-fynfit font-bold w-10 shrink-0 ${i < 3 ? "text-[#001AB5]" : "text-[#EFECE5]/60"}`}>{b.emoji}</div>
                         <div className="min-w-0">
                           <div className="font-medium truncate">{s.name}</div>
                           {s.archetype && <div className="text-xs text-[#EFECE5]/60 truncate">{s.archetype}</div>}
@@ -130,7 +130,7 @@ export default function Leaderboard() {
           </div>
 
           {/* CTA */}
-          <div className="mt-16 rounded-3xl bg-[#C86B53] text-white p-8 md:p-12 text-center" data-testid="leaderboard-cta-section">
+          <div className="mt-16 rounded-3xl bg-[#EAD135] text-[#001AB5] p-8 md:p-12 text-center" data-testid="leaderboard-cta-section">
             <div className="text-xs uppercase tracking-[0.2em] font-bold text-white/80 mb-3 flex items-center gap-2 justify-center">
               <Sparkles className="h-3.5 w-3.5" /> Your turn
             </div>
@@ -139,7 +139,7 @@ export default function Leaderboard() {
             </h3>
             <Link
               to="/quiz"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 text-lg font-medium hover:bg-[#1A3626]/90 transition-colors"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-8 py-4 text-lg font-medium hover:bg-[#001AB5]/90 transition-colors"
               data-testid="leaderboard-take-test-cta"
             >
               Take the test

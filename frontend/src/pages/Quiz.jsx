@@ -160,7 +160,7 @@ export default function Quiz() {
           </div>
           <div className="h-1.5 bg-[#EFECE5] rounded-full overflow-hidden" data-testid="progress-bar">
             <motion.div
-              className="h-full bg-[#1A3626]"
+              className="h-full bg-[#001AB5]"
               initial={{ width: 0 }}
               animate={{ width: `${overallPct}%` }}
               transition={{ duration: 0.4, ease: "easeOut" }}
@@ -182,18 +182,18 @@ export default function Quiz() {
               className="max-w-xl mx-auto"
               data-testid="name-step"
             >
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] mb-4">
                 Let's begin
               </div>
               {refCode && (
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#C86B53]/10 border border-[#C86B53] px-4 py-2 text-sm text-[#C86B53] font-medium" data-testid="referral-banner">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#EAD135]/10 border border-[#EAD135] px-4 py-2 text-sm text-[#001AB5] font-medium" data-testid="referral-banner">
                   <Sparkles className="h-3.5 w-3.5" /> A friend challenged you · ref {refCode}
                 </div>
               )}
-              <h1 className="font-display text-4xl md:text-5xl font-black text-[#1A3626] tracking-tight">
+              <h1 className="font-display text-4xl md:text-5xl font-black text-[#001AB5] tracking-tight">
                 First — what should we call you?
               </h1>
-              <p className="mt-5 text-[#4A4D4A] text-lg">
+              <p className="mt-5 text-[#606D71] text-lg">
                 32 honest questions across 4 sections. Should take 5–7 minutes. No right answers — only your truth.
               </p>
               <form onSubmit={startQuiz} className="mt-10 space-y-8">
@@ -209,13 +209,13 @@ export default function Quiz() {
                     onChange={(e) => setLead({ ...lead, name: e.target.value })}
                     placeholder="Jane Doe"
                     autoFocus
-                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
+                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#001AB5] px-0 py-3 text-lg text-[#001AB5] placeholder-[#D8D6D0] transition-colors"
                   />
                 </div>
                 <button
                   data-testid="start-quiz-button"
                   type="submit"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-8 py-4 font-medium hover:bg-[#001AB5]/90 transition-colors"
                 >
                   Begin the test
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -235,20 +235,20 @@ export default function Quiz() {
               className="max-w-xl mx-auto text-center pt-6"
               data-testid={`section-intro-${currentSection.id}`}
             >
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] mb-4">
                 Section {sectionPosition.secNum} of {sectionPosition.secTotal}
               </div>
-              <h2 className="font-display text-4xl md:text-5xl font-black text-[#1A3626] tracking-tight leading-tight">
+              <h2 className="font-display text-4xl md:text-5xl font-black text-[#001AB5] tracking-tight leading-tight">
                 {currentSection.label}
               </h2>
               <p className="mt-5 text-[#A1A39D] text-sm uppercase tracking-[0.15em]">
                 {currentSection.subtitle}
               </p>
-              <p className="mt-8 text-lg text-[#4A4D4A] max-w-md mx-auto">{currentSection.intro}</p>
+              <p className="mt-8 text-lg text-[#606D71] max-w-md mx-auto">{currentSection.intro}</p>
               <button
                 data-testid={`section-intro-begin-${currentSection.id}`}
                 onClick={beginSection}
-                className="group mt-10 inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors"
+                className="group mt-10 inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-8 py-4 font-medium hover:bg-[#001AB5]/90 transition-colors"
               >
                 Begin section
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -267,10 +267,10 @@ export default function Quiz() {
               className="max-w-2xl mx-auto pt-8"
               data-testid={`quiz-question-${current.id}`}
             >
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] mb-4">
                 {currentSection?.label}
               </div>
-              <h2 className="font-display text-2xl md:text-4xl font-bold text-[#1A3626] tracking-tight leading-tight">
+              <h2 className="font-display text-2xl md:text-4xl font-bold text-[#001AB5] tracking-tight leading-tight">
                 {current.question}
               </h2>
 
@@ -282,13 +282,13 @@ export default function Quiz() {
                   className="mt-5 rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-4 flex items-start gap-3"
                   data-testid="question-explainer"
                 >
-                  <MessageCircle className="h-4 w-4 mt-0.5 text-[#C86B53] shrink-0" strokeWidth={1.8} />
-                  <div className="flex-1 text-sm text-[#4A4D4A] leading-relaxed">
-                    <span className="text-[#1A3626] font-bold">Coach: </span>{current.explainer}
+                  <MessageCircle className="h-4 w-4 mt-0.5 text-[#001AB5] shrink-0" strokeWidth={1.8} />
+                  <div className="flex-1 text-sm text-[#606D71] leading-relaxed">
+                    <span className="text-[#001AB5] font-bold">Coach: </span>{current.explainer}
                   </div>
                   <button
                     onClick={() => setShowExplainer(false)}
-                    className="text-xs text-[#A1A39D] hover:text-[#1A3626] shrink-0"
+                    className="text-xs text-[#A1A39D] hover:text-[#001AB5] shrink-0"
                     aria-label="Hide coach note"
                     data-testid="hide-explainer-button"
                   >
@@ -307,8 +307,8 @@ export default function Quiz() {
                       onClick={() => selectOption(opt.id)}
                       className={`w-full text-left rounded-2xl border-2 px-5 md:px-6 py-4 md:py-5 text-base md:text-lg transition-all duration-200 hover:-translate-y-0.5 ${
                         selected
-                          ? "border-[#C86B53] bg-[#C86B53]/5 text-[#1A3626]"
-                          : "border-[#D8D6D0] bg-[#F9F8F6] text-[#4A4D4A] hover:border-[#1A3626] hover:text-[#1A3626]"
+                          ? "border-[#EAD135] bg-[#EAD135]/5 text-[#001AB5]"
+                          : "border-[#D8D6D0] bg-[#F9F8F6] text-[#606D71] hover:border-[#001AB5] hover:text-[#001AB5]"
                       }`}
                     >
                       <span className="font-medium leading-snug">{opt.label}</span>
@@ -321,7 +321,7 @@ export default function Quiz() {
                 <button
                   data-testid="quiz-back-button"
                   onClick={goBack}
-                  className="inline-flex items-center gap-2 text-[#4A4D4A] hover:text-[#1A3626] transition-colors"
+                  className="inline-flex items-center gap-2 text-[#606D71] hover:text-[#001AB5] transition-colors"
                 >
                   <ArrowLeft className="h-4 w-4" /> Back
                 </button>
@@ -343,13 +343,13 @@ export default function Quiz() {
               className="max-w-2xl mx-auto"
               data-testid="profile-step"
             >
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] mb-4">
                 One last step
               </div>
-              <h1 className="font-display text-3xl md:text-5xl font-black text-[#1A3626] tracking-tight">
+              <h1 className="font-display text-3xl md:text-5xl font-black text-[#001AB5] tracking-tight">
                 Where should we send your scorecard, {lead.name.split(" ")[0]}?
               </h1>
-              <p className="mt-4 text-[#4A4D4A]">
+              <p className="mt-4 text-[#606D71]">
                 We'll email your detailed results. No spam — ever.
               </p>
 
@@ -366,7 +366,7 @@ export default function Quiz() {
                     value={lead.email}
                     onChange={(e) => setLead({ ...lead, email: e.target.value })}
                     placeholder="jane@example.com"
-                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
+                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#001AB5] px-0 py-3 text-lg text-[#001AB5] placeholder-[#D8D6D0] transition-colors"
                   />
                 </div>
 
@@ -381,7 +381,7 @@ export default function Quiz() {
                     value={lead.phone}
                     onChange={(e) => setLead({ ...lead, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
+                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#001AB5] px-0 py-3 text-lg text-[#001AB5] placeholder-[#D8D6D0] transition-colors"
                   />
                 </div>
 
@@ -428,12 +428,12 @@ export default function Quiz() {
                           onClick={() => toggleChallenge(c)}
                           className={`flex items-start gap-3 text-left rounded-xl border px-4 py-3 text-sm transition-all ${
                             sel
-                              ? "border-[#C86B53] bg-[#C86B53]/5 text-[#1A3626]"
-                              : "border-[#D8D6D0] bg-[#F9F8F6] text-[#4A4D4A] hover:border-[#1A3626]"
+                              ? "border-[#EAD135] bg-[#EAD135]/5 text-[#001AB5]"
+                              : "border-[#D8D6D0] bg-[#F9F8F6] text-[#606D71] hover:border-[#001AB5]"
                           }`}
                         >
                           {sel ? (
-                            <CheckSquare className="h-4 w-4 mt-0.5 text-[#C86B53] shrink-0" strokeWidth={2} />
+                            <CheckSquare className="h-4 w-4 mt-0.5 text-[#001AB5] shrink-0" strokeWidth={2} />
                           ) : (
                             <Square className="h-4 w-4 mt-0.5 text-[#A1A39D] shrink-0" strokeWidth={1.5} />
                           )}
@@ -455,28 +455,28 @@ export default function Quiz() {
 
                 {/* Consent (DPDP / GDPR) */}
                 <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5 space-y-3" data-testid="consent-block">
-                  <label className="flex items-start gap-3 text-sm text-[#4A4D4A] cursor-pointer">
+                  <label className="flex items-start gap-3 text-sm text-[#606D71] cursor-pointer">
                     <input
                       type="checkbox"
                       required
                       checked={lead.consent_privacy}
                       onChange={(e) => setLead({ ...lead, consent_privacy: e.target.checked })}
                       data-testid="consent-privacy"
-                      className="mt-1 accent-[#1A3626] h-4 w-4"
+                      className="mt-1 accent-[#001AB5] h-4 w-4"
                     />
                     <span>
                       I consent to my data being processed to generate my score, per the{" "}
-                      <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#C86B53] underline">Privacy Policy</a>
-                      {" "}(India DPDP Act, 2023 + EU GDPR). <span className="text-[#C86B53]">Required.</span>
+                      <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#001AB5] underline">Privacy Policy</a>
+                      {" "}(India DPDP Act, 2023 + EU GDPR). <span className="text-[#001AB5]">Required.</span>
                     </span>
                   </label>
-                  <label className="flex items-start gap-3 text-sm text-[#4A4D4A] cursor-pointer">
+                  <label className="flex items-start gap-3 text-sm text-[#606D71] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={lead.consent_marketing}
                       onChange={(e) => setLead({ ...lead, consent_marketing: e.target.checked })}
                       data-testid="consent-marketing"
-                      className="mt-1 accent-[#1A3626] h-4 w-4"
+                      className="mt-1 accent-[#001AB5] h-4 w-4"
                     />
                     <span>
                       I'd like occasional money tips and webinar invites. <span className="text-[#A1A39D]">Optional. Unsubscribe anytime.</span>
@@ -488,7 +488,7 @@ export default function Quiz() {
                   data-testid="submit-quiz-button"
                   type="submit"
                   disabled={submitting}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors disabled:opacity-60"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-8 py-4 font-medium hover:bg-[#001AB5]/90 transition-colors disabled:opacity-60"
                 >
                   {submitting ? "Calculating…" : (coupleParam ? "Complete & see comparison" : "Get my score")}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -508,14 +508,14 @@ export default function Quiz() {
               className="max-w-xl mx-auto text-center pt-6"
               data-testid="teaser-step"
             >
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] mb-4">
                 Your score is ready
               </div>
-              <h1 className="font-display text-4xl md:text-5xl font-black text-[#1A3626] tracking-tight">
+              <h1 className="font-display text-4xl md:text-5xl font-black text-[#001AB5] tracking-tight">
                 Hi {lead.name.split(" ")[0]} — we've calculated your Quotient.
               </h1>
-              <div className="mt-10 relative rounded-3xl bg-[#1A3626] text-[#F9F8F6] p-10 overflow-hidden">
-                <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle, #C86B53 0%, transparent 60%)" }} />
+              <div className="mt-10 relative rounded-3xl bg-[#001AB5] text-[#F9F8F6] p-10 overflow-hidden">
+                <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle, #EAD135 0%, transparent 60%)" }} />
                 <div className="relative">
                   <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/70">Your Financial Fitness Quotient</div>
                   <div className="font-display text-8xl md:text-9xl font-black leading-none mt-3 select-none flex items-end justify-center gap-2">
@@ -523,23 +523,23 @@ export default function Quiz() {
                     <span className="text-3xl text-[#EFECE5]/50 pb-3">/100</span>
                   </div>
                   <div className="mt-6 flex justify-center">
-                    <Lock className="h-8 w-8 text-[#C86B53]" strokeWidth={1.5} />
+                    <Lock className="h-8 w-8 text-[#001AB5]" strokeWidth={1.5} />
                   </div>
                 </div>
               </div>
-              <p className="mt-8 text-[#4A4D4A] text-lg max-w-md mx-auto">
+              <p className="mt-8 text-[#606D71] text-lg max-w-md mx-auto">
                 Tell us where to send your score and you'll unlock your full breakdown, archetype, finance age and a personalised action plan.
               </p>
               <button
                 onClick={() => setStep("profile")}
                 data-testid="unlock-results-button"
-                className="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors"
+                className="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-8 py-4 font-medium hover:bg-[#001AB5]/90 transition-colors"
               >
                 Unlock my full results
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
               <div className="mt-4 text-xs text-[#A1A39D]">
-                Takes 30 seconds. No spam, no calls. <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#1A3626]">Privacy.</a>
+                Takes 30 seconds. No spam, no calls. <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#001AB5]">Privacy.</a>
               </div>
             </motion.div>
           )}
@@ -553,14 +553,14 @@ export default function Quiz() {
               className="max-w-md mx-auto text-center pt-20"
               data-testid="quiz-submitting"
             >
-              <div className="font-display text-3xl font-bold text-[#1A3626]">
+              <div className="font-display text-3xl font-bold text-[#001AB5]">
                 Calculating your fitness…
               </div>
-              <p className="mt-4 text-[#4A4D4A]">Crunching 32 data points across 4 dimensions.</p>
+              <p className="mt-4 text-[#606D71]">Crunching 32 data points across 4 dimensions.</p>
               <div className="mt-10 flex justify-center">
                 <div className="h-2 w-48 rounded-full bg-[#EFECE5] overflow-hidden">
                   <motion.div
-                    className="h-full bg-[#1A3626]"
+                    className="h-full bg-[#001AB5]"
                     initial={{ width: 0 }}
                     animate={{ width: "100%" }}
                     transition={{ duration: 1.5, ease: "easeInOut" }}
@@ -590,8 +590,8 @@ function ProfileSelect({ label, options, value, onChange, testIdPrefix }) {
               onClick={() => onChange(opt)}
               className={`rounded-full border px-4 py-2 text-sm transition-all ${
                 sel
-                  ? "border-[#C86B53] bg-[#C86B53] text-white"
-                  : "border-[#D8D6D0] bg-[#F9F8F6] text-[#4A4D4A] hover:border-[#1A3626] hover:text-[#1A3626]"
+                  ? "border-[#EAD135] bg-[#EAD135] text-[#001AB5]"
+                  : "border-[#D8D6D0] bg-[#F9F8F6] text-[#606D71] hover:border-[#001AB5] hover:text-[#001AB5]"
               }`}
             >
               {opt}

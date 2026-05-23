@@ -2,42 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap');
+/* Fonts — MishMash brand mapping */
+/* Amazon Ember Display → Plus Jakarta Sans (humanist sans, similar proportions) */
+/* Mathilda (script tagline) → Caveat */
+/* Body fallback: Manrope */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=Caveat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root {
-  --ff-forest: #1A3626;
-  --ff-terracotta: #C86B53;
-  --ff-bone: #F9F8F6;
-  --ff-sand: #EFECE5;
-  --ff-stone: #D8D6D0;
-  --ff-mute: #A1A39D;
-  --ff-charcoal: #4A4D4A;
+  /* MishMash brand */
+  --ff-blue: #001AB5;       /* primary */
+  --ff-gold: #EAD135;       /* accent */
+  --ff-slate: #606D71;      /* secondary text/muted */
+  --ff-bone: #F9F8F6;       /* light background */
+  --ff-sand: #EFECE5;       /* card light */
+  --ff-stone: #D8D6D0;      /* border light */
+  --ff-mute: #A1A39D;       /* muted */
+  --ff-charcoal: #606D71;   /* body text (same as slate) */
+  /* legacy var names retained for any old references */
+  --ff-forest: #001AB5;
+  --ff-terracotta: #EAD135;
 }
 
 html, body, #root {
   background: var(--ff-bone);
-  color: var(--ff-charcoal);
+  color: #1F2A33;
 }
 
 body {
   margin: 0;
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Display + script utilities */
 .font-display {
-  font-family: 'Cabinet Grotesk', 'Manrope', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
-
+.font-script {
+  font-family: 'Caveat', 'Brush Script MT', cursive;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
 .font-mono-fynfit {
   font-family: 'IBM Plex Mono', monospace;
 }
 
-/* Subtle grain overlay class */
+/* Italic on .font-display — use script tone for visual delight */
+.font-display em, .font-display i {
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+  font-weight: 500;
+}
+
 .grain {
   position: relative;
 }
@@ -50,36 +68,33 @@ body {
   mix-blend-mode: multiply;
 }
 
-/* Selection */
-::selection { background: var(--ff-terracotta); color: white; }
+::selection { background: var(--ff-blue); color: white; }
 
-/* Custom focus */
 input:focus, button:focus { outline: none; }
 
-/* Hide scrollbar in score card export */
 .score-card * { box-sizing: border-box; }
 
 @layer base {
   :root {
     --background: 36 22% 97%;
-    --foreground: 144 35% 16%;
+    --foreground: 230 100% 36%;
     --card: 36 22% 97%;
-    --card-foreground: 144 35% 16%;
+    --card-foreground: 230 100% 36%;
     --popover: 36 22% 97%;
-    --popover-foreground: 144 35% 16%;
-    --primary: 144 35% 16%;
+    --popover-foreground: 230 100% 36%;
+    --primary: 230 100% 36%;
     --primary-foreground: 36 22% 97%;
     --secondary: 36 18% 92%;
-    --secondary-foreground: 144 35% 16%;
+    --secondary-foreground: 230 100% 36%;
     --muted: 36 18% 92%;
-    --muted-foreground: 120 2% 60%;
-    --accent: 13 50% 56%;
-    --accent-foreground: 36 22% 97%;
+    --muted-foreground: 197 8% 41%;
+    --accent: 53 81% 56%;
+    --accent-foreground: 230 100% 36%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --border: 36 11% 83%;
     --input: 36 11% 83%;
-    --ring: 144 35% 16%;
+    --ring: 230 100% 36%;
     --radius: 0.75rem;
   }
 }

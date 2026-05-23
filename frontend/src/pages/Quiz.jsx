@@ -1,95 +1,153 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Mail, User, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, User, Phone, CheckSquare, Square } from "lucide-react";
 import { api, formatApiErrorDetail } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
 
-const CATEGORY_LABELS = {
-  savings: "Savings",
-  behaviour: "Money Behaviour",
-  investments: "Investments",
-  insurance: "Insurance",
-};
-
 export default function Quiz() {
   const navigate = useNavigate();
-  const [step, setStep] = useState("lead"); // 'lead' | 'quiz' | 'submit'
+  // step: 'name' | 'section_intro' | 'question' | 'profile' | 'submitting'
+  const [step, setStep] = useState("name");
   const [questions, setQuestions] = useState([]);
+  const [sections, setSections] = useState([]);
+  const [profileOpts, setProfileOpts] = useState({});
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState({});
-  const [lead, setLead] = useState({ name: "", email: "", phone: "" });
+  const [shownSections, setShownSections] = useState({}); // track which section intros have been shown
+
+  const [lead, setLead] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    age_bracket: "",
+    profession: "",
+    family_status: "",
+    challenges: [],
+    webinar_optin: "",
+  });
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    api.get("/quiz/questions")
-      .then((r) => setQuestions(r.data.questions))
-      .catch((e) => toast.error(formatApiErrorDetail(e.response?.data?.detail) || "Failed to load questions"));
+    api
+      .get("/quiz/questions")
+      .then((r) => {
+        setQuestions(r.data.questions);
+        setSections(r.data.sections);
+        setProfileOpts(r.data.profile_options);
+      })
+      .catch((e) =>
+        toast.error(formatApiErrorDetail(e.response?.data?.detail) || "Failed to load questions")
+      );
   }, []);
 
   const total = questions.length;
   const current = questions[idx];
-  const progressPct = total ? Math.round(((idx + 1) / total) * 100) : 0;
+  const currentSection = useMemo(
+    () => (current ? sections.find((s) => s.id === current.section) : null),
+    [current, sections]
+  );
+  const sectionPosition = useMemo(() => {
+    if (!current || !sections.length) return { secNum: 0, secTotal: 0, qInSec: 0, qInSecTotal: 0 };
+    const sectionQs = questions.filter((q) => q.section === current.section);
+    const secNum = sections.findIndex((s) => s.id === current.section) + 1;
+    const qInSec = sectionQs.findIndex((q) => q.id === current.id) + 1;
+    return { secNum, secTotal: sections.length, qInSec, qInSecTotal: sectionQs.length };
+  }, [current, questions, sections]);
 
-  function selectOption(optionId) {
-    if (!current) return;
-    setAnswers((prev) => ({ ...prev, [current.id]: optionId }));
-    // Auto-advance after small delay
-    setTimeout(() => {
-      if (idx < total - 1) {
-        setIdx((i) => i + 1);
-      } else {
-        submitQuiz({ ...answers, [current.id]: optionId });
-      }
-    }, 250);
-  }
-
-  async function submitQuiz(finalAnswers) {
-    if (submitting) return;
-    setSubmitting(true);
-    setStep("submit");
-    const payload = {
-      name: lead.name,
-      email: lead.email,
-      phone: lead.phone,
-      answers: Object.entries(finalAnswers).map(([qid, oid]) => ({ question_id: qid, option_id: oid })),
-    };
-    try {
-      const { data } = await api.post("/leads", payload);
-      navigate(`/results/${data.result_id}`, { replace: true });
-    } catch (e) {
-      toast.error(formatApiErrorDetail(e.response?.data?.detail) || "Submission failed");
-      setStep("quiz");
-      setSubmitting(false);
-    }
-  }
+  const overallPct = total ? Math.round(((idx + 1) / total) * 100) : 0;
 
   function startQuiz(e) {
     e.preventDefault();
-    if (!lead.name.trim() || !lead.email.trim()) {
-      toast.error("Please enter your name and email");
+    if (!lead.name.trim()) return toast.error("Please enter your name");
+    if (!questions.length) return toast.error("Loading questions, please wait…");
+    setIdx(0);
+    setStep("section_intro");
+  }
+
+  function beginSection() {
+    if (current) setShownSections((m) => ({ ...m, [current.section]: true }));
+    setStep("question");
+  }
+
+  function selectOption(optionId) {
+    if (!current) return;
+    const newAnswers = { ...answers, [current.id]: optionId };
+    setAnswers(newAnswers);
+    setTimeout(() => {
+      const nextIdx = idx + 1;
+      if (nextIdx >= total) {
+        // Done with questions, go to profile
+        setStep("profile");
+        return;
+      }
+      const nextQ = questions[nextIdx];
+      setIdx(nextIdx);
+      if (nextQ && !shownSections[nextQ.section]) {
+        setStep("section_intro");
+      } else {
+        setStep("question");
+      }
+    }, 220);
+  }
+
+  function goBack() {
+    if (idx === 0) {
+      setStep("name");
       return;
     }
-    setStep("quiz");
+    setIdx((i) => Math.max(0, i - 1));
+    setStep("question");
+  }
+
+  function toggleChallenge(c) {
+    setLead((l) => {
+      const has = l.challenges.includes(c);
+      return { ...l, challenges: has ? l.challenges.filter((x) => x !== c) : [...l.challenges, c] };
+    });
+  }
+
+  async function submitAll(e) {
+    e?.preventDefault?.();
+    if (!lead.email.trim()) return toast.error("Please enter your email");
+    if (Object.keys(answers).length < total) return toast.error("Please answer all questions first");
+    if (submitting) return;
+    setSubmitting(true);
+    setStep("submitting");
+    try {
+      const { data } = await api.post("/leads", {
+        ...lead,
+        answers: Object.entries(answers).map(([qid, oid]) => ({ question_id: qid, option_id: oid })),
+      });
+      navigate(`/results/${data.result_id}`, { replace: true });
+    } catch (e) {
+      toast.error(formatApiErrorDetail(e.response?.data?.detail) || "Submission failed");
+      setStep("profile");
+      setSubmitting(false);
+    }
   }
 
   return (
     <div className="min-h-screen bg-[#F9F8F6]" data-testid="quiz-page">
       <Header minimal />
 
-      {/* Progress */}
-      {step === "quiz" && (
+      {/* Progress (only during quiz proper) */}
+      {step === "question" && current && (
         <div className="px-6 md:px-12 max-w-2xl mx-auto" data-testid="quiz-progress-wrap">
           <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#A1A39D] font-bold mb-3">
-            <span>Question {idx + 1} of {total}</span>
-            <span>{current ? CATEGORY_LABELS[current.category] : ""}</span>
+            <span>
+              Section {sectionPosition.secNum}/{sectionPosition.secTotal} · {currentSection?.label}
+            </span>
+            <span>
+              {sectionPosition.qInSec}/{sectionPosition.qInSecTotal}
+            </span>
           </div>
           <div className="h-1.5 bg-[#EFECE5] rounded-full overflow-hidden" data-testid="progress-bar">
             <motion.div
               className="h-full bg-[#1A3626]"
               initial={{ width: 0 }}
-              animate={{ width: `${progressPct}%` }}
+              animate={{ width: `${overallPct}%` }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             />
           </div>
@@ -98,23 +156,25 @@ export default function Quiz() {
 
       <div className="px-6 md:px-12 py-12 md:py-20">
         <AnimatePresence mode="wait">
-          {/* LEAD CAPTURE */}
-          {step === "lead" && (
+          {/* STEP 1: Name */}
+          {step === "name" && (
             <motion.div
-              key="lead"
+              key="name"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -24 }}
               transition={{ duration: 0.4 }}
               className="max-w-xl mx-auto"
-              data-testid="lead-capture-form"
+              data-testid="name-step"
             >
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">Almost there</div>
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+                Let's begin
+              </div>
               <h1 className="font-display text-4xl md:text-5xl font-black text-[#1A3626] tracking-tight">
-                Where should we send your scorecard?
+                First — what should we call you?
               </h1>
               <p className="mt-5 text-[#4A4D4A] text-lg">
-                We’ll email you a copy of your results and category-by-category tips. No spam, ever.
+                32 honest questions across 4 sections. Should take 5–7 minutes. No right answers — only your truth.
               </p>
               <form onSubmit={startQuiz} className="mt-10 space-y-8">
                 <div>
@@ -128,33 +188,7 @@ export default function Quiz() {
                     value={lead.name}
                     onChange={(e) => setLead({ ...lead, name: e.target.value })}
                     placeholder="Jane Doe"
-                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] flex items-center gap-2">
-                    <Mail className="h-3.5 w-3.5" strokeWidth={1.5} /> Email
-                  </label>
-                  <input
-                    data-testid="lead-email-input"
-                    type="email"
-                    required
-                    value={lead.email}
-                    onChange={(e) => setLead({ ...lead, email: e.target.value })}
-                    placeholder="jane@example.com"
-                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] flex items-center gap-2">
-                    <Phone className="h-3.5 w-3.5" strokeWidth={1.5} /> Phone <span className="text-[#D8D6D0] normal-case tracking-normal">(optional)</span>
-                  </label>
-                  <input
-                    data-testid="lead-phone-input"
-                    type="tel"
-                    value={lead.phone}
-                    onChange={(e) => setLead({ ...lead, phone: e.target.value })}
-                    placeholder="+91 98765 43210"
+                    autoFocus
                     className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
                   />
                 </div>
@@ -170,21 +204,53 @@ export default function Quiz() {
             </motion.div>
           )}
 
-          {/* QUIZ */}
-          {step === "quiz" && current && (
+          {/* STEP 2a: Section intro */}
+          {step === "section_intro" && currentSection && (
+            <motion.div
+              key={`sec-${currentSection.id}`}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -24 }}
+              transition={{ duration: 0.45 }}
+              className="max-w-xl mx-auto text-center pt-6"
+              data-testid={`section-intro-${currentSection.id}`}
+            >
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+                Section {sectionPosition.secNum} of {sectionPosition.secTotal}
+              </div>
+              <h2 className="font-display text-4xl md:text-5xl font-black text-[#1A3626] tracking-tight leading-tight">
+                {currentSection.label}
+              </h2>
+              <p className="mt-5 text-[#A1A39D] text-sm uppercase tracking-[0.15em]">
+                {currentSection.subtitle}
+              </p>
+              <p className="mt-8 text-lg text-[#4A4D4A] max-w-md mx-auto">{currentSection.intro}</p>
+              <button
+                data-testid={`section-intro-begin-${currentSection.id}`}
+                onClick={beginSection}
+                className="group mt-10 inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors"
+              >
+                Begin section
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </motion.div>
+          )}
+
+          {/* STEP 2b: Question */}
+          {step === "question" && current && (
             <motion.div
               key={current.id}
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.32 }}
               className="max-w-2xl mx-auto pt-8"
               data-testid={`quiz-question-${current.id}`}
             >
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
-                {CATEGORY_LABELS[current.category]}
+                {currentSection?.label}
               </div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-[#1A3626] tracking-tight leading-tight">
+              <h2 className="font-display text-2xl md:text-4xl font-bold text-[#1A3626] tracking-tight leading-tight">
                 {current.question}
               </h2>
 
@@ -196,13 +262,13 @@ export default function Quiz() {
                       key={opt.id}
                       data-testid={`quiz-option-${current.id}-${opt.id}`}
                       onClick={() => selectOption(opt.id)}
-                      className={`w-full text-left rounded-2xl border-2 px-6 py-5 text-lg transition-all duration-200 hover:-translate-y-0.5 ${
+                      className={`w-full text-left rounded-2xl border-2 px-5 md:px-6 py-4 md:py-5 text-base md:text-lg transition-all duration-200 hover:-translate-y-0.5 ${
                         selected
                           ? "border-[#C86B53] bg-[#C86B53]/5 text-[#1A3626]"
                           : "border-[#D8D6D0] bg-[#F9F8F6] text-[#4A4D4A] hover:border-[#1A3626] hover:text-[#1A3626]"
                       }`}
                     >
-                      <span className="font-medium">{opt.label}</span>
+                      <span className="font-medium leading-snug">{opt.label}</span>
                     </button>
                   );
                 })}
@@ -211,9 +277,8 @@ export default function Quiz() {
               <div className="mt-10 flex items-center justify-between">
                 <button
                   data-testid="quiz-back-button"
-                  onClick={() => setIdx((i) => Math.max(0, i - 1))}
-                  disabled={idx === 0}
-                  className="inline-flex items-center gap-2 text-[#4A4D4A] hover:text-[#1A3626] disabled:opacity-30 transition-colors"
+                  onClick={goBack}
+                  className="inline-flex items-center gap-2 text-[#4A4D4A] hover:text-[#1A3626] transition-colors"
                 >
                   <ArrowLeft className="h-4 w-4" /> Back
                 </button>
@@ -224,8 +289,142 @@ export default function Quiz() {
             </motion.div>
           )}
 
-          {/* SUBMITTING */}
-          {step === "submit" && (
+          {/* STEP 3: Profile */}
+          {step === "profile" && (
+            <motion.div
+              key="profile"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -24 }}
+              transition={{ duration: 0.4 }}
+              className="max-w-2xl mx-auto"
+              data-testid="profile-step"
+            >
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+                One last step
+              </div>
+              <h1 className="font-display text-3xl md:text-5xl font-black text-[#1A3626] tracking-tight">
+                Where should we send your scorecard, {lead.name.split(" ")[0]}?
+              </h1>
+              <p className="mt-4 text-[#4A4D4A]">
+                We'll email your detailed results. No spam — ever.
+              </p>
+
+              <form onSubmit={submitAll} className="mt-10 space-y-8">
+                {/* Email */}
+                <div>
+                  <label className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] flex items-center gap-2">
+                    <Mail className="h-3.5 w-3.5" strokeWidth={1.5} /> Email
+                  </label>
+                  <input
+                    data-testid="lead-email-input"
+                    type="email"
+                    required
+                    value={lead.email}
+                    onChange={(e) => setLead({ ...lead, email: e.target.value })}
+                    placeholder="jane@example.com"
+                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
+                  />
+                </div>
+
+                {/* Phone */}
+                <div>
+                  <label className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] flex items-center gap-2">
+                    <Phone className="h-3.5 w-3.5" strokeWidth={1.5} /> Phone <span className="text-[#D8D6D0] normal-case tracking-normal">(you'll never be spammed)</span>
+                  </label>
+                  <input
+                    data-testid="lead-phone-input"
+                    type="tel"
+                    value={lead.phone}
+                    onChange={(e) => setLead({ ...lead, phone: e.target.value })}
+                    placeholder="+91 98765 43210"
+                    className="mt-3 w-full bg-transparent border-b-2 border-[#A1A39D] focus:border-[#1A3626] px-0 py-3 text-lg text-[#1A3626] placeholder-[#D8D6D0] transition-colors"
+                  />
+                </div>
+
+                {/* Age */}
+                <ProfileSelect
+                  label="How old are you?"
+                  testIdPrefix="age"
+                  value={lead.age_bracket}
+                  options={profileOpts.age_bracket || []}
+                  onChange={(v) => setLead({ ...lead, age_bracket: v })}
+                />
+
+                {/* Profession */}
+                <ProfileSelect
+                  label="At this time I'm a…"
+                  testIdPrefix="profession"
+                  value={lead.profession}
+                  options={profileOpts.profession || []}
+                  onChange={(v) => setLead({ ...lead, profession: v })}
+                />
+
+                {/* Family */}
+                <ProfileSelect
+                  label="Family status"
+                  testIdPrefix="family"
+                  value={lead.family_status}
+                  options={profileOpts.family_status || []}
+                  onChange={(v) => setLead({ ...lead, family_status: v })}
+                />
+
+                {/* Challenges */}
+                <div>
+                  <label className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">
+                    Your biggest money challenges (pick any)
+                  </label>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {(profileOpts.challenges || []).map((c) => {
+                      const sel = lead.challenges.includes(c);
+                      return (
+                        <button
+                          type="button"
+                          key={c}
+                          data-testid={`challenge-${c.slice(0, 12)}`}
+                          onClick={() => toggleChallenge(c)}
+                          className={`flex items-start gap-3 text-left rounded-xl border px-4 py-3 text-sm transition-all ${
+                            sel
+                              ? "border-[#C86B53] bg-[#C86B53]/5 text-[#1A3626]"
+                              : "border-[#D8D6D0] bg-[#F9F8F6] text-[#4A4D4A] hover:border-[#1A3626]"
+                          }`}
+                        >
+                          {sel ? (
+                            <CheckSquare className="h-4 w-4 mt-0.5 text-[#C86B53] shrink-0" strokeWidth={2} />
+                          ) : (
+                            <Square className="h-4 w-4 mt-0.5 text-[#A1A39D] shrink-0" strokeWidth={1.5} />
+                          )}
+                          <span className="leading-snug">{c}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Webinar */}
+                <ProfileSelect
+                  label="Would you like to be notified about webinars on a fresh perspective to money?"
+                  testIdPrefix="webinar"
+                  value={lead.webinar_optin}
+                  options={profileOpts.webinar_optin || []}
+                  onChange={(v) => setLead({ ...lead, webinar_optin: v })}
+                />
+
+                <button
+                  data-testid="submit-quiz-button"
+                  type="submit"
+                  disabled={submitting}
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors disabled:opacity-60"
+                >
+                  {submitting ? "Calculating…" : "Get my score"}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </form>
+            </motion.div>
+          )}
+
+          {/* STEP 4: Submitting */}
+          {step === "submitting" && (
             <motion.div
               key="submit"
               initial={{ opacity: 0 }}
@@ -233,8 +432,10 @@ export default function Quiz() {
               className="max-w-md mx-auto text-center pt-20"
               data-testid="quiz-submitting"
             >
-              <div className="font-display text-3xl font-bold text-[#1A3626]">Calculating your fitness…</div>
-              <p className="mt-4 text-[#4A4D4A]">Crunching 16 data points across 4 dimensions.</p>
+              <div className="font-display text-3xl font-bold text-[#1A3626]">
+                Calculating your fitness…
+              </div>
+              <p className="mt-4 text-[#4A4D4A]">Crunching 32 data points across 4 dimensions.</p>
               <div className="mt-10 flex justify-center">
                 <div className="h-2 w-48 rounded-full bg-[#EFECE5] overflow-hidden">
                   <motion.div
@@ -248,6 +449,34 @@ export default function Quiz() {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+function ProfileSelect({ label, options, value, onChange, testIdPrefix }) {
+  return (
+    <div>
+      <label className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">{label}</label>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((opt) => {
+          const sel = value === opt;
+          return (
+            <button
+              type="button"
+              key={opt}
+              data-testid={`${testIdPrefix}-${opt.slice(0, 12).replace(/\s+/g, "-")}`}
+              onClick={() => onChange(opt)}
+              className={`rounded-full border px-4 py-2 text-sm transition-all ${
+                sel
+                  ? "border-[#C86B53] bg-[#C86B53] text-white"
+                  : "border-[#D8D6D0] bg-[#F9F8F6] text-[#4A4D4A] hover:border-[#1A3626] hover:text-[#1A3626]"
+              }`}
+            >
+              {opt}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

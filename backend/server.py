@@ -36,212 +36,400 @@ LEAD_NOTIFICATION_EMAIL = os.environ.get('LEAD_NOTIFICATION_EMAIL', '')
 if RESEND_API_KEY:
     resend.api_key = RESEND_API_KEY
 
-
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger("fynfit")
 
 
 # ---------------------------------------------------------------------------
-# Quiz Definition (16 questions, 4 categories)
+# Sections & Quiz (32 questions, 4 sections × 8)
 # ---------------------------------------------------------------------------
-QUIZ_QUESTIONS: List[Dict[str, Any]] = [
-    # Savings
-    {"id": "s1", "category": "savings", "question": "What percentage of your monthly income do you save?",
-     "options": [
-         {"id": "a", "label": "Less than 5%", "score": 1},
-         {"id": "b", "label": "5% – 15%", "score": 3},
-         {"id": "c", "label": "15% – 25%", "score": 6},
-         {"id": "d", "label": "More than 25%", "score": 8},
-     ]},
-    {"id": "s2", "category": "savings", "question": "How many months of expenses can your emergency fund cover?",
-     "options": [
-         {"id": "a", "label": "I don’t have one", "score": 1},
-         {"id": "b", "label": "Less than 3 months", "score": 3},
-         {"id": "c", "label": "3 – 6 months", "score": 6},
-         {"id": "d", "label": "More than 6 months", "score": 8},
-     ]},
-    {"id": "s3", "category": "savings", "question": "How often do you review your budget?",
-     "options": [
-         {"id": "a", "label": "Never", "score": 1},
-         {"id": "b", "label": "Once a year", "score": 3},
-         {"id": "c", "label": "Quarterly", "score": 6},
-         {"id": "d", "label": "Monthly", "score": 8},
-     ]},
-    {"id": "s4", "category": "savings", "question": "How do you track your expenses?",
-     "options": [
-         {"id": "a", "label": "I don’t track them", "score": 1},
-         {"id": "b", "label": "Roughly in my head", "score": 3},
-         {"id": "c", "label": "In a spreadsheet", "score": 6},
-         {"id": "d", "label": "Through a dedicated app", "score": 8},
-     ]},
-    # Money Behaviour
-    {"id": "b1", "category": "behaviour", "question": "Do you carry credit card balances month to month?",
-     "options": [
-         {"id": "a", "label": "Almost always", "score": 1},
-         {"id": "b", "label": "Often", "score": 3},
-         {"id": "c", "label": "Sometimes", "score": 5},
-         {"id": "d", "label": "Never – I pay in full", "score": 8},
-     ]},
-    {"id": "b2", "category": "behaviour", "question": "Which best describes how you feel about money decisions?",
-     "options": [
-         {"id": "a", "label": "Anxious or avoidant", "score": 1},
-         {"id": "b", "label": "Often confused", "score": 3},
-         {"id": "c", "label": "Mostly confident", "score": 6},
-         {"id": "d", "label": "Fully in control", "score": 8},
-     ]},
-    {"id": "b3", "category": "behaviour", "question": "How often do you make impulse purchases worth more than 5% of your monthly income?",
-     "options": [
-         {"id": "a", "label": "Weekly", "score": 1},
-         {"id": "b", "label": "Monthly", "score": 3},
-         {"id": "c", "label": "Rarely", "score": 6},
-         {"id": "d", "label": "Almost never", "score": 8},
-     ]},
-    {"id": "b4", "category": "behaviour", "question": "Do you openly discuss finances with your family or partner?",
-     "options": [
-         {"id": "a", "label": "I avoid it", "score": 1},
-         {"id": "b", "label": "Occasionally", "score": 3},
-         {"id": "c", "label": "Often", "score": 6},
-         {"id": "d", "label": "Always – we plan together", "score": 8},
-     ]},
-    # Investments
-    {"id": "i1", "category": "investments", "question": "Which best describes your investment portfolio?",
-     "options": [
-         {"id": "a", "label": "I don’t invest", "score": 1},
-         {"id": "b", "label": "Only a savings account / FD", "score": 3},
-         {"id": "c", "label": "Mutual funds or stocks", "score": 6},
-         {"id": "d", "label": "Diversified across asset classes", "score": 8},
-     ]},
-    {"id": "i2", "category": "investments", "question": "What percentage of your income do you invest monthly?",
-     "options": [
-         {"id": "a", "label": "0%", "score": 1},
-         {"id": "b", "label": "Less than 10%", "score": 3},
-         {"id": "c", "label": "10% – 20%", "score": 6},
-         {"id": "d", "label": "More than 20%", "score": 8},
-     ]},
-    {"id": "i3", "category": "investments", "question": "What is your typical investment time horizon?",
-     "options": [
-         {"id": "a", "label": "Less than a year", "score": 1},
-         {"id": "b", "label": "1 – 3 years", "score": 3},
-         {"id": "c", "label": "3 – 7 years", "score": 6},
-         {"id": "d", "label": "7+ years", "score": 8},
-     ]},
-    {"id": "i4", "category": "investments", "question": "How do you typically react to a 20% market drop?",
-     "options": [
-         {"id": "a", "label": "Sell immediately", "score": 1},
-         {"id": "b", "label": "Worry and lose sleep", "score": 3},
-         {"id": "c", "label": "Hold and stay the course", "score": 6},
-         {"id": "d", "label": "Buy more at lower prices", "score": 8},
-     ]},
-    # Insurance
-    {"id": "n1", "category": "insurance", "question": "What is your health insurance coverage like?",
-     "options": [
-         {"id": "a", "label": "No coverage", "score": 1},
-         {"id": "b", "label": "Employer-provided only", "score": 3},
-         {"id": "c", "label": "Individual policy", "score": 6},
-         {"id": "d", "label": "Family floater + top-up", "score": 8},
-     ]},
-    {"id": "n2", "category": "insurance", "question": "How much term life insurance do you have?",
-     "options": [
-         {"id": "a", "label": "None", "score": 1},
-         {"id": "b", "label": "Less than 5× annual income", "score": 3},
-         {"id": "c", "label": "5× – 10× annual income", "score": 6},
-         {"id": "d", "label": "More than 10× annual income", "score": 8},
-     ]},
-    {"id": "n3", "category": "insurance", "question": "Have you set up a will and nominee documentation?",
-     "options": [
-         {"id": "a", "label": "No, not started", "score": 1},
-         {"id": "b", "label": "Started but incomplete", "score": 3},
-         {"id": "c", "label": "Mostly done", "score": 6},
-         {"id": "d", "label": "Fully documented and updated", "score": 8},
-     ]},
-    {"id": "n4", "category": "insurance", "question": "How often do you review your insurance coverage?",
-     "options": [
-         {"id": "a", "label": "Never", "score": 1},
-         {"id": "b", "label": "Set it years ago", "score": 3},
-         {"id": "c", "label": "Yearly", "score": 6},
-         {"id": "d", "label": "Yearly + after life changes", "score": 8},
-     ]},
+SECTIONS = [
+    {"id": "habits", "label": "Habits & Discipline",
+     "subtitle": "On Habits, Discipline & Being Organised",
+     "intro": "How you manage your day-to-day money — spending, planning, bills and documents."},
+    {"id": "preparedness", "label": "Savings & Preparedness",
+     "subtitle": "On Savings, Debt & Being Prepared",
+     "intro": "Your safety net — emergency funds, debt, insurance, nominees and estate planning."},
+    {"id": "investing", "label": "Investing & Wealth",
+     "subtitle": "On Investing, Portfolio & Building Wealth",
+     "intro": "How your money is working for you — income sources, goals, portfolio and tax."},
+    {"id": "mindset", "label": "Mindset & Wellbeing",
+     "subtitle": "On Mindset, Financial Literacy & Well-Being",
+     "intro": "How you think and feel about money — knowledge, confidence, risk and growth."},
 ]
 
-CATEGORY_META = {
-    "savings": {"label": "Savings", "max_per_q": 8},
-    "behaviour": {"label": "Money Behaviour", "max_per_q": 8},
-    "investments": {"label": "Investments", "max_per_q": 8},
-    "insurance": {"label": "Insurance", "max_per_q": 8},
-}
+
+def Q(qid, section, text, opts):
+    """opts = list of (label, score) tuples"""
+    return {
+        "id": qid, "section": section, "question": text,
+        "options": [{"id": chr(ord("a") + i), "label": lbl, "score": sc} for i, (lbl, sc) in enumerate(opts)],
+    }
+
+
+QUIZ_QUESTIONS: List[Dict[str, Any]] = [
+    # ---------- 1. Habits & Discipline ----------
+    Q("h1", "habits", "Currently, how are you managing your finances?", [
+        ("No one but myself. I consider myself reasonably well-equipped to handle all the aspects of money management.", 5),
+        ("My financial advisor — and I trust them completely.", 4),
+        ("I leave all money-related matters to my spouse / parents.", 3),
+        ("My financial advisor, although I'm uncertain about the advice I get.", 2),
+        ("The relationship manager at my bank (do we really have a choice?).", 1),
+        ("The investments suggested by my parents / relatives.", 2),
+    ]),
+    Q("h2", "habits", "How would you describe your spending habits and patterns?", [
+        ("I track expenses, prioritize needs over wants, and align my spending with my long-term goals.", 5),
+        ("I manage spending reasonably well — aware of where my money goes, with the occasional impulse purchase.", 4),
+        ("My spending habits fluctuate — some months disciplined, others I overspend or lose track.", 3),
+        ("I frequently overspend or rely on credit. I find it hard to stick to limits or track expenses.", 2),
+        ("I rarely track my spending and often realize too late that I've spent more than I should.", 1),
+    ]),
+    Q("h3", "habits", "How often do you make impulse purchases or spend on things you don't really need?", [
+        ("I rarely make impulse purchases. I spend intentionally, aligned with my goals and values.", 5),
+        ("I occasionally indulge but stay within budget — never at the cost of savings or goals.", 4),
+        ("I give in to impulse spending sometimes and feel a little regret, but it doesn't seriously affect my finances.", 3),
+        ("I often spend impulsively (sales, stress) and it sometimes disrupts my savings or monthly plans.", 2),
+        ("I regularly make unplanned purchases and often realize later I've overspent or bought things I don't need.", 1),
+    ]),
+    Q("h4", "habits", "How do you usually plan for and handle large expenses (vacations, major purchases, school fees)?", [
+        ("I plan months/years in advance, set aside money specifically, and never let them disrupt my goals or cashflow.", 5),
+        ("I usually anticipate them and prepare — sometimes I adjust my monthly budget to accommodate.", 4),
+        ("I plan for a few big expenses but not all. If something unexpected pops up I rearrange savings or postpone.", 3),
+        ("Large expenses catch me off-guard — I dip into emergency funds, take short-term loans, or rely on credit.", 2),
+        ("I rarely plan for big expenses. They cause financial stress and I borrow or scramble last-minute.", 1),
+    ]),
+    Q("h5", "habits", "How consistent and prompt are you when paying your monthly expenses?", [
+        ("I not only pay on time — I rotate them across credit cards to optimize rewards.", 5),
+        ("I have auto-debit mandates set up from my bank account.", 4),
+        ("I'm mostly punctual but occasionally miss a couple of payments.", 3),
+        ("I often miss or delay payments because I forget or don't always have enough funds on time.", 2),
+        ("I don't have a system. Bills pile up — I pay only when there's a disconnection or penalty notice.", 1),
+    ]),
+    Q("h6", "habits", "What are your thoughts and habits when it comes to using credit cards?", [
+        ("I use them responsibly — for rewards/convenience — and always pay the full balance on time.", 5),
+        ("I use them for regular expenses but track my spending and usually clear dues before interest kicks in.", 4),
+        ("I use them occasionally but don't always monitor spending closely. I sometimes pay in parts if cash flow is tight.", 3),
+        ("I often rely on credit cards for monthly expenses or emergencies, and I carry a balance more often than I'd like.", 2),
+        ("I either avoid them completely (fear of debt) or I've used them carelessly and struggled with repayments.", 1),
+    ]),
+    Q("h7", "habits", "How much of your monthly income do you save or invest?", [
+        ("I'm determined to exit the rat-race ASAP — I prioritize saving and investing over 30%.", 6),
+        ("I'm proud to be saving and investing between 20–29%.", 5),
+        ("Between 11–19%, depending on the month.", 4),
+        ("Less than 10%.", 3),
+        ("I don't have a structure — I make ad-hoc savings & investments.", 2),
+        ("My current situation leaves very little room to save or invest.", 1),
+        ("My expenses are more than my income.", -1),
+    ]),
+    Q("h8", "habits", "Can your family easily locate and access all your key financial documents if needed?", [
+        ("Yes — everything is organized and digitally accessible. My family knows where it is and how to access it.", 5),
+        ("Most documents are stored safely and my family knows how to find them, though a few may not be up to date.", 4),
+        ("I have my documents but they're scattered. My family might need my help to locate or understand them.", 3),
+        ("I have some records but not in any particular order. My family would struggle to find them without me.", 2),
+        ("My documents are not organized and my family has no idea where to find them or how to access my accounts.", 1),
+    ]),
+    # ---------- 2. Savings & Preparedness ----------
+    Q("p1", "preparedness", "Do you have an emergency fund to cover at least 9 months of expenses?", [
+        ("Covid was a rude awakening — over and above 9 months I'm building a corpus for a side hustle / business.", 6),
+        ("Absolutely — I have 9 months of expenses in accessible, low-risk instruments earmarked as emergency funds.", 5),
+        ("I have around 6–9 months saved. It gives me good confidence if something unexpected happens.", 4),
+        ("I've saved 3–6 months of expenses, but haven't yet built a full emergency fund.", 3),
+        ("I have less than 3 months saved. An unexpected job loss or emergency would create stress.", 2),
+        ("I have no dedicated emergency savings. I usually depend on loans, credit cards, or family if things go wrong.", 1),
+        ("I don't see the need — my parents / inheritance will take care of that.", 0),
+        ("I don't believe in keeping money idle — it's all invested (MFs, stocks, crypto, real estate).", 0),
+    ]),
+    Q("p2", "preparedness", "How effectively do you manage your current loans / EMIs?", [
+        ("Not only do I pay on time — I make lump-sum prepayments to close debt as soon as possible.", 5),
+        ("I have minimal or no debt. EMIs are well-planned, always paid on time, and comfortably fit my budget.", 4),
+        ("I manage EMIs well and pay on time, though I occasionally need to adjust my monthly budget.", 3),
+        ("I can handle my debts, but repayments take up a noticeable chunk and sometimes create financial pressure.", 2),
+        ("I often struggle to maintain EMI payments — sometimes I need to borrow or rotate funds to meet obligations.", 1),
+        ("I frequently miss EMI deadlines, rely heavily on credit, or feel overwhelmed by my current debt levels.", 0),
+    ]),
+    Q("p3", "preparedness", "Rule of thumb: a working individual needs a life cover of ~120× monthly income. How much life cover do you have?", [
+        ("I have a life insurance cover of about 120× my monthly income.", 5),
+        ("I have cover but it's only about 50–75% of the ideal requirement.", 4),
+        ("I have cover but it's only about 25–50% of the ideal requirement.", 3),
+        ("I bought a few policies just for tax-saving. I'm not sure of the actual coverage.", 2),
+        ("I have minimal or outdated life insurance — haven't checked if it's enough.", 1),
+        ("I don't see the need — I have enough assets to cover the loss of my future income.", 5),
+        ("My faith doesn't allow me to have an insurance cover.", 0),
+        ("My health condition doesn't allow me to have insurance cover.", 0),
+    ]),
+    Q("p4", "preparedness", "Rule of thumb: a working individual needs health cover of at least ₹10 lakhs. How much health cover do you have?", [
+        ("Minimum ₹5L from my employer plus my own personal health insurance as a backup.", 5),
+        ("Minimum ₹5L cover provided by my employer.", 4),
+        ("Medical cover between ₹3L–₹5L, offered by my employer.", 3),
+        ("Medical cover less than ₹3L.", 2),
+        ("Minimal or outdated medical insurance — haven't checked if it's enough.", 1),
+        ("I don't see the need — I have enough savings to cover medical expenses up to ₹10 lakhs.", 5),
+        ("My faith doesn't allow me to have an insurance cover.", 0),
+        ("My health condition doesn't allow me to have insurance cover.", 0),
+    ]),
+    Q("p5", "preparedness", "Rule of thumb: a critical illness cover of at least ₹25 lakhs is recommended. How much do you have?", [
+        ("A cover of ₹50 lakhs and more.", 5),
+        ("Cover between ₹15L and ₹25L.", 4),
+        ("Cover between ₹10L and ₹15L.", 3),
+        ("Some cover but it's provided only by my employer.", 2),
+        ("Minimal or outdated critical illness insurance — haven't checked if it's enough.", 1),
+        ("I don't see the need — I have enough savings to cover medical expenses up to ₹25 lakhs.", 5),
+        ("My faith doesn't allow me to have an insurance cover.", 0),
+        ("My health condition doesn't allow me to have insurance cover.", 0),
+    ]),
+    Q("p6", "preparedness", "Do you have any ongoing loans right now?", [
+        ("What loans? I've never had any.", 6),
+        ("I had loans but I've cleared them (what a relief!).", 5),
+        ("Small / low-impact EMIs that don't strain my monthly cashflow.", 4),
+        ("Yes — EMIs are under 30% of my income.", 3),
+        ("Yes — EMIs are above 50% of my income (and I feel it).", 2),
+        ("Yes — EMIs are above 75% of my income (and it's painful).", 1),
+        ("No loans now, but considering one for home/car/education/marriage that will impact cashflow.", 3),
+        ("No loans now, but considering one for home/car/education/marriage — it makes better sense to borrow and invest.", 6),
+    ]),
+    Q("p7", "preparedness", "Do you have nominees added across all your investments & bank accounts?", [
+        ("Yes — nominees are added and up to date across everything.", 5),
+        ("I have them updated, but a few need to be revised.", 4),
+        ("Added on a few but not on all of them.", 3),
+        ("I'm not sure — I need to check.", 2),
+        ("No — it felt like too much of a hassle.", 1),
+        ("No — I don't see the need; I don't have immediate family to nominate.", 5),
+    ]),
+    Q("p8", "preparedness", "Have you created a will for yourself?", [
+        ("Yes — I have a legally valid will outlining how my assets should be distributed. It's updated and my family knows where it is.", 5),
+        ("I've created a will, but it may need reviewing or updating.", 4),
+        ("I've thought about it and know it's important, but I haven't actually put one in place yet.", 3),
+        ("I'm not sure if I need one. Wouldn't updating the nominations serve the purpose?", 2),
+        ("I don't have a will or estate plan. If something happened, my family wouldn't know how to manage my assets.", 1),
+        ("I don't have financial assets, so I don't have a will.", 3),
+    ]),
+    # ---------- 3. Investing & Wealth ----------
+    Q("i1", "investing", "At this time, how many income sources do you have?", [
+        ("Multiple — investments, rentals, dividends, side ventures. Well-planned and steadily growing.", 5),
+        ("One or two additional sources, or I'm actively building them.", 4),
+        ("I've thought about it but haven't taken concrete steps yet.", 3),
+        ("I rely entirely on one source and it often feels like a stretch.", 2),
+        ("A single income source with no backup plan in case of job loss or business slowdown.", 1),
+        ("I'm living on my pension / retirement income.", 5),
+    ]),
+    Q("i2", "investing", "How would you describe the current state of your net worth (assets minus liabilities)?", [
+        ("Growing steadily each year. I track it regularly and can clearly see progress toward my long-term goals.", 5),
+        ("Generally improving, though growth varies year to year depending on income, expenses, or markets.", 4),
+        ("Roughly the same — I'm not fully sure, as I don't track it consistently.", 3),
+        ("Likely decreased due to debt or expenses. I don't have a clear picture of where I stand.", 2),
+        ("I've never really calculated or tracked my net worth. I wouldn't know where to begin.", 1),
+    ]),
+    Q("i3", "investing", "Do you have clearly defined financial goals with cost and time frames?", [
+        ("Yes — well-defined short, medium and long-term goals, each with a cost, timeline, and investment plan.", 5),
+        ("Some specific goals with estimated costs or time frames — but not all fully aligned with an investment strategy.", 4),
+        ("I know what I want to achieve, but haven't put exact numbers or timelines to those goals.", 3),
+        ("I think about my goals occasionally but make decisions based on what's happening in the moment.", 2),
+        ("I don't have specific goals or plans. I mostly focus on managing current expenses and saving whatever's left.", 1),
+    ]),
+    Q("i4", "investing", "Are you on track to achieve your retirement or financial independence goals?", [
+        ("Yes — clear target, timeline, systematic investing. I'm confident I'll achieve it.", 5),
+        ("I've started, but I'm not sure if it's enough or fully aligned with my goals.", 4),
+        ("I've thought about it but haven't calculated how much I'll need or how to reach it.", 3),
+        ("Haven't started planning. I'm focused on current expenses and short-term goals.", 2),
+        ("No savings or plan for retirement — I'll likely depend on family, inheritance, or government support.", 1),
+        ("I am already retired.", 0),
+    ]),
+    Q("i5", "investing", "How would you describe your current investment portfolio?", [
+        ("Well-diversified across asset classes (equity, debt, real estate, gold), aligned to goals, and reviewed regularly.", 5),
+        ("A mix of investments with some clarity on why I hold them — though it could be better balanced or reviewed more often.", 4),
+        ("Some investments here and there, but not part of a structured plan — more habit/advice than strategy.", 3),
+        ("I invest occasionally in familiar or 'safe' options, but I'm not sure how well they're performing or fitting my goals.", 2),
+        ("I don't really have an investment portfolio yet — most of my money is in savings or low-interest options.", 1),
+    ]),
+    Q("i6", "investing", "How often do you review or check in on your investment portfolio?", [
+        ("Monthly or quarterly — I rebalance and adjust based on goals and market conditions.", 5),
+        ("A few times a year, mostly to stay updated. Occasional changes when needed.", 4),
+        ("Only when something comes up — market news, bonuses, or major expenses.", 3),
+        ("Hardly ever. Most of the time I'm not sure how my investments are performing.", 2),
+        ("I don't review my portfolio at all. Once I invest, I usually forget or avoid checking.", 1),
+        ("I'm very anxious right now and check my portfolio every other day.", 1),
+    ]),
+    Q("i7", "investing", "How optimized is your investment portfolio (taxes, costs, liquidity)?", [
+        ("Well-structured — mindful of taxation, minimal charges, right mix of liquid and long-term assets.", 5),
+        ("I pay attention to tax efficiency and liquidity, but there's room to fine-tune.", 4),
+        ("I have a basic idea, but I don't actively review or optimize. Liquidity is okay but not planned.", 3),
+        ("I often realize later that taxes, lock-ins, or high charges have eaten into my returns.", 2),
+        ("I've never thought about taxes, charges, or liquidity — I just focus on returns or safety.", 1),
+    ]),
+    Q("i8", "investing", "Do you actively plan and optimize your taxes each financial year?", [
+        ("Taxes are optimized and I use investment strategies to lower my tax outflow further.", 6),
+        ("Yes — I plan well in advance. Investments and declarations are aligned to legally minimize tax.", 5),
+        ("I use common deductions and tax-saving options but could be more strategic.", 4),
+        ("I think about tax planning only toward the end of the financial year.", 3),
+        ("I scramble at the last minute to submit proofs or invest just to reduce tax.", 2),
+        ("I don't do any tax planning. I pay whatever is deducted or calculated at year-end.", 1),
+    ]),
+    # ---------- 4. Mindset & Wellbeing ----------
+    Q("m1", "mindset", "How would you rate your understanding of key money concepts (budgeting, investing, debt, insurance, planning)?", [
+        ("I'm a rockstar — I know the pros & cons of the financial instruments needed for my well-being.", 5),
+        ("A pro in the making — well-versed and always looking out for ways to learn more.", 4),
+        ("I depend on my financial advisor — I believe they're trustworthy and I'm okay with that.", 3),
+        ("Investments are not my cup of tea — it's too complicated.", 2),
+        ("I'm not bothered — I'm just interested in tax savings.", 1),
+    ]),
+    Q("m2", "mindset", "How do you feel about your overall financial wellbeing and peace of mind today?", [
+        ("Secure, confident, and in control. Money supports my goals and gives me peace of mind.", 5),
+        ("Fairly comfortable, though I know there's room to strengthen and organize a few areas.", 4),
+        ("Neither completely stressed nor confident — I manage okay but sometimes feel unsure about the future.", 3),
+        ("I often worry about money, unexpected expenses, or not meeting future goals.", 2),
+        ("I frequently feel anxious or helpless about money and don't have a clear plan to improve.", 1),
+    ]),
+    Q("m3", "mindset", "When you think about your financial future, how do you see it unfolding?", [
+        ("I have a clear vision and roadmap. I'm confident I'm building lasting wealth and independence.", 5),
+        ("Positive overall — I'm working toward my goals but still need to refine my plan and stay consistent.", 4),
+        ("I think about it sometimes but don't have a concrete plan or vision. It feels uncertain.", 3),
+        ("I worry about my future and feel unsure how to secure it. My plans feel reactive.", 2),
+        ("I tend to avoid thinking about it — it feels overwhelming or out of my control.", 1),
+    ]),
+    Q("m4", "mindset", "How confident are you when it comes to making financial decisions?", [
+        ("I make decisions with clarity and confidence, backed by research or expert advice.", 5),
+        ("Fairly confident on most, though I sometimes seek reassurance or expert input before big ones.", 4),
+        ("I make day-to-day decisions myself but feel unsure or hesitant about bigger or long-term choices.", 3),
+        ("I often rely on others because I'm not confident in my understanding.", 2),
+        ("I feel anxious, confused, or overwhelmed and tend to avoid money decisions until forced to act.", 1),
+    ]),
+    Q("m5", "mindset", "What's your approach to investment risk?", [
+        ("I'm comfortable taking calculated risks for long-term gains and stay diversified for balance.", 5),
+        ("I balance risk with safeguards — open to risk but protected via insurance and diversification.", 4),
+        ("My responsibilities make me cautious — I limit exposure as much as possible.", 3),
+        ("I take risks when I feel emotionally ready — more confidence than calculation.", 2),
+        ("Risk feels overwhelming or unclear — I usually avoid it by default.", 1),
+        ("It depends — my approach shifts with the situation or stage of life.", 2),
+    ]),
+    Q("m6", "mindset", "Do you invest time in improving your financial knowledge and awareness?", [
+        ("Yes — I regularly read, watch or attend programs to improve my financial knowledge.", 5),
+        ("I make an effort occasionally — through articles, videos or advice when I come across something relevant.", 4),
+        ("I'm somewhat aware but don't actively seek out information or education on my own.", 3),
+        ("I find financial topics confusing or boring, so I rarely try to learn more.", 2),
+        ("I don't make any effort to learn about money or improve my financial knowledge.", 1),
+        ("I prefer leaving it to my financial advisor — I'm sure they prioritize this.", 3),
+    ]),
+    Q("m7", "mindset", "How comfortable are you using leverage (loans / credit) as part of your wealth-building strategy?", [
+        ("I'd consider it only after careful evaluation — returns must outweigh borrowing cost and risk. I'd seek professional advice.", 5),
+        ("Open to the idea in principle, but cautious — only if it's a low-risk, well-researched opportunity.", 4),
+        ("I'm not sure — I've heard success and failure stories. I'd need guidance before deciding.", 3),
+        ("I'm uncomfortable taking loans for investments. I prefer using only my savings.", 2),
+        ("Absolutely not — borrowing for anything other than essentials feels too risky or wrong.", 1),
+    ]),
+    Q("m8", "mindset", "Are you open to seeking professional financial advice or guidance when making important money decisions?", [
+        ("Yes — I regularly consult a financial expert. I value professional input to make informed, strategic decisions.", 5),
+        ("I seek advice for major moves but handle simpler decisions myself. Open to expert guidance when needed.", 4),
+        ("I sometimes ask for advice but mostly rely on friends, family or online sources.", 3),
+        ("I hesitate to take professional advice — unsure whom to trust or don't see enough value.", 2),
+        ("I never seek financial advice and prefer to handle everything myself, even when uncertain.", 1),
+    ]),
+]
 
 CATEGORY_TIPS = {
-    "savings": {
-        "low": "Start tiny — automate a 5% transfer to a separate savings account on payday. Build an emergency fund of 3 months’ expenses before anything else.",
-        "mid": "You’re saving, but room to grow. Try the 50-30-20 rule and push your emergency fund to 6 months.",
-        "high": "Excellent savings habit. Next step: move idle cash into higher-yield instruments without compromising liquidity.",
+    "habits": {
+        "low": "Your day-to-day money habits are your single biggest lever. Start with a 10-minute weekly review of your spending — awareness creates the discipline that compounds.",
+        "mid": "Strong base. Lock in automation — auto-debits for bills, an auto-sweep on payday for savings — to remove friction and slip-ups.",
+        "high": "Excellent habits. Document them — when life gets busier, systems beat willpower. Make sure your family can step in if needed.",
     },
-    "behaviour": {
-        "low": "Your money mindset is holding you back. Spend 10 minutes weekly reviewing transactions — awareness is the first compounding habit.",
-        "mid": "Good awareness. Reduce impulse buys with a 48-hour rule on any purchase above 5% of monthly income.",
-        "high": "Strong financial behaviour. Mentor someone else — teaching solidifies the discipline.",
+    "preparedness": {
+        "low": "Without a safety net, one event can erase years of progress. Build an emergency fund of 3 months first, then layer in life and health insurance.",
+        "mid": "Coverage exists — now stress-test it. Are your nominees current, is your term cover ≥10× income, and does your medical cover include critical illness?",
+        "high": "Strong preparedness. Audit annually and after life events (marriage, child, home). Make sure your will and document trail are accessible to family.",
     },
-    "investments": {
-        "low": "Investing earlier matters more than investing perfectly. Begin a small monthly SIP in a diversified index fund.",
-        "mid": "You’ve started — now diversify. Mix equity, debt, and a small alternative allocation matched to your time horizon.",
-        "high": "You invest with discipline. Audit fees annually and rebalance to your target asset allocation.",
+    "investing": {
+        "low": "Time is the single biggest input to wealth. Start a small monthly SIP in a diversified index fund — the act of starting matters more than the amount.",
+        "mid": "You're building. Now align — every rupee invested should map to a defined goal, time horizon and tax efficiency.",
+        "high": "You invest with intent. Audit fees, rebalance to your target allocation, and consider tax-aware vehicles to compound the last 20%.",
     },
-    "insurance": {
-        "low": "Without insurance, one event can erase years of savings. Prioritise term life (10× income) and a health policy this month.",
-        "mid": "Coverage exists but check the gaps — riders, top-ups, and nominee details.",
-        "high": "Well protected. Re-evaluate after major life events: marriage, child, home, business.",
+    "mindset": {
+        "low": "Money anxiety is rarely about money — it's about clarity. Pick one topic (budgeting, SIPs, insurance) and spend 30 minutes a week learning. Confidence compounds.",
+        "mid": "Good awareness. Find a sparring partner — a coach, an advisor, or a money-savvy friend — to pressure-test your bigger decisions.",
+        "high": "You think clearly about money. Keep learning at the edges (taxation, derivatives, alt assets) and consider sharing your playbook — teaching deepens mastery.",
     },
+}
+
+PROFILE_OPTIONS = {
+    "age_bracket": ["Under 25", "25–30", "31–35", "36–40", "41–45", "46–50", "51–55", "55+"],
+    "profession": [
+        "Salaried professional",
+        "Self-Employed professional",
+        "Salaried with a part-time business",
+        "Business owner",
+        "Retired (playing my second innings)",
+        "On Sabbatical",
+        "Proud Home-Maker",
+        "Student aspiring to make a name for myself",
+        "Financially Free (I don't need an active source of income)",
+    ],
+    "family_status": [
+        "Married / partnered with children",
+        "Married / partnered without children",
+        "Single / separated / divorced / widowed with children",
+        "Single / separated / divorced / widowed without children",
+    ],
+    "challenges": [
+        "No challenges — I love playing the money game",
+        "Not able to save — too many expenses / loans / commitments",
+        "Not my cup of tea — I leave it to my spouse (or someone else)",
+        "Too much information out there — not sure what's right for me",
+        "Too risk-averse — I've always played it safe (FDs, PPFs) but I know I should invest",
+        "Feel overwhelmed — not sure how to get started",
+        "Non-supporting spouse — it's hard to talk to my partner about money",
+        "Why bother — I'm too young / old to be prudent with money",
+        "No time — work keeps me too busy",
+        "Not sure if I'm getting the right advice",
+        "I'm doing okay but I know I can do better with professional, personalised guidance",
+    ],
+    "webinar_optin": ["Heck no — even though I might need help", "Why not — I'd like to be notified"],
 }
 
 
 def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
-    """answers: [{question_id, option_id}]"""
-    by_cat: Dict[str, Dict[str, int]] = {c: {"score": 0, "max": 0, "n": 0} for c in CATEGORY_META}
+    by_section: Dict[str, Dict[str, int]] = {s["id"]: {"score": 0, "max": 0} for s in SECTIONS}
     answer_map = {a["question_id"]: a["option_id"] for a in answers}
 
     for q in QUIZ_QUESTIONS:
-        cat = q["category"]
-        by_cat[cat]["n"] += 1
-        by_cat[cat]["max"] += CATEGORY_META[cat]["max_per_q"]
+        sec = q["section"]
+        max_score = max(o["score"] for o in q["options"])
+        by_section[sec]["max"] += max_score
         chosen = answer_map.get(q["id"])
         if chosen is None:
             continue
         opt = next((o for o in q["options"] if o["id"] == chosen), None)
         if opt:
-            by_cat[cat]["score"] += opt["score"]
+            by_section[sec]["score"] += opt["score"]
 
     categories = []
     overall_score_sum = 0
     overall_max_sum = 0
-    for cat, meta in CATEGORY_META.items():
-        c = by_cat[cat]
+    for s in SECTIONS:
+        c = by_section[s["id"]]
         pct = round((c["score"] / c["max"]) * 100) if c["max"] else 0
+        pct = max(0, min(100, pct))
         tier = "low" if pct < 40 else ("mid" if pct < 75 else "high")
         categories.append({
-            "id": cat,
-            "label": meta["label"],
-            "score": c["score"],
-            "max": c["max"],
-            "percent": pct,
-            "tier": tier,
-            "tip": CATEGORY_TIPS[cat][tier],
+            "id": s["id"], "label": s["label"],
+            "score": c["score"], "max": c["max"],
+            "percent": pct, "tier": tier,
+            "tip": CATEGORY_TIPS[s["id"]][tier],
         })
         overall_score_sum += c["score"]
         overall_max_sum += c["max"]
 
     overall_percent = round((overall_score_sum / overall_max_sum) * 100) if overall_max_sum else 0
+    overall_percent = max(0, min(100, overall_percent))
     if overall_percent < 40:
         verdict = "Financially Fragile"
-        verdict_message = "Your financial fitness needs attention. The good news: small, consistent steps create massive change."
+        verdict_message = "Your financial fitness needs attention — but small, consistent steps create massive change. Start with the lowest-scoring section."
     elif overall_percent < 60:
         verdict = "Getting in Shape"
-        verdict_message = "You’ve started moving in the right direction. Focus on weak categories to level up fast."
+        verdict_message = "You've started moving in the right direction. Focus on your weakest two sections to level up fast."
     elif overall_percent < 80:
         verdict = "Financially Fit"
         verdict_message = "Solid foundations across the board. Optimise the last 20% to compound your wealth."
     else:
         verdict = "Peak Financial Fitness"
-        verdict_message = "Exceptional discipline. You’re in the top tier — focus on legacy planning and impact."
+        verdict_message = "Exceptional discipline. You're in the top tier — focus on legacy planning and impact."
 
     return {
         "overall_percent": overall_percent,
@@ -313,6 +501,10 @@ async def send_lead_notification(lead: Dict[str, Any], result: Dict[str, Any]) -
       <table style="width:100%;border-collapse:collapse;background:#F9F8F6;border-radius:8px;overflow:hidden;">
         <tr><td style="padding:8px 12px;">Email</td><td style="padding:8px 12px;text-align:right;">{lead['email']}</td></tr>
         <tr><td style="padding:8px 12px;">Phone</td><td style="padding:8px 12px;text-align:right;">{lead.get('phone','—')}</td></tr>
+        <tr><td style="padding:8px 12px;">Age</td><td style="padding:8px 12px;text-align:right;">{lead.get('age_bracket','—')}</td></tr>
+        <tr><td style="padding:8px 12px;">Profession</td><td style="padding:8px 12px;text-align:right;">{lead.get('profession','—')}</td></tr>
+        <tr><td style="padding:8px 12px;">Family</td><td style="padding:8px 12px;text-align:right;">{lead.get('family_status','—')}</td></tr>
+        <tr><td style="padding:8px 12px;">Webinar opt-in</td><td style="padding:8px 12px;text-align:right;">{lead.get('webinar_optin','—')}</td></tr>
         <tr><td style="padding:8px 12px;">Overall Score</td><td style="padding:8px 12px;text-align:right;"><b>{result['overall_percent']}/100</b></td></tr>
         <tr><td style="padding:8px 12px;">Verdict</td><td style="padding:8px 12px;text-align:right;">{result['verdict']}</td></tr>
       </table>
@@ -350,6 +542,11 @@ class LeadSubmission(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     email: EmailStr
     phone: Optional[str] = Field(default=None, max_length=30)
+    age_bracket: Optional[str] = None
+    profession: Optional[str] = None
+    family_status: Optional[str] = None
+    challenges: List[str] = Field(default_factory=list)
+    webinar_optin: Optional[str] = None
     answers: List[AnswerItem]
 
 
@@ -367,18 +564,18 @@ async def root():
 
 @api_router.get("/quiz/questions")
 async def get_questions():
-    # Strip scores from public payload
     public = []
     for q in QUIZ_QUESTIONS:
         public.append({
             "id": q["id"],
-            "category": q["category"],
+            "section": q["section"],
             "question": q["question"],
             "options": [{"id": o["id"], "label": o["label"]} for o in q["options"]],
         })
     return {
         "questions": public,
-        "categories": [{"id": k, "label": v["label"]} for k, v in CATEGORY_META.items()],
+        "sections": SECTIONS,
+        "profile_options": PROFILE_OPTIONS,
     }
 
 
@@ -392,12 +589,16 @@ async def submit_lead(payload: LeadSubmission):
         "name": payload.name.strip(),
         "email": payload.email.lower().strip(),
         "phone": (payload.phone or "").strip(),
+        "age_bracket": payload.age_bracket,
+        "profession": payload.profession,
+        "family_status": payload.family_status,
+        "challenges": payload.challenges,
+        "webinar_optin": payload.webinar_optin,
         "answers": [a.model_dump() for a in payload.answers],
         "result": result,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.leads.insert_one(doc)
-    # Don't await: fire and forget email
     asyncio.create_task(send_lead_notification(doc, result))
 
     return {
@@ -409,7 +610,11 @@ async def submit_lead(payload: LeadSubmission):
 
 @api_router.get("/results/{result_id}")
 async def get_result(result_id: str):
-    doc = await db.leads.find_one({"id": result_id}, {"_id": 0, "answers": 0, "email": 0, "phone": 0})
+    doc = await db.leads.find_one(
+        {"id": result_id},
+        {"_id": 0, "answers": 0, "email": 0, "phone": 0, "age_bracket": 0,
+         "profession": 0, "family_status": 0, "challenges": 0, "webinar_optin": 0},
+    )
     if not doc:
         raise HTTPException(status_code=404, detail="Result not found")
     return {
@@ -420,7 +625,6 @@ async def get_result(result_id: str):
     }
 
 
-# Auth
 @api_router.post("/auth/login")
 async def login(payload: LoginRequest, response: Response):
     email = payload.email.lower().strip()
@@ -446,7 +650,6 @@ async def me(user: Dict[str, Any] = Depends(get_current_admin)):
     return user
 
 
-# Admin
 @api_router.get("/admin/leads")
 async def list_leads(_: Dict[str, Any] = Depends(get_current_admin)):
     cursor = db.leads.find({}, {"_id": 0, "answers": 0}).sort("created_at", -1).limit(500)
@@ -477,7 +680,6 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_event():
-    # Seed admin
     admin_email = os.environ.get("ADMIN_EMAIL", "admin@fynfit.com").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "FynFit@2025")
     existing = await db.users.find_one({"email": admin_email})

@@ -9,10 +9,10 @@ import Header from "../components/Header";
 import { toast } from "sonner";
 
 const CAT_COLOR = {
-  savings: "#1A3626",
-  behaviour: "#C86B53",
-  investments: "#4A4D4A",
-  insurance: "#A1A39D",
+  habits: "#1A3626",
+  preparedness: "#C86B53",
+  investing: "#4A4D4A",
+  mindset: "#A1A39D",
 };
 
 function SocialIcon({ kind }) {

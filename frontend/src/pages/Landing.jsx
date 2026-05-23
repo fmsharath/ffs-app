@@ -11,15 +11,15 @@ const fadeUp = {
 };
 
 const categories = [
-  { icon: PiggyBank, label: "Savings", desc: "How well you build the foundation of financial security." },
-  { icon: HeartPulse, label: "Money Behaviour", desc: "Your relationship with spending, debt and decisions." },
-  { icon: TrendingUp, label: "Investments", desc: "How your money grows through markets and time." },
-  { icon: ShieldCheck, label: "Insurance", desc: "Protection against life’s unexpected curveballs." },
+  { icon: HeartPulse, label: "Habits & Discipline", desc: "How you manage day-to-day money — spending, planning, bills and documents." },
+  { icon: ShieldCheck, label: "Savings & Preparedness", desc: "Your safety net — emergency funds, debt, insurance, nominees and estate." },
+  { icon: TrendingUp, label: "Investing & Wealth", desc: "How your money grows — income sources, goals, portfolio and taxes." },
+  { icon: PiggyBank, label: "Mindset & Wellbeing", desc: "How you think and feel about money — knowledge, confidence, risk and growth." },
 ];
 
 const steps = [
-  { n: "01", title: "Answer 16 questions", desc: "Takes under 4 minutes. No jargon, no judgement." },
-  { n: "02", title: "Get your fitness score", desc: "A clear 0–100 number with a category breakdown." },
+  { n: "01", title: "Answer 32 questions", desc: "Takes 5–7 minutes. No jargon, no judgement." },
+  { n: "02", title: "Get your fitness score", desc: "A clear 0–100 number with a 4-section breakdown." },
   { n: "03", title: "Share & take action", desc: "Personalised tips and a shareable scorecard." },
 ];
 
@@ -54,8 +54,8 @@ export default function Landing() {
               finances, really?
             </h1>
             <p className="mt-8 text-lg md:text-xl text-[#4A4D4A] max-w-xl leading-relaxed">
-              Take a 4-minute assessment across 4 dimensions —{" "}
-              <span className="text-[#1A3626] font-semibold">Savings, Behaviour, Investments, Insurance</span>{" "}
+              Take a 5–7 minute assessment across 4 dimensions —{" "}
+              <span className="text-[#1A3626] font-semibold">Habits, Preparedness, Investing, Mindset</span>{" "}
               — and walk away with a clear score and a plan.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
@@ -69,7 +69,7 @@ export default function Landing() {
               </Link>
               <div className="inline-flex items-center gap-2 text-sm text-[#A1A39D]">
                 <Clock className="h-4 w-4" strokeWidth={1.5} />
-                Under 4 minutes · No signup wall
+                Under 7 minutes · No signup wall
               </div>
             </div>
 
@@ -85,7 +85,7 @@ export default function Landing() {
               </div>
               <div className="h-12 w-px bg-[#D8D6D0]" />
               <div>
-                <div className="font-display text-4xl font-black text-[#1A3626]">4 min</div>
+                <div className="font-display text-4xl font-black text-[#1A3626]">6 min</div>
                 <div className="text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">avg time</div>
               </div>
             </div>
@@ -210,7 +210,7 @@ export default function Landing() {
               <div className="font-display text-7xl font-black mt-3">82<span className="text-3xl text-[#A1A39D]">/100</span></div>
               <div className="text-[#C86B53] font-bold uppercase tracking-wider text-sm mt-2">Peak Financial Fitness</div>
               <div className="mt-8 grid grid-cols-2 gap-4">
-                {["Savings 88", "Behaviour 75", "Investments 84", "Insurance 79"].map((t) => (
+                {["Habits 88", "Preparedness 75", "Investing 84", "Mindset 79"].map((t) => (
                   <div key={t} className="rounded-xl bg-[#EFECE5] px-4 py-3 text-sm font-mono-fynfit">{t}</div>
                 ))}
               </div>

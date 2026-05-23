@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Mail, User, Phone, CheckSquare, Square, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, User, Phone, CheckSquare, Square, Sparkles, MessageCircle, Lock } from "lucide-react";
 import { api, formatApiErrorDetail } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
@@ -10,14 +10,16 @@ export default function Quiz() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const refCode = (searchParams.get("ref") || "").trim().toUpperCase();
-  // step: 'name' | 'section_intro' | 'question' | 'profile' | 'submitting'
+  const coupleParam = (searchParams.get("couple") || "").trim();
+  // step: 'name' | 'section_intro' | 'question' | 'teaser' | 'profile' | 'submitting'
   const [step, setStep] = useState("name");
   const [questions, setQuestions] = useState([]);
   const [sections, setSections] = useState([]);
   const [profileOpts, setProfileOpts] = useState({});
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState({});
-  const [shownSections, setShownSections] = useState({}); // track which section intros have been shown
+  const [shownSections, setShownSections] = useState({});
+  const [showExplainer, setShowExplainer] = useState(true);
 
   const [lead, setLead] = useState({
     name: "",
@@ -28,6 +30,8 @@ export default function Quiz() {
     family_status: "",
     challenges: [],
     webinar_optin: "",
+    consent_privacy: false,
+    consent_marketing: false,
   });
   const [submitting, setSubmitting] = useState(false);
 
@@ -80,12 +84,13 @@ export default function Quiz() {
     setTimeout(() => {
       const nextIdx = idx + 1;
       if (nextIdx >= total) {
-        // Done with questions, go to profile
-        setStep("profile");
+        // Done with questions, show teaser before profile
+        setStep("teaser");
         return;
       }
       const nextQ = questions[nextIdx];
       setIdx(nextIdx);
+      setShowExplainer(true);
       if (nextQ && !shownSections[nextQ.section]) {
         setStep("section_intro");
       } else {
@@ -100,6 +105,7 @@ export default function Quiz() {
       return;
     }
     setIdx((i) => Math.max(0, i - 1));
+    setShowExplainer(true);
     setStep("question");
   }
 
@@ -113,6 +119,7 @@ export default function Quiz() {
   async function submitAll(e) {
     e?.preventDefault?.();
     if (!lead.email.trim()) return toast.error("Please enter your email");
+    if (!lead.consent_privacy) return toast.error("Please accept the privacy policy to receive your results");
     if (Object.keys(answers).length < total) return toast.error("Please answer all questions first");
     if (submitting) return;
     setSubmitting(true);
@@ -121,8 +128,13 @@ export default function Quiz() {
       const { data } = await api.post("/leads", {
         ...lead,
         referred_by: refCode || undefined,
+        couple_id: coupleParam || undefined,
         answers: Object.entries(answers).map(([qid, oid]) => ({ question_id: qid, option_id: oid })),
       });
+      if (coupleParam) {
+        navigate(`/couples/${coupleParam}`, { replace: true });
+        return;
+      }
       navigate(`/results/${data.result_id}`, { replace: true });
     } catch (e) {
       toast.error(formatApiErrorDetail(e.response?.data?.detail) || "Submission failed");
@@ -261,6 +273,29 @@ export default function Quiz() {
               <h2 className="font-display text-2xl md:text-4xl font-bold text-[#1A3626] tracking-tight leading-tight">
                 {current.question}
               </h2>
+
+              {/* AI Coach explainer */}
+              {current.explainer && showExplainer && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  className="mt-5 rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-4 flex items-start gap-3"
+                  data-testid="question-explainer"
+                >
+                  <MessageCircle className="h-4 w-4 mt-0.5 text-[#C86B53] shrink-0" strokeWidth={1.8} />
+                  <div className="flex-1 text-sm text-[#4A4D4A] leading-relaxed">
+                    <span className="text-[#1A3626] font-bold">Coach: </span>{current.explainer}
+                  </div>
+                  <button
+                    onClick={() => setShowExplainer(false)}
+                    className="text-xs text-[#A1A39D] hover:text-[#1A3626] shrink-0"
+                    aria-label="Hide coach note"
+                    data-testid="hide-explainer-button"
+                  >
+                    Hide
+                  </button>
+                </motion.div>
+              )}
 
               <div className="mt-10 space-y-3">
                 {current.options.map((opt) => {
@@ -418,16 +453,94 @@ export default function Quiz() {
                   onChange={(v) => setLead({ ...lead, webinar_optin: v })}
                 />
 
+                {/* Consent (DPDP / GDPR) */}
+                <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5 space-y-3" data-testid="consent-block">
+                  <label className="flex items-start gap-3 text-sm text-[#4A4D4A] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={lead.consent_privacy}
+                      onChange={(e) => setLead({ ...lead, consent_privacy: e.target.checked })}
+                      data-testid="consent-privacy"
+                      className="mt-1 accent-[#1A3626] h-4 w-4"
+                    />
+                    <span>
+                      I consent to my data being processed to generate my score, per the{" "}
+                      <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#C86B53] underline">Privacy Policy</a>
+                      {" "}(India DPDP Act, 2023 + EU GDPR). <span className="text-[#C86B53]">Required.</span>
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-3 text-sm text-[#4A4D4A] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={lead.consent_marketing}
+                      onChange={(e) => setLead({ ...lead, consent_marketing: e.target.checked })}
+                      data-testid="consent-marketing"
+                      className="mt-1 accent-[#1A3626] h-4 w-4"
+                    />
+                    <span>
+                      I'd like occasional money tips and webinar invites. <span className="text-[#A1A39D]">Optional. Unsubscribe anytime.</span>
+                    </span>
+                  </label>
+                </div>
+
                 <button
                   data-testid="submit-quiz-button"
                   type="submit"
                   disabled={submitting}
                   className="group inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors disabled:opacity-60"
                 >
-                  {submitting ? "Calculating…" : "Get my score"}
+                  {submitting ? "Calculating…" : (coupleParam ? "Complete & see comparison" : "Get my score")}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </form>
+            </motion.div>
+          )}
+
+          {/* STEP 3.5: Teaser (partial reveal) */}
+          {step === "teaser" && (
+            <motion.div
+              key="teaser"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -24 }}
+              transition={{ duration: 0.5 }}
+              className="max-w-xl mx-auto text-center pt-6"
+              data-testid="teaser-step"
+            >
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] mb-4">
+                Your score is ready
+              </div>
+              <h1 className="font-display text-4xl md:text-5xl font-black text-[#1A3626] tracking-tight">
+                Hi {lead.name.split(" ")[0]} — we've calculated your Quotient.
+              </h1>
+              <div className="mt-10 relative rounded-3xl bg-[#1A3626] text-[#F9F8F6] p-10 overflow-hidden">
+                <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle, #C86B53 0%, transparent 60%)" }} />
+                <div className="relative">
+                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/70">Your Financial Fitness Quotient</div>
+                  <div className="font-display text-8xl md:text-9xl font-black leading-none mt-3 select-none flex items-end justify-center gap-2">
+                    <span className="filter blur-md opacity-90">88</span>
+                    <span className="text-3xl text-[#EFECE5]/50 pb-3">/100</span>
+                  </div>
+                  <div className="mt-6 flex justify-center">
+                    <Lock className="h-8 w-8 text-[#C86B53]" strokeWidth={1.5} />
+                  </div>
+                </div>
+              </div>
+              <p className="mt-8 text-[#4A4D4A] text-lg max-w-md mx-auto">
+                Tell us where to send your score and you'll unlock your full breakdown, archetype, finance age and a personalised action plan.
+              </p>
+              <button
+                onClick={() => setStep("profile")}
+                data-testid="unlock-results-button"
+                className="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors"
+              >
+                Unlock my full results
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <div className="mt-4 text-xs text-[#A1A39D]">
+                Takes 30 seconds. No spam, no calls. <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#1A3626]">Privacy.</a>
+              </div>
             </motion.div>
           )}
 

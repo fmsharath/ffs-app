@@ -384,6 +384,42 @@ PROFILE_OPTIONS = {
 }
 
 
+QUESTION_EXPLAINERS = {
+    "h1": "How you make money decisions today reveals your starting point. There's no right answer — only awareness.",
+    "h2": "Spending behaviour predicts wealth-building more accurately than income. Habits compound.",
+    "h3": "Impulse purchases are the silent killer of financial goals. The 48-hour rule beats willpower every time.",
+    "h4": "Big expenses don't have to derail you. Plan them in advance and they become exciting, not stressful.",
+    "h5": "Late payments cost interest, fees and credit score. Auto-pay removes the chance to forget.",
+    "h6": "Credit cards are a tool — not a trap. Used right, they're free leverage. Used wrong, they're 36% interest.",
+    "h7": "Your savings rate matters more than your investment returns, especially in the first decade.",
+    "h8": "If something happens to you, your family shouldn't have to play detective. Documents are care, not paranoia.",
+    "p1": "An emergency fund is the difference between a setback and a catastrophe. Aim for 6–9 months.",
+    "p2": "EMIs over 40% of income create chronic stress. Manage debt actively — don't just survive it.",
+    "p3": "Term insurance is the cheapest protection you'll ever buy. Pure cover, no investment mixed in.",
+    "p4": "Medical inflation in India runs ~14% a year. A ₹10L cover today won't cut it 10 years from now.",
+    "p5": "Critical illness payouts cover loss of income during treatment — health insurance only covers hospital bills.",
+    "p6": "Healthy debt builds assets. Bad debt funds consumption. The ratio tells your story.",
+    "p7": "A missing nominee can lock your family out of your money for years. 10 minutes, lifelong gift.",
+    "p8": "A will isn't morbid — it's responsible. Without one, the state decides who gets what.",
+    "i1": "One income source is fragile. Multiple income streams = optionality and resilience.",
+    "i2": "What gets measured gets managed. Track net worth quarterly to see progress, not just feel it.",
+    "i3": "Goals without numbers are wishes. Numbers without timelines are dreams. Both — that's a plan.",
+    "i4": "Retirement isn't an age — it's a number. Most people underestimate it by 30%.",
+    "i5": "Diversification isn't owning many funds. It's owning different asset classes that behave differently.",
+    "i6": "Review your portfolio quarterly. Check it daily and you'll panic; check it never and you'll drift.",
+    "i7": "Costs compound, just like returns. A 1% fee over 30 years can cost you a third of your wealth.",
+    "i8": "Tax-saving in March is rushed; tax-planning in April is strategic. Same money, different outcome.",
+    "m1": "Financial literacy isn't optional anymore. It's a basic life skill — like reading.",
+    "m2": "Money anxiety usually shrinks when you face it head-on. Avoidance makes it grow.",
+    "m3": "Your future self is built today, decision by decision. Write your vision down.",
+    "m4": "Confidence comes from clarity, not from certainty. Knowing why you decided beats waiting to be sure.",
+    "m5": "Risk isn't volatility — it's permanent loss. Volatility you can wait out.",
+    "m6": "Compounding knowledge beats compounding interest. The most expensive lessons are the ones you avoid learning.",
+    "m7": "Borrowing to invest works only when the return is contractual, not hopeful. Margin amplifies — in both directions.",
+    "m8": "A good advisor saves you from yourself. The fee is usually less than the mistake.",
+}
+
+
 PRESCRIPTIVE_ACTIONS = {
     "h1": "Take ownership of your money by reading one financial book this month — start with 'I Will Teach You to Be Rich' (Sethi) or 'Let's Talk Money' (Monika Halan).",
     "h2": "Install a spending-tracker app (e.g., Money Manager, Walnut) and log every expense for 30 days — awareness is the first lever.",
@@ -512,6 +548,34 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
         "archetype": archetype,
         "risk_profile": risk_profile,
         "top_improvements": top3,
+    }
+
+
+AGE_BRACKET_MIDS = {
+    "Under 25": 22, "25–30": 27, "31–35": 33, "36–40": 38,
+    "41–45": 43, "46–50": 48, "51–55": 53, "55+": 58,
+}
+
+
+def derive_finance_age(chrono_age_bracket: Optional[str], overall_percent: int) -> Optional[Dict[str, Any]]:
+    if not chrono_age_bracket or chrono_age_bracket not in AGE_BRACKET_MIDS:
+        return None
+    chrono = AGE_BRACKET_MIDS[chrono_age_bracket]
+    # score 100 → -20yrs; score 0 → +20yrs; score 50 → 0 delta
+    delta = round((50 - overall_percent) * 0.4)
+    finance_age = max(18, min(80, chrono + delta))
+    diff = chrono - finance_age
+    if diff > 4:
+        verdict = f"Your finances behave like a {finance_age}-year-old — that's {diff} years younger than you. Strong."
+    elif diff < -4:
+        verdict = f"Your finances behave like a {finance_age}-year-old — that's {-diff} years older than you. Time to act."
+    else:
+        verdict = f"Your finances behave like a {finance_age}-year-old — roughly in line with your real age."
+    return {
+        "chronological": chrono,
+        "finance_age": finance_age,
+        "delta_years": diff,
+        "verdict": verdict,
     }
 
 
@@ -699,7 +763,14 @@ class LeadSubmission(BaseModel):
     challenges: List[str] = Field(default_factory=list)
     webinar_optin: Optional[str] = None
     referred_by: Optional[str] = Field(default=None, max_length=20)
+    couple_id: Optional[str] = Field(default=None, max_length=40)
+    consent_privacy: bool = False  # GDPR/DPDP consent
+    consent_marketing: bool = False  # Optional marketing consent
     answers: List[AnswerItem]
+
+
+class DeleteRequest(BaseModel):
+    email: EmailStr
 
 
 def _gen_referral_code() -> str:
@@ -734,13 +805,17 @@ async def root():
 
 @api_router.get("/quiz/questions")
 async def get_questions():
+    import random as _r
     public = []
     for q in QUIZ_QUESTIONS:
+        opts = [{"id": o["id"], "label": o["label"]} for o in q["options"]]
+        _r.shuffle(opts)
         public.append({
             "id": q["id"],
             "section": q["section"],
             "question": q["question"],
-            "options": [{"id": o["id"], "label": o["label"]} for o in q["options"]],
+            "explainer": QUESTION_EXPLAINERS.get(q["id"], ""),
+            "options": opts,
         })
     return {
         "questions": public,
@@ -751,15 +826,24 @@ async def get_questions():
 
 @api_router.post("/leads")
 async def submit_lead(payload: LeadSubmission):
+    if not payload.consent_privacy:
+        raise HTTPException(status_code=400, detail="Privacy consent is required to submit your results.")
+
     result = compute_results([a.model_dump() for a in payload.answers])
 
+    # Finance age (uses provided age bracket)
+    fin_age = derive_finance_age(payload.age_bracket, result["overall_percent"])
+    if fin_age:
+        result["finance_age"] = fin_age
+
     lead_id = str(uuid.uuid4())
-    # Generate unique referral code (retry on rare collision)
     for _ in range(5):
         ref_code = _gen_referral_code()
         if not await db.leads.find_one({"referral_code": ref_code}):
             break
     referred_by = (payload.referred_by or "").strip().upper() or None
+    couple_id = (payload.couple_id or "").strip() or None
+
     doc = {
         "id": lead_id,
         "name": payload.name.strip(),
@@ -772,11 +856,22 @@ async def submit_lead(payload: LeadSubmission):
         "webinar_optin": payload.webinar_optin,
         "referral_code": ref_code,
         "referred_by": referred_by,
+        "couple_id": couple_id,
+        "consent_privacy": payload.consent_privacy,
+        "consent_marketing": payload.consent_marketing,
         "answers": [a.model_dump() for a in payload.answers],
         "result": result,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.leads.insert_one(doc)
+
+    # If joining a couple, add this lead as partner B
+    if couple_id:
+        await db.couples.update_one(
+            {"id": couple_id, "partner_b_id": None},
+            {"$set": {"partner_b_id": lead_id, "partner_b_name": doc["name"], "completed_at": doc["created_at"]}},
+        )
+
     asyncio.create_task(send_lead_notification(doc, result))
 
     return {
@@ -784,7 +879,119 @@ async def submit_lead(payload: LeadSubmission):
         "result": result,
         "name": doc["name"],
         "referral_code": ref_code,
+        "couple_id": couple_id,
     }
+
+
+# ----- Couple compatibility -----
+@api_router.post("/couples/start/{result_id}")
+async def start_couple(result_id: str):
+    lead = await db.leads.find_one({"id": result_id}, {"_id": 0, "name": 1, "id": 1})
+    if not lead:
+        raise HTTPException(status_code=404, detail="Result not found")
+    # Reuse existing couple where this lead is partner A and partner B is not yet attached
+    existing = await db.couples.find_one(
+        {"partner_a_id": result_id, "partner_b_id": None}, {"_id": 0, "id": 1},
+    )
+    if existing:
+        return {"couple_id": existing["id"]}
+    couple_id = str(uuid.uuid4())
+    await db.couples.insert_one({
+        "id": couple_id,
+        "partner_a_id": result_id,
+        "partner_a_name": lead["name"],
+        "partner_b_id": None,
+        "partner_b_name": None,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "completed_at": None,
+    })
+    return {"couple_id": couple_id}
+
+
+def _compatibility_analysis(a_res: Dict[str, Any], b_res: Dict[str, Any]) -> Dict[str, Any]:
+    a_cats = {c["id"]: c["percent"] for c in a_res["categories"]}
+    b_cats = {c["id"]: c["percent"] for c in b_res["categories"]}
+    diffs = []
+    total_gap = 0
+    for sec in SECTIONS:
+        a_pct = a_cats.get(sec["id"], 0)
+        b_pct = b_cats.get(sec["id"], 0)
+        gap = abs(a_pct - b_pct)
+        total_gap += gap
+        diffs.append({
+            "section": sec["id"], "label": sec["label"],
+            "partner_a": a_pct, "partner_b": b_pct, "gap": gap,
+            "note": _gap_note(sec["id"], a_pct, b_pct),
+        })
+    avg_gap = round(total_gap / len(SECTIONS)) if SECTIONS else 0
+    compat_score = max(0, min(100, 100 - avg_gap))
+    if compat_score >= 80:
+        verdict = "Aligned"
+        message = "You're financially in sync. Use the small gaps as conversation starters."
+    elif compat_score >= 60:
+        verdict = "Mostly aligned"
+        message = "You agree on most of the journey. Tackle the bigger gaps together — they're usually the biggest opportunities."
+    elif compat_score >= 40:
+        verdict = "Working it out"
+        message = "Notable differences in money habits. Schedule a monthly money date — talk about one section at a time."
+    else:
+        verdict = "Misaligned"
+        message = "Significant gaps in how you each handle money. Don't paper over it — a financial counsellor can fast-track alignment."
+    archetype_pair = f"{a_res['archetype']['label']} + {b_res['archetype']['label']}"
+    return {
+        "compatibility_score": compat_score,
+        "verdict": verdict,
+        "message": message,
+        "archetype_pair": archetype_pair,
+        "diffs": diffs,
+    }
+
+
+def _gap_note(sec_id: str, a: int, b: int) -> str:
+    gap = abs(a - b)
+    leader = "Partner A" if a > b else "Partner B" if b > a else None
+    base = {
+        "habits": "money discipline",
+        "preparedness": "safety-net building",
+        "investing": "wealth-building",
+        "mindset": "money confidence",
+    }[sec_id]
+    if gap < 10:
+        return f"You're aligned on {base}."
+    if gap < 25:
+        return f"{leader} is slightly ahead on {base}. Worth a conversation."
+    return f"{leader} is significantly ahead on {base}. Schedule a joint money session."
+
+
+@api_router.get("/couples/{couple_id}")
+async def get_couple(couple_id: str):
+    couple = await db.couples.find_one({"id": couple_id}, {"_id": 0})
+    if not couple:
+        raise HTTPException(status_code=404, detail="Couple session not found")
+    a = await db.leads.find_one({"id": couple["partner_a_id"]}, {"_id": 0, "name": 1, "result": 1})
+    if not a:
+        raise HTTPException(status_code=404, detail="Partner A result missing")
+    b = None
+    compat = None
+    if couple.get("partner_b_id"):
+        b = await db.leads.find_one({"id": couple["partner_b_id"]}, {"_id": 0, "name": 1, "result": 1})
+        if b:
+            compat = _compatibility_analysis(a["result"], b["result"])
+    return {
+        "couple_id": couple_id,
+        "partner_a": {"name": a["name"], "result": a["result"]} if a else None,
+        "partner_b": {"name": b["name"], "result": b["result"]} if b else None,
+        "compatibility": compat,
+        "completed": bool(b),
+    }
+
+
+# ----- DPDP / GDPR data deletion -----
+@api_router.post("/privacy/delete-request")
+async def delete_request(payload: DeleteRequest):
+    email = payload.email.lower().strip()
+    res = await db.leads.delete_many({"email": email})
+    return {"deleted": res.deleted_count, "ok": True}
 
 
 @api_router.get("/results/{result_id}")
@@ -921,6 +1128,101 @@ async def stats(_: Dict[str, Any] = Depends(get_current_admin)):
     return {"total_leads": total, "avg_score": avg}
 
 
+@api_router.get("/admin/analytics")
+async def analytics(_: Dict[str, Any] = Depends(get_current_admin)):
+    # Leads over time (by day, last 60 days)
+    cursor = db.leads.find({}, {"_id": 0, "created_at": 1, "result.overall_percent": 1, "result.archetype.label": 1, "age_bracket": 1, "profession": 1}).sort("created_at", -1).limit(2000)
+    docs = await cursor.to_list(2000)
+
+    leads_by_day = {}
+    score_dist = {"0-20": 0, "21-40": 0, "41-60": 0, "61-80": 0, "81-100": 0}
+    archetype_mix = {}
+    age_mix = {}
+    profession_mix = {}
+
+    for d in docs:
+        ts = d.get("created_at")
+        if ts:
+            day = ts[:10]
+            leads_by_day[day] = leads_by_day.get(day, 0) + 1
+        score = (d.get("result") or {}).get("overall_percent", 0)
+        if score <= 20:
+            score_dist["0-20"] += 1
+        elif score <= 40:
+            score_dist["21-40"] += 1
+        elif score <= 60:
+            score_dist["41-60"] += 1
+        elif score <= 80:
+            score_dist["61-80"] += 1
+        else:
+            score_dist["81-100"] += 1
+        arche = ((d.get("result") or {}).get("archetype") or {}).get("label", "Unknown")
+        archetype_mix[arche] = archetype_mix.get(arche, 0) + 1
+        age = d.get("age_bracket") or "Not stated"
+        age_mix[age] = age_mix.get(age, 0) + 1
+        prof = d.get("profession") or "Not stated"
+        profession_mix[prof] = profession_mix.get(prof, 0) + 1
+
+    return {
+        "leads_by_day": [{"day": k, "count": v} for k, v in sorted(leads_by_day.items())],
+        "score_distribution": [{"bucket": k, "count": v} for k, v in score_dist.items()],
+        "archetype_mix": [{"archetype": k, "count": v} for k, v in sorted(archetype_mix.items(), key=lambda x: -x[1])],
+        "age_mix": [{"age": k, "count": v} for k, v in sorted(age_mix.items(), key=lambda x: -x[1])],
+        "profession_mix": [{"profession": k, "count": v} for k, v in sorted(profession_mix.items(), key=lambda x: -x[1])],
+        "total_leads": len(docs),
+    }
+
+
+@api_router.get("/admin/leads.csv")
+async def export_leads_csv(_: Dict[str, Any] = Depends(get_current_admin)):
+    import csv
+    import io
+    from fastapi.responses import StreamingResponse
+    cursor = db.leads.find({}, {"_id": 0, "answers": 0}).sort("created_at", -1)
+    rows = await cursor.to_list(5000)
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "created_at", "name", "email", "phone", "age_bracket", "profession", "family_status",
+        "overall_score", "verdict", "archetype", "risk_profile",
+        "habits", "preparedness", "investing", "mindset",
+        "challenges", "webinar_optin", "referral_code", "referred_by",
+        "consent_privacy", "consent_marketing",
+    ])
+    for r in rows:
+        result = r.get("result") or {}
+        cats = {c["id"]: c["percent"] for c in (result.get("categories") or [])}
+        writer.writerow([
+            r.get("created_at", ""),
+            r.get("name", ""),
+            r.get("email", ""),
+            r.get("phone", ""),
+            r.get("age_bracket", ""),
+            r.get("profession", ""),
+            r.get("family_status", ""),
+            result.get("overall_percent", ""),
+            result.get("verdict", ""),
+            (result.get("archetype") or {}).get("label", ""),
+            (result.get("risk_profile") or {}).get("label", ""),
+            cats.get("habits", ""),
+            cats.get("preparedness", ""),
+            cats.get("investing", ""),
+            cats.get("mindset", ""),
+            "; ".join(r.get("challenges") or []),
+            r.get("webinar_optin", ""),
+            r.get("referral_code", ""),
+            r.get("referred_by", ""),
+            "Yes" if r.get("consent_privacy") else "No",
+            "Yes" if r.get("consent_marketing") else "No",
+        ])
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=ffq-leads.csv"},
+    )
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -957,6 +1259,9 @@ async def startup_event():
     await db.leads.create_index("created_at")
     await db.leads.create_index("referral_code", unique=False, sparse=True)
     await db.leads.create_index("referred_by", sparse=True)
+    await db.leads.create_index("couple_id", sparse=True)
+    await db.couples.create_index("id", unique=True)
+    await db.couples.create_index("partner_a_id")
 
 
 @app.on_event("shutdown")

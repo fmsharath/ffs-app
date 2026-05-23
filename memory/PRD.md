@@ -1,43 +1,73 @@
-# FynFit — Financial Fitness Lead Magnet
-
-## Problem
-Lead-magnet quiz: 32 questions across 4 sections (Habits & Discipline, Savings & Preparedness, Investing & Wealth, Mindset & Wellbeing). Score 0-100, gamified results with archetype, risk profile, top-3 actions, percentile, viral share, referral leaderboard.
+# The Financial Fitness Quotient
+A Sharath Mascarenhas initiative · Tagline: "Measure the strength of your financial life."
 
 ## Stack
-FastAPI + React (CRA) + MongoDB. Resend for lead-notification emails. JWT cookie auth for admin. jsPDF + html2canvas for downloadable artifacts.
+FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin). jsPDF + html2canvas for downloadable artifacts.
 
 ## Implemented (Dec 2025)
-- Landing (/) — hero, 4 pillars, how-it-works, share section, final CTA
-- Quiz (/quiz) — name → 4 section intros → 32 questions → profile form → submit. Accepts `?ref=CODE` for referral tracking
-- Results (/results/:id):
-  - Score card (square) with score/verdict/archetype + 4 mini-stats + "Top X%" badge
-  - Archetype card (1 of 6 derived from scores) + Risk profile gauge (Conservative/Balanced/Aggressive)
-  - **Radar chart** of 4 section scores + radial gauges per section
-  - **Top 3 improvements** with prescriptive actions per question (32-entry action map)
-  - Download buttons: **Card PNG**, **Story PNG (9:16 for Instagram)**, **PDF report** (multi-page with cover, score, archetype, risk, breakdown, top-3)
-  - Share buttons: WhatsApp, X/Twitter, LinkedIn, Facebook, Instagram (triggers Story download), Copy link
-  - Referral link with unique 8-char code + invite count + friend comparison list
-- Leaderboard (/leaderboard) — Top 20 by score + Top inviters by referral count, anonymised
-- Admin (/admin/login + /admin/leads) — JWT cookie auth, leads table with profile fields, search, stats
-- Backend endpoints:
-  - GET /api/quiz/questions, POST /api/leads (returns referral code), GET /api/results/:id (with percentile + friends)
-  - GET /api/leaderboard
-  - POST /api/auth/login, /logout, /me, GET /api/admin/leads, /stats
 
-## Scoring rules
-- Each section weighted **equally** (overall = avg of 4 section %)
-- Section % = sum(chosen) / sum(max) per section
-- Max scores variable (5 or 6 per Q) preserved exactly as user's Google Sheet
+### Brand
+- Renamed FynFit → "The Financial Fitness Quotient"
+- Wealthfront-tone hero copy, signed "A Sharath Mascarenhas initiative"
+
+### Quiz
+- 32 questions (4 sections × 8) sourced from user's Google Sheet
+- **Options randomly shuffled** per session (prevents pattern-gaming / lazy clicking)
+- **Per-question AI Coach explainer** (32 pre-authored static notes shown above options, dismissible)
+- 4 section intro screens
+- **Partial-reveal teaser** after Q32 — shows blurred score + lock, prompts profile/email to unlock
+- Profile form: email, phone, age bracket, profession, family status, multi-select challenges, webinar opt-in
+- **DPDP + GDPR consent** checkboxes (required privacy consent + optional marketing)
+- Accepts `?ref=CODE` (referral) and `?couple=ID` (couple invite) params
+
+### Results
+- Score card (score + verdict + archetype + "Top X%")
+- Archetype (1 of 6), Risk profile, **Finance Age** card (chrono vs finance age with verdict)
+- **Couple compatibility CTA** — generates invite link to share with partner
+- Radar chart + radial gauges + Top 3 improvements with prescriptive actions
+- Downloads: square card PNG, 9:16 Story PNG (Instagram), multi-page PDF report
+- Share: WhatsApp, X, LinkedIn, Facebook, Instagram (Story download), Copy link
+
+### Couple Compatibility
+- `POST /api/couples/start/:result_id` → couple_id
+- Partner takes quiz with `?couple=ID`
+- `GET /api/couples/:id` returns side-by-side scores + compatibility analysis + archetype pair
+- `/couples/:id` page: waiting state (invite link + WhatsApp share) → comparison view (compatibility score + section-by-section gaps + joint verdict)
+
+### Privacy / Compliance
+- `/privacy` page (DPDP 2023 + GDPR plain-language)
+- Sticky **cookie banner** (Accept / Essentials only)
+- `/api/privacy/delete-request` — self-serve data erasure
+
+### Admin
+- `/admin/login`, `/admin/leads` (with search + 4 stat cards), `/admin/analytics`
+- Analytics dashboard: leads over time line chart, score distribution bar, archetype pie, age + profession lists
+- **CSV export** at `/api/admin/leads.csv`
+- All admin endpoints behind JWT cookie auth
+
+### Public
+- `/leaderboard` — Top 20 fittest + Top inviters (anonymised first-name + last-initial)
+- Footer Privacy + Leaderboard links
+
+### Backend endpoints
+- `GET /api/quiz/questions` (returns shuffled options + explainers + sections + profile options)
+- `POST /api/leads` (requires `consent_privacy=true`)
+- `GET /api/results/:id` (with percentile, friends, referral_code)
+- `GET /api/leaderboard`
+- `POST /api/couples/start/:result_id`, `GET /api/couples/:id`
+- `POST /api/privacy/delete-request`
+- `GET /api/admin/leads`, `/admin/stats`, `/admin/analytics`, `/admin/leads.csv`
+- `POST /api/auth/login`, `/logout`, `/me`
 
 ## Config / Credentials
-- Admin: admin@fynfit.com / FynFit@2025 (env-driven, seeded on startup)
+- Admin: admin@fynfit.com / FynFit@2025 (override via ADMIN_EMAIL / ADMIN_PASSWORD env)
 - Resend: env vars RESEND_API_KEY, SENDER_EMAIL, LEAD_NOTIFICATION_EMAIL (empty by default → emails skipped without error)
-- MongoDB collections: `leads` (id, name, email, phone, age_bracket, profession, family_status, challenges, webinar_optin, referral_code, referred_by, answers, result, created_at), `users` (admin)
+- MongoDB collections: leads, users, couples
 
-## Backlog
-- P1: Resend API key + verified sender domain to enable lead emails
-- P1: Replace placeholder logo + colors with your brand
-- P2: Friend comparison view on `/results/:id` could show "your score vs friend's per category"
-- P2: Email lead with their PDF attached on submission
-- P2: Limit leaderboard to ages/professions filter
-- P2: Weekly leaderboard reset / season system
+## Deferred to backlog (call out)
+- **AI Coach as chatbot** (current implementation: pre-authored static text per question — sufficient for explanations as user requested)
+- **Admin: edit questions / change scoring weights in UI** — requires moving Qs from code → DB, significant work
+- **Multilingual (i18n)** — Hindi / regional Indian languages
+- **Weekly drip email sequence** — Resend wiring exists; templates + scheduler TBD
+- **UTM / paid-ads attribution** dashboard
+- **Scale infra tuning** (Mongo connection pool, indexes already added for leads/couples)

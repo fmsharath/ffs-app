@@ -7,7 +7,7 @@ import {
 } from "recharts";
 import {
   Download, Copy, Check, Sparkles, ArrowLeft, Trophy, Users, Share2,
-  FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown,
+  FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown, Heart, Clock as ClockIcon,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
@@ -467,6 +467,31 @@ export default function Results() {
               </div>
             </div>
 
+            {/* Finance Age + Couple CTA */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {result.finance_age && (
+                <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6" data-testid="finance-age-card">
+                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C86B53] flex items-center gap-2">
+                    <ClockIcon className="h-3.5 w-3.5" /> Finance Age
+                  </div>
+                  <div className="font-display text-5xl md:text-6xl font-black mt-3 text-[#1A3626] leading-none">
+                    {result.finance_age.finance_age}
+                  </div>
+                  <div className="mt-2 text-sm text-[#A1A39D]">
+                    Chronological: <span className="text-[#1A3626] font-bold">{result.finance_age.chronological}</span>
+                    {result.finance_age.delta_years > 0 && (
+                      <span className="ml-2 text-[#C86B53] font-bold">· {result.finance_age.delta_years} yrs younger</span>
+                    )}
+                    {result.finance_age.delta_years < 0 && (
+                      <span className="ml-2 text-[#C86B53] font-bold">· {Math.abs(result.finance_age.delta_years)} yrs older</span>
+                    )}
+                  </div>
+                  <p className="text-sm text-[#4A4D4A] leading-relaxed mt-4">{result.finance_age.verdict}</p>
+                </div>
+              )}
+              <CoupleCTA resultId={resultId} hasFinanceAge={!!result.finance_age} />
+            </div>
+
             {/* Radar chart */}
             <div className="rounded-2xl bg-[#F9F8F6] border border-[#D8D6D0] p-6" data-testid="radar-card">
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-3 flex items-center gap-2">
@@ -645,10 +670,94 @@ export default function Results() {
           </div>
           <div style={{ marginTop: "auto", paddingTop: 30 }}>
             <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.01em" }}>Beat my score 👇</div>
-            <div style={{ fontSize: 14, fontFamily: "monospace", color: "#EFECE5", opacity: 0.6, marginTop: 6 }}>fynfit.app/quiz?ref={data.referral_code}</div>
+            <div style={{ fontSize: 14, fontFamily: "monospace", color: "#EFECE5", opacity: 0.6, marginTop: 6 }}>The FFQ · ref {data.referral_code}</div>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function CoupleCTA({ resultId, hasFinanceAge }) {
+  const [starting, setStarting] = useState(false);
+  const [coupleId, setCoupleId] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  async function start() {
+    setStarting(true);
+    try {
+      const { data } = await api.post(`/couples/start/${resultId}`);
+      setCoupleId(data.couple_id);
+      toast.success("Couple session started — share the invite link");
+    } catch (e) {
+      toast.error("Could not start couple session");
+    } finally {
+      setStarting(false);
+    }
+  }
+
+  async function copyInvite() {
+    const url = `${window.location.origin}/quiz?couple=${coupleId}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+      toast.success("Invite link copied");
+    } catch {
+      toast.error("Could not copy");
+    }
+  }
+
+  return (
+    <div
+      className={`rounded-2xl ${hasFinanceAge ? "bg-[#C86B53] text-white" : "bg-[#1A3626] text-[#F9F8F6] md:col-span-2"} p-6 flex flex-col`}
+      data-testid="couple-cta-card"
+    >
+      <div className="text-xs uppercase tracking-[0.2em] font-bold opacity-80 flex items-center gap-2">
+        <Heart className="h-3.5 w-3.5" /> Couple Compatibility
+      </div>
+      <div className="font-display text-2xl md:text-3xl font-black mt-3 leading-tight">
+        How aligned are you and your partner on money?
+      </div>
+      {!coupleId ? (
+        <>
+          <p className="text-sm opacity-85 mt-3 flex-1">
+            Generate an invite link. When your partner finishes the test, you'll both unlock a side-by-side comparison.
+          </p>
+          <button
+            onClick={start}
+            disabled={starting}
+            data-testid="start-couple-button"
+            className={`mt-5 self-start inline-flex items-center gap-2 rounded-full ${hasFinanceAge ? "bg-[#1A3626] text-white hover:bg-[#1A3626]/90" : "bg-[#C86B53] text-white hover:bg-[#C86B53]/90"} px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-60`}
+          >
+            {starting ? "Starting…" : "Start couple session"}
+            <ArrowLeft className="h-4 w-4 rotate-180" />
+          </button>
+        </>
+      ) : (
+        <div className="mt-3 flex-1">
+          <code className="block font-mono-fynfit text-xs bg-white/15 text-white px-3 py-2 rounded-lg break-all">
+            {window.location.origin}/quiz?couple={coupleId}
+          </code>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              onClick={copyInvite}
+              data-testid="copy-couple-link-button"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 px-4 py-2 text-xs font-medium"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? "Copied" : "Copy link"}
+            </button>
+            <Link
+              to={`/couples/${coupleId}`}
+              data-testid="view-couple-page-link"
+              className="inline-flex items-center rounded-full bg-white text-[#1A3626] px-4 py-2 text-xs font-medium hover:bg-white/90"
+            >
+              Open couple page
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

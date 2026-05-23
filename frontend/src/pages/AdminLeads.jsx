@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { LogOut, Users, BarChart3, Mail, Phone, Search } from "lucide-react";
+import { LogOut, Users, BarChart3, Mail, Phone, Search, Download } from "lucide-react";
 import { api, formatApiErrorDetail } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
@@ -61,6 +61,23 @@ export default function AdminLeads() {
           >
             <LogOut className="h-4 w-4" /> Sign out
           </button>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/admin/analytics"
+            data-testid="admin-analytics-link"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1A3626] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#1A3626]/90"
+          >
+            <BarChart3 className="h-4 w-4" /> Analytics dashboard
+          </Link>
+          <a
+            href={`${process.env.REACT_APP_BACKEND_URL}/api/admin/leads.csv`}
+            data-testid="admin-csv-link"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#1A3626] text-[#1A3626] px-5 py-2.5 text-sm font-medium hover:bg-[#EFECE5]"
+          >
+            <Download className="h-4 w-4" /> Export CSV
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 mt-10">

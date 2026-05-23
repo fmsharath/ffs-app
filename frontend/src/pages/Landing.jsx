@@ -42,51 +42,49 @@ export default function Landing() {
             <div className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] border border-[#D8D6D0] px-4 py-2 mb-8">
               <Sparkles className="h-4 w-4 text-[#C86B53]" strokeWidth={1.5} />
               <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#4A4D4A]">
-                Free Financial Fitness Test
+                A Sharath Mascarenhas initiative
               </span>
             </div>
             <h1
-              className="font-display text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-[#1A3626] leading-[0.95]"
+              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-[#1A3626] leading-[0.95]"
               data-testid="hero-heading"
             >
-              How <span className="italic font-medium">fit</span> are your
-              <br />
-              finances, really?
+              Measure the <span className="italic font-medium">strength</span>
+              <br className="hidden sm:block" /> of your financial life.
             </h1>
-            <p className="mt-8 text-lg md:text-xl text-[#4A4D4A] max-w-xl leading-relaxed">
-              Take a 5–7 minute assessment across 4 dimensions —{" "}
-              <span className="text-[#1A3626] font-semibold">Habits, Preparedness, Investing, Mindset</span>{" "}
-              — and walk away with a clear score and a plan.
+            <p className="mt-6 md:mt-8 text-base md:text-xl text-[#4A4D4A] max-w-xl leading-relaxed">
+              The Financial Fitness Quotient is a 6-minute assessment of your money habits across{" "}
+              <span className="text-[#1A3626] font-semibold">four dimensions</span> — designed to give you a clear, honest baseline and a clear path forward.
             </p>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+            <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4">
               <Link
                 to="/quiz"
                 data-testid="hero-cta-start"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#1A3626] text-white px-8 py-4 font-medium hover:bg-[#1A3626]/90 transition-colors"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#1A3626] text-white px-7 md:px-8 py-3.5 md:py-4 font-medium hover:bg-[#1A3626]/90 transition-colors"
               >
-                Start the test free
+                Start the free test
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <div className="inline-flex items-center gap-2 text-sm text-[#A1A39D]">
                 <Clock className="h-4 w-4" strokeWidth={1.5} />
-                Under 7 minutes · No signup wall
+                6 minutes · No credit card · Private
               </div>
             </div>
 
-            <div className="mt-16 flex items-center gap-8">
+            <div className="mt-12 md:mt-16 flex items-center gap-6 md:gap-8 flex-wrap">
               <div>
-                <div className="font-display text-4xl font-black text-[#1A3626]">12k+</div>
-                <div className="text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">tests taken</div>
+                <div className="font-display text-3xl md:text-4xl font-black text-[#1A3626]">32</div>
+                <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">honest questions</div>
               </div>
               <div className="h-12 w-px bg-[#D8D6D0]" />
               <div>
-                <div className="font-display text-4xl font-black text-[#1A3626]">4.8<span className="text-[#C86B53]">★</span></div>
-                <div className="text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">user rating</div>
+                <div className="font-display text-3xl md:text-4xl font-black text-[#1A3626]">4</div>
+                <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">life dimensions</div>
               </div>
               <div className="h-12 w-px bg-[#D8D6D0]" />
               <div>
-                <div className="font-display text-4xl font-black text-[#1A3626]">6 min</div>
-                <div className="text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">avg time</div>
+                <div className="font-display text-3xl md:text-4xl font-black text-[#1A3626]">1</div>
+                <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">clear plan</div>
               </div>
             </div>
           </motion.div>
@@ -241,8 +239,9 @@ export default function Landing() {
       </section>
 
       <footer className="px-6 md:px-12 py-10 border-t border-[#D8D6D0] flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#A1A39D]">
-        <div>© {new Date().getFullYear()} FynFit. Built for better money lives.</div>
-        <div className="flex items-center gap-6">
+        <div>© {new Date().getFullYear()} The Financial Fitness Quotient · A Sharath Mascarenhas initiative.</div>
+        <div className="flex items-center gap-4 md:gap-6">
+          <Link to="/privacy" className="hover:text-[#1A3626]" data-testid="footer-privacy-link">Privacy & DPDP</Link>
           <Link to="/leaderboard" className="hover:text-[#1A3626]" data-testid="footer-leaderboard-link">Leaderboard</Link>
           <Link to="/admin/login" className="hover:text-[#1A3626]" data-testid="footer-admin-link">Admin</Link>
         </div>

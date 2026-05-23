@@ -43,8 +43,8 @@ export default function Couple() {
       <div className="min-h-screen bg-[#F9F8F6]" data-testid="couple-error">
         <Header />
         <div className="max-w-md mx-auto px-6 py-32 text-center">
-          <div className="font-display text-3xl font-bold text-[#001AB5]">{err}</div>
-          <Link to="/" className="mt-8 inline-flex items-center gap-2 text-[#001AB5] hover:underline">
+          <div className="font-display text-3xl font-bold text-[#0A1A35]">{err}</div>
+          <Link to="/" className="mt-8 inline-flex items-center gap-2 text-[#0A1A35] hover:underline">
             <ArrowLeft className="h-4 w-4" /> Back home
           </Link>
         </div>
@@ -66,7 +66,7 @@ export default function Couple() {
       <Header />
       <section className="px-5 sm:px-6 md:px-12 py-12 md:py-20">
         <div className="max-w-5xl mx-auto">
-          <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] mb-3 flex items-center gap-2">
+          <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] mb-3 flex items-center gap-2">
             <Heart className="h-3.5 w-3.5" /> Couple Compatibility
           </div>
 
@@ -84,23 +84,23 @@ export default function Couple() {
 function WaitingForPartner({ partnerA, inviteUrl, copyLink, copied, onWhatsApp }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-      <h1 className="font-display text-4xl md:text-6xl font-black text-[#001AB5] tracking-tight">
+      <h1 className="font-display text-4xl md:text-6xl font-black text-[#0A1A35] tracking-tight">
         Send this to {partnerA?.name?.split(" ")[0] || "your"} partner.
       </h1>
       <p className="mt-5 text-lg text-[#606D71] max-w-xl">
         Once they take the test, you'll both unlock a side-by-side comparison of money habits, archetypes and a compatibility score.
       </p>
 
-      <div className="mt-10 rounded-2xl border-2 border-dashed border-[#EAD135] bg-[#EAD135]/5 p-6" data-testid="couple-invite-block">
-        <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5]">Partner invite link</div>
+      <div className="mt-10 rounded-2xl border-2 border-dashed border-[#F5C518] bg-[#F5C518]/5 p-6" data-testid="couple-invite-block">
+        <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35]">Partner invite link</div>
         <div className="mt-3 flex items-center gap-2 flex-wrap">
-          <code className="flex-1 min-w-[220px] font-mono-fynfit text-sm text-[#001AB5] bg-[#F9F8F6] px-3 py-2.5 rounded-lg border border-[#D8D6D0] break-all" data-testid="couple-invite-url">
+          <code className="flex-1 min-w-[220px] font-mono-fynfit text-sm text-[#0A1A35] bg-[#F9F8F6] px-3 py-2.5 rounded-lg border border-[#D8D6D0] break-all" data-testid="couple-invite-url">
             {inviteUrl}
           </code>
           <button
             onClick={copyLink}
             data-testid="couple-copy-link"
-            className="inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#001AB5]/90"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0A1A35] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#0A1A35]/90"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             {copied ? "Copied" : "Copy"}
@@ -110,7 +110,7 @@ function WaitingForPartner({ partnerA, inviteUrl, copyLink, copied, onWhatsApp }
           <button
             onClick={onWhatsApp}
             data-testid="couple-whatsapp-button"
-            className="inline-flex items-center gap-2 rounded-full bg-[#EAD135] text-[#001AB5] px-5 py-2.5 text-sm font-medium hover:bg-[#EAD135]/85"
+            className="inline-flex items-center gap-2 rounded-full bg-[#F5C518] text-[#0A1A35] px-5 py-2.5 text-sm font-medium hover:bg-[#F5C518]/85"
           >
             <Share2 className="h-4 w-4" /> Send via WhatsApp
           </button>
@@ -131,18 +131,18 @@ function Comparison({ data }) {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
-      <h1 className="font-display text-4xl md:text-6xl font-black text-[#001AB5] tracking-tight">
+      <h1 className="font-display text-4xl md:text-6xl font-black text-[#0A1A35] tracking-tight">
         How aligned are you, really?
       </h1>
 
       {/* Compatibility hero */}
-      <div className="mt-10 rounded-3xl bg-[#001AB5] text-[#F9F8F6] p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8" data-testid="couple-hero">
+      <div className="mt-10 rounded-3xl bg-[#0A1A35] text-[#F9F8F6] p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8" data-testid="couple-hero">
         <div className="md:col-span-5">
-          <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5]">Compatibility</div>
+          <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35]">Compatibility</div>
           <div className="font-display text-7xl md:text-8xl font-black leading-none mt-3" data-testid="compat-score">
             {c.compatibility_score}<span className="text-2xl text-[#EFECE5]/60">/100</span>
           </div>
-          <div className="mt-3 inline-flex rounded-full bg-[#EAD135] px-4 py-1.5 text-xs uppercase tracking-[0.15em] font-bold">
+          <div className="mt-3 inline-flex rounded-full bg-[#F5C518] px-4 py-1.5 text-xs uppercase tracking-[0.15em] font-bold">
             {c.verdict}
           </div>
           <p className="mt-6 text-[#EFECE5]/85 leading-relaxed">{c.message}</p>
@@ -173,8 +173,8 @@ function Comparison({ data }) {
           {c.diffs.map((d) => (
             <div key={d.section} className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5" data-testid={`couple-diff-${d.section}`}>
               <div className="flex items-center justify-between gap-3 mb-3">
-                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5]">{d.label}</div>
-                <div className="text-xs font-mono-fynfit text-[#001AB5]">gap {d.gap}</div>
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35]">{d.label}</div>
+                <div className="text-xs font-mono-fynfit text-[#0A1A35]">gap {d.gap}</div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <PartnerBar name={a.name.split(" ")[0]} value={d.partner_a} />
@@ -187,7 +187,7 @@ function Comparison({ data }) {
       </div>
 
       <div className="mt-12 flex flex-wrap gap-4">
-        <Link to="/quiz" className="inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-6 py-3 text-sm font-medium hover:bg-[#001AB5]/90 transition-colors">
+        <Link to="/quiz" className="inline-flex items-center gap-2 rounded-full bg-[#0A1A35] text-white px-6 py-3 text-sm font-medium hover:bg-[#0A1A35]/90 transition-colors">
           Retake the test <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
@@ -200,10 +200,10 @@ function PartnerBar({ name, value }) {
     <div>
       <div className="flex items-center justify-between text-xs text-[#606D71] mb-1.5">
         <span className="font-medium">{name}</span>
-        <span className="font-display font-bold text-[#001AB5]">{value}/100</span>
+        <span className="font-display font-bold text-[#0A1A35]">{value}/100</span>
       </div>
       <div className="h-2 rounded-full bg-[#D8D6D0] overflow-hidden">
-        <div className="h-full bg-[#001AB5]" style={{ width: `${value}%` }} />
+        <div className="h-full bg-[#0A1A35]" style={{ width: `${value}%` }} />
       </div>
     </div>
   );

@@ -10,8 +10,8 @@
 
 :root {
   /* MishMash brand */
-  --ff-blue: #001AB5;       /* primary */
-  --ff-gold: #EAD135;       /* accent */
+  --ff-blue: #0A1A35;       /* primary */
+  --ff-gold: #F5C518;       /* accent */
   --ff-slate: #606D71;      /* secondary text/muted */
   --ff-bone: #F9F8F6;       /* light background */
   --ff-sand: #EFECE5;       /* card light */
@@ -19,8 +19,8 @@
   --ff-mute: #A1A39D;       /* muted */
   --ff-charcoal: #606D71;   /* body text (same as slate) */
   /* legacy var names retained for any old references */
-  --ff-forest: #001AB5;
-  --ff-terracotta: #EAD135;
+  --ff-forest: #0A1A35;
+  --ff-terracotta: #F5C518;
 }
 
 html, body, #root {

@@ -9,7 +9,7 @@ import { api, formatApiErrorDetail } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
 
-const COLORS = ["#001AB5", "#EAD135", "#606D71", "#A1A39D", "#D8D6D0", "#EFECE5"];
+const COLORS = ["#0A1A35", "#F5C518", "#606D71", "#A1A39D", "#D8D6D0", "#EFECE5"];
 
 export default function AdminAnalytics() {
   const navigate = useNavigate();
@@ -40,24 +40,24 @@ export default function AdminAnalytics() {
       <div className="px-5 sm:px-6 md:px-12 max-w-7xl mx-auto py-12">
         <button
           onClick={() => navigate("/admin/leads")}
-          className="inline-flex items-center gap-2 text-sm text-[#606D71] hover:text-[#001AB5] mb-6"
+          className="inline-flex items-center gap-2 text-sm text-[#606D71] hover:text-[#0A1A35] mb-6"
         >
           <ArrowLeft className="h-4 w-4" /> Back to leads
         </button>
 
         <div className="flex items-start justify-between gap-6 flex-wrap">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#001AB5] flex items-center gap-2">
+            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] flex items-center gap-2">
               <BarChart3 className="h-3.5 w-3.5" /> Admin · Analytics
             </div>
-            <h1 className="font-display text-3xl md:text-5xl font-black text-[#001AB5] tracking-tight mt-2">
+            <h1 className="font-display text-3xl md:text-5xl font-black text-[#0A1A35] tracking-tight mt-2">
               Insights
             </h1>
           </div>
           <button
             onClick={exportCsv}
             data-testid="export-csv-button"
-            className="inline-flex items-center gap-2 rounded-full bg-[#001AB5] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#001AB5]/90"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0A1A35] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#0A1A35]/90"
           >
             <Download className="h-4 w-4" /> Export CSV
           </button>
@@ -70,7 +70,7 @@ export default function AdminAnalytics() {
             {/* Leads over time */}
             <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5 md:p-6" data-testid="chart-leads-by-day">
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-1">Leads over time</div>
-              <div className="font-display text-2xl font-bold text-[#001AB5]">Last 60 days</div>
+              <div className="font-display text-2xl font-bold text-[#0A1A35]">Last 60 days</div>
               <div className="h-64 mt-4">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.leads_by_day}>
@@ -78,7 +78,7 @@ export default function AdminAnalytics() {
                     <XAxis dataKey="day" tick={{ fill: "#A1A39D", fontSize: 10 }} />
                     <YAxis tick={{ fill: "#A1A39D", fontSize: 10 }} />
                     <Tooltip />
-                    <Line type="monotone" dataKey="count" stroke="#001AB5" strokeWidth={2} dot={{ fill: "#EAD135", r: 3 }} />
+                    <Line type="monotone" dataKey="count" stroke="#0A1A35" strokeWidth={2} dot={{ fill: "#F5C518", r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -87,7 +87,7 @@ export default function AdminAnalytics() {
             {/* Score distribution */}
             <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5 md:p-6" data-testid="chart-score-distribution">
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-1">Score distribution</div>
-              <div className="font-display text-2xl font-bold text-[#001AB5]">{data.total_leads} respondents</div>
+              <div className="font-display text-2xl font-bold text-[#0A1A35]">{data.total_leads} respondents</div>
               <div className="h-64 mt-4">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.score_distribution}>
@@ -95,7 +95,7 @@ export default function AdminAnalytics() {
                     <XAxis dataKey="bucket" tick={{ fill: "#A1A39D", fontSize: 11, fontWeight: 700 }} />
                     <YAxis tick={{ fill: "#A1A39D", fontSize: 10 }} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#EAD135" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="count" fill="#F5C518" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -104,7 +104,7 @@ export default function AdminAnalytics() {
             {/* Archetype mix */}
             <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5 md:p-6" data-testid="chart-archetype-mix">
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-1">Archetype mix</div>
-              <div className="font-display text-2xl font-bold text-[#001AB5]">Who's taking the test</div>
+              <div className="font-display text-2xl font-bold text-[#0A1A35]">Who's taking the test</div>
               <div className="h-64 mt-4">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -120,7 +120,7 @@ export default function AdminAnalytics() {
                   <div key={a.archetype} className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full inline-block" style={{ background: COLORS[i % COLORS.length] }} />
                     <span className="text-[#606D71] truncate flex-1">{a.archetype}</span>
-                    <span className="font-bold text-[#001AB5]">{a.count}</span>
+                    <span className="font-bold text-[#0A1A35]">{a.count}</span>
                   </div>
                 ))}
               </div>
@@ -129,7 +129,7 @@ export default function AdminAnalytics() {
             {/* Age + Profession mix */}
             <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5 md:p-6" data-testid="chart-age-mix">
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D] mb-1">Age & Profession</div>
-              <div className="font-display text-2xl font-bold text-[#001AB5]">Audience</div>
+              <div className="font-display text-2xl font-bold text-[#0A1A35]">Audience</div>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
                   <div className="text-xs uppercase tracking-widest font-bold text-[#A1A39D] mb-2">Age bracket</div>
@@ -137,7 +137,7 @@ export default function AdminAnalytics() {
                     {data.age_mix.slice(0, 6).map((a) => (
                       <div key={a.age} className="flex items-center justify-between text-xs">
                         <span className="text-[#606D71] truncate">{a.age}</span>
-                        <span className="font-bold text-[#001AB5]">{a.count}</span>
+                        <span className="font-bold text-[#0A1A35]">{a.count}</span>
                       </div>
                     ))}
                   </div>
@@ -148,7 +148,7 @@ export default function AdminAnalytics() {
                     {data.profession_mix.slice(0, 6).map((p) => (
                       <div key={p.profession} className="flex items-center justify-between text-xs">
                         <span className="text-[#606D71] truncate">{p.profession}</span>
-                        <span className="font-bold text-[#001AB5]">{p.count}</span>
+                        <span className="font-bold text-[#0A1A35]">{p.count}</span>
                       </div>
                     ))}
                   </div>

@@ -16,8 +16,8 @@ import Header from "../components/Header";
 import { toast } from "sonner";
 
 const CAT_COLOR = {
-  habits: "#0A1A35",
-  preparedness: "#F5C518",
+  habits: "#0F1E47",
+  preparedness: "#C6A052",
   investing: "#606D71",
   mindset: "#A1A39D",
 };
@@ -43,8 +43,8 @@ function SocialIcon({ kind }) {
 }
 
 const TIER_BADGE = {
-  high: { label: "STRONG", cls: "bg-[#0A1A35] text-white" },
-  mid: { label: "MEDIUM", cls: "bg-[#F5C518] text-[#0A1A35]" },
+  high: { label: "STRONG", cls: "bg-[#0F1E47] text-white" },
+  mid: { label: "MEDIUM", cls: "bg-[#C6A052] text-[#0F1E47]" },
   low: { label: "FOCUS", cls: "bg-[#606D71] text-white" },
 };
 
@@ -99,7 +99,7 @@ export default function Results() {
   async function downloadCard() {
     if (!cardRef.current) return;
     try {
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: "#0A1A35", scale: 2, useCORS: true });
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: "#0F1E47", scale: 2, useCORS: true });
       const link = document.createElement("a");
       link.download = `fynfit-score-${data?.result.overall_percent || "card"}.png`;
       link.href = canvas.toDataURL("image/png");
@@ -115,7 +115,7 @@ export default function Results() {
     try {
       storyRef.current.style.display = "block";
       await new Promise((r) => setTimeout(r, 80));
-      const canvas = await html2canvas(storyRef.current, { backgroundColor: "#0A1A35", scale: 2, useCORS: true });
+      const canvas = await html2canvas(storyRef.current, { backgroundColor: "#0F1E47", scale: 2, useCORS: true });
       storyRef.current.style.display = "none";
       const link = document.createElement("a");
       link.download = `fynfit-story-${data?.result.overall_percent || "card"}.png`;
@@ -248,8 +248,8 @@ export default function Results() {
       <div className="min-h-screen bg-[#F9F8F6]" data-testid="results-error">
         <Header />
         <div className="max-w-md mx-auto px-6 py-32 text-center">
-          <div className="font-display text-3xl font-bold text-[#0A1A35]">{err}</div>
-          <Link to="/quiz" className="mt-8 inline-flex items-center gap-2 text-[#0A1A35] hover:underline">
+          <div className="font-display text-3xl font-bold text-[#0F1E47]">{err}</div>
+          <Link to="/quiz" className="mt-8 inline-flex items-center gap-2 text-[#0F1E47] hover:underline">
             <ArrowLeft className="h-4 w-4" /> Take the quiz
           </Link>
         </div>
@@ -282,16 +282,16 @@ export default function Results() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5"
           >
-            <div ref={cardRef} className="score-card relative rounded-3xl bg-[#0A1A35] text-[#F9F8F6] p-8 md:p-10 overflow-hidden" data-testid="score-card">
+            <div ref={cardRef} className="score-card relative rounded-3xl bg-[#0F1E47] text-[#F9F8F6] p-8 md:p-10 overflow-hidden" data-testid="score-card">
               <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-30 blur-3xl"
-                   style={{ background: "radial-gradient(circle, #F5C518 0%, transparent 60%)" }} />
+                   style={{ background: "radial-gradient(circle, #C6A052 0%, transparent 60%)" }} />
               <div className="relative">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="inline-block h-7 w-7 rounded-full bg-[#F9F8F6]" />
-                    <span className="font-display text-xl font-bold">The FFQ<span className="text-[#0A1A35]">.</span></span>
+                    <span className="font-display text-xl font-bold">The FFQ<span className="text-[#0F1E47]">.</span></span>
                   </div>
-                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/80 bg-[#F5C518] px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/80 bg-[#C6A052] px-3 py-1 rounded-full inline-flex items-center gap-1.5">
                     <Trophy className="h-3 w-3" /> Top {data.rank_top_pct}%
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export default function Results() {
                   <div className="text-2xl text-[#EFECE5]/60 pb-3">/100</div>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-[#F5C518] px-4 py-1.5">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#C6A052] px-4 py-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span className="text-xs uppercase tracking-[0.15em] font-bold">{result.verdict}</span>
                   </span>
@@ -333,21 +333,21 @@ export default function Results() {
               <button
                 onClick={downloadCard}
                 data-testid="download-card-button"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A1A35] text-white px-4 py-3 text-sm font-medium hover:bg-[#0A1A35]/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1E47] text-white px-4 py-3 text-sm font-medium hover:bg-[#0F1E47]/90 transition-colors"
               >
                 <ImageIcon className="h-4 w-4" /> Card
               </button>
               <button
                 onClick={downloadStory}
                 data-testid="download-story-button"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F5C518] text-[#0A1A35] px-4 py-3 text-sm font-medium hover:bg-[#F5C518]/85 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6A052] text-[#0F1E47] px-4 py-3 text-sm font-medium hover:bg-[#C6A052]/85 transition-colors"
               >
                 <ImageIcon className="h-4 w-4" /> Story
               </button>
               <button
                 onClick={downloadPDF}
                 data-testid="download-pdf-button"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#0A1A35] text-[#0A1A35] px-4 py-3 text-sm font-medium hover:bg-[#EFECE5] transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#0F1E47] text-[#0F1E47] px-4 py-3 text-sm font-medium hover:bg-[#EFECE5] transition-colors"
               >
                 <FileText className="h-4 w-4" /> PDF
               </button>
@@ -366,7 +366,7 @@ export default function Results() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-testid={`share-${k}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] hover:bg-[#F5C518] hover:text-white text-[#0A1A35] px-4 py-2.5 text-sm font-medium transition-colors capitalize"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] hover:bg-[#C6A052] hover:text-white text-[#0F1E47] px-4 py-2.5 text-sm font-medium transition-colors capitalize"
                   >
                     <SocialIcon kind={k} /> {k}
                   </a>
@@ -374,14 +374,14 @@ export default function Results() {
                 <button
                   onClick={downloadStory}
                   data-testid="share-instagram"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] hover:bg-[#F5C518] hover:text-white text-[#0A1A35] px-4 py-2.5 text-sm font-medium transition-colors capitalize"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] hover:bg-[#C6A052] hover:text-white text-[#0F1E47] px-4 py-2.5 text-sm font-medium transition-colors capitalize"
                 >
                   <SocialIcon kind="instagram" /> Instagram
                 </button>
                 <button
                   onClick={() => copyLink(setCopied)}
                   data-testid="copy-link-button"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#0A1A35] text-[#0A1A35] bg-transparent px-4 py-2.5 text-sm font-medium hover:bg-[#EFECE5] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0F1E47] text-[#0F1E47] bg-transparent px-4 py-2.5 text-sm font-medium hover:bg-[#EFECE5] transition-colors"
                 >
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   {copied ? "Copied" : "Copy link"}
@@ -393,16 +393,16 @@ export default function Results() {
             </div>
 
             {/* Referral block */}
-            <div className="mt-6 rounded-2xl border-2 border-dashed border-[#F5C518] bg-[#F5C518]/5 p-5" data-testid="referral-block">
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35]">Your referral link</div>
+            <div className="mt-6 rounded-2xl border-2 border-dashed border-[#C6A052] bg-[#C6A052]/5 p-5" data-testid="referral-block">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47]">Your referral link</div>
               <div className="mt-2 flex items-center gap-2 flex-wrap">
-                <code className="flex-1 min-w-[200px] font-mono-fynfit text-sm text-[#0A1A35] bg-[#F9F8F6] px-3 py-2 rounded-lg border border-[#D8D6D0] break-all" data-testid="referral-link">
+                <code className="flex-1 min-w-[200px] font-mono-fynfit text-sm text-[#0F1E47] bg-[#F9F8F6] px-3 py-2 rounded-lg border border-[#D8D6D0] break-all" data-testid="referral-link">
                   {referralUrl}
                 </code>
                 <button
                   onClick={() => copyLink(setCopiedRef)}
                   data-testid="copy-referral-button"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#0A1A35] text-white px-4 py-2 text-sm hover:bg-[#0A1A35]/90"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#0F1E47] text-white px-4 py-2 text-sm hover:bg-[#0F1E47]/90"
                 >
                   {copiedRef ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 </button>
@@ -410,11 +410,11 @@ export default function Results() {
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-[#F9F8F6] px-3 py-2 border border-[#D8D6D0]">
                   <div className="text-[10px] uppercase tracking-widest font-bold text-[#A1A39D]">Friends joined</div>
-                  <div className="font-display text-2xl font-black text-[#0A1A35] mt-1" data-testid="friends-count">{data.friends_count}</div>
+                  <div className="font-display text-2xl font-black text-[#0F1E47] mt-1" data-testid="friends-count">{data.friends_count}</div>
                 </div>
                 <Link
                   to="/leaderboard"
-                  className="rounded-xl bg-[#0A1A35] text-white px-3 py-2 hover:bg-[#0A1A35]/90 flex flex-col justify-center"
+                  className="rounded-xl bg-[#0F1E47] text-white px-3 py-2 hover:bg-[#0F1E47]/90 flex flex-col justify-center"
                   data-testid="view-leaderboard-link"
                 >
                   <div className="text-[10px] uppercase tracking-widest font-bold opacity-70">View</div>
@@ -429,8 +429,8 @@ export default function Results() {
           {/* DETAIL */}
           <div className="lg:col-span-7 space-y-10">
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] mb-3">Your breakdown</div>
-              <h1 className="font-display text-3xl md:text-5xl font-black text-[#0A1A35] tracking-tight">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47] mb-3">Your breakdown</div>
+              <h1 className="font-display text-3xl md:text-5xl font-black text-[#0F1E47] tracking-tight">
                 Here's where you stand, {name.split(" ")[0]}.
               </h1>
               <p className="mt-3 text-[#606D71]">
@@ -441,8 +441,8 @@ export default function Results() {
 
             {/* Archetype + Risk profile */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-2xl bg-[#0A1A35] text-[#F9F8F6] p-6" data-testid="archetype-card">
-                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] flex items-center gap-2">
+              <div className="rounded-2xl bg-[#0F1E47] text-[#F9F8F6] p-6" data-testid="archetype-card">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47] flex items-center gap-2">
                   <Award className="h-3.5 w-3.5" /> Your archetype
                 </div>
                 <div className="font-display text-3xl font-black mt-3">{result.archetype.label}</div>
@@ -450,13 +450,13 @@ export default function Results() {
                 <p className="text-sm text-[#EFECE5]/85 leading-relaxed mt-4">{result.archetype.description}</p>
               </div>
               <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6" data-testid="risk-card">
-                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] flex items-center gap-2">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47] flex items-center gap-2">
                   <Target className="h-3.5 w-3.5" /> Risk profile
                 </div>
-                <div className="font-display text-3xl font-black mt-3 text-[#0A1A35]">{result.risk_profile.label}</div>
+                <div className="font-display text-3xl font-black mt-3 text-[#0F1E47]">{result.risk_profile.label}</div>
                 <div className="mt-3 h-1.5 bg-[#D8D6D0] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#F5C518]"
+                    className="h-full bg-[#C6A052]"
                     style={{ width: `${result.risk_profile.percent}%` }}
                   />
                 </div>
@@ -471,19 +471,19 @@ export default function Results() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {result.finance_age && (
                 <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6" data-testid="finance-age-card">
-                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] flex items-center gap-2">
+                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47] flex items-center gap-2">
                     <ClockIcon className="h-3.5 w-3.5" /> Finance Age
                   </div>
-                  <div className="font-display text-5xl md:text-6xl font-black mt-3 text-[#0A1A35] leading-none">
+                  <div className="font-display text-5xl md:text-6xl font-black mt-3 text-[#0F1E47] leading-none">
                     {result.finance_age.finance_age}
                   </div>
                   <div className="mt-2 text-sm text-[#A1A39D]">
-                    Chronological: <span className="text-[#0A1A35] font-bold">{result.finance_age.chronological}</span>
+                    Chronological: <span className="text-[#0F1E47] font-bold">{result.finance_age.chronological}</span>
                     {result.finance_age.delta_years > 0 && (
-                      <span className="ml-2 text-[#0A1A35] font-bold">· {result.finance_age.delta_years} yrs younger</span>
+                      <span className="ml-2 text-[#0F1E47] font-bold">· {result.finance_age.delta_years} yrs younger</span>
                     )}
                     {result.finance_age.delta_years < 0 && (
-                      <span className="ml-2 text-[#0A1A35] font-bold">· {Math.abs(result.finance_age.delta_years)} yrs older</span>
+                      <span className="ml-2 text-[#0F1E47] font-bold">· {Math.abs(result.finance_age.delta_years)} yrs older</span>
                     )}
                   </div>
                   <p className="text-sm text-[#606D71] leading-relaxed mt-4">{result.finance_age.verdict}</p>
@@ -501,9 +501,9 @@ export default function Results() {
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart data={radarData} outerRadius="75%">
                     <PolarGrid stroke="#D8D6D0" />
-                    <RadarAxis dataKey="subject" tick={{ fill: "#0A1A35", fontSize: 12, fontWeight: 700 }} />
+                    <RadarAxis dataKey="subject" tick={{ fill: "#0F1E47", fontSize: 12, fontWeight: 700 }} />
                     <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: "#A1A39D", fontSize: 10 }} />
-                    <Radar name="Score" dataKey="A" stroke="#0A1A35" fill="#F5C518" fillOpacity={0.45} strokeWidth={2} />
+                    <Radar name="Score" dataKey="A" stroke="#0F1E47" fill="#C6A052" fillOpacity={0.45} strokeWidth={2} />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
@@ -542,7 +542,7 @@ export default function Results() {
                           </RadialBarChart>
                         </ResponsiveContainer>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                          <div className="font-display text-3xl font-black text-[#0A1A35] leading-none">{c.percent}</div>
+                          <div className="font-display text-3xl font-black text-[#0F1E47] leading-none">{c.percent}</div>
                           <div className="text-[10px] uppercase tracking-[0.15em] text-[#A1A39D] mt-0.5">/ 100</div>
                         </div>
                       </div>
@@ -554,8 +554,8 @@ export default function Results() {
             </div>
 
             {/* Top 3 improvements */}
-            <div className="rounded-2xl bg-[#0A1A35] text-[#F9F8F6] p-6 md:p-8" data-testid="top-improvements">
-              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] flex items-center gap-2">
+            <div className="rounded-2xl bg-[#0F1E47] text-[#F9F8F6] p-6 md:p-8" data-testid="top-improvements">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47] flex items-center gap-2">
                 <Target className="h-3.5 w-3.5" /> Your top 3 improvements
               </div>
               <h3 className="font-display text-2xl md:text-3xl font-bold mt-2">Do these three things this month.</h3>
@@ -563,12 +563,12 @@ export default function Results() {
                 {result.top_improvements.map((t, i) => (
                   <div key={t.qid} className="rounded-xl bg-[#F9F8F6]/10 p-5 backdrop-blur" data-testid={`improvement-${t.qid}`}>
                     <div className="flex items-start gap-4">
-                      <div className="font-display text-3xl font-black text-[#0A1A35] leading-none w-8">{i + 1}</div>
+                      <div className="font-display text-3xl font-black text-[#0F1E47] leading-none w-8">{i + 1}</div>
                       <div className="flex-1">
                         <div className="text-[10px] uppercase tracking-widest font-bold text-[#EFECE5]/60">{t.section_label} · {t.current}/{t.max}</div>
                         <div className="text-sm md:text-base text-[#EFECE5]/85 mt-1.5">{t.question}</div>
                         <div className="mt-3 text-sm md:text-base font-medium text-[#F9F8F6]">
-                          <span className="text-[#0A1A35] font-bold">Action:</span> {t.action}
+                          <span className="text-[#0F1E47] font-bold">Action:</span> {t.action}
                         </div>
                       </div>
                     </div>
@@ -580,19 +580,19 @@ export default function Results() {
             {/* Friends */}
             {data.friends && data.friends.length > 0 && (
               <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6" data-testid="friends-list">
-                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35] flex items-center gap-2 mb-4">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47] flex items-center gap-2 mb-4">
                   <Users className="h-3.5 w-3.5" /> Friends you've invited
                 </div>
                 <div className="space-y-2">
                   {data.friends.map((f, i) => (
                     <div key={i} className="flex items-center justify-between bg-[#F9F8F6] rounded-xl px-4 py-3 border border-[#D8D6D0]">
                       <div>
-                        <div className="text-[#0A1A35] font-medium">{f.name}</div>
+                        <div className="text-[#0F1E47] font-medium">{f.name}</div>
                         {f.archetype && <div className="text-xs text-[#A1A39D]">{f.archetype}</div>}
                       </div>
                       <div className="text-right">
-                        <div className="font-display text-2xl font-black text-[#0A1A35]">{f.score}<span className="text-xs text-[#A1A39D]">/100</span></div>
-                        <div className={`text-[10px] uppercase tracking-widest font-bold ${f.score > result.overall_percent ? "text-[#0A1A35]" : "text-[#A1A39D]"}`}>
+                        <div className="font-display text-2xl font-black text-[#0F1E47]">{f.score}<span className="text-xs text-[#A1A39D]">/100</span></div>
+                        <div className={`text-[10px] uppercase tracking-widest font-bold ${f.score > result.overall_percent ? "text-[#0F1E47]" : "text-[#A1A39D]"}`}>
                           {f.score > result.overall_percent ? "Beat you!" : "Below you"}
                         </div>
                       </div>
@@ -605,14 +605,14 @@ export default function Results() {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 to="/leaderboard"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0A1A35] text-white px-6 py-3 text-sm font-medium hover:bg-[#0A1A35]/90 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F1E47] text-white px-6 py-3 text-sm font-medium hover:bg-[#0F1E47]/90 transition-colors"
                 data-testid="leaderboard-cta"
               >
                 <Crown className="h-4 w-4" /> See the leaderboard
               </Link>
               <Link
                 to="/quiz"
-                className="inline-flex items-center gap-2 text-sm text-[#606D71] hover:text-[#0A1A35]"
+                className="inline-flex items-center gap-2 text-sm text-[#606D71] hover:text-[#0F1E47]"
                 data-testid="retake-link"
               >
                 <ArrowLeft className="h-4 w-4" /> Retake the test
@@ -631,14 +631,14 @@ export default function Results() {
       >
         <div style={{
           width: "540px", height: "960px",
-          background: "#0A1A35", color: "#F9F8F6",
+          background: "#0F1E47", color: "#F9F8F6",
           padding: "60px 50px", display: "flex", flexDirection: "column",
           fontFamily: "Manrope, sans-serif",
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#F9F8F6" }} />
             <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: "-0.02em" }}>
-              FFQ<span style={{ color: "#F5C518" }}>.</span>
+              FFQ<span style={{ color: "#C6A052" }}>.</span>
             </div>
           </div>
           <div style={{ marginTop: 90, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: "#EFECE5", opacity: 0.7, fontWeight: 700 }}>
@@ -649,7 +649,7 @@ export default function Results() {
             <div style={{ fontSize: 48, color: "#EFECE5", opacity: 0.5, paddingBottom: 32 }}>/100</div>
           </div>
           <div style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <div style={{ background: "#F5C518", padding: "10px 18px", borderRadius: 999, fontSize: 14, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase" }}>
+            <div style={{ background: "#C6A052", padding: "10px 18px", borderRadius: 999, fontSize: 14, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase" }}>
               {result.verdict}
             </div>
             <div style={{ background: "rgba(249,248,246,0.18)", padding: "10px 18px", borderRadius: 999, fontSize: 14, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase" }}>
@@ -710,7 +710,7 @@ function CoupleCTA({ resultId, hasFinanceAge }) {
 
   return (
     <div
-      className={`rounded-2xl ${hasFinanceAge ? "bg-[#F5C518] text-[#0A1A35]" : "bg-[#0A1A35] text-[#F9F8F6] md:col-span-2"} p-6 flex flex-col`}
+      className={`rounded-2xl ${hasFinanceAge ? "bg-[#C6A052] text-[#0F1E47]" : "bg-[#0F1E47] text-[#F9F8F6] md:col-span-2"} p-6 flex flex-col`}
       data-testid="couple-cta-card"
     >
       <div className="text-xs uppercase tracking-[0.2em] font-bold opacity-80 flex items-center gap-2">
@@ -728,7 +728,7 @@ function CoupleCTA({ resultId, hasFinanceAge }) {
             onClick={start}
             disabled={starting}
             data-testid="start-couple-button"
-            className={`mt-5 self-start inline-flex items-center gap-2 rounded-full ${hasFinanceAge ? "bg-[#0A1A35] text-white hover:bg-[#0A1A35]/90" : "bg-[#F5C518] text-[#0A1A35] hover:bg-[#F5C518]/85"} px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-60`}
+            className={`mt-5 self-start inline-flex items-center gap-2 rounded-full ${hasFinanceAge ? "bg-[#0F1E47] text-white hover:bg-[#0F1E47]/90" : "bg-[#C6A052] text-[#0F1E47] hover:bg-[#C6A052]/85"} px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-60`}
           >
             {starting ? "Starting…" : "Start couple session"}
             <ArrowLeft className="h-4 w-4 rotate-180" />
@@ -751,7 +751,7 @@ function CoupleCTA({ resultId, hasFinanceAge }) {
             <Link
               to={`/couples/${coupleId}`}
               data-testid="view-couple-page-link"
-              className="inline-flex items-center rounded-full bg-white text-[#0A1A35] px-4 py-2 text-xs font-medium hover:bg-white/90"
+              className="inline-flex items-center rounded-full bg-white text-[#0F1E47] px-4 py-2 text-xs font-medium hover:bg-white/90"
             >
               Open couple page
             </Link>

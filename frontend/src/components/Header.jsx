@@ -21,8 +21,8 @@ export default function Header({ minimal = false }) {
           style={{ backgroundColor: "var(--ff-forest)" }}
           aria-hidden
         />
-        <span className="font-display text-base sm:text-lg md:text-xl font-bold text-[#0A1A35] tracking-tight leading-none truncate">
-          The Financial Fitness Quotient<span className="text-[#0A1A35]">.</span>
+        <span className="font-display text-base sm:text-lg md:text-xl font-bold text-[#0F1E47] tracking-tight leading-none truncate">
+          The Financial Fitness Quotient<span className="text-[#0F1E47]">.</span>
         </span>
       </Link>
       {!minimal && (
@@ -30,7 +30,7 @@ export default function Header({ minimal = false }) {
           <Link
             to="/leaderboard"
             data-testid="header-leaderboard-link"
-            className="hidden sm:inline-flex items-center text-[#606D71] hover:text-[#0A1A35] font-medium transition-colors"
+            className="hidden sm:inline-flex items-center text-[#606D71] hover:text-[#0F1E47] font-medium transition-colors"
           >
             Leaderboard
           </Link>
@@ -38,7 +38,7 @@ export default function Header({ minimal = false }) {
             <Link
               to="/quiz"
               data-testid="header-start-quiz"
-              className="inline-flex items-center rounded-full bg-[#0A1A35] text-white px-4 md:px-5 py-2 md:py-2.5 text-sm font-medium hover:bg-[#0A1A35]/90 transition-colors whitespace-nowrap"
+              className="inline-flex items-center rounded-full bg-[#0F1E47] text-white px-4 md:px-5 py-2 md:py-2.5 text-sm font-medium hover:bg-[#0F1E47]/90 transition-colors whitespace-nowrap"
             >
               Take the test
             </Link>

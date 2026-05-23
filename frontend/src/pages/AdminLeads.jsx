@@ -51,13 +51,13 @@ export default function AdminLeads() {
       <div className="px-6 md:px-12 max-w-7xl mx-auto py-12">
         <div className="flex items-start justify-between gap-6 flex-wrap">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0A1A35]">Admin</div>
-            <h1 className="font-display text-4xl md:text-5xl font-black text-[#0A1A35] tracking-tight mt-2">Leads</h1>
+            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47]">Admin</div>
+            <h1 className="font-display text-4xl md:text-5xl font-black text-[#0F1E47] tracking-tight mt-2">Leads</h1>
           </div>
           <button
             onClick={logout}
             data-testid="admin-logout-button"
-            className="inline-flex items-center gap-2 rounded-full border border-[#0A1A35] text-[#0A1A35] px-5 py-2.5 text-sm hover:bg-[#EFECE5]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#0F1E47] text-[#0F1E47] px-5 py-2.5 text-sm hover:bg-[#EFECE5]"
           >
             <LogOut className="h-4 w-4" /> Sign out
           </button>
@@ -67,14 +67,14 @@ export default function AdminLeads() {
           <Link
             to="/admin/analytics"
             data-testid="admin-analytics-link"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0A1A35] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#0A1A35]/90"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0F1E47] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#0F1E47]/90"
           >
             <BarChart3 className="h-4 w-4" /> Analytics dashboard
           </Link>
           <a
             href={`${process.env.REACT_APP_BACKEND_URL}/api/admin/leads.csv`}
             data-testid="admin-csv-link"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-[#0A1A35] text-[#0A1A35] px-5 py-2.5 text-sm font-medium hover:bg-[#EFECE5]"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F1E47] text-[#0F1E47] px-5 py-2.5 text-sm font-medium hover:bg-[#EFECE5]"
           >
             <Download className="h-4 w-4" /> Export CSV
           </a>
@@ -85,22 +85,22 @@ export default function AdminLeads() {
             <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">
               <Users className="h-3.5 w-3.5" /> Total leads
             </div>
-            <div className="font-display text-4xl font-black text-[#0A1A35] mt-3">{stats.total_leads}</div>
+            <div className="font-display text-4xl font-black text-[#0F1E47] mt-3">{stats.total_leads}</div>
           </div>
           <div className="rounded-2xl border border-[#D8D6D0] bg-[#EFECE5] p-6" data-testid="stat-avg-score">
             <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">
               <BarChart3 className="h-3.5 w-3.5" /> Avg score
             </div>
-            <div className="font-display text-4xl font-black text-[#0A1A35] mt-3">{stats.avg_score}/100</div>
+            <div className="font-display text-4xl font-black text-[#0F1E47] mt-3">{stats.avg_score}/100</div>
           </div>
-          <div className="rounded-2xl border border-[#D8D6D0] bg-[#0A1A35] text-[#F9F8F6] p-6 md:col-span-2 flex items-center justify-between">
+          <div className="rounded-2xl border border-[#D8D6D0] bg-[#0F1E47] text-[#F9F8F6] p-6 md:col-span-2 flex items-center justify-between">
             <div>
               <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/70">Live link</div>
               <div className="font-mono-fynfit mt-2 text-sm break-all">{typeof window !== "undefined" ? window.location.origin : ""}/quiz</div>
             </div>
             <Link
               to="/quiz"
-              className="inline-flex items-center rounded-full bg-[#F5C518] px-5 py-2.5 text-sm font-medium hover:bg-[#F5C518]/85"
+              className="inline-flex items-center rounded-full bg-[#C6A052] px-5 py-2.5 text-sm font-medium hover:bg-[#C6A052]/85"
             >
               View funnel
             </Link>
@@ -116,7 +116,7 @@ export default function AdminLeads() {
               placeholder="Search by name, email, phone…"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              className="flex-1 bg-transparent outline-none text-sm text-[#0A1A35] placeholder-[#A1A39D]"
+              className="flex-1 bg-transparent outline-none text-sm text-[#0F1E47] placeholder-[#A1A39D]"
             />
           </div>
         </div>
@@ -145,11 +145,11 @@ export default function AdminLeads() {
                 )}
                 {filtered.map((l) => (
                   <tr key={l.id} className="border-t border-[#D8D6D0] hover:bg-[#EFECE5]/50" data-testid={`lead-row-${l.id}`}>
-                    <td className="px-5 py-4 text-[#0A1A35] font-medium">{l.name}</td>
-                    <td className="px-5 py-4 text-[#606D71]"><a href={`mailto:${l.email}`} className="inline-flex items-center gap-1 hover:text-[#0A1A35]"><Mail className="h-3.5 w-3.5" />{l.email}</a></td>
+                    <td className="px-5 py-4 text-[#0F1E47] font-medium">{l.name}</td>
+                    <td className="px-5 py-4 text-[#606D71]"><a href={`mailto:${l.email}`} className="inline-flex items-center gap-1 hover:text-[#0F1E47]"><Mail className="h-3.5 w-3.5" />{l.email}</a></td>
                     <td className="px-5 py-4 text-[#606D71]">{l.phone || <span className="text-[#D8D6D0]">—</span>}</td>
-                    <td className="px-5 py-4 font-display font-bold text-[#0A1A35]">{l.result?.overall_percent ?? "—"}/100</td>
-                    <td className="px-5 py-4 text-[#0A1A35] font-medium text-xs uppercase tracking-widest">{l.result?.verdict || "—"}</td>
+                    <td className="px-5 py-4 font-display font-bold text-[#0F1E47]">{l.result?.overall_percent ?? "—"}/100</td>
+                    <td className="px-5 py-4 text-[#0F1E47] font-medium text-xs uppercase tracking-widest">{l.result?.verdict || "—"}</td>
                     <td className="px-5 py-4 text-[#A1A39D] font-mono-fynfit text-xs">
                       {l.created_at ? new Date(l.created_at).toLocaleString() : "—"}
                     </td>

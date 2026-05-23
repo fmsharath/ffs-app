@@ -24,22 +24,22 @@ export default function CookieBanner() {
   if (!show) return null;
   return (
     <div
-      className="fixed bottom-3 left-3 right-3 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-50 rounded-2xl bg-[#0A1A35] text-[#F9F8F6] p-5 shadow-2xl border border-[#0A1A35]"
+      className="fixed bottom-3 left-3 right-3 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-50 rounded-2xl bg-[#0F1E47] text-[#F9F8F6] p-5 shadow-2xl border border-[#0F1E47]"
       data-testid="cookie-banner"
     >
       <div className="flex items-start gap-3">
-        <Cookie className="h-5 w-5 mt-0.5 text-[#0A1A35] shrink-0" strokeWidth={1.8} />
+        <Cookie className="h-5 w-5 mt-0.5 text-[#0F1E47] shrink-0" strokeWidth={1.8} />
         <div className="flex-1 text-sm">
           <div className="font-bold mb-1">We respect your privacy</div>
           <p className="text-[#EFECE5]/85 text-xs leading-relaxed">
             We use essential cookies to remember your progress and analyse anonymous usage to improve the test. We comply with India's DPDP Act 2023 and the EU GDPR. Read our{" "}
-            <Link to="/privacy" className="underline hover:text-[#0A1A35]">Privacy Policy</Link>.
+            <Link to="/privacy" className="underline hover:text-[#0F1E47]">Privacy Policy</Link>.
           </p>
           <div className="mt-3 flex gap-2">
             <button
               onClick={accept}
               data-testid="cookie-accept"
-              className="rounded-full bg-[#F5C518] text-[#0A1A35] px-4 py-1.5 text-xs font-medium hover:bg-[#F5C518]/85"
+              className="rounded-full bg-[#C6A052] text-[#0F1E47] px-4 py-1.5 text-xs font-medium hover:bg-[#C6A052]/85"
             >
               Accept
             </button>

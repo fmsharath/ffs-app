@@ -19,6 +19,8 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, EmailStr
 
+import events as ev
+
 
 # ---------------------------------------------------------------------------
 # Config
@@ -930,6 +932,13 @@ class DeleteRequest(BaseModel):
     email: EmailStr
 
 
+class EventIn(BaseModel):
+    event_type: str = Field(..., min_length=1, max_length=64)
+    result_id: Optional[str] = None
+    session_id: Optional[str] = Field(None, max_length=64)
+    payload: Optional[Dict[str, Any]] = None
+
+
 def _gen_referral_code() -> str:
     import secrets
     import string
@@ -996,7 +1005,7 @@ async def get_questions():
 
 
 @api_router.post("/leads")
-async def submit_lead(payload: LeadSubmission):
+async def submit_lead(payload: LeadSubmission, request: Request):
     if not payload.consent_privacy:
         raise HTTPException(status_code=400, detail="Privacy consent is required to submit your results.")
 
@@ -1045,6 +1054,36 @@ async def submit_lead(payload: LeadSubmission):
 
     asyncio.create_task(send_lead_notification(doc, result))
 
+    # ---- Event log: quiz_submitted (+ referral_signup if applicable) ----
+    ev.log_event(
+        db, ev.QUIZ_SUBMITTED,
+        result_id=lead_id, lead_id=lead_id, request=request,
+        payload={
+            "score": result.get("overall_percent"),
+            "archetype": (result.get("archetype") or {}).get("id"),
+            "age_bracket": payload.age_bracket,
+            "profession": payload.profession,
+            "family_status": payload.family_status,
+            "challenges_count": len(payload.challenges or []),
+            "answers_count": len(payload.answers or []),
+            "couple_id": couple_id,
+            "referred_by": referred_by,
+            "consent_marketing": payload.consent_marketing,
+        },
+    )
+    if referred_by:
+        ev.log_event(
+            db, ev.REFERRAL_SIGNUP,
+            result_id=lead_id, lead_id=lead_id, request=request,
+            payload={"referred_by": referred_by, "score": result.get("overall_percent")},
+        )
+    if couple_id:
+        ev.log_event(
+            db, ev.COUPLE_COMPLETED,
+            result_id=lead_id, lead_id=lead_id, request=request,
+            payload={"couple_id": couple_id, "score": result.get("overall_percent")},
+        )
+
     return {
         "result_id": lead_id,
         "result": result,
@@ -1056,7 +1095,7 @@ async def submit_lead(payload: LeadSubmission):
 
 # ----- Couple compatibility -----
 @api_router.post("/couples/start/{result_id}")
-async def start_couple(result_id: str):
+async def start_couple(result_id: str, request: Request):
     lead = await db.leads.find_one({"id": result_id}, {"_id": 0, "name": 1, "id": 1})
     if not lead:
         raise HTTPException(status_code=404, detail="Result not found")
@@ -1076,6 +1115,11 @@ async def start_couple(result_id: str):
         "created_at": datetime.now(timezone.utc).isoformat(),
         "completed_at": None,
     })
+    ev.log_event(
+        db, ev.COUPLE_STARTED,
+        result_id=result_id, lead_id=result_id, request=request,
+        payload={"couple_id": couple_id},
+    )
     return {"couple_id": couple_id}
 
 
@@ -1165,8 +1209,25 @@ async def delete_request(payload: DeleteRequest):
     return {"deleted": res.deleted_count, "ok": True}
 
 
+# ----- Event ingestion (whitelisted client-side events) -----
+@api_router.post("/events")
+async def ingest_event(payload: EventIn, request: Request):
+    et = payload.event_type.strip()
+    if et not in ev.CLIENT_EVENT_ALLOWLIST:
+        # Silently accept to keep client logic simple; just don't store.
+        return {"ok": True, "stored": False}
+    ev.log_event(
+        db, et,
+        result_id=payload.result_id,
+        session_id=payload.session_id,
+        payload=payload.payload or {},
+        request=request,
+    )
+    return {"ok": True, "stored": True}
+
+
 @api_router.get("/results/{result_id}")
-async def get_result(result_id: str):
+async def get_result(result_id: str, request: Request):
     doc = await db.leads.find_one(
         {"id": result_id},
         {"_id": 0, "answers": 0, "email": 0, "phone": 0,
@@ -1217,7 +1278,7 @@ async def get_result(result_id: str):
                 "created_at": f.get("created_at"),
             })
 
-    return {
+    response_data = {
         "result_id": doc["id"],
         "name": doc["name"],
         "age_bracket": age_bracket,
@@ -1231,6 +1292,15 @@ async def get_result(result_id: str):
         "friends": friends,
         "friends_count": len(friends),
     }
+
+    ev.log_event(
+        db, ev.RESULT_VIEWED,
+        result_id=doc["id"], lead_id=doc["id"], request=request,
+        payload={"score": doc["result"].get("overall_percent"),
+                 "friends_count": len(friends)},
+    )
+
+    return response_data
 
 
 def _anonymize_name(full_name: str) -> str:
@@ -1371,12 +1441,17 @@ async def analytics(_: Dict[str, Any] = Depends(get_current_admin)):
 
 
 @api_router.get("/admin/leads.csv")
-async def export_leads_csv(_: Dict[str, Any] = Depends(get_current_admin)):
+async def export_leads_csv(request: Request, admin: Dict[str, Any] = Depends(get_current_admin)):
     import csv
     import io
     from fastapi.responses import StreamingResponse
     cursor = db.leads.find({}, {"_id": 0, "answers": 0}).sort("created_at", -1)
     rows = await cursor.to_list(5000)
+    ev.log_event(
+        db, ev.ADMIN_EXPORT,
+        request=request,
+        payload={"admin_email": admin.get("email"), "rows": len(rows)},
+    )
     buf = io.StringIO()
     writer = csv.writer(buf)
     writer.writerow([
@@ -1422,6 +1497,19 @@ async def export_leads_csv(_: Dict[str, Any] = Depends(get_current_admin)):
 
 app.include_router(api_router)
 
+# ---- /api/v1 alias --------------------------------------------------------
+# Mirrors every /api/* route at /api/v1/* via a zero-overhead path rewrite.
+# Lets us evolve a versioned public surface (SDK / B2B Score-API in future)
+# without forking handlers today. Frontend is on /api/v1 from this commit.
+@app.middleware("http")
+async def _api_v1_alias(request: Request, call_next):
+    path = request.scope.get("path", "")
+    if path.startswith("/api/v1/") or path == "/api/v1":
+        new_path = "/api" + path[len("/api/v1"):]
+        request.scope["path"] = new_path
+        request.scope["raw_path"] = new_path.encode()
+    return await call_next(request)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -1459,6 +1547,7 @@ async def startup_event():
     await db.leads.create_index("couple_id", sparse=True)
     await db.couples.create_index("id", unique=True)
     await db.couples.create_index("partner_a_id")
+    await ev.ensure_indexes(db)
 
 
 @app.on_event("shutdown")

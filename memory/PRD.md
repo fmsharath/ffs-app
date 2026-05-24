@@ -6,6 +6,15 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+### Feb 2026 — Monetization-ready architecture scaffolding (no UI changes)
+- **Append-only `events` collection** with stable taxonomy (`backend/events.py`):
+  - Server-fired: `quiz_submitted`, `result_viewed`, `referral_signup`, `couple_started`, `couple_completed`, `admin_export`
+  - Client-fired (whitelisted via `POST /api/v1/events`): `quiz_started`, `section_completed`, `reveal_completed`, `share_clicked`, `wrapped_downloaded`, `card_downloaded`, `story_downloaded`, `pdf_downloaded`, `referral_copied`
+  - Fire-and-forget writes, indexed on `(event_type, created_at)` + `(result_id|lead_id, created_at)`
+  - Foundation for: AI Coach memory, retention/funnel analytics, B2B aggregate dashboards, Score-API behavioural signals, A/B testing
+- **`/api/v1` namespace** — transparent path-rewrite alias for all `/api/*` routes. Frontend client is on `/api/v1` from this commit. Lets us evolve a public/B2B Score-API surface later without forking handlers.
+- **Frontend `logEvent()` helper** in `src/lib/api.js` with auto session_id (`sessionStorage.ffq_sid`). Never throws.
+
 ### Feb 2026 — Dopamine UX pass
 - **Quiz milestone transitions**: between each section a "Milestone unlocked" screen plays for 1.7s with the section's "milestone" label (e.g. "Spending Behaviour Mapped", "Resilience Layer Calibrated", "Wealth Velocity Measured", "Money Psychology Decoded").
 - **Results reveal sequence** (3 stages, ~7.5s total, then auto-transitions to full results):

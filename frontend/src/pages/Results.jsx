@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import { api, formatApiErrorDetail } from "../lib/api";
+import { api, formatApiErrorDetail, logEvent } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
 
@@ -111,6 +111,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
       await navigator.clipboard.writeText(referralUrl || shareUrl);
       setFn(true);
       toast.success("Link copied!");
+      logEvent("referral_copied", { resultId, payload: { code: data?.referral_code } });
       setTimeout(() => setFn(false), 1800);
     } catch {
       toast.error("Could not copy");
@@ -126,6 +127,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
       link.href = canvas.toDataURL("image/png");
       link.click();
       toast.success("Score card downloaded");
+      logEvent("card_downloaded", { resultId });
     } catch {
       toast.error("Could not generate image");
     }
@@ -143,6 +145,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
       link.href = canvas.toDataURL("image/png");
       link.click();
       toast.success("Story image downloaded — post it to Instagram!");
+      logEvent("story_downloaded", { resultId });
     } catch {
       toast.error("Could not generate story image");
     }
@@ -177,6 +180,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
         await new Promise((r) => setTimeout(r, 350));
       }
       toast.success("Wrapped downloaded — 3 slides ready to post");
+      logEvent("wrapped_downloaded", { resultId, payload: { slides: 3 } });
     } catch (e) {
       toast.error("Could not generate Wrapped slides");
     } finally {
@@ -290,6 +294,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
 
       pdf.save(`fynfit-report-${data.name.replace(/\s+/g, "-")}.pdf`);
       toast.success("PDF report downloaded");
+      logEvent("pdf_downloaded", { resultId });
     } catch (e) {
       toast.error("Could not generate PDF");
     }
@@ -336,6 +341,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
         patternsCount={(result.top_improvements || []).length || 3}
         onDone={() => {
           if (typeof window !== "undefined") sessionStorage.setItem(`ffq_revealed_${resultId}`, "1");
+          logEvent("reveal_completed", { resultId, payload: { score: result.overall_percent } });
           setRevealed(true);
         }}
       />
@@ -447,6 +453,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => logEvent("share_clicked", { resultId, payload: { channel: k } })}
                     data-testid={`share-${k}`}
                     className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] hover:bg-[#C6A052] hover:text-white text-[#0F1E47] px-4 py-2.5 text-sm font-medium transition-colors capitalize"
                   >
@@ -454,7 +461,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                   </a>
                 ))}
                 <button
-                  onClick={downloadStory}
+                  onClick={() => { logEvent("share_clicked", { resultId, payload: { channel: "instagram" } }); downloadStory(); }}
                   data-testid="share-instagram"
                   className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] hover:bg-[#C6A052] hover:text-white text-[#0F1E47] px-4 py-2.5 text-sm font-medium transition-colors capitalize"
                 >

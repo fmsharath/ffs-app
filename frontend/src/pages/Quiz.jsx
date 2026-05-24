@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Mail, User, Phone, CheckSquare, Square, Sparkles, MessageCircle, Lock } from "lucide-react";
-import { api, formatApiErrorDetail } from "../lib/api";
+import { api, formatApiErrorDetail, logEvent } from "../lib/api";
 import Header from "../components/Header";
 import { toast } from "sonner";
 
@@ -68,6 +68,7 @@ export default function Quiz() {
     e.preventDefault();
     if (!lead.name.trim()) return toast.error("Please enter your name");
     if (!questions.length) return toast.error("Loading questions, please wait…");
+    logEvent("quiz_started", { payload: { ref: refCode || null, couple: coupleParam || null } });
     setIdx(0);
     setStep("section_intro");
   }
@@ -93,6 +94,7 @@ export default function Quiz() {
       if (nextIdx >= total) {
         setCompletedSection(justFinishedSec);
         setStep("section_complete");
+        logEvent("section_completed", { payload: { section: justFinishedSec?.id, last_section: true } });
         setTimeout(() => {
           setCompletedSection(null);
           setStep("teaser");
@@ -106,6 +108,7 @@ export default function Quiz() {
       if (sectionEnded) {
         setCompletedSection(justFinishedSec);
         setStep("section_complete");
+        logEvent("section_completed", { payload: { section: justFinishedSec?.id, last_section: false } });
         setTimeout(() => {
           setCompletedSection(null);
           if (!shownSections[nextQ.section]) {

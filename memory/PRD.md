@@ -6,6 +6,15 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+### Feb 2026 — Trust pass (Cluster 🅱: specific intelligence)
+On Results, makes the score feel rigorous & analytical rather than generic:
+- **Specific Observations** — up to 6 number-driven, answer-grounded statements (e.g. "EMIs at ~30% of income is the borderline. A single rate hike pushes it into the danger zone…"), sorted gaps → watches → strengths. Severity is rendered via colour band + `data-severity` attribute.
+- **Confidence indicator** — pill on score card ("Confidence · High"). Composite of completion %, answer-letter variety, and behavioural-spread variance.
+- **Pillar peer benchmarks** — under each of the 7 fitness rings: "Top X% · age 30-44" (aggregated against same-age-bracket peers; only shown when ≥3 peers).
+- **Scenario impact** — on each Top-3 Improvement: "Fix this → overall +N pts (current → new)". Computed by recomputing the score with the question set to its max option.
+- **Methodology card** — collapsed `<details>` on Results: pillar weights (4 × 25%), one-paragraph plain-language summary, plus the confidence breakdown.
+- Backend: new functions `derive_specific_observations`, `derive_confidence`, `derive_scenario_impacts`, `_overall_with_override`; GET `/results/{id}` adds `pillar_benchmarks[]`.
+
 ### Feb 2026 — Monetization-ready architecture scaffolding (no UI changes)
 - **Append-only `events` collection** with stable taxonomy (`backend/events.py`):
   - Server-fired: `quiz_submitted`, `result_viewed`, `referral_signup`, `couple_started`, `couple_completed`, `admin_export`

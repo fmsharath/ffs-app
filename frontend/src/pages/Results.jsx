@@ -571,6 +571,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                         transition={{ duration: 0.35, delay: i * 0.06 }}
                         className={`rounded-r-xl border-l-4 ${severityCls} px-5 py-4`}
                         data-testid={`observation-${o.qid}`}
+                        data-severity={o.severity}
                       >
                         <div className="flex items-baseline justify-between gap-3">
                           <div className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-70">{o.label}</div>
@@ -762,7 +763,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                         className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-4 flex flex-col items-center"
                         data-testid={`pillar-${p.id}`}
                       >
-                        <div className="h-24 w-24 relative">
+                        <div className="h-24 w-24 relative" style={{ minHeight: 96, minWidth: 96 }}>
                           <ResponsiveContainer width="100%" height="100%">
                             <RadialBarChart innerRadius="70%" outerRadius="100%"
                               data={[{ value: p.percent, fill: p.tier === "high" ? "#0F1E47" : p.tier === "mid" ? "#C6A052" : "#A1A39D" }]}
@@ -863,7 +864,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                         <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">{c.label}</div>
                         <div className={`text-[10px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full ${badge.cls}`}>{badge.label}</div>
                       </div>
-                      <div className="mt-4 h-32 relative">
+                      <div className="mt-4 h-32 relative" style={{ minHeight: 128 }}>
                         <ResponsiveContainer width="100%" height="100%">
                           <RadialBarChart
                             innerRadius="70%"

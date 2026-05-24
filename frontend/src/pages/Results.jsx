@@ -7,7 +7,7 @@ import {
 } from "recharts";
 import {
   Download, Copy, Check, Sparkles, ArrowLeft, Trophy, Users, Share2,
-  FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown, Heart, Clock as ClockIcon,
+  FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown, Heart, Clock as ClockIcon, Layers,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
@@ -60,6 +60,10 @@ export default function Results() {
   });
   const cardRef = useRef(null);
   const storyRef = useRef(null);
+  const wrap1Ref = useRef(null);
+  const wrap2Ref = useRef(null);
+  const wrap3Ref = useRef(null);
+  const [wrappedBusy, setWrappedBusy] = useState(false);
 
   useEffect(() => {
     api.get(`/results/${resultId}`)
@@ -74,20 +78,33 @@ export default function Results() {
   }, [data]);
 
   const shareText = data
-    ? `I scored ${data.result.overall_percent}/100 on The Financial Fitness Quotient — "${data.result.verdict}". I'm ${data.result.archetype.label} 🎯 Top ${data.rank_top_pct}%. Beat my score:`
+    ? `My Financial Fitness Dossier is in: ${data.result.overall_percent}/100 — "${data.result.verdict}". Archetype: ${data.result.archetype.label}. I'm in the top ${data.rank_top_pct}%. Run your own 4-minute audit:`
     : "Take The Financial Fitness Quotient:";
+
+  // Premium, "intelligence dossier" framing — WhatsApp/messaging gets a fuller paragraph
+  const dossierText = data
+    ? `🗂  My Financial Fitness Dossier just dropped.
+
+Score: *${data.result.overall_percent}/100* — _${data.result.verdict}_
+Money archetype: *${data.result.archetype.label}*
+Percentile: *Top ${data.rank_top_pct}%* of all who've taken it
+
+This isn't a quiz. It's a 32-signal audit of how my money actually behaves.
+
+Think you can beat it? Run yours (4 mins, no fluff):`
+    : "Run your Financial Fitness audit:";
 
   const shareLinks = useMemo(() => {
     if (!data) return {};
     const url = referralUrl || shareUrl;
     return {
-      whatsapp: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}`,
+      whatsapp: `https://wa.me/?text=${encodeURIComponent(`${dossierText}\n\n${url}`)}`,
       twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
       instagram: null, // Instagram doesn't support direct URL share — handled via story-image download
     };
-  }, [data, shareText, referralUrl, shareUrl]);
+  }, [data, shareText, dossierText, referralUrl, shareUrl]);
 
   async function copyLink(setFn = setCopied) {
     try {
@@ -128,6 +145,42 @@ export default function Results() {
       toast.success("Story image downloaded — post it to Instagram!");
     } catch {
       toast.error("Could not generate story image");
+    }
+  }
+
+  async function captureNode(node, bg) {
+    node.style.display = "block";
+    await new Promise((r) => setTimeout(r, 80));
+    const canvas = await html2canvas(node, { backgroundColor: bg, scale: 2, useCORS: true });
+    node.style.display = "none";
+    return canvas;
+  }
+
+  async function downloadWrapped() {
+    if (wrappedBusy) return;
+    if (!wrap1Ref.current || !wrap2Ref.current || !wrap3Ref.current) return;
+    setWrappedBusy(true);
+    try {
+      toast.message("Generating your Wrapped — 3 slides incoming…");
+      const slides = [
+        { ref: wrap1Ref, bg: "#0F1E47", name: `1-score` },
+        { ref: wrap2Ref, bg: "#C6A052", name: `2-personality` },
+        { ref: wrap3Ref, bg: "#0F1E47", name: `3-actions` },
+      ];
+      for (const s of slides) {
+        const canvas = await captureNode(s.ref.current, s.bg);
+        const link = document.createElement("a");
+        link.download = `fynfit-wrapped-${s.name}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        // small gap so browsers actually trigger sequential downloads
+        await new Promise((r) => setTimeout(r, 350));
+      }
+      toast.success("Wrapped downloaded — 3 slides ready to post");
+    } catch (e) {
+      toast.error("Could not generate Wrapped slides");
+    } finally {
+      setWrappedBusy(false);
     }
   }
 
@@ -349,7 +402,16 @@ export default function Results() {
             </div>
 
             {/* Download buttons */}
-            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button
+                onClick={downloadWrapped}
+                disabled={wrappedBusy}
+                data-testid="download-wrapped-button"
+                className="relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C6A052] to-[#E1C385] text-[#0F1E47] px-4 py-3 text-sm font-bold hover:brightness-105 transition-all disabled:opacity-60 shadow-lg shadow-[#C6A052]/20"
+              >
+                <Layers className="h-4 w-4" /> {wrappedBusy ? "Wrapping…" : "Wrapped"}
+                <span className="absolute -top-1.5 -right-1.5 text-[9px] font-black uppercase tracking-widest bg-[#0F1E47] text-[#C6A052] px-1.5 py-0.5 rounded-full">3 slides</span>
+              </button>
               <button
                 onClick={downloadCard}
                 data-testid="download-card-button"
@@ -360,7 +422,7 @@ export default function Results() {
               <button
                 onClick={downloadStory}
                 data-testid="download-story-button"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C6A052] text-[#0F1E47] px-4 py-3 text-sm font-medium hover:bg-[#C6A052]/85 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#EFECE5] text-[#0F1E47] border border-[#D8D6D0] px-4 py-3 text-sm font-medium hover:bg-[#C6A052]/15 transition-colors"
               >
                 <ImageIcon className="h-4 w-4" /> Story
               </button>
@@ -408,7 +470,7 @@ export default function Results() {
                 </button>
               </div>
               <div className="text-xs text-[#A1A39D] mt-3">
-                Your referral link tracks who you've invited. For Instagram, download the Story image and post to your stories.
+                Tap <b>Wrapped</b> for 3 ready-to-post story slides · referral link tracks who you've invited.
               </div>
             </div>
 
@@ -827,6 +889,195 @@ export default function Results() {
           <div style={{ marginTop: "auto", paddingTop: 30 }}>
             <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.01em" }}>Beat my score 👇</div>
             <div style={{ fontSize: 14, fontFamily: "monospace", color: "#EFECE5", opacity: 0.6, marginTop: 6 }}>The FFQ · ref {data.referral_code}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* ============================================================== */}
+      {/* WRAPPED — 3-slide Spotify Wrapped-style downloadable carousel    */}
+      {/* Slide size: 1080x1920 @ scale=2 (rendered at 540x960)            */}
+      {/* ============================================================== */}
+
+      {/* SLIDE 1 — THE SCORE */}
+      <div
+        ref={wrap1Ref}
+        style={{
+          display: "none", position: "fixed", top: 0, left: "-9999px",
+          width: "540px", height: "960px",
+          background: "#0F1E47", color: "#F9F8F6", overflow: "hidden",
+          fontFamily: "Manrope, sans-serif", padding: "56px 48px",
+          boxSizing: "border-box",
+        }}
+        aria-hidden
+      >
+        <div style={{ position: "absolute", top: -120, right: -120, width: 380, height: 380, borderRadius: "50%", background: "radial-gradient(circle, rgba(198,160,82,0.55) 0%, transparent 65%)", filter: "blur(20px)" }} />
+        <div style={{ position: "absolute", bottom: -160, left: -160, width: 420, height: 420, borderRadius: "50%", background: "radial-gradient(circle, rgba(198,160,82,0.35) 0%, transparent 65%)", filter: "blur(24px)" }} />
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", height: "100%" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#C6A052" }} />
+            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.01em" }}>
+              The FFQ<span style={{ color: "#C6A052" }}>.</span>
+            </div>
+            <div style={{ marginLeft: "auto", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>01 · The Score</div>
+          </div>
+
+          <div style={{ marginTop: 44, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", color: "#EFECE5", opacity: 0.7, fontWeight: 700 }}>
+            {name}'s Financial Fitness Dossier
+          </div>
+          <div style={{ fontSize: 28, fontWeight: 800, marginTop: 14, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+            This is what the data says about your money.
+          </div>
+
+          <div style={{ marginTop: 48, display: "flex", alignItems: "flex-end" }}>
+            <div style={{ fontSize: 240, fontWeight: 900, lineHeight: 0.82, letterSpacing: "-0.05em", color: "#F9F8F6" }}>{result.overall_percent}</div>
+            <div style={{ fontSize: 44, color: "#EFECE5", opacity: 0.45, paddingBottom: 38, marginLeft: 6 }}>/100</div>
+          </div>
+
+          <div style={{ marginTop: 18, display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <div style={{ background: "#C6A052", color: "#0F1E47", padding: "12px 20px", borderRadius: 999, fontSize: 14, fontWeight: 900, letterSpacing: "0.15em", textTransform: "uppercase" }}>
+              {result.verdict}
+            </div>
+            <div style={{ background: "rgba(249,248,246,0.16)", padding: "12px 20px", borderRadius: 999, fontSize: 14, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase" }}>
+              Top {data.rank_top_pct}%
+            </div>
+          </div>
+
+          <div style={{ marginTop: 36, background: "rgba(249,248,246,0.10)", borderRadius: 18, padding: "20px 22px", border: "1px solid rgba(198,160,82,0.35)" }}>
+            <div style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>Better than</div>
+            <div style={{ fontSize: 64, fontWeight: 900, marginTop: 4, letterSpacing: "-0.03em" }}>{data.percentile}%</div>
+            <div style={{ fontSize: 13, color: "#EFECE5", opacity: 0.7, marginTop: -2 }}>of {data.total_leads} people who've taken the test</div>
+          </div>
+
+          <div style={{ marginTop: "auto", display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+            <div>
+              <div style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "#EFECE5", opacity: 0.55, fontWeight: 700 }}>Slide 1 of 3 →</div>
+              <div style={{ fontSize: 18, fontWeight: 800, marginTop: 6 }}>Run yours. Beat mine.</div>
+            </div>
+            <div style={{ fontSize: 11, fontFamily: "monospace", color: "#EFECE5", opacity: 0.55 }}>ref {data.referral_code}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* SLIDE 2 — MONEY PERSONALITY / ARCHETYPE */}
+      <div
+        ref={wrap2Ref}
+        style={{
+          display: "none", position: "fixed", top: 0, left: "-9999px",
+          width: "540px", height: "960px",
+          background: "#C6A052", color: "#0F1E47", overflow: "hidden",
+          fontFamily: "Manrope, sans-serif", padding: "56px 48px",
+          boxSizing: "border-box",
+        }}
+        aria-hidden
+      >
+        <div style={{ position: "absolute", top: -100, left: -100, width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(15,30,71,0.25) 0%, transparent 70%)", filter: "blur(20px)" }} />
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", height: "100%" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#0F1E47" }} />
+            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.01em" }}>
+              The FFQ<span style={{ color: "#F9F8F6" }}>.</span>
+            </div>
+            <div style={{ marginLeft: "auto", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: "#0F1E47", fontWeight: 800, opacity: 0.7 }}>02 · Personality</div>
+          </div>
+
+          <div style={{ marginTop: 48, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 800, opacity: 0.7 }}>
+            Your money archetype
+          </div>
+          <div style={{ fontSize: 74, fontWeight: 900, marginTop: 12, lineHeight: 0.96, letterSpacing: "-0.035em" }}>
+            {result.archetype.label}.
+          </div>
+          {result.archetype.tagline && (
+            <div style={{ marginTop: 18, fontSize: 22, fontStyle: "italic", lineHeight: 1.3, opacity: 0.85, fontWeight: 500 }}>
+              "{result.archetype.tagline}"
+            </div>
+          )}
+
+          <div style={{ marginTop: 30, fontSize: 16, lineHeight: 1.55, opacity: 0.92 }}>
+            {result.archetype.description}
+          </div>
+
+          {result.money_personality && result.money_personality.length > 0 && (
+            <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 800, opacity: 0.7 }}>
+                Patterns we noticed
+              </div>
+              {result.money_personality.slice(0, 3).map((p) => (
+                <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(15,30,71,0.10)", padding: "12px 16px", borderRadius: 14, border: "1px solid rgba(15,30,71,0.18)" }}>
+                  <div style={{ fontSize: 28 }}>{p.emoji}</div>
+                  <div>
+                    <div style={{ fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 800, opacity: 0.65 }}>Trait</div>
+                    <div style={{ fontSize: 18, fontWeight: 900, marginTop: 2 }}>{p.label}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div style={{ marginTop: "auto", display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+            <div style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 800, opacity: 0.55 }}>← Slide 2 of 3 →</div>
+            <div style={{ fontSize: 13, fontWeight: 800, opacity: 0.7 }}>fynfit.app</div>
+          </div>
+        </div>
+      </div>
+
+      {/* SLIDE 3 — TOP 3 ACTIONS */}
+      <div
+        ref={wrap3Ref}
+        style={{
+          display: "none", position: "fixed", top: 0, left: "-9999px",
+          width: "540px", height: "960px",
+          background: "#0F1E47", color: "#F9F8F6", overflow: "hidden",
+          fontFamily: "Manrope, sans-serif", padding: "56px 48px",
+          boxSizing: "border-box",
+        }}
+        aria-hidden
+      >
+        <div style={{ position: "absolute", bottom: -140, right: -140, width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(198,160,82,0.45) 0%, transparent 65%)", filter: "blur(22px)" }} />
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", height: "100%" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#C6A052" }} />
+            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.01em" }}>
+              The FFQ<span style={{ color: "#C6A052" }}>.</span>
+            </div>
+            <div style={{ marginLeft: "auto", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>03 · The Plan</div>
+          </div>
+
+          <div style={{ marginTop: 44, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>
+            My next 30 days
+          </div>
+          <div style={{ fontSize: 52, fontWeight: 900, marginTop: 10, lineHeight: 0.98, letterSpacing: "-0.035em" }}>
+            Three moves<br />that move the needle.
+          </div>
+
+          <div style={{ marginTop: 32, display: "flex", flexDirection: "column", gap: 14 }}>
+            {(result.top_improvements || []).slice(0, 3).map((t, i) => (
+              <div key={t.qid} style={{ background: "rgba(249,248,246,0.10)", border: "1px solid rgba(198,160,82,0.30)", borderRadius: 16, padding: "16px 18px", display: "flex", gap: 14 }}>
+                <div style={{ fontSize: 42, fontWeight: 900, color: "#C6A052", lineHeight: 1, width: 36, letterSpacing: "-0.02em" }}>{i + 1}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>{t.section_label}</div>
+                  <div style={{ fontSize: 14, lineHeight: 1.4, opacity: 0.95, marginTop: 4, fontWeight: 600 }}>{t.action}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {result.finance_age && (
+            <div style={{ marginTop: 26, background: "#C6A052", color: "#0F1E47", borderRadius: 16, padding: "16px 20px", display: "flex", alignItems: "center", gap: 16 }}>
+              <div>
+                <div style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 800, opacity: 0.7 }}>Finance Age</div>
+                <div style={{ fontSize: 44, fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1 }}>{result.finance_age.finance_age}</div>
+              </div>
+              <div style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.35, opacity: 0.85, flex: 1 }}>
+                Chronological age {result.finance_age.chronological}
+                {result.finance_age.delta_years > 0 && ` · ${result.finance_age.delta_years} yrs younger`}
+                {result.finance_age.delta_years < 0 && ` · ${Math.abs(result.finance_age.delta_years)} yrs older`}
+              </div>
+            </div>
+          )}
+
+          <div style={{ marginTop: "auto", paddingTop: 24 }}>
+            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.01em" }}>Run your audit →</div>
+            <div style={{ fontSize: 12, fontFamily: "monospace", color: "#EFECE5", opacity: 0.55, marginTop: 6 }}>fynfit.app · ref {data.referral_code}</div>
           </div>
         </div>
       </div>

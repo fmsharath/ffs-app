@@ -46,16 +46,20 @@ logger = logging.getLogger("fynfit")
 SECTIONS = [
     {"id": "habits", "label": "Habits & Discipline",
      "subtitle": "On Habits, Discipline & Being Organised",
-     "intro": "How you manage your day-to-day money — spending, planning, bills and documents."},
+     "intro": "How you manage your day-to-day money — spending, planning, bills and documents.",
+     "milestone": "Spending Behaviour Mapped"},
     {"id": "preparedness", "label": "Savings & Preparedness",
      "subtitle": "On Savings, Debt & Being Prepared",
-     "intro": "Your safety net — emergency funds, debt, insurance, nominees and estate planning."},
+     "intro": "Your safety net — emergency funds, debt, insurance, nominees and estate planning.",
+     "milestone": "Resilience Layer Calibrated"},
     {"id": "investing", "label": "Investing & Wealth",
      "subtitle": "On Investing, Portfolio & Building Wealth",
-     "intro": "How your money is working for you — income sources, goals, portfolio and tax."},
+     "intro": "How your money is working for you — income sources, goals, portfolio and tax.",
+     "milestone": "Wealth Velocity Measured"},
     {"id": "mindset", "label": "Mindset & Wellbeing",
      "subtitle": "On Mindset, Financial Literacy & Well-Being",
-     "intro": "How you think and feel about money — knowledge, confidence, risk and growth."},
+     "intro": "How you think and feel about money — knowledge, confidence, risk and growth.",
+     "milestone": "Money Psychology Decoded"},
 ]
 
 
@@ -528,13 +532,13 @@ def derive_money_personality(answer_map: Dict[str, str], categories: List[Dict[s
 
 
 SEVEN_PILLARS = {
-    "cashflow": {"label": "Cash Flow", "qs": ["h1", "h2", "h4", "h5"]},
-    "savings": {"label": "Savings", "qs": ["h7", "p1"]},
-    "investing": {"label": "Investing", "qs": ["i1", "i2", "i5", "i6", "i7"]},
-    "debt": {"label": "Debt", "qs": ["h6", "p2", "p6"]},
-    "protection": {"label": "Protection", "qs": ["p3", "p4", "p5", "p7", "p8", "h8"]},
-    "behaviour": {"label": "Behaviour", "qs": ["h3", "m2", "m4", "m5"]},
-    "planning": {"label": "Planning", "qs": ["i3", "i4", "i8", "m3", "m6", "m8"]},
+    "cashflow": {"label": "Spending Discipline", "qs": ["h1", "h2", "h4", "h5"]},
+    "savings": {"label": "Wealth Velocity", "qs": ["h7", "p1"]},
+    "investing": {"label": "Investment Behaviour", "qs": ["i1", "i2", "i5", "i6", "i7"]},
+    "debt": {"label": "Debt Resilience", "qs": ["h6", "p2", "p6"]},
+    "protection": {"label": "Financial Resilience", "qs": ["p3", "p4", "p5", "p7", "p8", "h8"]},
+    "behaviour": {"label": "Money Psychology", "qs": ["h3", "m2", "m4", "m5"]},
+    "planning": {"label": "Long-Term Planning", "qs": ["i3", "i4", "i8", "m3", "m6", "m8"]},
 }
 
 

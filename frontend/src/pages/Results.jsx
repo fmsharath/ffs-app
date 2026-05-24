@@ -54,6 +54,10 @@ export default function Results() {
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
+  const [revealed, setRevealed] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return sessionStorage.getItem(`ffq_revealed_${resultId}`) === "1";
+  });
   const cardRef = useRef(null);
   const storyRef = useRef(null);
 
@@ -268,6 +272,22 @@ export default function Results() {
 
   const { result, name } = data;
   const radarData = result.categories.map((c) => ({ subject: c.label.split(" ")[0], A: c.percent, fullMark: 100 }));
+
+  if (!revealed) {
+    return (
+      <RevealSequence
+        name={name}
+        score={result.overall_percent}
+        verdict={result.verdict}
+        archetype={result.archetype?.label}
+        patternsCount={(result.top_improvements || []).length || 3}
+        onDone={() => {
+          if (typeof window !== "undefined") sessionStorage.setItem(`ffq_revealed_${resultId}`, "1");
+          setRevealed(true);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F9F8F6]" data-testid="results-page">
@@ -814,8 +834,129 @@ export default function Results() {
   );
 }
 
-function CoupleCTA({ resultId, hasFinanceAge }) {
-  const [starting, setStarting] = useState(false);
+function RevealSequence({ name, score, verdict, archetype, patternsCount, onDone }) {
+  const [stage, setStage] = useState(0);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setStage(1), 1900);
+    const t2 = setTimeout(() => setStage(2), 4400);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
+
+  useEffect(() => {
+    if (stage !== 2) return;
+    let raf;
+    const start = performance.now();
+    const duration = 1600;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      // ease-out-cubic
+      const eased = 1 - Math.pow(1 - p, 3);
+      setCount(Math.round(eased * score));
+      if (p < 1) raf = requestAnimationFrame(tick);
+      else {
+        setTimeout(onDone, 1500);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [stage, score, onDone]);
+
+  return (
+    <div className="min-h-screen bg-[#0F1E47] text-white flex items-center justify-center overflow-hidden relative" data-testid="reveal-sequence">
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, #C6A052 0%, transparent 60%)" }} />
+        <div className="absolute -bottom-32 -right-32 w-[600px] h-[600px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, #C6A052 0%, transparent 60%)" }} />
+      </div>
+
+      <div className="relative px-6 md:px-12 max-w-2xl text-center">
+        {stage === 0 && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}
+            key="s0"
+          >
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: "linear" }}
+              className="mx-auto h-12 w-12 rounded-full border-2 border-[#C6A052] border-t-transparent"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}
+              className="mt-8 text-xs uppercase tracking-[0.3em] font-bold text-[#C6A052]"
+            >
+              Step 01
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.5 }}
+              className="font-display text-3xl md:text-5xl font-black tracking-tight mt-3"
+            >
+              Analysing your financial behaviour…
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.5 }}
+              className="mt-4 text-sm text-white/60"
+            >
+              Cross-referencing 32 signals across 7 dimensions
+            </motion.p>
+          </motion.div>
+        )}
+        {stage === 1 && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}
+            key="s1"
+          >
+            <motion.div
+              initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 250, damping: 14 }}
+              className="mx-auto h-16 w-16 rounded-full bg-[#C6A052] flex items-center justify-center"
+            >
+              <Sparkles className="h-8 w-8 text-[#0F1E47]" strokeWidth={2} />
+            </motion.div>
+            <div className="mt-8 text-xs uppercase tracking-[0.3em] font-bold text-[#C6A052]">Step 02</div>
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.5 }}
+              className="font-display text-3xl md:text-5xl font-black tracking-tight mt-3"
+            >
+              We found <em className="text-[#C6A052] not-italic" style={{ fontFamily: "Caveat, cursive", fontWeight: 600 }}>{patternsCount}</em> patterns affecting your future wealth.
+            </motion.h1>
+          </motion.div>
+        )}
+        {stage === 2 && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}
+            key="s2"
+          >
+            <div className="text-xs uppercase tracking-[0.3em] font-bold text-[#C6A052]">Step 03 · Your dossier</div>
+            <div className="mt-6 text-[#C6A052]/70 text-sm uppercase tracking-widest font-bold">
+              {name?.split(" ")[0] || "Your"} · Financial Fitness Quotient
+            </div>
+            <motion.div
+              initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+              className="font-display text-[10rem] md:text-[14rem] font-black leading-none mt-4 tracking-tight"
+            >
+              {count}
+            </motion.div>
+            <div className="text-2xl text-white/40 -mt-4">/ 100</div>
+            {count >= score && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}
+                className="mt-6 flex flex-col items-center gap-2"
+              >
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#C6A052] text-[#0F1E47] px-5 py-2 text-xs uppercase tracking-[0.2em] font-bold">
+                  <Award className="h-3.5 w-3.5" /> {verdict}
+                </span>
+                <span className="font-display text-xl md:text-2xl font-bold mt-2">{archetype}</span>
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CoupleCTA({ resultId, hasFinanceAge }) {  const [starting, setStarting] = useState(false);
   const [coupleId, setCoupleId] = useState(null);
   const [copied, setCopied] = useState(false);
 

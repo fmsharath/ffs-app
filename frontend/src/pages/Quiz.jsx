@@ -78,6 +78,7 @@ export default function Quiz() {
   }
 
   const [reaction, setReaction] = useState(null); // {qid, optionId, text}
+  const [completedSection, setCompletedSection] = useState(null);
 
   function selectOption(optionId) {
     if (!current) return;
@@ -88,19 +89,37 @@ export default function Quiz() {
     setTimeout(() => {
       setReaction(null);
       const nextIdx = idx + 1;
+      const justFinishedSec = sections.find((s) => s.id === current.section);
       if (nextIdx >= total) {
-        setStep("teaser");
+        setCompletedSection(justFinishedSec);
+        setStep("section_complete");
+        setTimeout(() => {
+          setCompletedSection(null);
+          setStep("teaser");
+        }, 1700);
         return;
       }
       const nextQ = questions[nextIdx];
+      const sectionEnded = nextQ && nextQ.section !== current.section;
       setIdx(nextIdx);
       setShowExplainer(true);
-      if (nextQ && !shownSections[nextQ.section]) {
+      if (sectionEnded) {
+        setCompletedSection(justFinishedSec);
+        setStep("section_complete");
+        setTimeout(() => {
+          setCompletedSection(null);
+          if (!shownSections[nextQ.section]) {
+            setStep("section_intro");
+          } else {
+            setStep("question");
+          }
+        }, 1700);
+      } else if (nextQ && !shownSections[nextQ.section]) {
         setStep("section_intro");
       } else {
         setStep("question");
       }
-    }, 950);
+    }, 900);
   }
 
   function goBack() {
@@ -225,6 +244,44 @@ export default function Quiz() {
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </form>
+            </motion.div>
+          )}
+
+          {/* SECTION COMPLETE — milestone moment */}
+          {step === "section_complete" && completedSection && (
+            <motion.div
+              key={`complete-${completedSection.id}`}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.04 }}
+              transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
+              className="max-w-xl mx-auto text-center pt-10"
+              data-testid={`section-complete-${completedSection.id}`}
+            >
+              <motion.div
+                initial={{ scale: 0, rotate: -90 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ delay: 0.1, type: "spring", stiffness: 200, damping: 14 }}
+                className="mx-auto h-20 w-20 rounded-full bg-[#C6A052] flex items-center justify-center"
+              >
+                <CheckSquare className="h-10 w-10 text-[#0F1E47]" strokeWidth={2.5} />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.4 }}
+                className="mt-7 text-[10px] uppercase tracking-[0.3em] font-bold text-[#C6A052]"
+              >
+                Milestone unlocked
+              </motion.div>
+              <motion.h2
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.5 }}
+                className="font-display text-3xl md:text-5xl font-black text-[#0F1E47] tracking-tight mt-3"
+              >
+                {completedSection.milestone}
+              </motion.h2>
             </motion.div>
           )}
 

@@ -456,6 +456,152 @@ PRESCRIPTIVE_ACTIONS = {
 }
 
 
+def derive_money_personality(answer_map: Dict[str, str], categories: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Return 2-4 behavioural tags derived from quiz answers."""
+    tags = []
+    def opt_score(qid):
+        q = next((q for q in QUIZ_QUESTIONS if q["id"] == qid), None)
+        if not q:
+            return 0, 8
+        opt = next((o for o in q["options"] if o["id"] == answer_map.get(qid)), None)
+        return (opt["score"] if opt else 0), max(o["score"] for o in q["options"])
+
+    h2_s, h2_m = opt_score("h2")  # spending habits
+    h3_s, _ = opt_score("h3")     # impulse purchases
+    h7_s, h7_m = opt_score("h7")  # savings %
+    h6_s, _ = opt_score("h6")     # credit card behaviour
+    m1_s, _ = opt_score("m1")     # financial literacy
+    m4_s, m4_m = opt_score("m4")  # decision confidence
+    m5_s, m5_m = opt_score("m5")  # risk appetite
+    m6_s, _ = opt_score("m6")     # learning effort
+    m8_s, _ = opt_score("m8")     # seek advice
+    i5_s, _ = opt_score("i5")     # portfolio quality
+    i6_s, _ = opt_score("i6")     # portfolio review frequency
+    i7_s, i7_m = opt_score("i7")  # portfolio optimisation
+    i8_s, _ = opt_score("i8")     # tax planning
+
+    # Impulsive Spender
+    if (h3_s <= 2 or h2_s <= 2):
+        tags.append({"id": "impulsive_spender", "label": "Impulsive Spender",
+                     "emoji": "💸",
+                     "description": "You feel the pull of in-the-moment purchases more than most. Awareness alone can shift this — try a 48-hour rule on anything above 5% of monthly income."})
+    # Avoidance Tendency
+    if (m4_s <= 2 or m6_s <= 2):
+        tags.append({"id": "avoidance", "label": "Avoidance Tendency",
+                     "emoji": "🙈",
+                     "description": "Money decisions feel heavier than they should. The smallest weekly habit — even 10 minutes of review — dissolves this faster than any single big move."})
+    # Optimisation Obsession
+    if h7_s >= h7_m - 1 and i7_s >= i7_m - 1 and i8_s >= 5:
+        tags.append({"id": "optimisation_obsession", "label": "Optimiser",
+                     "emoji": "🧠",
+                     "description": "You're tuned to squeeze every basis point. Watch out for over-optimising small wins while bigger life calls go unmade."})
+    # Risk Paralysis
+    if m5_s <= 2:
+        tags.append({"id": "risk_paralysis", "label": "Risk Paralysis",
+                     "emoji": "🛑",
+                     "description": "Volatility feels like danger. In a long horizon, the bigger risk is staying out of the market entirely."})
+    # Confident Self-Reliant
+    if m1_s >= 4 and m4_s >= 4 and m8_s <= 3:
+        tags.append({"id": "self_reliant", "label": "Confident Self-Reliant",
+                     "emoji": "🦅",
+                     "description": "You handle your money your way. The blindspot to watch: even confident self-doers benefit from one outside check-in a year."})
+    # Goal-driven Builder
+    inv = next((c for c in categories if c["id"] == "investing"), {}).get("percent", 0)
+    if inv >= 70 and h7_s >= 4:
+        tags.append({"id": "goal_builder", "label": "Goal-Driven Builder",
+                     "emoji": "🎯",
+                     "description": "You save with intent and invest with discipline. Codify your goals on paper so partners and advisors can rally behind them."})
+    # Cash-flow First
+    cashflow_q = ["h1", "h2", "h4", "h5", "h6"]
+    cf_score = sum(opt_score(q)[0] for q in cashflow_q)
+    cf_max = sum(opt_score(q)[1] for q in cashflow_q)
+    if cf_max and (cf_score / cf_max) >= 0.75 and inv < 60:
+        tags.append({"id": "cashflow_first", "label": "Cash-Flow First",
+                     "emoji": "💧",
+                     "description": "Your daily money flow is tight — wealth-building hasn't caught up yet. You're ready to graduate to compounding."})
+    # Default fallback if nothing triggered
+    if not tags:
+        tags.append({"id": "balanced", "label": "Balanced Pragmatist",
+                     "emoji": "⚖️",
+                     "description": "No strong skews in your money behaviour. That's rare and underrated — keep building."})
+    return tags[:4]
+
+
+SEVEN_PILLARS = {
+    "cashflow": {"label": "Cash Flow", "qs": ["h1", "h2", "h4", "h5"]},
+    "savings": {"label": "Savings", "qs": ["h7", "p1"]},
+    "investing": {"label": "Investing", "qs": ["i1", "i2", "i5", "i6", "i7"]},
+    "debt": {"label": "Debt", "qs": ["h6", "p2", "p6"]},
+    "protection": {"label": "Protection", "qs": ["p3", "p4", "p5", "p7", "p8", "h8"]},
+    "behaviour": {"label": "Behaviour", "qs": ["h3", "m2", "m4", "m5"]},
+    "planning": {"label": "Planning", "qs": ["i3", "i4", "i8", "m3", "m6", "m8"]},
+}
+
+
+def compute_seven_pillars(answer_map: Dict[str, str]) -> List[Dict[str, Any]]:
+    out = []
+    for pid, meta in SEVEN_PILLARS.items():
+        total, mx = 0, 0
+        for qid in meta["qs"]:
+            q = next((q for q in QUIZ_QUESTIONS if q["id"] == qid), None)
+            if not q:
+                continue
+            max_s = max(o["score"] for o in q["options"])
+            mx += max_s
+            opt = next((o for o in q["options"] if o["id"] == answer_map.get(qid)), None)
+            if opt:
+                total += max(0, opt["score"])
+        pct = round((total / mx) * 100) if mx else 0
+        pct = max(0, min(100, pct))
+        tier = "low" if pct < 40 else ("mid" if pct < 75 else "high")
+        out.append({"id": pid, "label": meta["label"], "percent": pct, "tier": tier})
+    return out
+
+
+def derive_roadmap(top_improvements: List[Dict[str, Any]], categories: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, str]]]:
+    """Split improvements into 30 / 60-90 / 90+ day buckets. Educational not advisory."""
+    # 30-day: cashflow + protection (urgent, foundational)
+    # 60-90: investing + planning
+    # 90+: optimisation
+    bucket_30, bucket_60, bucket_90 = [], [], []
+    urgent_sections = {"habits", "preparedness"}
+    mid_sections = {"investing"}
+    for t in top_improvements:
+        action = {"area": t["section_label"], "action": t["action"]}
+        if t["section"] in urgent_sections:
+            bucket_30.append(action)
+        elif t["section"] in mid_sections:
+            bucket_60.append(action)
+        else:
+            bucket_90.append(action)
+
+    # Pad each bucket with section-level nudges if empty
+    fillers_30 = [
+        {"area": "Cash Flow", "action": "Automate every recurring bill payment this week — utilities, EMIs, subscriptions, premiums."},
+        {"area": "Savings", "action": "Set up an auto-debit transfer of a fixed % of your income to a separate savings account on payday."},
+    ]
+    fillers_60 = [
+        {"area": "Protection", "action": "Audit your term life cover — aim for ~10× annual income. If short, get a quote (term plans cost 1/10th of endowment)."},
+        {"area": "Insurance", "action": "Review your health cover. Top up to ₹25L+ through a super top-up if you're currently at ₹5–10L."},
+    ]
+    fillers_90 = [
+        {"area": "Investing", "action": "Define one money goal with a number and date. Reverse-engineer the monthly SIP needed."},
+        {"area": "Planning", "action": "Book a 30-minute review with a SEBI-registered advisor — annual check-up keeps the plan honest."},
+    ]
+    while len(bucket_30) < 3 and fillers_30:
+        bucket_30.append(fillers_30.pop(0))
+    while len(bucket_60) < 3 and fillers_60:
+        bucket_60.append(fillers_60.pop(0))
+    while len(bucket_90) < 3 and fillers_90:
+        bucket_90.append(fillers_90.pop(0))
+
+    return {
+        "next_30_days": bucket_30[:3],
+        "next_60_days": bucket_60[:3],
+        "next_90_days": bucket_90[:3],
+    }
+
+
 def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
     by_section: Dict[str, Dict[str, Any]] = {s["id"]: {"score": 0, "max": 0, "q_gaps": []} for s in SECTIONS}
     answer_map = {a["question_id"]: a["option_id"] for a in answers}
@@ -548,6 +694,9 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
         "archetype": archetype,
         "risk_profile": risk_profile,
         "top_improvements": top3,
+        "money_personality": derive_money_personality(answer_map, categories),
+        "seven_pillars": compute_seven_pillars(answer_map),
+        "roadmap": derive_roadmap(top3, categories),
     }
 
 
@@ -561,7 +710,6 @@ def derive_finance_age(chrono_age_bracket: Optional[str], overall_percent: int) 
     if not chrono_age_bracket or chrono_age_bracket not in AGE_BRACKET_MIDS:
         return None
     chrono = AGE_BRACKET_MIDS[chrono_age_bracket]
-    # score 100 → -20yrs; score 0 → +20yrs; score 50 → 0 delta
     delta = round((50 - overall_percent) * 0.4)
     finance_age = max(18, min(80, chrono + delta))
     diff = chrono - finance_age
@@ -576,6 +724,11 @@ def derive_finance_age(chrono_age_bracket: Optional[str], overall_percent: int) 
         "finance_age": finance_age,
         "delta_years": diff,
         "verdict": verdict,
+        "explainer": (
+            "Finance Age is how 'old' your money habits behave. We start with your chronological age and adjust it based on your score: "
+            "score 100 makes you ~20 years younger; score 0 makes you ~20 years older; score 50 is neutral. "
+            "It's a quick way to feel whether your money is ahead of you, behind you, or in step."
+        ),
     }
 
 
@@ -808,14 +961,28 @@ async def get_questions():
     import random as _r
     public = []
     for q in QUIZ_QUESTIONS:
-        opts = [{"id": o["id"], "label": o["label"]} for o in q["options"]]
-        _r.shuffle(opts)
+        max_s = max(o["score"] for o in q["options"])
+        opts_with_meta = []
+        for o in q["options"]:
+            rel = o["score"] / max_s if max_s else 0
+            if o["score"] <= 0:
+                reaction = "Honest — let's work on this together."
+            elif rel >= 0.95:
+                reaction = "Strong move. That puts you ahead of most."
+            elif rel >= 0.7:
+                reaction = "Solid — better than the median respondent."
+            elif rel >= 0.4:
+                reaction = "Most people pick this. There's room to grow."
+            else:
+                reaction = "Honest pick — and the most common starting point."
+            opts_with_meta.append({"id": o["id"], "label": o["label"], "reaction": reaction})
+        _r.shuffle(opts_with_meta)
         public.append({
             "id": q["id"],
             "section": q["section"],
             "question": q["question"],
             "explainer": QUESTION_EXPLAINERS.get(q["id"], ""),
-            "options": opts,
+            "options": opts_with_meta,
         })
     return {
         "questions": public,
@@ -998,7 +1165,7 @@ async def delete_request(payload: DeleteRequest):
 async def get_result(result_id: str):
     doc = await db.leads.find_one(
         {"id": result_id},
-        {"_id": 0, "answers": 0, "email": 0, "phone": 0, "age_bracket": 0,
+        {"_id": 0, "answers": 0, "email": 0, "phone": 0,
          "profession": 0, "family_status": 0, "challenges": 0, "webinar_optin": 0},
     )
     if not doc:
@@ -1007,7 +1174,31 @@ async def get_result(result_id: str):
     score = doc["result"]["overall_percent"]
     perc = await _compute_percentile(score)
 
-    # Friend comparisons: who has joined via this user's referral code
+    # Age-bracket benchmark (peers in same age bracket who scored lower)
+    age_benchmark = None
+    age_bracket = doc.get("age_bracket")
+    if age_bracket:
+        peer_total = await db.leads.count_documents({"age_bracket": age_bracket})
+        if peer_total >= 3:
+            peer_lower = await db.leads.count_documents({"age_bracket": age_bracket, "result.overall_percent": {"$lt": score}})
+            peer_pct = round((peer_lower / peer_total) * 100) if peer_total else 0
+            # Compute peer avg
+            pipeline = [
+                {"$match": {"age_bracket": age_bracket}},
+                {"$group": {"_id": None, "avg": {"$avg": "$result.overall_percent"}}},
+            ]
+            peer_avg = 0
+            async for d in db.leads.aggregate(pipeline):
+                peer_avg = round(d.get("avg") or 0)
+            age_benchmark = {
+                "age_bracket": age_bracket,
+                "peer_total": peer_total,
+                "percentile_in_bracket": peer_pct,
+                "peer_avg_score": peer_avg,
+                "delta_vs_peers": score - peer_avg,
+            }
+
+    # Friend comparisons
     friends = []
     if doc.get("referral_code"):
         cursor = db.leads.find(
@@ -1025,12 +1216,14 @@ async def get_result(result_id: str):
     return {
         "result_id": doc["id"],
         "name": doc["name"],
+        "age_bracket": age_bracket,
         "result": doc["result"],
         "created_at": doc["created_at"],
         "referral_code": doc.get("referral_code"),
         "percentile": perc["percentile"],
         "total_leads": perc["total_leads"],
         "rank_top_pct": perc["rank_top_pct"],
+        "age_benchmark": age_benchmark,
         "friends": friends,
         "friends_count": len(friends),
     }

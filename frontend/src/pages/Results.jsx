@@ -487,10 +487,146 @@ export default function Results() {
                     )}
                   </div>
                   <p className="text-sm text-[#606D71] leading-relaxed mt-4">{result.finance_age.verdict}</p>
+                  {result.finance_age.explainer && (
+                    <details className="mt-4 group" data-testid="finance-age-explainer">
+                      <summary className="cursor-pointer text-xs uppercase tracking-widest font-bold text-[#C6A052] hover:underline list-none">
+                        How is this calculated?
+                      </summary>
+                      <p className="mt-3 text-xs text-[#606D71] leading-relaxed">{result.finance_age.explainer}</p>
+                    </details>
+                  )}
                 </div>
               )}
               <CoupleCTA resultId={resultId} hasFinanceAge={!!result.finance_age} />
             </div>
+
+            {/* Age-bracket benchmark */}
+            {data.age_benchmark && (
+              <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6" data-testid="age-benchmark-card">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] flex items-center gap-2">
+                  <Users className="h-3.5 w-3.5" /> Benchmark · Age {data.age_benchmark.age_bracket}
+                </div>
+                <div className="mt-3 flex items-end gap-4 flex-wrap">
+                  <div>
+                    <div className="font-display text-5xl font-black text-[#0F1E47] leading-none">
+                      {data.age_benchmark.percentile_in_bracket}%
+                    </div>
+                    <div className="text-xs text-[#A1A39D] mt-1">of peers in your bracket scored lower</div>
+                  </div>
+                  <div className="text-sm text-[#606D71]">
+                    <div>Peer average: <span className="font-bold text-[#0F1E47]">{data.age_benchmark.peer_avg_score}/100</span></div>
+                    <div>You: <span className="font-bold text-[#0F1E47]">{result.overall_percent}/100</span> <span className={`ml-1 font-bold ${data.age_benchmark.delta_vs_peers >= 0 ? "text-[#C6A052]" : "text-[#606D71]"}`}>({data.age_benchmark.delta_vs_peers >= 0 ? "+" : ""}{data.age_benchmark.delta_vs_peers})</span></div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Money Personality */}
+            {result.money_personality && result.money_personality.length > 0 && (
+              <div data-testid="money-personality-section">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-3 flex items-center gap-2">
+                  <Sparkles className="h-3.5 w-3.5" /> Money Personality
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-[#0F1E47] tracking-tight mb-5">
+                  Behaviour patterns we noticed.
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {result.money_personality.map((p, i) => (
+                    <motion.div
+                      key={p.id}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: i * 0.08 }}
+                      className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5"
+                      data-testid={`personality-${p.id}`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="text-3xl">{p.emoji}</span>
+                        <div>
+                          <div className="text-[10px] uppercase tracking-widest font-bold text-[#C6A052]">Trait</div>
+                          <div className="font-display text-xl font-black text-[#0F1E47]">{p.label}</div>
+                        </div>
+                      </div>
+                      <p className="text-sm text-[#606D71] leading-relaxed mt-4">{p.description}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 7-pillar Fitness Rings */}
+            {result.seven_pillars && (
+              <div data-testid="seven-pillars-section">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-3 flex items-center gap-2">
+                  <Target className="h-3.5 w-3.5" /> What's Hurting You Most
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-[#0F1E47] tracking-tight mb-5">
+                  Your fitness rings.
+                </h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {result.seven_pillars.map((p, i) => (
+                    <motion.div
+                      key={p.id}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.4, delay: i * 0.06 }}
+                      className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-4 flex flex-col items-center"
+                      data-testid={`pillar-${p.id}`}
+                    >
+                      <div className="h-24 w-24 relative">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <RadialBarChart innerRadius="70%" outerRadius="100%"
+                            data={[{ value: p.percent, fill: p.tier === "high" ? "#0F1E47" : p.tier === "mid" ? "#C6A052" : "#A1A39D" }]}
+                            startAngle={90} endAngle={-270}>
+                            <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                            <RadialBar background={{ fill: "#D8D6D0" }} dataKey="value" cornerRadius={20} />
+                          </RadialBarChart>
+                        </ResponsiveContainer>
+                        <div className="absolute inset-0 flex items-center justify-center font-display text-xl font-black text-[#0F1E47]">{p.percent}</div>
+                      </div>
+                      <div className="text-xs uppercase tracking-widest font-bold text-[#0F1E47] mt-2">{p.label}</div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 30/60/90 Roadmap */}
+            {result.roadmap && (
+              <div data-testid="roadmap-section">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-3 flex items-center gap-2">
+                  <Crown className="h-3.5 w-3.5" /> Your Roadmap
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-[#0F1E47] tracking-tight mb-5">
+                  A 30 / 60 / 90-day plan.
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    { label: "Next 30 days", items: result.roadmap.next_30_days, color: "bg-[#0F1E47] text-white" },
+                    { label: "Next 60 days", items: result.roadmap.next_60_days, color: "bg-[#EFECE5] text-[#0F1E47] border border-[#D8D6D0]" },
+                    { label: "Next 90 days", items: result.roadmap.next_90_days, color: "bg-[#EFECE5] text-[#0F1E47] border border-[#D8D6D0]" },
+                  ].map((bucket, bi) => (
+                    <div key={bi} className={`rounded-2xl ${bucket.color} p-5`} data-testid={`roadmap-bucket-${bi}`}>
+                      <div className="text-xs uppercase tracking-[0.2em] font-bold opacity-80 mb-3">{bucket.label}</div>
+                      <div className="space-y-3">
+                        {bucket.items.map((it, ii) => (
+                          <div key={ii} className="flex gap-3">
+                            <div className="font-display text-base font-black opacity-70 w-5 shrink-0">{ii + 1}.</div>
+                            <div className="flex-1">
+                              <div className="text-[10px] uppercase tracking-widest font-bold opacity-70">{it.area}</div>
+                              <div className="text-sm leading-snug mt-1">{it.action}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 text-xs text-[#A1A39D]">
+                  Educational suggestions, not investment advice. Always validate with a SEBI-registered advisor before acting on financial decisions.
+                </p>
+              </div>
+            )}
 
             {/* Radar chart */}
             <div className="rounded-2xl bg-[#F9F8F6] border border-[#D8D6D0] p-6" data-testid="radar-card">

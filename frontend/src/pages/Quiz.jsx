@@ -77,14 +77,18 @@ export default function Quiz() {
     setStep("question");
   }
 
+  const [reaction, setReaction] = useState(null); // {qid, optionId, text}
+
   function selectOption(optionId) {
     if (!current) return;
     const newAnswers = { ...answers, [current.id]: optionId };
     setAnswers(newAnswers);
+    const opt = current.options.find((o) => o.id === optionId);
+    if (opt?.reaction) setReaction({ qid: current.id, optionId, text: opt.reaction });
     setTimeout(() => {
+      setReaction(null);
       const nextIdx = idx + 1;
       if (nextIdx >= total) {
-        // Done with questions, show teaser before profile
         setStep("teaser");
         return;
       }
@@ -96,7 +100,7 @@ export default function Quiz() {
       } else {
         setStep("question");
       }
-    }, 220);
+    }, 950);
   }
 
   function goBack() {
@@ -329,6 +333,23 @@ export default function Quiz() {
                   Click an answer to continue
                 </div>
               </div>
+
+              {/* Inline reaction overlay */}
+              <AnimatePresence>
+                {reaction && reaction.qid === current.id && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
+                    className="fixed left-1/2 -translate-x-1/2 bottom-10 z-40 max-w-md w-[92%] rounded-2xl bg-[#0F1E47] text-white shadow-2xl px-5 py-4 flex items-center gap-3"
+                    data-testid="quiz-reaction"
+                  >
+                    <div className="h-8 w-8 rounded-full bg-[#C6A052] text-[#0F1E47] flex items-center justify-center font-display font-black text-sm shrink-0">✓</div>
+                    <div className="text-sm font-medium leading-snug">{reaction.text}</div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           )}
 

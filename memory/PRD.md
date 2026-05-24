@@ -4,7 +4,17 @@ A Sharath Mascarenhas initiative · Tagline: "Measure the strength of your finan
 ## Stack
 FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin). jsPDF + html2canvas for downloadable artifacts.
 
-## Implemented (Dec 2025)
+## Implemented (Dec 2025 → Feb 2026)
+
+### Feb 2026 — Dopamine UX pass
+- **Quiz milestone transitions**: between each section a "Milestone unlocked" screen plays for 1.7s with the section's "milestone" label (e.g. "Spending Behaviour Mapped", "Resilience Layer Calibrated", "Wealth Velocity Measured", "Money Psychology Decoded").
+- **Results reveal sequence** (3 stages, ~7.5s total, then auto-transitions to full results):
+  - Step 01 — "Analysing your financial behaviour…" with spinner
+  - Step 02 — "We found N patterns affecting your future wealth."
+  - Step 03 · Your dossier — counting score (ease-out cubic, 1.6s) + verdict + archetype reveal
+  - Skips on reload via `sessionStorage.ffq_revealed_{resultId}`
+- **Wrapped 3-slide downloads** (`download-wrapped-button`) — Spotify-Wrapped style: navy SCORE slide → gold PERSONALITY slide → navy ACTIONS slide. Each is 1080×1920 PNG (captured at 540×960 @ scale=2).
+- **Premium "Dossier" WhatsApp copy** — share text reframed as an intelligence dossier ("🗂  My Financial Fitness Dossier just dropped. Score: *X/100*…") instead of a casual brag.
 
 ### Brand
 - Renamed FynFit → "The Financial Fitness Quotient"
@@ -66,7 +76,10 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Deferred to backlog (call out)
 - **AI Coach as chatbot** (current implementation: pre-authored static text per question — sufficient for explanations as user requested)
-- **Admin: edit questions / change scoring weights in UI** — requires moving Qs from code → DB, significant work
+- **Admin: edit questions / change scoring weights in UI** — requires moving Qs from code → DB, significant work (P1 next)
+- **Webhook / HMAC handoff** to secondary personal-finance app (P1, awaiting user kick-off)
+- **Resend API key** still empty in `.env` — emails silently skipped. Add a real key to enable lead notifications.
+- **Refactor**: extract `WrappedSlide1/2/3` and `RevealSequence` from `Results.jsx` (now 1080+ lines) into `/components` for maintainability
 - **Multilingual (i18n)** — Hindi / regional Indian languages
 - **Weekly drip email sequence** — Resend wiring exists; templates + scheduler TBD
 - **UTM / paid-ads attribution** dashboard

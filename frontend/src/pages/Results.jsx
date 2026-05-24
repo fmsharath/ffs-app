@@ -8,6 +8,7 @@ import {
 import {
   Download, Copy, Check, Sparkles, ArrowLeft, Trophy, Users, Share2,
   FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown, Heart, Clock as ClockIcon, Layers,
+  ShieldCheck, Microscope, ChevronDown,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
@@ -392,6 +393,18 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                     <Award className="h-3.5 w-3.5" />
                     <span className="text-xs uppercase tracking-[0.15em] font-bold">{result.archetype.label}</span>
                   </span>
+                  {result.confidence && (
+                    <span
+                      className="inline-flex items-center gap-2 rounded-full bg-[#F9F8F6]/15 px-4 py-1.5 backdrop-blur"
+                      data-testid="confidence-pill"
+                      title={result.confidence.message}
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      <span className="text-xs uppercase tracking-[0.15em] font-bold">
+                        Confidence · {result.confidence.label}
+                      </span>
+                    </span>
+                  )}
                 </div>
                 <p className="mt-6 text-[#EFECE5]/85 leading-relaxed text-sm">{result.verdict_message}</p>
 
@@ -528,6 +541,91 @@ Think you can beat it? Run yours (4 mins, no fluff):`
               </p>
             </div>
 
+            {/* Specific Observations — number-driven, answer-grounded */}
+            {result.specific_observations && result.specific_observations.length > 0 && (
+              <div data-testid="specific-observations-section">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-3 flex items-center gap-2">
+                  <Microscope className="h-3.5 w-3.5" /> What the data says about you
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-[#0F1E47] tracking-tight mb-2">
+                  Specific observations from your answers.
+                </h3>
+                <p className="text-sm text-[#606D71] mb-5">
+                  Not generic advice. These are derived directly from how you answered the 32 questions.
+                </p>
+                <div className="space-y-3">
+                  {result.specific_observations.map((o, i) => {
+                    const severityCls = {
+                      gap:      "border-l-[#0F1E47]   bg-[#EFECE5] text-[#0F1E47]",
+                      watch:    "border-l-[#C6A052]   bg-[#C6A052]/10 text-[#0F1E47]",
+                      strength: "border-l-[#606D71]   bg-[#F9F8F6] text-[#0F1E47]",
+                    }[o.severity] || "border-l-[#A1A39D] bg-[#F9F8F6]";
+                    const severityLabel = {
+                      gap: "Critical gap", watch: "Watch closely", strength: "Strength",
+                    }[o.severity] || "Note";
+                    return (
+                      <motion.div
+                        key={o.id}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: i * 0.06 }}
+                        className={`rounded-r-xl border-l-4 ${severityCls} px-5 py-4`}
+                        data-testid={`observation-${o.qid}`}
+                      >
+                        <div className="flex items-baseline justify-between gap-3">
+                          <div className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-70">{o.label}</div>
+                          <div className="text-[10px] uppercase tracking-[0.2em] font-bold">{severityLabel}</div>
+                        </div>
+                        <p className="mt-2 text-sm md:text-[15px] leading-relaxed">{o.observation}</p>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Methodology — quiet trust signal */}
+            {result.methodology && (
+              <details
+                className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] px-5 py-4 group"
+                data-testid="methodology-card"
+              >
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052]">Methodology</div>
+                    <div className="font-display text-base md:text-lg font-bold text-[#0F1E47] mt-1">
+                      {result.methodology.label}
+                    </div>
+                  </div>
+                  <ChevronDown className="h-5 w-5 text-[#0F1E47] transition-transform group-open:rotate-180 shrink-0" strokeWidth={1.5} />
+                </summary>
+                <p className="mt-4 text-sm text-[#606D71] leading-relaxed">
+                  {result.methodology.summary}
+                </p>
+                <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2" data-testid="methodology-weights">
+                  {result.methodology.weights.map((w) => (
+                    <div key={w.pillar} className="rounded-lg bg-[#F9F8F6] border border-[#D8D6D0] px-3 py-2">
+                      <div className="text-[10px] uppercase tracking-widest font-bold text-[#A1A39D]">{w.pillar}</div>
+                      <div className="font-display text-xl font-black text-[#0F1E47] mt-0.5">{w.weight}%</div>
+                    </div>
+                  ))}
+                </div>
+                {result.confidence && (
+                  <div className="mt-4 rounded-lg bg-[#F9F8F6] border border-[#D8D6D0] px-3 py-3">
+                    <div className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#C6A052]">Assessment confidence · {result.confidence.label}</div>
+                    <div className="text-sm text-[#606D71] mt-1.5 leading-relaxed">{result.confidence.message}</div>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {result.confidence.signals.map((s) => (
+                        <span key={s.label} className="inline-flex items-center gap-1 rounded-full bg-[#EFECE5] border border-[#D8D6D0] px-2.5 py-1 text-[10px] uppercase tracking-widest text-[#606D71]">
+                          <b className="text-[#0F1E47]">{s.label}</b> {s.value}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </details>
+            )}
+
             {/* Archetype + Risk profile */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="rounded-2xl bg-[#0F1E47] text-[#F9F8F6] p-6" data-testid="archetype-card">
@@ -653,29 +751,41 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                   Your fitness rings.
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                  {result.seven_pillars.map((p, i) => (
-                    <motion.div
-                      key={p.id}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.4, delay: i * 0.06 }}
-                      className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-4 flex flex-col items-center"
-                      data-testid={`pillar-${p.id}`}
-                    >
-                      <div className="h-24 w-24 relative">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <RadialBarChart innerRadius="70%" outerRadius="100%"
-                            data={[{ value: p.percent, fill: p.tier === "high" ? "#0F1E47" : p.tier === "mid" ? "#C6A052" : "#A1A39D" }]}
-                            startAngle={90} endAngle={-270}>
-                            <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
-                            <RadialBar background={{ fill: "#D8D6D0" }} dataKey="value" cornerRadius={20} />
-                          </RadialBarChart>
-                        </ResponsiveContainer>
-                        <div className="absolute inset-0 flex items-center justify-center font-display text-xl font-black text-[#0F1E47]">{p.percent}</div>
-                      </div>
-                      <div className="text-xs uppercase tracking-widest font-bold text-[#0F1E47] mt-2">{p.label}</div>
-                    </motion.div>
-                  ))}
+                  {result.seven_pillars.map((p, i) => {
+                    const bench = (data.pillar_benchmarks || []).find((b) => b.id === p.id);
+                    return (
+                      <motion.div
+                        key={p.id}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.4, delay: i * 0.06 }}
+                        className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-4 flex flex-col items-center"
+                        data-testid={`pillar-${p.id}`}
+                      >
+                        <div className="h-24 w-24 relative">
+                          <ResponsiveContainer width="100%" height="100%">
+                            <RadialBarChart innerRadius="70%" outerRadius="100%"
+                              data={[{ value: p.percent, fill: p.tier === "high" ? "#0F1E47" : p.tier === "mid" ? "#C6A052" : "#A1A39D" }]}
+                              startAngle={90} endAngle={-270}>
+                              <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                              <RadialBar background={{ fill: "#D8D6D0" }} dataKey="value" cornerRadius={20} />
+                            </RadialBarChart>
+                          </ResponsiveContainer>
+                          <div className="absolute inset-0 flex items-center justify-center font-display text-xl font-black text-[#0F1E47]">{p.percent}</div>
+                        </div>
+                        <div className="text-xs uppercase tracking-widest font-bold text-[#0F1E47] mt-2 text-center">{p.label}</div>
+                        {bench && (
+                          <div
+                            className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#0F1E47]/5 border border-[#D8D6D0] px-2 py-0.5 text-[10px] font-bold text-[#0F1E47]"
+                            data-testid={`pillar-benchmark-${p.id}`}
+                            title={`Among ${bench.peer_total} peers in ${bench.age_bracket}, peer avg ${bench.peer_avg_percent}/100`}
+                          >
+                            Top {bench.rank_top_pct}% · age {bench.age_bracket}
+                          </div>
+                        )}
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -785,20 +895,35 @@ Think you can beat it? Run yours (4 mins, no fluff):`
               </div>
               <h3 className="font-display text-2xl md:text-3xl font-bold mt-2">Do these three things this month.</h3>
               <div className="mt-6 space-y-4">
-                {result.top_improvements.map((t, i) => (
-                  <div key={t.qid} className="rounded-xl bg-[#F9F8F6]/10 p-5 backdrop-blur" data-testid={`improvement-${t.qid}`}>
-                    <div className="flex items-start gap-4">
-                      <div className="font-display text-3xl font-black text-[#0F1E47] leading-none w-8">{i + 1}</div>
-                      <div className="flex-1">
-                        <div className="text-[10px] uppercase tracking-widest font-bold text-[#EFECE5]/60">{t.section_label} · {t.current}/{t.max}</div>
-                        <div className="text-sm md:text-base text-[#EFECE5]/85 mt-1.5">{t.question}</div>
-                        <div className="mt-3 text-sm md:text-base font-medium text-[#F9F8F6]">
-                          <span className="text-[#0F1E47] font-bold">Action:</span> {t.action}
+                {result.top_improvements.map((t, i) => {
+                  const impact = (result.scenario_impacts || []).find((s) => s.qid === t.qid);
+                  return (
+                    <div key={t.qid} className="rounded-xl bg-[#F9F8F6]/10 p-5 backdrop-blur" data-testid={`improvement-${t.qid}`}>
+                      <div className="flex items-start gap-4">
+                        <div className="font-display text-3xl font-black text-[#0F1E47] leading-none w-8">{i + 1}</div>
+                        <div className="flex-1">
+                          <div className="text-[10px] uppercase tracking-widest font-bold text-[#EFECE5]/60">{t.section_label} · {t.current}/{t.max}</div>
+                          <div className="text-sm md:text-base text-[#EFECE5]/85 mt-1.5">{t.question}</div>
+                          <div className="mt-3 text-sm md:text-base font-medium text-[#F9F8F6]">
+                            <span className="text-[#0F1E47] font-bold">Action:</span> {t.action}
+                          </div>
+                          {impact && impact.lift > 0 && (
+                            <div
+                              className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#C6A052] text-[#0F1E47] px-3 py-1.5"
+                              data-testid={`scenario-impact-${t.qid}`}
+                              title={`Picking the best answer here would move your overall score from ${impact.from} to ${impact.to}`}
+                            >
+                              <TrendingUp className="h-3.5 w-3.5" />
+                              <span className="text-[11px] uppercase tracking-[0.15em] font-bold">
+                                Fix this → overall +{impact.lift} pts ({impact.from} → {impact.to})
+                              </span>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

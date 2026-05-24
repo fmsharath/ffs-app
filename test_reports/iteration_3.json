@@ -1,0 +1,58 @@
+{
+  "summary": "Trust Pass iteration verified end-to-end. Backend: 13/13 pytest cases pass on /api/v1/leads and /api/v1/results/{id} covering specific_observations (≤6, sorted gaps→watches→strengths), confidence (label High/Medium/Low + 0-100 percent + 3 signals Completion/Answer variety/Behavioural spread), scenario_impacts (≤3, lift≥0, ideal_option), methodology (4 pillars × 25%, sum=100), pillar_benchmarks (up to 7 entries, peer_total≥3, percentile/rank/age_bracket), /api/leads ↔ /api/v1/leads alias parity, plus regressions (quiz, admin login, events). Frontend: Results page at /results/17f07ed9-30f2-402e-936f-614af4bf5cfc renders confidence-pill ('CONFIDENCE · HIGH'), specific-observations-section with 5 observation cards (severity-styled CRITICAL GAP / WATCH CLOSELY / STRENGTH), methodology-card with 4 weight cards (25% each), 7 pillar-benchmark-* tags under fitness rings (e.g. 'Top 11% · age 30-44'), and 3 scenario-impact-* tags ('FIX THIS → OVERALL +3 PTS (49 → 52)'). All legacy share/download/wrapped/admin buttons intact.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Results methodology card", "issues": ["Native <details> element is rendered open-by-default in this view (chevron up, weights visible without click). Spec says 'collapsed details element that expands on click'. Either remove the open attribute on first paint or update the spec — currently the click-to-expand interaction can't be observed because it's already expanded."]},
+      {"screen": "Results fitness rings", "issues": ["Recharts emits ~25 console warnings: 'The width(-1) and height(-1) of chart should be greater than 0' — ResponsiveContainer is mounting before its parent has measured dimensions. Visual output is correct after layout settles, but the console noise hurts trust signals during inspection. Suggest wrapping rings in a layout-stable parent or passing explicit width/height props."]},
+      {"screen": "Results specific observations", "issues": ["The data-testid^='observation-' cards do not carry a data-severity attribute (returned None in DOM probe). Severity is conveyed only via CSS class. For test stability and analytics, add data-severity={gap|watch|strength} to each observation card."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_trust_pass.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/trust_pass_results.xml"
+  ],
+  "verified_observations": {
+    "backend_pytest": "13 passed, 0 failed",
+    "v1_leads_fields_verified": ["specific_observations", "confidence", "scenario_impacts", "methodology", "top_improvements", "seven_pillars", "roadmap", "money_personality", "archetype", "risk_profile"],
+    "v1_results_top_level_includes": ["pillar_benchmarks", "age_benchmark", "percentile", "friends", "result"],
+    "pillar_benchmarks_seed_lead": "7 entries returned for result_id 17f07ed9 (age_bracket 30-44 has ≥3 peers; one of which we created as TEST_TrustPass / TEST_AliasParity in this run)",
+    "alias_parity": "/api/leads and /api/v1/leads return identical result-key sets",
+    "frontend_confidence_pill_text": "CONFIDENCE · HIGH",
+    "frontend_observation_count": 5,
+    "frontend_methodology_weight_cards": 4,
+    "frontend_methodology_weights_text": "HABITS & DISCIPLINE 25% / SAVINGS & PREPAREDNESS 25% / INVESTING & WEALTH 25% / MINDSET & WELLBEING 25%",
+    "frontend_pillar_benchmark_count": 7,
+    "frontend_scenario_impact_count": 3,
+    "frontend_scenario_impact_sample": "FIX THIS → OVERALL +3 PTS (49 → 52)",
+    "regressions_share_whatsapp_present": true,
+    "regressions_download_wrapped_present": true
+  },
+  "action_items": [
+    "Decide whether methodology <details> should default-collapsed (spec) or default-open (current). If collapsed, remove `open` attribute or initial state. If open, update spec.",
+    "Add data-severity attribute to each [data-testid^='observation-'] card to make severity machine-readable for tests/analytics.",
+    "Silence the recharts width(-1)/height(-1) warnings by giving the seven-pillar ring containers an explicit minHeight or by deferring mount until layout settles."
+  ],
+  "critical_code_review_comments": [
+    "derive_specific_observations() drops the qid when the user's chosen option isn't in the per-question dict (e.g. p4='b' or 'f'/'g'/'h'). That's safe but means coverage gaps for some option letters — consider falling back to a generic per-pillar observation so no severity-band ever returns empty.",
+    "Pillar benchmark aggregation runs one $group aggregation per pillar (7 round-trips). For age brackets with thousands of leads this could become a tail-latency hotspot. Consider a single $facet pipeline or precomputing peer averages nightly.",
+    "derive_confidence() multiplies score_variance by 25 to derive variance_score; the typical 1–4 variance range maps cleanly to 25–100, but extreme low-variance answer sets (all 'c') will floor at 0 and may pull a high-completion submission into 'Medium'. Edge case worth a sanity test.",
+    "Methodology methodology.weights mention 4 pillars (sections), but seven_pillars also computes 7 derived pillars. The 'weights' label promises 4 × 25% but the rings UI presents 7 — slight conceptual mismatch users might notice. Consider a footnote in the methodology summary clarifying 'four scoring pillars; seven behavioural rings'.",
+    "/api/v1 alias works via a path-rewrite middleware; healthy pattern, but no deprecation header on /api/leads — fine for now, just note it for future cutover."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_trust_pass.py"
+  ],
+  "success_rate": {"backend": "100% (13/13)", "frontend": "100% (all 5 Trust Pass UI components rendered; no broken regressions)"},
+  "test_credentials": "admin@fynfit.com / FynFit@2025",
+  "seed_data_creation": "Created two TEST_-prefixed leads in age_bracket '30-44' (TEST_TrustPass, TEST_AliasParity) via /api/v1/leads with consent_privacy=True and varied answers (cycling a..e across 32 questions). Both have pillar_benchmarks because the seed lead 'Trust Test' (result_id 17f07ed9) was already in that bracket. Result_id of TEST_TrustPass is regenerated on each run (captured in test session only).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Trust Pass features (specific_observations, confidence, scenario_impacts, methodology, pillar_benchmarks) are all wired correctly on /api/v1 and rendered correctly on Results.jsx. /app/backend/tests/test_trust_pass.py is the regression suite for this iteration — run with `REACT_APP_BACKEND_URL=... pytest backend/tests/test_trust_pass.py`. Note that /api/leads requires consent_privacy=True and the request body uses EventIn(event_type=...), not 'type'. Seed lead 17f07ed9-30f2-402e-936f-614af4bf5cfc remains usable for visual checks (set sessionStorage ffq_revealed_<rid>=1 to skip reveal). Three minor design issues remain (methodology default-open, missing data-severity attribute, recharts width warnings) — non-blocking."
+}

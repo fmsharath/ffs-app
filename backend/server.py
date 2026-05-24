@@ -608,6 +608,228 @@ def derive_roadmap(top_improvements: List[Dict[str, Any]], categories: List[Dict
     }
 
 
+# ---------------------------------------------------------------------------
+# Specific Observations — number-driven, answer-grounded analytical statements
+# (powers the "real intelligence" trust signal on Results)
+# ---------------------------------------------------------------------------
+# id-of-question → list of (option_id → tailored observation dict)
+# Each observation: {label, observation, severity: "strength"|"watch"|"gap"}
+SPECIFIC_OBSERVATIONS: Dict[str, Dict[str, Dict[str, str]]] = {
+    "h7": {  # Savings rate
+        "a": {"label": "Savings rate",  "severity": "strength",
+              "observation": "You're channelling 30%+ of monthly income into savings & investments — that puts you in the rare top decile of Indian earners. At this pace, financial independence is a question of time, not possibility."},
+        "b": {"label": "Savings rate",  "severity": "strength",
+              "observation": "A 20–29% savings rate is the textbook 'compounding zone' — sustained over 15+ years it typically clears the lifetime-wealth threshold most people miss."},
+        "c": {"label": "Savings rate",  "severity": "watch",
+              "observation": "You're saving 11–19% of income. Solid — but the gap between this and the 25% target compounds: roughly ~₹18L lost over a 10-year horizon at 12% CAGR on a ₹1L/month income."},
+        "d": {"label": "Savings rate",  "severity": "gap",
+              "observation": "A savings rate under 10% leaves almost no room for compounding. Even raising it to 15% on auto-debit shifts trajectory more than any investment-return optimisation will."},
+        "e": {"label": "Savings rate",  "severity": "gap",
+              "observation": "Ad-hoc savings without a fixed % means your wealth is whatever happens to be left over. Automating even 10% on payday is the single highest-leverage move you can make."},
+        "f": {"label": "Savings rate",  "severity": "gap",
+              "observation": "Tight cashflow leaves little room to save today — but your fitness score will move significantly once even ₹1,000/month is automated into an SIP. Start small; compounding doesn't care about the starting number."},
+        "g": {"label": "Savings rate",  "severity": "gap",
+              "observation": "Spending more than you earn is a five-alarm signal — it eats into future-you's options. Stabilising cashflow this quarter is more urgent than any investment decision."},
+    },
+    "p1": {  # Emergency fund coverage
+        "a": {"label": "Emergency runway", "severity": "strength",
+              "observation": "Your emergency reserve would absorb 9+ months of expenses — that's elite preparedness. Most peers in your bracket sit at <3 months."},
+        "b": {"label": "Emergency runway", "severity": "strength",
+              "observation": "A 9-month buffer is the gold standard — it absorbs a layoff, a medical event and a relocation simultaneously without touching investments."},
+        "c": {"label": "Emergency runway", "severity": "strength",
+              "observation": "6–9 months of expenses parked liquid is enough to ride out most disruption events without selling investments at a loss. You're insulated."},
+        "d": {"label": "Emergency runway", "severity": "watch",
+              "observation": "3–6 months is a working buffer but tight. A single medical event in the family typically burns through it; aim to extend to 6+ months over the next 2 quarters."},
+        "e": {"label": "Emergency runway", "severity": "gap",
+              "observation": "Under 3 months of liquidity means a routine setback (job change, surgery, family help) forces you into credit-card debt or premature investment exits — at exactly the wrong time."},
+        "f": {"label": "Emergency runway", "severity": "gap",
+              "observation": "No dedicated emergency corpus is the single biggest structural vulnerability in any portfolio. Even ₹50K parked in a liquid fund this month materially de-risks the next 12."},
+        "g": {"label": "Emergency runway", "severity": "watch",
+              "observation": "Counting on inheritance or family for emergencies works until it doesn't. A self-funded 3–6 month buffer is a cheap insurance against family-finance entanglement."},
+        "h": {"label": "Emergency runway", "severity": "gap",
+              "observation": "Treating fully-invested as 'emergency-ready' ignores the worst-case correlation problem — markets sell off precisely when emergencies cluster. Keep at least 3 months in pure liquidity."},
+    },
+    "p3": {  # Life cover vs 120× monthly income
+        "a": {"label": "Life cover",   "severity": "strength",
+              "observation": "Your life cover is at or near the 120× monthly-income benchmark — your dependants would have ~10 years of income replacement. That's a textbook protection layer."},
+        "b": {"label": "Life cover",   "severity": "watch",
+              "observation": "Your life cover is at roughly 50–75% of the recommended benchmark. Topping up to ~120× monthly income via pure-term insurance typically costs under ₹2,000/month for most age brackets."},
+        "c": {"label": "Life cover",   "severity": "gap",
+              "observation": "At 25–50% of the recommended cover, a sudden income loss would leave your dependants short by years of expenses. Pure-term cover is the most-underpriced safety net in personal finance."},
+        "d": {"label": "Life cover",   "severity": "gap",
+              "observation": "Tax-saving endowment policies typically deliver cover at 4–6× annual income — well short of the 120× monthly benchmark. The protection gap is usually 5–10×, not 1.5×."},
+        "e": {"label": "Life cover",   "severity": "gap",
+              "observation": "Without a clear view of your sum-assured vs. the 120× monthly-income benchmark, your family is exposed to an unknown — likely large — protection gap."},
+    },
+    "p4": {  # Health cover
+        "a": {"label": "Health cover", "severity": "strength",
+              "observation": "Employer ₹5L + personal cover is the right structural defence — most major hospital bills now run ₹8–25L. Your portability is also protected if you switch jobs."},
+        "c": {"label": "Health cover", "severity": "watch",
+              "observation": "Employer-only cover of ₹3–5L runs out fast against current Indian medical inflation (~14% p.a.). A personal ₹10–25L floater closes the gap for under ₹15K/year."},
+        "d": {"label": "Health cover", "severity": "gap",
+              "observation": "Under ₹3L of medical cover is materially under-protected — a single ICU week in a tier-1 hospital can clear it. Super top-ups of ₹25L+ are available for ~₹6K–₹10K/year."},
+        "e": {"label": "Health cover", "severity": "gap",
+              "observation": "Without clarity on your current cover, you're flying blind on the single largest non-housing financial risk facing Indian households. 30 minutes today closes the gap."},
+    },
+    "p5": {  # Critical Illness
+        "a": {"label": "Critical illness cover", "severity": "strength",
+              "observation": "A ₹50L+ critical-illness cover handles both treatment cost and the 6–18 months of lost income that typically follow a serious diagnosis. Few Indians have this."},
+        "d": {"label": "Critical illness cover", "severity": "gap",
+              "observation": "Employer-only critical illness cover ends the day you change jobs — and is when you need it most. A personal CI cover of ₹25L+ is the structural fix."},
+        "e": {"label": "Critical illness cover", "severity": "gap",
+              "observation": "Critical illness payouts cover *loss of income*, not just hospital bills. Without one, a non-fatal-but-disabling event puts the entire household budget in jeopardy."},
+    },
+    "p6": {  # EMI / debt to income
+        "d": {"label": "Debt load", "severity": "watch",
+              "observation": "EMIs at ~30% of income is the borderline. Comfortable today, but a single rate hike or income dip pushes it into the danger zone. Aggressive principal prepayment is the simplest fix."},
+        "e": {"label": "Debt load", "severity": "gap",
+              "observation": "EMIs above 50% of income mean over half of every rupee you earn is already committed before you start the month. Refinancing or consolidating high-rate debt this quarter is the single biggest cashflow lever you have."},
+        "f": {"label": "Debt load", "severity": "gap",
+              "observation": "EMIs above 75% of income is structurally unsustainable — credit utilisation typically spikes, savings collapse, and a small shock cascades. Restructure aggressively now while you still have headroom."},
+    },
+    "i1": {  # Income sources
+        "a": {"label": "Income concentration", "severity": "strength",
+              "observation": "Multiple income streams — earned, rental, dividend, business — give you optionality most peers don't have. A single setback rarely takes you out."},
+        "d": {"label": "Income concentration", "severity": "watch",
+              "observation": "100% reliance on a single income source is a fragile setup. Building even one secondary stream — consulting, dividends, royalties — over 12 months materially de-risks the household."},
+        "e": {"label": "Income concentration", "severity": "gap",
+              "observation": "A single income source with no backup means your entire household runs on one signature. The cheapest hedge is a deliberate 6–12 month plan for a second stream."},
+    },
+}
+
+
+def derive_specific_observations(answer_map: Dict[str, str]) -> List[Dict[str, Any]]:
+    """
+    Generate up to 6 number-driven, answer-grounded observations.
+    Picks gaps first (highest trust-trigger), then strengths.
+    """
+    out: List[Dict[str, Any]] = []
+    for qid, by_option in SPECIFIC_OBSERVATIONS.items():
+        chosen = answer_map.get(qid)
+        if not chosen:
+            continue
+        obs = by_option.get(chosen)
+        if not obs:
+            continue
+        out.append({
+            "id": f"{qid}-{chosen}",
+            "qid": qid,
+            "label": obs["label"],
+            "observation": obs["observation"],
+            "severity": obs["severity"],
+        })
+    # Prioritise gaps → watches → strengths (gaps build the most trust by
+    # showing the engine isn't sugar-coating).
+    sev_rank = {"gap": 0, "watch": 1, "strength": 2}
+    out.sort(key=lambda o: sev_rank.get(o["severity"], 9))
+    return out[:6]
+
+
+# ---------------------------------------------------------------------------
+# Confidence indicator — "Assessment confidence: High / Medium / Low"
+# ---------------------------------------------------------------------------
+def derive_confidence(answer_map: Dict[str, str]) -> Dict[str, Any]:
+    total_qs = len(QUIZ_QUESTIONS)
+    answered = sum(1 for q in QUIZ_QUESTIONS if q["id"] in answer_map)
+    completion = round((answered / total_qs) * 100) if total_qs else 0
+
+    # Pattern consistency: penalise users who clicked the same option letter
+    # for the majority of questions (lazy-clicking signal). We use the per-
+    # question chosen-letter; since options are shuffled client-side per
+    # session, the underlying score variance is the truer signal — but the
+    # letter distribution is a useful additional heuristic.
+    chosen_scores: List[int] = []
+    letter_counts: Dict[str, int] = {}
+    for q in QUIZ_QUESTIONS:
+        letter = answer_map.get(q["id"])
+        if not letter:
+            continue
+        letter_counts[letter] = letter_counts.get(letter, 0) + 1
+        opt = next((o for o in q["options"] if o["id"] == letter), None)
+        if opt:
+            chosen_scores.append(opt["score"])
+
+    most_common_letter_share = (max(letter_counts.values()) / answered) if answered else 0
+    score_variance = 0.0
+    if chosen_scores:
+        mean = sum(chosen_scores) / len(chosen_scores)
+        score_variance = sum((s - mean) ** 2 for s in chosen_scores) / len(chosen_scores)
+
+    # Composite confidence (0-100)
+    pattern_score = max(0, 100 - round(most_common_letter_share * 100))  # higher = more variety
+    variance_score = min(100, round(score_variance * 25))                # 0..~100 (typical var 1-4)
+    confidence_pct = round(0.5 * completion + 0.3 * pattern_score + 0.2 * variance_score)
+    confidence_pct = max(0, min(100, confidence_pct))
+
+    if confidence_pct >= 80:
+        label = "High"
+        message = f"All {answered}/{total_qs} answered with clear behavioural variance — the engine has strong signal to work with."
+    elif confidence_pct >= 60:
+        label = "Medium"
+        message = f"{answered}/{total_qs} answered. Some patterns suggest a quick re-take on a few questions could sharpen the read."
+    else:
+        label = "Low"
+        message = f"{answered}/{total_qs} answered with limited variance — interpret the score as directional rather than precise."
+
+    signals = [
+        {"label": "Completion", "value": f"{answered}/{total_qs}"},
+        {"label": "Answer variety", "value": f"{pattern_score}/100"},
+        {"label": "Behavioural spread", "value": f"{variance_score}/100"},
+    ]
+    return {"label": label, "percent": confidence_pct, "message": message, "signals": signals}
+
+
+# ---------------------------------------------------------------------------
+# Scenario impacts — "What would happen if I improved this answer?"
+# Lets the user see the swing of the top-3 levers in concrete +N point terms.
+# ---------------------------------------------------------------------------
+def _overall_with_override(answer_map: Dict[str, str], override_qid: str, override_score: int) -> int:
+    """Recompute overall_percent with one question's score replaced."""
+    by_section: Dict[str, Dict[str, int]] = {s["id"]: {"score": 0, "max": 0} for s in SECTIONS}
+    for q in QUIZ_QUESTIONS:
+        sec = q["section"]
+        max_score = max(o["score"] for o in q["options"])
+        by_section[sec]["max"] += max_score
+        if q["id"] == override_qid:
+            chosen_score = override_score
+        else:
+            chosen = answer_map.get(q["id"])
+            chosen_score = 0
+            if chosen:
+                opt = next((o for o in q["options"] if o["id"] == chosen), None)
+                if opt:
+                    chosen_score = opt["score"]
+        by_section[sec]["score"] += chosen_score
+    section_pcts = []
+    for s in SECTIONS:
+        c = by_section[s["id"]]
+        pct = round((c["score"] / c["max"]) * 100) if c["max"] else 0
+        section_pcts.append(max(0, min(100, pct)))
+    overall = round(sum(section_pcts) / len(section_pcts)) if section_pcts else 0
+    return max(0, min(100, overall))
+
+
+def derive_scenario_impacts(answer_map: Dict[str, str], top_improvements: List[Dict[str, Any]],
+                            current_overall: int) -> List[Dict[str, Any]]:
+    """For each top improvement, compute the overall-score lift from picking the best option."""
+    out = []
+    for t in top_improvements:
+        q = next((q for q in QUIZ_QUESTIONS if q["id"] == t["qid"]), None)
+        if not q:
+            continue
+        best = max(q["options"], key=lambda o: o["score"])
+        new_overall = _overall_with_override(answer_map, t["qid"], best["score"])
+        lift = max(0, new_overall - current_overall)
+        out.append({
+            "qid": t["qid"],
+            "lift": lift,
+            "from": current_overall,
+            "to": new_overall,
+            "ideal_option": best["label"],
+        })
+    return out
+
+
 def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
     by_section: Dict[str, Dict[str, Any]] = {s["id"]: {"score": 0, "max": 0, "q_gaps": []} for s in SECTIONS}
     answer_map = {a["question_id"]: a["option_id"] for a in answers}
@@ -703,6 +925,19 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
         "money_personality": derive_money_personality(answer_map, categories),
         "seven_pillars": compute_seven_pillars(answer_map),
         "roadmap": derive_roadmap(top3, categories),
+        "specific_observations": derive_specific_observations(answer_map),
+        "confidence": derive_confidence(answer_map),
+        "scenario_impacts": derive_scenario_impacts(answer_map, top3, overall_percent),
+        "methodology": {
+            "label": "Built on proven financial principles",
+            "summary": "Composite score across four pillars — Habits & Discipline, Savings & Preparedness, Investing & Wealth, Mindset & Wellbeing — drawn from behavioural finance, emergency-planning frameworks, and long-term wealth-resilience benchmarks. Each pillar contributes 25%.",
+            "weights": [
+                {"pillar": "Habits & Discipline", "weight": 25},
+                {"pillar": "Savings & Preparedness", "weight": 25},
+                {"pillar": "Investing & Wealth", "weight": 25},
+                {"pillar": "Mindset & Wellbeing", "weight": 25},
+            ],
+        },
     }
 
 
@@ -1278,6 +1513,53 @@ async def get_result(result_id: str, request: Request):
                 "created_at": f.get("created_at"),
             })
 
+    # Per-pillar benchmarks within the user's age bracket.
+    # ("Top 18% in Debt Resilience among 30-44 yr olds.")
+    pillar_benchmarks: List[Dict[str, Any]] = []
+    user_pillars = doc["result"].get("seven_pillars") or []
+    if age_bracket and user_pillars:
+        peer_total_for_pillars = await db.leads.count_documents({"age_bracket": age_bracket})
+        if peer_total_for_pillars >= 3:
+            for up in user_pillars:
+                pid = up["id"]
+                user_pct = up["percent"]
+                # Count peers in bracket scoring strictly lower on this pillar.
+                pipeline = [
+                    {"$match": {"age_bracket": age_bracket}},
+                    {"$project": {"p": {"$first": {"$filter": {
+                        "input": "$result.seven_pillars", "as": "p",
+                        "cond": {"$eq": ["$$p.id", pid]},
+                    }}}}},
+                    {"$match": {"p": {"$ne": None}}},
+                    {"$group": {
+                        "_id": None,
+                        "avg": {"$avg": "$p.percent"},
+                        "total": {"$sum": 1},
+                        "lower": {"$sum": {"$cond": [{"$lt": ["$p.percent", user_pct]}, 1, 0]}},
+                    }},
+                ]
+                peer_avg_pillar = 0
+                peer_total_pillar = 0
+                peer_lower_pillar = 0
+                async for d in db.leads.aggregate(pipeline):
+                    peer_avg_pillar = round(d.get("avg") or 0)
+                    peer_total_pillar = d.get("total") or 0
+                    peer_lower_pillar = d.get("lower") or 0
+                if peer_total_pillar < 3:
+                    continue
+                percentile_in_bracket = round((peer_lower_pillar / peer_total_pillar) * 100)
+                top_pct = max(1, 100 - percentile_in_bracket)
+                pillar_benchmarks.append({
+                    "id": pid,
+                    "label": up["label"],
+                    "user_percent": user_pct,
+                    "peer_avg_percent": peer_avg_pillar,
+                    "percentile_in_bracket": percentile_in_bracket,
+                    "rank_top_pct": top_pct,
+                    "peer_total": peer_total_pillar,
+                    "age_bracket": age_bracket,
+                })
+
     response_data = {
         "result_id": doc["id"],
         "name": doc["name"],
@@ -1289,6 +1571,7 @@ async def get_result(result_id: str, request: Request):
         "total_leads": perc["total_leads"],
         "rank_top_pct": perc["rank_top_pct"],
         "age_benchmark": age_benchmark,
+        "pillar_benchmarks": pillar_benchmarks,
         "friends": friends,
         "friends_count": len(friends),
     }

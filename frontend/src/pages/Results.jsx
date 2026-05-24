@@ -9,6 +9,7 @@ import {
   Download, Copy, Check, Sparkles, ArrowLeft, Trophy, Users, Share2,
   FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown, Heart, Clock as ClockIcon, Layers,
   ShieldCheck, Microscope, ChevronDown, ArrowUpRight, ArrowDownRight, MoveRight, Compass, Calendar,
+  Gem, Zap, AlertTriangle, GitBranch,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
@@ -64,6 +65,7 @@ export default function Results() {
   const wrap1Ref = useRef(null);
   const wrap2Ref = useRef(null);
   const wrap3Ref = useRef(null);
+  const wrap4Ref = useRef(null);
   const [wrappedBusy, setWrappedBusy] = useState(false);
 
   useEffect(() => {
@@ -162,14 +164,15 @@ Think you can beat it? Run yours (4 mins, no fluff):`
 
   async function downloadWrapped() {
     if (wrappedBusy) return;
-    if (!wrap1Ref.current || !wrap2Ref.current || !wrap3Ref.current) return;
+    if (!wrap1Ref.current || !wrap2Ref.current || !wrap3Ref.current || !wrap4Ref.current) return;
     setWrappedBusy(true);
     try {
-      toast.message("Generating your Wrapped — 3 slides incoming…");
+      toast.message("Generating your Wrapped — 4 slides incoming…");
       const slides = [
         { ref: wrap1Ref, bg: "#0F1E47", name: `1-score` },
         { ref: wrap2Ref, bg: "#C6A052", name: `2-personality` },
         { ref: wrap3Ref, bg: "#0F1E47", name: `3-actions` },
+        { ref: wrap4Ref, bg: "#0F1E47", name: `4-insights` },
       ];
       for (const s of slides) {
         const canvas = await captureNode(s.ref.current, s.bg);
@@ -180,8 +183,8 @@ Think you can beat it? Run yours (4 mins, no fluff):`
         // small gap so browsers actually trigger sequential downloads
         await new Promise((r) => setTimeout(r, 350));
       }
-      toast.success("Wrapped downloaded — 3 slides ready to post");
-      logEvent("wrapped_downloaded", { resultId, payload: { slides: 3 } });
+      toast.success("Wrapped downloaded — 4 slides ready to post");
+      logEvent("wrapped_downloaded", { resultId, payload: { slides: 4 } });
     } catch (e) {
       toast.error("Could not generate Wrapped slides");
     } finally {
@@ -371,8 +374,20 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                     <span className="inline-block h-7 w-7 rounded-full bg-[#F9F8F6]" />
                     <span className="font-display text-xl font-bold">The FFQ<span className="text-[#0F1E47]">.</span></span>
                   </div>
-                  <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/80 bg-[#C6A052] px-3 py-1 rounded-full inline-flex items-center gap-1.5">
-                    <Trophy className="h-3 w-3" /> Top {data.rank_top_pct}%
+                  <div className="flex flex-col items-end gap-1.5">
+                    <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/80 bg-[#C6A052] px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                      <Trophy className="h-3 w-3" /> Top {data.rank_top_pct}%
+                    </div>
+                    {data.rarity && (
+                      <div
+                        className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#F9F8F6] bg-[#0F1E47]/60 border border-[#C6A052]/40 px-3 py-1 rounded-full inline-flex items-center gap-1.5 backdrop-blur"
+                        data-testid="rarity-badge"
+                        data-rarity-kind={data.rarity.kind}
+                        title={data.rarity.disclaimer || data.rarity.sublabel}
+                      >
+                        <Gem className="h-3 w-3" /> {data.rarity.label}
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div className="mt-8 text-xs uppercase tracking-[0.2em] font-bold text-[#EFECE5]/70">
@@ -456,7 +471,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                 className="relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C6A052] to-[#E1C385] text-[#0F1E47] px-4 py-3 text-sm font-bold hover:brightness-105 transition-all disabled:opacity-60 shadow-lg shadow-[#C6A052]/20"
               >
                 <Layers className="h-4 w-4" /> {wrappedBusy ? "Wrapping…" : "Wrapped"}
-                <span className="absolute -top-1.5 -right-1.5 text-[9px] font-black uppercase tracking-widest bg-[#0F1E47] text-[#C6A052] px-1.5 py-0.5 rounded-full">3 slides</span>
+                <span className="absolute -top-1.5 -right-1.5 text-[9px] font-black uppercase tracking-widest bg-[#0F1E47] text-[#C6A052] px-1.5 py-0.5 rounded-full">4 slides</span>
               </button>
               <button
                 onClick={downloadCard}
@@ -517,7 +532,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                 </button>
               </div>
               <div className="text-xs text-[#A1A39D] mt-3">
-                Tap <b>Wrapped</b> for 3 ready-to-post story slides · referral link tracks who you've invited.
+                Tap <b>Wrapped</b> for 4 ready-to-post story slides · referral link tracks who you've invited.
               </div>
             </div>
 
@@ -646,6 +661,95 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                   </div>
                 </div>
               </motion.div>
+            )}
+
+            {/* Viral identity trio — Superpower / Wealth Blocker / Contradictions */}
+            {(result.wealth_superpower || result.wealth_blocker || (result.contradictions && result.contradictions.length > 0)) && (
+              <div data-testid="viral-trio-section" className="space-y-4">
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] flex items-center gap-2">
+                  <Gem className="h-3.5 w-3.5" /> Your signature
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {/* Wealth Superpower */}
+                  {result.wealth_superpower && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4 }}
+                      className="rounded-2xl bg-[#C6A052] text-[#0F1E47] p-5 md:p-6 relative overflow-hidden"
+                      data-testid="wealth-superpower-card"
+                    >
+                      <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#0F1E47]/10 blur-3xl" />
+                      <div className="relative">
+                        <div className="text-[10px] uppercase tracking-[0.22em] font-bold flex items-center gap-1.5">
+                          <Zap className="h-3.5 w-3.5" /> Your wealth superpower
+                        </div>
+                        <div className="font-display text-2xl md:text-3xl font-black mt-2 leading-tight">
+                          {result.wealth_superpower.label}
+                        </div>
+                        <p className="text-sm leading-relaxed mt-3 opacity-90">
+                          {result.wealth_superpower.blurb}
+                        </p>
+                        <div className="mt-3 text-[10px] uppercase tracking-[0.18em] font-bold opacity-70">
+                          Pillar · {result.wealth_superpower.pillar_label} · {result.wealth_superpower.pillar_percent}/100
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                  {/* Hidden Wealth Blocker */}
+                  {result.wealth_blocker && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: 0.06 }}
+                      className="rounded-2xl bg-[#0F1E47] text-[#F9F8F6] p-5 md:p-6 relative overflow-hidden"
+                      data-testid="wealth-blocker-card"
+                    >
+                      <div className="absolute -top-10 -left-10 w-40 h-40 rounded-full bg-[#C6A052]/15 blur-3xl" />
+                      <div className="relative">
+                        <div className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052] flex items-center gap-1.5">
+                          <AlertTriangle className="h-3.5 w-3.5" /> {result.wealth_blocker.headline}
+                        </div>
+                        <div className="font-display text-xl md:text-2xl font-bold mt-2 leading-snug">
+                          {result.wealth_blocker.label}
+                        </div>
+                        <p className="text-sm leading-relaxed mt-3 opacity-90">
+                          {result.wealth_blocker.observation}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+
+                {/* Behavioural Contradictions */}
+                {result.contradictions && result.contradictions.length > 0 && (
+                  <div className="rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-5 md:p-6" data-testid="contradictions-card">
+                    <div className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052] flex items-center gap-1.5">
+                      <GitBranch className="h-3.5 w-3.5" /> A contradiction we noticed
+                    </div>
+                    <div className="font-display text-lg md:text-xl font-bold text-[#0F1E47] mt-1.5">
+                      The pattern most people miss in themselves.
+                    </div>
+                    <div className="mt-4 space-y-3">
+                      {result.contradictions.map((c, i) => (
+                        <motion.div
+                          key={c.id}
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.35, delay: 0.08 + i * 0.06 }}
+                          className="border-l-2 border-[#C6A052] pl-4 py-1"
+                          data-testid={`contradiction-${c.id}`}
+                        >
+                          <p className="text-sm md:text-[15px] text-[#0F1E47] leading-relaxed">{c.narrative}</p>
+                          <div className="mt-1.5 text-[10px] uppercase tracking-widest font-bold text-[#A1A39D]">
+                            {c.high_pillar} {c.high_percent}/100 · {c.low_pillar} {c.low_percent}/100
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
 
             {/* Specific Observations — number-driven, answer-grounded */}
@@ -1337,6 +1441,78 @@ Think you can beat it? Run yours (4 mins, no fluff):`
           <div style={{ marginTop: "auto", paddingTop: 24 }}>
             <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.01em" }}>Run your audit →</div>
             <div style={{ fontSize: 12, fontFamily: "monospace", color: "#EFECE5", opacity: 0.55, marginTop: 6 }}>fynfit.app · ref {data.referral_code}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* SLIDE 4 — INSIGHT TRIFECTA (Superpower + Hidden Blocker + Contradiction) */}
+      <div
+        ref={wrap4Ref}
+        style={{
+          display: "none", position: "fixed", top: 0, left: "-9999px",
+          width: "540px", height: "960px",
+          background: "#0F1E47", color: "#F9F8F6", overflow: "hidden",
+          fontFamily: "Manrope, sans-serif", padding: "48px 40px",
+          boxSizing: "border-box",
+        }}
+        aria-hidden
+      >
+        <div style={{ position: "absolute", top: -120, left: -80, width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(198,160,82,0.40) 0%, transparent 65%)", filter: "blur(22px)" }} />
+        <div style={{ position: "absolute", bottom: -120, right: -120, width: 380, height: 380, borderRadius: "50%", background: "radial-gradient(circle, rgba(198,160,82,0.30) 0%, transparent 65%)", filter: "blur(22px)" }} />
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", height: "100%" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#C6A052" }} />
+            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.01em" }}>
+              The FFQ<span style={{ color: "#C6A052" }}>.</span>
+            </div>
+            <div style={{ marginLeft: "auto", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>04 · Signature</div>
+          </div>
+
+          <div style={{ marginTop: 36, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>
+            What makes your profile, your profile.
+          </div>
+          <div style={{ fontSize: 38, fontWeight: 900, marginTop: 10, lineHeight: 0.98, letterSpacing: "-0.035em" }}>
+            Three signals the data picked up.
+          </div>
+
+          {/* Superpower */}
+          {result.wealth_superpower && (
+            <div style={{ marginTop: 28, background: "#C6A052", color: "#0F1E47", borderRadius: 16, padding: "18px 20px" }}>
+              <div style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 800, opacity: 0.7 }}>Superpower</div>
+              <div style={{ fontSize: 28, fontWeight: 900, marginTop: 4, letterSpacing: "-0.02em", lineHeight: 1.05 }}>
+                {result.wealth_superpower.label}
+              </div>
+              <div style={{ fontSize: 13, marginTop: 8, opacity: 0.88, lineHeight: 1.4 }}>
+                {result.wealth_superpower.blurb}
+              </div>
+            </div>
+          )}
+
+          {/* Hidden Blocker */}
+          {result.wealth_blocker && (
+            <div style={{ marginTop: 14, background: "rgba(249,248,246,0.10)", border: "1px solid rgba(198,160,82,0.30)", borderRadius: 16, padding: "18px 20px" }}>
+              <div style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>Hidden wealth blocker</div>
+              <div style={{ fontSize: 18, fontWeight: 900, marginTop: 6, letterSpacing: "-0.01em", lineHeight: 1.2 }}>{result.wealth_blocker.label}</div>
+              <div style={{ fontSize: 13, marginTop: 8, opacity: 0.88, lineHeight: 1.4 }}>{result.wealth_blocker.observation}</div>
+            </div>
+          )}
+
+          {/* Contradiction */}
+          {result.contradictions && result.contradictions.length > 0 && (
+            <div style={{ marginTop: 14, background: "rgba(198,160,82,0.12)", border: "1px solid rgba(198,160,82,0.40)", borderRadius: 16, padding: "18px 20px" }}>
+              <div style={{ fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C6A052", fontWeight: 800 }}>Contradiction</div>
+              <div style={{ fontSize: 15, marginTop: 8, fontWeight: 600, opacity: 0.95, lineHeight: 1.4, fontStyle: "italic" }}>
+                "{result.contradictions[0].narrative}"
+              </div>
+            </div>
+          )}
+
+          <div style={{ marginTop: "auto", paddingTop: 18, display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+            <div>
+              <div style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "#EFECE5", opacity: 0.55, fontWeight: 700 }}>← Slide 4 of 4</div>
+              <div style={{ fontSize: 18, fontWeight: 800, marginTop: 6 }}>Beat my profile →</div>
+            </div>
+            <div style={{ fontSize: 11, fontFamily: "monospace", color: "#EFECE5", opacity: 0.55 }}>ref {data.referral_code}</div>
           </div>
         </div>
       </div>

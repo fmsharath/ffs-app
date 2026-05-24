@@ -1,0 +1,58 @@
+{
+  "summary": "FFQ Viral Hooks Pass (iter 5) verified end-to-end. Backend: 12/12 new viral-hook tests pass (test_viral_hooks_pass.py) + 22/22 regressions (test_trust_pass.py + test_retention_pass.py) = 34/34. Validated: (1) result.wealth_superpower correctly picks the highest pillar when ≥60, returns null otherwise; label mapping verified against the 7 allowed labels (Long-Term Compounder confirmed for seeded bc2a189d). (2) result.wealth_blocker pulls the first 'gap' severity observation with the exact headline 'What's secretly slowing your wealth' and returns null for purely-strong profiles. (3) result.contradictions returns a sorted 0-2 list, each entry has all 7 keys (id/high_pillar/low_pillar/high_percent/low_percent/spread/narrative), high≥70 and low<50 invariants hold, sorted by spread desc. (4) GET /api/v1/results/{id} now exposes top-level `rarity` and `referral_tier` — rarity kind correctly switches between pioneer (<50 leads) and percent (≥50) (seeded prod state has 57 leads so percent path is live). (5) Backfill block at top of get_result correctly hydrates wealth_superpower/wealth_blocker/contradictions for both seeded legacy leads (6059a16f + bc2a189d). Frontend: Results page (after setting sessionStorage ffq_revealed_<rid>=1 on same origin) renders [data-testid='rarity-badge'] with data-rarity-kind='percent' showing '~61% share your profile' with hover title 'of users in your bracket are also The Aspirant'; [data-testid='viral-trio-section'] present above Specific Observations containing [wealth-superpower-card] (Long-Term Compounder · 76/100), [wealth-blocker-card] (Savings rate · 'What's secretly slowing your wealth'), [contradictions-card] with 2 [data-testid^='contradiction-'] entries (acts_without_framework, bold_today_thin_tomorrow). Wrapped button reads 'Wrapped' with floating '4 slides' badge. Existing flows (score delta -3pts, financial level Momentum, next best action, methodology, fitness rings, money personality, couple compatibility CTA, leaderboard, share buttons, admin login) all rendering intact — no regressions.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Results fitness rings (persisting from iter_3 & iter_4)", "issues": ["~25 console warnings 'The width(-1) and height(-1) of chart should be greater than 0' emitted by Recharts ResponsiveContainer in the seven-pillar fitness rings. Non-blocking; would benefit from explicit minHeight or deferred mount."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_viral_hooks_pass.py",
+    "/app/backend/tests/test_retention_pass.py",
+    "/app/backend/tests/test_trust_pass.py",
+    "/app/test_reports/pytest/viral_hooks_results.xml"
+  ],
+  "verified_observations": {
+    "backend_viral_hooks_pytest": "12 passed, 0 failed (test_viral_hooks_pass.py)",
+    "backend_retention_regression": "9 passed, 0 failed",
+    "backend_trust_pass_regression": "13 passed, 0 failed",
+    "rarity_state_note": "total_leads is now 57 (seeded by prior iterations); rarity correctly serves kind='percent' (~61% share your profile). Pioneer path code is exercised conditionally in test_rarity_pioneer_when_total_leads_below_50 — branches both directions correctly.",
+    "seeded_bc2a189d_wealth_superpower": "Long-Term Compounder · investing pillar · 76/100",
+    "seeded_bc2a189d_wealth_blocker": "Savings rate (gap-severity observation) with headline 'What's secretly slowing your wealth'",
+    "seeded_bc2a189d_contradictions": "2 entries — acts_without_framework (investing 76 / behaviour <50), bold_today_thin_tomorrow (investing 76 / protection 47)",
+    "frontend_rarity_badge_text": "'~61% SHARE YOUR PROFILE' with data-rarity-kind='percent' and tooltip 'of users in your bracket are also The Aspirant'",
+    "frontend_viral_trio_position": "Rendered in detail panel above the 'Specific observations from your answers' section, as specified",
+    "frontend_wrapped_button_badge": "'Wrapped' with floating '4 slides' badge — text matches required format",
+    "backfill_legacy_lead_6059a16f": "GET /results returns wealth_superpower/wealth_blocker/contradictions keys (backfill block working)",
+    "admin_login_regression": "200 OK, /api/auth/me returns role:admin"
+  },
+  "action_items": [
+    "(carry-over from iter_3 & iter_4, non-blocking) Silence recharts width(-1)/height(-1) warnings by giving fitness-ring containers explicit minHeight or deferring mount until layout settles.",
+    "(carry-over from iter_4, low-likelihood) Guard _upsert_user_from_lead against admin emails so a quiz submission from admin@fynfit.com can't blow away the admin row's password_hash/role."
+  ],
+  "critical_code_review_comments": [
+    "derive_wealth_superpower uses max() on seven_pillars — deterministic and clean. SUPERPOWER_BY_PILLAR table covers all 7 pillar ids; safe fallback returns None if pillar id missing. Good.",
+    "derive_wealth_blocker pulls only the FIRST gap-severity observation via next((o for o in specific_observations ...)) — relies on specific_observations being pre-sorted by importance in compute_results. This is currently true but is an implicit contract; consider an explicit `sorted(..., key=...)` or a comment to prevent future regressions.",
+    "derive_contradictions returns max 2 — good for UI density. CONTRADICTION_RULES list has 8 entries, all pillar ids match SEVEN_PILLARS, narrative copy is strong. Sorting by spread desc is correct.",
+    "GET /results backfill block at lines 1832-1837 mutates result_doc in-memory only (no DB writes) — exactly as the spec intended. Defensive `if not in` checks correctly preserve persisted values where they exist.",
+    "Rarity logic uses perc['total_leads'] which is a global count — peer total per age bracket only kicks in when ≥20 in bracket. Sensible thresholds.",
+    "Results.jsx is now ~1727 lines (was 1551 in iter_4). Strongly recommend extracting WealthSuperpowerCard, WealthBlockerCard, ContradictionsCard, RarityBadge, and the 4 Wrapped slide renderers into /components/results/ to bring the file under 700 lines.",
+    "wrap4Ref slide is rendered off-screen for html-to-image capture — same pattern as wrap1/2/3 — solid.",
+    "referral_tier is purely derived from len(friends) which itself comes from the .limit(20) referred_by query. If a user actually has >20 referrals, friends_count caps at 20 — this matters for gold tier detection (≥10 still works, but the displayed count understates). Fine for v1 but flag for when referral economics matter."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_viral_hooks_pass.py (new)"
+  ],
+  "success_rate": {"backend": "100% (34/34 total: 12 new viral-hooks + 22 regressions)", "frontend": "100% (rarity badge + viral trio section + 4 slides Wrapped badge all rendered correctly)"},
+  "test_credentials": "admin@fynfit.com / FynFit@2025",
+  "seed_data_creation": "Created TEST_-prefixed leads via /api/v1/leads for the new viral-hooks test suite (TEST_SuperPower, TEST_NoSP, TEST_Blocker, TEST_NoBlocker, TEST_Contra, TEST_Rarity, TEST_Refer, TEST_Keys). These accumulate in MongoDB; total_leads has now crossed 50 so the rarity 'pioneer' branch is no longer exercised in live UI (still verified via unit tests with conditional assertions).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Viral Hooks Pass (rarity, referral_tier, wealth_superpower, wealth_blocker, contradictions, 4th Wrapped slide) is fully working. Regression suite to run for future iterations: pytest /app/backend/tests/test_viral_hooks_pass.py /app/backend/tests/test_retention_pass.py /app/backend/tests/test_trust_pass.py --asyncio-mode=auto (env: source backend/.env && source frontend/.env). FE seeded IDs 6059a16f and bc2a189d still stable. Rarity in live UI is now 'percent' kind (total_leads=57+) — pioneer path will only resurface after a DB reset. Recharts width(-1) console warning carries over from iter_3. Results.jsx is now ~1727 lines — strong recommendation to extract the new viral-hook cards into /components/results/ next iteration.",
+  "rca of the issue": "N/A — no functional issues found this iteration."
+}

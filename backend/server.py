@@ -914,6 +914,9 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
         if len(top3) >= 3:
             break
 
+    seven_pillars = compute_seven_pillars(answer_map)
+    specific_obs = derive_specific_observations(answer_map)
+
     return {
         "overall_percent": overall_percent,
         "verdict": verdict,
@@ -923,13 +926,16 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
         "risk_profile": risk_profile,
         "top_improvements": top3,
         "money_personality": derive_money_personality(answer_map, categories),
-        "seven_pillars": compute_seven_pillars(answer_map),
+        "seven_pillars": seven_pillars,
         "roadmap": derive_roadmap(top3, categories),
-        "specific_observations": derive_specific_observations(answer_map),
+        "specific_observations": specific_obs,
         "confidence": derive_confidence(answer_map),
         "scenario_impacts": derive_scenario_impacts(answer_map, top3, overall_percent),
         "financial_level": derive_financial_level(overall_percent),
         "next_best_action": derive_next_best_action(top3, overall_percent),
+        "wealth_superpower": derive_wealth_superpower(seven_pillars),
+        "wealth_blocker": derive_wealth_blocker(specific_obs),
+        "contradictions": derive_contradictions(seven_pillars),
         "methodology": {
             "label": "Built on proven financial principles",
             "summary": "Composite score across four pillars — Habits & Discipline, Savings & Preparedness, Investing & Wealth, Mindset & Wellbeing — drawn from behavioural finance, emergency-planning frameworks, and long-term wealth-resilience benchmarks. Each pillar contributes 25%.",
@@ -941,6 +947,103 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
             ],
         },
     }
+
+
+# ---------------------------------------------------------------------------
+# Viral hooks — Wealth Superpower, Hidden Wealth Blocker, Contradictions
+# These power the most-shareable identity cards on Results + Wrapped Slide 4.
+# All three derive from existing scoring data; no new inputs required.
+# ---------------------------------------------------------------------------
+SUPERPOWER_BY_PILLAR = {
+    "cashflow":   {"label": "Cashflow Conductor",     "blurb": "You run your daily money like an operator — every rupee has a job, nothing slips through."},
+    "savings":    {"label": "Compounding Engine",     "blurb": "Your savings rate is the kind that quietly buys decades of optionality."},
+    "investing":  {"label": "Long-Term Compounder",   "blurb": "Time is on your side and you actually know how to use it. Most don't."},
+    "debt":       {"label": "Debt Sniper",            "blurb": "Few carry this little structural burden. You've kept your future self free."},
+    "protection": {"label": "Resilience Architect",   "blurb": "Insurance, nominees, paperwork — the boring parts done right. Your family is held."},
+    "behaviour":  {"label": "Steady Hand",            "blurb": "You don't flinch in volatility. That alone outperforms most market analysis."},
+    "planning":   {"label": "Future Cartographer",    "blurb": "Goals with numbers and dates. Few think this clearly about the decade ahead."},
+}
+
+
+def derive_wealth_superpower(seven_pillars: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Pick the strongest pillar (≥60) and return it as a 'superpower' badge.
+    Returns None if no pillar is meaningfully strong — we don't fabricate strengths."""
+    if not seven_pillars:
+        return None
+    top = max(seven_pillars, key=lambda p: p["percent"])
+    if top["percent"] < 60:
+        return None
+    meta = SUPERPOWER_BY_PILLAR.get(top["id"])
+    if not meta:
+        return None
+    return {
+        "pillar_id": top["id"],
+        "pillar_label": top["label"],
+        "pillar_percent": top["percent"],
+        "label": meta["label"],
+        "blurb": meta["blurb"],
+    }
+
+
+def derive_wealth_blocker(specific_observations: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Re-frame the user's #1 gap-severity observation as a curiosity-driven hook.
+    Falls back to None if there are no gaps (purely-strong profile)."""
+    gap = next((o for o in specific_observations if o.get("severity") == "gap"), None)
+    if not gap:
+        return None
+    return {
+        "qid": gap.get("qid"),
+        "label": gap.get("label"),
+        "headline": "What's secretly slowing your wealth",
+        "observation": gap.get("observation"),
+    }
+
+
+# Behavioural contradictions — detect cross-pillar mismatches.
+# Rules order by visibility / "weirdly accurate" quotient (most sticky first).
+CONTRADICTION_RULES = [
+    # (id, high_pillar, low_pillar, high_threshold, low_threshold, narrative)
+    ("disciplined_daily_cautious_long",   "cashflow",   "investing",  70, 50,
+     "You spend with discipline daily — but invest cautiously long-term. The first habit builds the runway; the second is where the wealth actually compounds."),
+    ("bold_today_thin_tomorrow",          "investing",  "protection", 70, 50,
+     "You build wealth boldly — but your safety net is thin. One uninsured shock can unwind years of compounding."),
+    ("insured_loose",                     "protection", "cashflow",   70, 50,
+     "You're insured for tomorrow — but loose with today's cashflow. Resilience built on a leaky foundation is fragile."),
+    ("knows_but_hasnt_acted",             "behaviour",  "investing",  70, 50,
+     "You think clearly about money — but haven't fully acted on it yet. Clarity without execution is the most expensive form of comfort."),
+    ("acts_without_framework",            "investing",  "behaviour",  70, 50,
+     "You're investing actively — but the framework underneath is thin. The next downturn tests framework, not enthusiasm."),
+    ("save_but_dont_invest",              "savings",    "investing",  70, 50,
+     "You save aggressively — but your money sits idle. Inflation is the silent tax on cash that feels safe."),
+    ("plan_without_protect",              "planning",   "protection", 70, 50,
+     "You plan the decade ahead — but the insurance layer isn't in place. A plan without protection is a story without a fire-exit."),
+    ("debt_free_no_velocity",             "debt",       "savings",    70, 50,
+     "You've stayed out of debt — but wealth velocity is low. Debt-free isn't the destination; building from it is."),
+]
+
+
+def derive_contradictions(seven_pillars: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Return up to 2 most-relevant pillar contradictions.
+    Sticky because they capture *both* a strength and a gap in one observation."""
+    by_id = {p["id"]: p["percent"] for p in seven_pillars}
+    hits: List[Dict[str, Any]] = []
+    for rule_id, hi, lo, hi_t, lo_t, narrative in CONTRADICTION_RULES:
+        hi_pct = by_id.get(hi)
+        lo_pct = by_id.get(lo)
+        if hi_pct is None or lo_pct is None:
+            continue
+        if hi_pct >= hi_t and lo_pct < lo_t:
+            hits.append({
+                "id": rule_id,
+                "high_pillar": hi,
+                "low_pillar": lo,
+                "high_percent": hi_pct,
+                "low_percent": lo_pct,
+                "spread": hi_pct - lo_pct,
+                "narrative": narrative,
+            })
+    hits.sort(key=lambda h: -h["spread"])
+    return hits[:2]
 
 
 # ---------------------------------------------------------------------------
@@ -1720,6 +1823,20 @@ async def get_result(result_id: str, request: Request):
     if not doc:
         raise HTTPException(status_code=404, detail="Result not found")
 
+    # Backfill viral-hook fields for older leads whose stored result predates
+    # the latest derivation pass. Pure functions over stored data — no side
+    # effects, no DB writes.
+    result_doc = doc["result"] or {}
+    sp = result_doc.get("seven_pillars") or []
+    so = result_doc.get("specific_observations") or []
+    if "wealth_superpower" not in result_doc:
+        result_doc["wealth_superpower"] = derive_wealth_superpower(sp) if sp else None
+    if "wealth_blocker" not in result_doc:
+        result_doc["wealth_blocker"] = derive_wealth_blocker(so) if so else None
+    if "contradictions" not in result_doc:
+        result_doc["contradictions"] = derive_contradictions(sp) if sp else []
+    doc["result"] = result_doc
+
     score = doc["result"]["overall_percent"]
     perc = await _compute_percentile(score)
 
@@ -1820,6 +1937,61 @@ async def get_result(result_id: str, request: Request):
             min_days=7,
         )
 
+    # Rarity — how uncommon is this user's archetype + age_bracket combo?
+    # Builds identity-rarity virality. With <50 total leads we show a friendly
+    # "Pioneer" badge instead of an unstable percentage.
+    rarity = None
+    archetype_obj = doc["result"].get("archetype") or {}
+    archetype_id = archetype_obj.get("id")
+    if archetype_id:
+        total_leads = perc["total_leads"]
+        if total_leads < 50:
+            rarity = {
+                "kind": "pioneer",
+                "label": "Pioneer",
+                "sublabel": "You're among the very first to take this assessment.",
+                "total_sample": total_leads,
+                "disclaimer": "Rarity ranking activates once 50+ profiles are in the dataset.",
+            }
+        else:
+            same_archetype_count = await db.leads.count_documents({
+                "result.archetype.id": archetype_id,
+            })
+            archetype_pct = max(1, round((same_archetype_count / total_leads) * 100)) if total_leads else 100
+            combo_pct = archetype_pct
+            disclaimer = None
+            if age_bracket:
+                same_combo_count = await db.leads.count_documents({
+                    "result.archetype.id": archetype_id,
+                    "age_bracket": age_bracket,
+                })
+                age_total = await db.leads.count_documents({"age_bracket": age_bracket})
+                if age_total >= 20:
+                    combo_pct = max(1, round((same_combo_count / age_total) * 100))
+                else:
+                    disclaimer = "Age-bracket rarity activates once 20+ profiles in your bracket are in the dataset."
+            rarity = {
+                "kind": "percent",
+                "label": f"~{combo_pct}% share your profile",
+                "sublabel": f"of users in your bracket are also {archetype_obj.get('label')}" if age_bracket and not disclaimer else f"of users are {archetype_obj.get('label')}",
+                "archetype_pct": archetype_pct,
+                "combo_pct": combo_pct,
+                "total_sample": total_leads,
+                "disclaimer": disclaimer,
+            }
+
+    # Referral tier — scaffold for future entitlements (free → bronze → silver → gold).
+    # Today we just surface the tier label; future iterations can gate features off it.
+    friends_count = len(friends)
+    if friends_count >= 10:
+        referral_tier = {"tier": "gold",   "label": "Gold Ambassador",  "friends_count": friends_count, "next_threshold": None}
+    elif friends_count >= 5:
+        referral_tier = {"tier": "silver", "label": "Silver Inviter",   "friends_count": friends_count, "next_threshold": 10}
+    elif friends_count >= 2:
+        referral_tier = {"tier": "bronze", "label": "Bronze Connector", "friends_count": friends_count, "next_threshold": 5}
+    else:
+        referral_tier = {"tier": "free",   "label": "Quiz-taker",       "friends_count": friends_count, "next_threshold": 2}
+
     response_data = {
         "result_id": doc["id"],
         "name": doc["name"],
@@ -1833,8 +2005,10 @@ async def get_result(result_id: str, request: Request):
         "age_benchmark": age_benchmark,
         "pillar_benchmarks": pillar_benchmarks,
         "score_delta": score_delta,
+        "rarity": rarity,
+        "referral_tier": referral_tier,
         "friends": friends,
-        "friends_count": len(friends),
+        "friends_count": friends_count,
     }
 
     ev.log_event(

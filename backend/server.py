@@ -928,6 +928,8 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
         "specific_observations": derive_specific_observations(answer_map),
         "confidence": derive_confidence(answer_map),
         "scenario_impacts": derive_scenario_impacts(answer_map, top3, overall_percent),
+        "financial_level": derive_financial_level(overall_percent),
+        "next_best_action": derive_next_best_action(top3, overall_percent),
         "methodology": {
             "label": "Built on proven financial principles",
             "summary": "Composite score across four pillars — Habits & Discipline, Savings & Preparedness, Investing & Wealth, Mindset & Wellbeing — drawn from behavioural finance, emergency-planning frameworks, and long-term wealth-resilience benchmarks. Each pillar contributes 25%.",
@@ -938,6 +940,68 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
                 {"pillar": "Mindset & Wellbeing", "weight": 25},
             ],
         },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Financial Journey — Level system (calm/zen tone) + Next Best Action
+# Foundation for retention loop: identity progression on every revisit.
+# ---------------------------------------------------------------------------
+# 6 levels mapped to score bands; deliberately neutral / aspirational —
+# rewards consistency over net-worth (per user point #16).
+FINANCIAL_LEVELS = [
+    {"index": 1, "label": "Awareness",   "min": 0,   "max": 19,  "blurb": "You're seeing the picture for the first time. That's the hardest step."},
+    {"index": 2, "label": "Foundation",  "min": 20,  "max": 39,  "blurb": "Putting the first systems in place — automation, awareness, the basics."},
+    {"index": 3, "label": "Momentum",    "min": 40,  "max": 59,  "blurb": "Habits are forming. Savings flow, expenses are tracked, the engine is warming up."},
+    {"index": 4, "label": "Discipline",  "min": 60,  "max": 74,  "blurb": "You move with intent. Decisions are deliberate, gaps are visible and closing."},
+    {"index": 5, "label": "Mastery",     "min": 75,  "max": 89,  "blurb": "Most levers are pulled. The remaining work is optimisation and legacy."},
+    {"index": 6, "label": "Sovereignty", "min": 90,  "max": 100, "blurb": "Time and money decisions are yours to make. Few reach here. Stay grounded."},
+]
+
+
+def derive_financial_level(score: int) -> Dict[str, Any]:
+    """Map an overall score to one of 6 calm/zen named levels with progress to next."""
+    score = max(0, min(100, int(score)))
+    current = next((lv for lv in FINANCIAL_LEVELS if lv["min"] <= score <= lv["max"]), FINANCIAL_LEVELS[0])
+    nxt = next((lv for lv in FINANCIAL_LEVELS if lv["index"] == current["index"] + 1), None)
+    if nxt:
+        band_size = nxt["min"] - current["min"]
+        within = score - current["min"]
+        progress = round((within / band_size) * 100) if band_size else 100
+        next_threshold = nxt["min"]
+        next_label = nxt["label"]
+    else:
+        progress = 100
+        next_threshold = 100
+        next_label = None
+    return {
+        "index": current["index"],
+        "of": len(FINANCIAL_LEVELS),
+        "label": current["label"],
+        "blurb": current["blurb"],
+        "score": score,
+        "next_label": next_label,
+        "next_threshold": next_threshold,
+        "progress_to_next": progress,  # 0-100 progress within the current band
+    }
+
+
+def derive_next_best_action(top_improvements: List[Dict[str, Any]],
+                            current_overall: int) -> Optional[Dict[str, Any]]:
+    """Pick the single highest-leverage move from the user's gaps.
+    Foundation for: AI Coach notifications, weekly nudges, dashboard CTA.
+    """
+    if not top_improvements:
+        return None
+    t = top_improvements[0]
+    return {
+        "qid": t["qid"],
+        "section": t["section"],
+        "area": t["section_label"],
+        "headline": "Your single biggest move this month",
+        "action": t["action"],
+        "current": t["current"],
+        "max": t["max"],
     }
 
 
@@ -1174,6 +1238,170 @@ class EventIn(BaseModel):
     payload: Optional[Dict[str, Any]] = None
 
 
+# ---------------------------------------------------------------------------
+# Retention-loop primitives — schemas only (no endpoints / no UI yet).
+# These collections exist so future features (#2 streaks, #3 monthly check-
+# ins, #5 goals, #7 challenges, #18 next-best-action queue, #19 weekly pulse)
+# slot in without a schema migration.
+#
+# `users` is the only collection that gets written today: lead submission
+# upserts a User record so all repeat assessments by the same email belong
+# to the same journey.
+# ---------------------------------------------------------------------------
+class UserDoc(BaseModel):
+    id: str
+    email: EmailStr
+    first_name: Optional[str] = None
+    created_at: str
+    last_seen_at: str
+    assessment_count: int = 0
+    current_score: Optional[int] = None
+    current_archetype: Optional[str] = None
+    current_level: Optional[Dict[str, Any]] = None  # snapshot of latest financial_level
+    first_archetype: Optional[str] = None
+    age_bracket: Optional[str] = None
+
+
+class GoalDoc(BaseModel):
+    id: str
+    user_id: str
+    kind: str  # emergency_fund | retirement | debt_free | house | custom
+    label: str
+    target_amount: Optional[float] = None
+    target_date: Optional[str] = None  # ISO yyyy-mm-dd
+    current_amount: Optional[float] = None
+    progress_percent: Optional[int] = None
+    status: str = "active"  # active | paused | achieved | abandoned
+    created_at: str
+    updated_at: str
+
+
+class StreakDoc(BaseModel):
+    id: str
+    user_id: str
+    kind: str  # saving | no_debt_overspend | invest_monthly | check_in | etc.
+    current: int = 0
+    longest: int = 0
+    last_increment_at: Optional[str] = None
+    status: str = "active"  # active | broken
+    created_at: str
+
+
+class CheckInDoc(BaseModel):
+    id: str
+    user_id: str
+    period: str  # e.g. "2026-02"
+    kind: str = "monthly"  # monthly | weekly_pulse
+    answers: Dict[str, Any] = Field(default_factory=dict)
+    derived_score: Optional[int] = None
+    mood_1_10: Optional[int] = None  # for weekly money pulse (#19)
+    created_at: str
+
+
+class ActionDoc(BaseModel):
+    """Next-best-action queue (#18) — single source of truth for the
+    on-app and outbound nudge surface."""
+    id: str
+    user_id: str
+    kind: str  # next_best_action | challenge | reminder | risk_alert
+    area: Optional[str] = None
+    headline: str
+    body: Optional[str] = None
+    expected_lift: Optional[int] = None
+    priority: int = 5  # 1 = highest
+    status: str = "pending"  # pending | done | skipped | expired
+    due_at: Optional[str] = None
+    created_at: str
+    completed_at: Optional[str] = None
+
+
+class NotificationDoc(BaseModel):
+    """Outbound message log (email / WhatsApp / push). Populated when the
+    dispatcher fires; lets us throttle, debug and analyse open/click later."""
+    id: str
+    user_id: str
+    channel: str  # email | whatsapp | inapp
+    kind: str    # re_assessment_nudge | streak_break | level_up | risk_alert | wrapped
+    payload: Dict[str, Any] = Field(default_factory=dict)
+    scheduled_at: str
+    sent_at: Optional[str] = None
+    opened_at: Optional[str] = None
+    status: str = "scheduled"  # scheduled | sent | failed | skipped
+
+
+async def _upsert_user_from_lead(*, email: str, name: str, age_bracket: Optional[str],
+                                 score: int, archetype: Optional[str],
+                                 financial_level: Dict[str, Any]) -> str:
+    """Find-or-create the user record for this email. Returns user_id."""
+    email_norm = email.lower().strip()
+    now = datetime.now(timezone.utc).isoformat()
+    existing = await db.users.find_one({"email": email_norm}, {"_id": 0})
+    if existing:
+        await db.users.update_one(
+            {"email": email_norm},
+            {"$set": {
+                "last_seen_at": now,
+                "current_score": score,
+                "current_archetype": archetype,
+                "current_level": financial_level,
+                "age_bracket": age_bracket or existing.get("age_bracket"),
+            }, "$inc": {"assessment_count": 1}},
+        )
+        return existing["id"]
+    user_id = str(uuid.uuid4())
+    await db.users.insert_one({
+        "id": user_id,
+        "email": email_norm,
+        "first_name": (name or "").strip().split(" ")[0] or None,
+        "created_at": now,
+        "last_seen_at": now,
+        "assessment_count": 1,
+        "current_score": score,
+        "current_archetype": archetype,
+        "current_level": financial_level,
+        "first_archetype": archetype,
+        "age_bracket": age_bracket,
+    })
+    return user_id
+
+
+def _isoparse(s: str) -> datetime:
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except Exception:
+        return datetime.now(timezone.utc)
+
+
+async def _derive_score_delta(user_id: str, current_score: int, current_lead_id: str,
+                              min_days: int = 7) -> Optional[Dict[str, Any]]:
+    """Compare current score against the user's most recent *prior* assessment
+    that's at least `min_days` old (avoids 'I just retook it' noise).
+    Returns None when this is effectively the first meaningful re-assessment.
+    """
+    cursor = db.leads.find(
+        {"user_id": user_id, "id": {"$ne": current_lead_id}},
+        {"_id": 0, "id": 1, "created_at": 1, "result.overall_percent": 1},
+    ).sort("created_at", -1).limit(20)
+    prior = None
+    now = datetime.now(timezone.utc)
+    async for p in cursor:
+        when = _isoparse(p["created_at"])
+        days = (now - when).days
+        if days >= min_days:
+            prior = {
+                "prev_assessment_id": p["id"],
+                "prev_score": p.get("result", {}).get("overall_percent", 0),
+                "since_days": days,
+                "since_iso": p["created_at"],
+            }
+            break
+    if not prior:
+        return None
+    delta = current_score - prior["prev_score"]
+    direction = "up" if delta > 0 else ("down" if delta < 0 else "flat")
+    return {**prior, "delta": delta, "direction": direction, "current_score": current_score}
+
+
 def _gen_referral_code() -> str:
     import secrets
     import string
@@ -1259,8 +1487,20 @@ async def submit_lead(payload: LeadSubmission, request: Request):
     referred_by = (payload.referred_by or "").strip().upper() or None
     couple_id = (payload.couple_id or "").strip() or None
 
+    # Retention foundation — upsert user record so all assessments by the
+    # same email link into a single journey.
+    user_id = await _upsert_user_from_lead(
+        email=payload.email,
+        name=payload.name,
+        age_bracket=payload.age_bracket,
+        score=result["overall_percent"],
+        archetype=(result.get("archetype") or {}).get("id"),
+        financial_level=result.get("financial_level") or {},
+    )
+
     doc = {
         "id": lead_id,
+        "user_id": user_id,
         "name": payload.name.strip(),
         "email": payload.email.lower().strip(),
         "phone": (payload.phone or "").strip(),
@@ -1560,6 +1800,17 @@ async def get_result(result_id: str, request: Request):
                     "age_bracket": age_bracket,
                 })
 
+    # Score delta — retention loop. Compares against the same user's prior
+    # assessment that's at least 7 days old (avoids "I just retook it" noise).
+    score_delta = None
+    if doc.get("user_id"):
+        score_delta = await _derive_score_delta(
+            doc["user_id"],
+            current_score=doc["result"]["overall_percent"],
+            current_lead_id=doc["id"],
+            min_days=7,
+        )
+
     response_data = {
         "result_id": doc["id"],
         "name": doc["name"],
@@ -1572,6 +1823,7 @@ async def get_result(result_id: str, request: Request):
         "rank_top_pct": perc["rank_top_pct"],
         "age_benchmark": age_benchmark,
         "pillar_benchmarks": pillar_benchmarks,
+        "score_delta": score_delta,
         "friends": friends,
         "friends_count": len(friends),
     }
@@ -1830,6 +2082,16 @@ async def startup_event():
     await db.leads.create_index("couple_id", sparse=True)
     await db.couples.create_index("id", unique=True)
     await db.couples.create_index("partner_a_id")
+    # Retention scaffolding indexes
+    await db.users.create_index("email", unique=True)
+    await db.users.create_index("id", unique=True)
+    await db.leads.create_index("user_id", sparse=True)
+    await db.goals.create_index([("user_id", 1), ("status", 1)])
+    await db.streaks.create_index([("user_id", 1), ("kind", 1)], unique=True)
+    await db.check_ins.create_index([("user_id", 1), ("period", 1), ("kind", 1)], unique=True)
+    await db.actions.create_index([("user_id", 1), ("status", 1), ("priority", 1)])
+    await db.notifications.create_index([("user_id", 1), ("scheduled_at", 1)])
+    await db.notifications.create_index([("status", 1), ("scheduled_at", 1)])
     await ev.ensure_indexes(db)
 
 

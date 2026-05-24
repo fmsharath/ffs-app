@@ -1,0 +1,55 @@
+{
+  "summary": "FFQ Retention Pass Phase 1 verified end-to-end. Backend: 22/22 pytest pass (9 new retention tests in test_retention_pass.py + 13 trust-pass regressions). Validated: (1) /api/v1/leads upserts a single user per email (assessment_count increments, same user_id stamped on multiple leads), (2) result.financial_level returns all 8 keys with correct 6-level band mapping (Awareness 0-19 / Foundation 20-39 / Momentum 40-59 / Discipline 60-74 / Mastery 75-89 / Sovereignty 90-100), (3) result.next_best_action populated with the exact headline 'Your single biggest move this month' when top_improvements exist, (4) GET /api/v1/results/{id} returns score_delta=null when prior is <7 days old AND when no prior exists, populated correctly (prev_assessment_id/prev_score/since_days≥7/since_iso/delta/direction/current_score) when a backdated prior exists, (5) UserDoc/GoalDoc/StreakDoc/CheckInDoc/ActionDoc/NotificationDoc all importable from server, (6) startup runs cleanly with new indexes — backend reachable, admin login still works, alias parity (/api/leads vs /api/v1/leads) intact. Frontend: visited seeded result IDs (sessionStorage ffq_revealed_<rid>=1 set first). bc2a189d (second lead) renders financial-level-card ('LEVEL 3 OF 6 · NEXT · DISCIPLINE @ 60 · Momentum'), level-progress-bar, score-delta-card ('SINCE YOUR LAST ASSESSMENT / -3 points / 58 → 55 · 10 days ago' with ArrowDownRight icon), next-best-action-card ('YOUR SINGLE BIGGEST MOVE THIS MONTH / Automate 20% transfer... / FOCUS AREA · HABITS & DISCIPLINE / MOVE +5 PTS'), and reassess-reminder-card. First lead 6059a16f correctly OMITS score-delta-card while showing the other 3. Conditional rendering logic works as specified.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Results fitness rings (recurring from iter_3)", "issues": ["~25+ console warnings 'The width(-1) and height(-1) of chart should be greater than 0' emitted by Recharts ResponsiveContainer. Non-blocking visual; still recommend giving the seven-pillar ring containers explicit minHeight or deferring mount until layout settles."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_retention_pass.py",
+    "/app/backend/tests/test_trust_pass.py",
+    "/app/test_reports/pytest/retention_pass_results.xml"
+  ],
+  "verified_observations": {
+    "backend_retention_pytest": "9 passed, 0 failed (test_retention_pass.py)",
+    "backend_trust_pass_regression": "13 passed, 0 failed (test_trust_pass.py)",
+    "financial_level_band_check": "Score 55 -> Momentum (index 3, range 40-59); score 58 -> Momentum",
+    "score_delta_seeded_second_lead": "{prev_score:58, current_score:55, delta:-3, direction:down, since_days:10, prev_assessment_id:6059a16f-...}",
+    "score_delta_seeded_first_lead": "null (correct - no prior)",
+    "frontend_financial_level_card_text_second": "LEVEL 3 OF 6 / NEXT · DISCIPLINE @ 60 / Momentum / blurb",
+    "frontend_score_delta_card_text_second": "SINCE YOUR LAST ASSESSMENT / -3 points / 58 → 55 · 10 days ago (1 svg icon — ArrowDownRight)",
+    "frontend_next_best_action_card_text_second": "YOUR SINGLE BIGGEST MOVE THIS MONTH / Automate a fixed 20% monthly transfer... / FOCUS AREA · HABITS & DISCIPLINE / MOVE +5 PTS",
+    "frontend_reassess_reminder_card_present": true,
+    "frontend_score_delta_card_absent_on_first_lead": true,
+    "admin_login_regression": "200 OK, /api/auth/me returns role:admin",
+    "alias_parity": "/api/leads and /api/v1/leads return identical result-key sets",
+    "same_email_two_submissions": "rid1 != rid2; both succeed; user upserted; score_delta on rid2 null because prior <7d"
+  },
+  "action_items": [
+    "(carry-over from iter_3, non-blocking) Silence recharts width(-1)/height(-1) warnings by giving fitness-ring containers explicit minHeight or deferring mount until layout settles."
+  ],
+  "critical_code_review_comments": [
+    "/api/v1/results/{id} path: _derive_score_delta is correctly gated by `if doc.get('user_id')`, so legacy leads created before this iteration (no user_id) short-circuit to score_delta=null as intended. Good defensive code.",
+    "Admin and journey users share the SAME `users` collection (admin row carries password_hash+role; journey rows carry first_name+assessment_count+current_level). The unique index on email means a future quiz submission from admin@fynfit.com would attempt to overwrite the admin row via _upsert_user_from_lead — the $set would blow away role/password_hash. Recommend either (a) gate _upsert_user_from_lead to skip admin emails / role:'admin' rows, or (b) move journey users into a separate `journey_users` collection. Low-likelihood but real corruption risk.",
+    "startup_event creates `await db.users.create_index('email', unique=True)` twice (lines 2078 and 2086). Idempotent so functionally harmless, just dead code — remove the duplicate.",
+    "Score-band off-by-one possibility: FINANCIAL_LEVELS uses inclusive ranges (e.g. Mastery 75-89, Sovereignty 90-100). derive_financial_level uses `lv['min'] <= score <= lv['max']` so 89 -> Mastery, 90 -> Sovereignty. Looks correct, but the `band_size = nxt['min'] - current['min']` for level 5 -> 6 = 15 while the actual band span is 89-75+1 = 15 — consistent. For Sovereignty (no next), progress_to_next is hard-coded 100 and next_threshold=100; UI should not show 'Next · ___ @ ___' for level 6 (verified: progress bar shows but no 'next' header at Sovereignty). Worth a frontend spot-check at score 95+.",
+    "_derive_score_delta limits to `.limit(20)` priors then breaks at the first >=7d match. If a user submits 20+ assessments in a single week, the loop would never find a 7d-old prior even if one exists further back. Tiny edge case but consider sorting + filtering at the DB level via {'created_at': {'$lte': now-7d}} instead of in-app loop.",
+    "FrontEnd Results.jsx is ~1551 lines — over the 700-line guideline. Recommend extracting the 4 new retention cards (FinancialLevelCard, ScoreDeltaCard, NextBestActionCard, ReassessReminderCard) into /components/results/."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_retention_pass.py (new)"
+  ],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "100% (all 4 retention UI components render correctly; conditional score-delta logic verified)"},
+  "test_credentials": "admin@fynfit.com / FynFit@2025",
+  "seed_data_creation": "Created several TEST_-prefixed leads (TEST_Level, TEST_NBA, TEST_User1 x2, TEST_Delta x2 + backdated 10d, TEST_Regression, TEST_Alias x2) in age_bracket 30-44 via /api/v1/leads. TEST_Delta journey backdated via direct Mongo update for the score_delta-when-prior-is-old test. Seeded journey result IDs (6059a16f, bc2a189d) from main agent still present and used for FE visual verification.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Retention Pass Phase 1 (financial_level, next_best_action, user upsert, score_delta, scaffolding collections) is fully working. Regression suite: pytest backend/tests/test_retention_pass.py backend/tests/test_trust_pass.py (export REACT_APP_BACKEND_URL + MONGO_URL + DB_NAME from .env first; use --asyncio-mode=auto for the async backdate test). FE seeded IDs 6059a16f (no score_delta) and bc2a189d (score_delta:-3 down 10d) are stable for visual checks. One latent risk to flag for future iterations: admin and journey users share the `users` collection; submitting a quiz with admin@fynfit.com would corrupt the admin row via _upsert_user_from_lead $set. Recommend a guard or collection split. Recharts width(-1) console warnings persist from iter_3 — still non-blocking.",
+  "rca of the issue": "N/A — no functional issues found in this iteration."
+}

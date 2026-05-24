@@ -8,7 +8,7 @@ import {
 import {
   Download, Copy, Check, Sparkles, ArrowLeft, Trophy, Users, Share2,
   FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown, Heart, Clock as ClockIcon, Layers,
-  ShieldCheck, Microscope, ChevronDown,
+  ShieldCheck, Microscope, ChevronDown, ArrowUpRight, ArrowDownRight, MoveRight, Compass, Calendar,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
@@ -406,6 +406,33 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                     </span>
                   )}
                 </div>
+
+                {/* Financial Level — retention identity */}
+                {result.financial_level && (
+                  <div className="mt-6 rounded-2xl bg-[#F9F8F6]/10 backdrop-blur border border-[#C6A052]/30 p-4" data-testid="financial-level-card">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <div className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052]">
+                        Level {result.financial_level.index} of {result.financial_level.of}
+                      </div>
+                      {result.financial_level.next_label && (
+                        <div className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#EFECE5]/65">
+                          Next · {result.financial_level.next_label} @ {result.financial_level.next_threshold}
+                        </div>
+                      )}
+                    </div>
+                    <div className="font-display text-2xl md:text-3xl font-black mt-1.5">{result.financial_level.label}</div>
+                    <div className="mt-3 h-1.5 bg-[#F9F8F6]/15 rounded-full overflow-hidden">
+                      <motion.div
+                        className="h-full bg-[#C6A052]"
+                        initial={{ width: 0 }}
+                        animate={{ width: `${result.financial_level.progress_to_next}%` }}
+                        transition={{ duration: 1.1, ease: "easeOut" }}
+                        data-testid="level-progress-bar"
+                      />
+                    </div>
+                    <p className="mt-3 text-xs md:text-sm text-[#EFECE5]/80 leading-relaxed">{result.financial_level.blurb}</p>
+                  </div>
+                )}
                 <p className="mt-6 text-[#EFECE5]/85 leading-relaxed text-sm">{result.verdict_message}</p>
 
                 <div className="mt-8 grid grid-cols-2 gap-3">
@@ -540,6 +567,86 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                 <b>{data.percentile}%</b> of {data.total_leads} people who took the test.
               </p>
             </div>
+
+            {/* Score delta — only when user has a prior assessment ≥7 days old */}
+            {data.score_delta && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className={`rounded-2xl border p-5 flex items-center gap-4 ${
+                  data.score_delta.direction === "up"
+                    ? "bg-[#C6A052]/10 border-[#C6A052]"
+                    : data.score_delta.direction === "down"
+                    ? "bg-[#EFECE5] border-[#D8D6D0]"
+                    : "bg-[#EFECE5] border-[#D8D6D0]"
+                }`}
+                data-testid="score-delta-card"
+              >
+                <div
+                  className={`h-12 w-12 shrink-0 rounded-full flex items-center justify-center ${
+                    data.score_delta.direction === "up" ? "bg-[#C6A052] text-[#0F1E47]" : "bg-[#0F1E47] text-white"
+                  }`}
+                >
+                  {data.score_delta.direction === "up" ? (
+                    <ArrowUpRight className="h-6 w-6" strokeWidth={2.2} />
+                  ) : data.score_delta.direction === "down" ? (
+                    <ArrowDownRight className="h-6 w-6" strokeWidth={2.2} />
+                  ) : (
+                    <MoveRight className="h-6 w-6" strokeWidth={2.2} />
+                  )}
+                </div>
+                <div className="flex-1">
+                  <div className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#C6A052]">Since your last assessment</div>
+                  <div className="font-display text-xl md:text-2xl font-black text-[#0F1E47] mt-1">
+                    {data.score_delta.delta > 0 && `+${data.score_delta.delta} points`}
+                    {data.score_delta.delta < 0 && `${data.score_delta.delta} points`}
+                    {data.score_delta.delta === 0 && "Holding steady"}
+                  </div>
+                  <div className="text-sm text-[#606D71] mt-0.5">
+                    {data.score_delta.prev_score} → <b className="text-[#0F1E47]">{data.score_delta.current_score}</b>
+                    {" · "}
+                    {data.score_delta.since_days} day{data.score_delta.since_days === 1 ? "" : "s"} ago
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {/* Your Next Best Action — single highest-leverage move */}
+            {result.next_best_action && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.05 }}
+                className="rounded-2xl bg-[#0F1E47] text-[#F9F8F6] p-6 md:p-7 relative overflow-hidden"
+                data-testid="next-best-action-card"
+              >
+                <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full opacity-25 blur-3xl"
+                     style={{ background: "radial-gradient(circle, #C6A052 0%, transparent 60%)" }} />
+                <div className="relative">
+                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052]">
+                    <Compass className="h-3.5 w-3.5" /> {result.next_best_action.headline}
+                  </div>
+                  <div className="font-display text-xl md:text-2xl font-bold mt-2 leading-snug text-[#F9F8F6]">
+                    {result.next_best_action.action}
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F9F8F6]/12 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-bold text-[#F9F8F6]/85">
+                      Focus area · {result.next_best_action.area}
+                    </span>
+                    {(() => {
+                      const impact = (result.scenario_impacts || []).find((s) => s.qid === result.next_best_action.qid);
+                      if (!impact || impact.lift <= 0) return null;
+                      return (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C6A052] text-[#0F1E47] px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-bold">
+                          <TrendingUp className="h-3 w-3" /> Move +{impact.lift} pts
+                        </span>
+                      );
+                    })()}
+                  </div>
+                </div>
+              </motion.div>
+            )}
 
             {/* Specific Observations — number-driven, answer-grounded */}
             {result.specific_observations && result.specific_observations.length > 0 && (
@@ -952,6 +1059,25 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                 </div>
               </div>
             )}
+
+            {/* Re-assess reminder — sets the expectation that this is a journey */}
+            <div
+              className="rounded-2xl bg-[#EFECE5] border border-dashed border-[#C6A052] p-5 md:p-6 flex items-start gap-4"
+              data-testid="reassess-reminder-card"
+            >
+              <div className="h-10 w-10 shrink-0 rounded-full bg-[#C6A052] text-[#0F1E47] flex items-center justify-center">
+                <Calendar className="h-5 w-5" strokeWidth={2} />
+              </div>
+              <div className="flex-1">
+                <div className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052]">A journey, not a one-off</div>
+                <div className="font-display text-lg md:text-xl font-bold text-[#0F1E47] mt-1">
+                  Re-take in 30 days to see your trajectory.
+                </div>
+                <p className="text-sm text-[#606D71] mt-1.5 leading-relaxed">
+                  The same email links every assessment into a single timeline. Come back next month — even small shifts in your habits move the score (and we'll show you exactly by how much).
+                </p>
+              </div>
+            </div>
 
             <div className="flex flex-wrap gap-4 pt-2">
               <Link

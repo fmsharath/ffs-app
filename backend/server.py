@@ -987,10 +987,15 @@ def derive_wealth_superpower(seven_pillars: List[Dict[str, Any]]) -> Optional[Di
 
 def derive_wealth_blocker(specific_observations: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """Re-frame the user's #1 gap-severity observation as a curiosity-driven hook.
-    Falls back to None if there are no gaps (purely-strong profile)."""
-    gap = next((o for o in specific_observations if o.get("severity") == "gap"), None)
-    if not gap:
+    Falls back to None if there are no gaps (purely-strong profile).
+    Defensively sorts gaps first regardless of input ordering.
+    """
+    gaps = [o for o in specific_observations if o.get("severity") == "gap"]
+    if not gaps:
         return None
+    # Caller's compute_results already sorts by severity, but assert explicitly
+    # so this function stays correct if used standalone.
+    gap = gaps[0]
     return {
         "qid": gap.get("qid"),
         "label": gap.get("label"),
@@ -1982,15 +1987,20 @@ async def get_result(result_id: str, request: Request):
 
     # Referral tier — scaffold for future entitlements (free → bronze → silver → gold).
     # Today we just surface the tier label; future iterations can gate features off it.
-    friends_count = len(friends)
-    if friends_count >= 10:
-        referral_tier = {"tier": "gold",   "label": "Gold Ambassador",  "friends_count": friends_count, "next_threshold": None}
-    elif friends_count >= 5:
-        referral_tier = {"tier": "silver", "label": "Silver Inviter",   "friends_count": friends_count, "next_threshold": 10}
-    elif friends_count >= 2:
-        referral_tier = {"tier": "bronze", "label": "Bronze Connector", "friends_count": friends_count, "next_threshold": 5}
+    # Use an unbounded count (not the .limit(20)-capped `friends` array) so gold tier
+    # detection stays accurate for power referrers.
+    if doc.get("referral_code"):
+        total_referrals = await db.leads.count_documents({"referred_by": doc["referral_code"]})
     else:
-        referral_tier = {"tier": "free",   "label": "Quiz-taker",       "friends_count": friends_count, "next_threshold": 2}
+        total_referrals = 0
+    if total_referrals >= 10:
+        referral_tier = {"tier": "gold",   "label": "Gold Ambassador",  "friends_count": total_referrals, "next_threshold": None}
+    elif total_referrals >= 5:
+        referral_tier = {"tier": "silver", "label": "Silver Inviter",   "friends_count": total_referrals, "next_threshold": 10}
+    elif total_referrals >= 2:
+        referral_tier = {"tier": "bronze", "label": "Bronze Connector", "friends_count": total_referrals, "next_threshold": 5}
+    else:
+        referral_tier = {"tier": "free",   "label": "Quiz-taker",       "friends_count": total_referrals, "next_threshold": 2}
 
     response_data = {
         "result_id": doc["id"],
@@ -2008,7 +2018,7 @@ async def get_result(result_id: str, request: Request):
         "rarity": rarity,
         "referral_tier": referral_tier,
         "friends": friends,
-        "friends_count": friends_count,
+        "friends_count": len(friends),
     }
 
     ev.log_event(

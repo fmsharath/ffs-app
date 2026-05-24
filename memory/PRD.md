@@ -6,6 +6,16 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+### Feb 2026 — Viral hooks pass (4 high-virality identity surfaces + 4th Wrapped slide)
+All five additions sit on top of existing scoring data — no new inputs from users:
+- **Rarity badge** on the score card — `Pioneer` (with disclaimer) when <50 leads; `~X% share your profile` (archetype + age-bracket combo) when ≥50.
+- **Wealth Superpower** card (gold) — branded label per highest-scoring pillar ≥60: Cashflow Conductor · Compounding Engine · Long-Term Compounder · Debt Sniper · Resilience Architect · Steady Hand · Future Cartographer. Null if no pillar ≥60 (we don't fabricate strengths).
+- **Hidden Wealth Blocker** card (navy) — re-frames the #1 `gap`-severity Specific Observation as "What's secretly slowing your wealth".
+- **Behavioural Contradictions** card — detects up to 2 cross-pillar mismatches (e.g. "You spend with discipline daily — but invest cautiously long-term"). 8 detection rules. Sticky because each captures a strength + gap in one observation.
+- **Wrapped 4th slide** — "Insight Trifecta" bundling Superpower + Hidden Blocker + Contradiction. Wrapped download badge updated to "4 slides".
+- **Referral tier scaffold** (no UI) — `referral_tier` field on results. free → bronze (2+) → silver (5+) → gold (10+). Uses unbounded `count_documents` for accurate gold detection. Foundation for future entitlements/unlocks.
+- **Backfill block** in GET /results enriches legacy leads with the 3 new derivation fields on-the-fly so existing leads benefit without DB writes.
+
 ### Feb 2026 — Retention foundation (Phase 1: identity + visible MVP)
 Architecture for the "assessment → journey" shift. Light surface area today, but unlocks #1, #2, #5, #6, #7, #11, #15, #18, #19 from the retention roadmap with no schema migration later.
 - **`users` collection** — one row per email. Quiz submission auto-upserts (skipped for admin rows to protect role/password_hash). All assessments by the same email now share a `user_id`. Stamps current_score, current_archetype, current_level, assessment_count.

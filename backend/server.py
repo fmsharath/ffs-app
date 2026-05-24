@@ -1331,11 +1331,20 @@ class NotificationDoc(BaseModel):
 
 async def _upsert_user_from_lead(*, email: str, name: str, age_bracket: Optional[str],
                                  score: int, archetype: Optional[str],
-                                 financial_level: Dict[str, Any]) -> str:
-    """Find-or-create the user record for this email. Returns user_id."""
+                                 financial_level: Dict[str, Any]) -> Optional[str]:
+    """Find-or-create the journey user record for this email. Returns user_id.
+
+    Skips admin rows (role='admin') to avoid accidentally overwriting their
+    password_hash / role with quiz-journey fields. In that case returns None
+    and the lead simply won't be linked to a journey timeline.
+    """
     email_norm = email.lower().strip()
     now = datetime.now(timezone.utc).isoformat()
     existing = await db.users.find_one({"email": email_norm}, {"_id": 0})
+    if existing and existing.get("role") == "admin":
+        # Don't merge journey fields into an admin account.
+        logger.warning("Skipping journey-user upsert for admin email %s", email_norm)
+        return None
     if existing:
         await db.users.update_one(
             {"email": email_norm},
@@ -2082,8 +2091,7 @@ async def startup_event():
     await db.leads.create_index("couple_id", sparse=True)
     await db.couples.create_index("id", unique=True)
     await db.couples.create_index("partner_a_id")
-    # Retention scaffolding indexes
-    await db.users.create_index("email", unique=True)
+    # Retention scaffolding indexes (db.users.email already created above)
     await db.users.create_index("id", unique=True)
     await db.leads.create_index("user_id", sparse=True)
     await db.goals.create_index([("user_id", 1), ("status", 1)])

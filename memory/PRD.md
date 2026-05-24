@@ -6,6 +6,15 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+### Feb 2026 — Retention foundation (Phase 1: identity + visible MVP)
+Architecture for the "assessment → journey" shift. Light surface area today, but unlocks #1, #2, #5, #6, #7, #11, #15, #18, #19 from the retention roadmap with no schema migration later.
+- **`users` collection** — one row per email. Quiz submission auto-upserts (skipped for admin rows to protect role/password_hash). All assessments by the same email now share a `user_id`. Stamps current_score, current_archetype, current_level, assessment_count.
+- **Financial Level (6, calm/zen)** — Awareness · Foundation · Momentum · Discipline · Mastery · Sovereignty. Mapped to score bands 0-19 / 20-39 / 40-59 / 60-74 / 75-89 / 90-100. Returned on every result with `progress_to_next` and `next_threshold`.
+- **Next Best Action** — single highest-leverage move on every result, derived from top_improvements. Prominent navy card with Compass icon + focus area + scenario lift pill.
+- **Score Delta** — top-level field on GET /results, populated only when the user has a prior assessment ≥7 days old. Shows delta + direction + previous→current + "N days ago" with up/down/flat arrows.
+- **Re-assess in 30 days reminder** — dashed-gold card near the bottom of Results, sets the journey expectation.
+- **5 future-feature collections scaffolded (indexes + Pydantic models, no endpoints yet)**: `goals`, `streaks`, `check_ins`, `actions`, `notifications`. Drops in for streaks, monthly check-ins, weekly pulse, challenges, AI coach nudges, Wrapped, etc.
+
 ### Feb 2026 — Trust pass (Cluster 🅱: specific intelligence)
 On Results, makes the score feel rigorous & analytical rather than generic:
 - **Specific Observations** — up to 6 number-driven, answer-grounded statements (e.g. "EMIs at ~30% of income is the borderline. A single rate hike pushes it into the danger zone…"), sorted gaps → watches → strengths. Severity is rendered via colour band + `data-severity` attribute.

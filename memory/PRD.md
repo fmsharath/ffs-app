@@ -6,6 +6,15 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+### Feb 2026 — Conversion polish pass (Landing hook + CTA microcopy + live social proof)
+Light copy / 1 new endpoint. Sits on existing data — no schema changes.
+- **Hero hook** (option C, on-brand declarative): "Your income doesn't determine your financial fitness. Your habits do." Caveat-script accent on the word *fitness*.
+- **Rotating curiosity strip** above the body copy — "Did you know · High earners often score lower than expected" (rotates through 6 lines every 4.5s with fade-in motion).
+- **Live social-proof strip** — "77+ dossiers generated · 68/100 avg · +73 this week". Pulled from new `GET /api/v1/stats/public` endpoint (total_assessments + average_score + this_week_count).
+- **CTA microcopy upgrade** — `Start the free test` → **Reveal My Score** (hero + final CTA); `Begin the test` → **Reveal My Score** (Quiz name step); `Get my score` → **Generate My Financial Dossier** (profile submit); `Get your score` (share section) → **Analyze My Financial Fitness**.
+- **Stakes / loss-aversion thread** — body copy reframed: "audit of how your money *actually behaves*", "Small blind spots compound silently — knowing yours is the cheapest fix you'll make this year."
+- **Profile step reframe** — "Where should we send your scorecard?" → "Where should we send your dossier?" with body explaining the dossier contents.
+
 ### Feb 2026 — Viral hooks pass (4 high-virality identity surfaces + 4th Wrapped slide)
 All five additions sit on top of existing scoring data — no new inputs from users:
 - **Rarity badge** on the score card — `Pioneer` (with disclaimer) when <50 leads; `~X% share your profile` (archetype + age-bracket combo) when ≥50.

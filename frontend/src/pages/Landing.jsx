@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, TrendingUp, PiggyBank, HeartPulse, Share2, Clock, Sparkles } from "lucide-react";
 import Header, { HERO_BG_URL } from "../components/Header";
+import { api } from "../lib/api";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -23,7 +25,38 @@ const steps = [
   { n: "03", title: "Share & take action", desc: "Personalised tips and a shareable scorecard." },
 ];
 
+// Rotating curiosity gaps — kept short and tension-laden.
+// Static pool today; can swap to live aggregates from the leads collection later.
+const CURIOSITY_LINES = [
+  "High earners often score lower than expected.",
+  "Most people overestimate their financial resilience.",
+  "Your savings rate matters more than your salary.",
+  "The most fragile profiles aren't the lowest earners.",
+  "Small blind spots compound silently over a decade.",
+  "Two people with identical incomes can be a decade apart in financial age.",
+];
+
 export default function Landing() {
+  const [stats, setStats] = useState(null);
+  const [curiosityIdx, setCuriosityIdx] = useState(0);
+
+  // Live public stats for the social-proof strip
+  useEffect(() => {
+    let alive = true;
+    api.get("/stats/public")
+      .then((r) => { if (alive) setStats(r.data); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  // Rotate the curiosity line every 4.5s
+  useEffect(() => {
+    const t = setInterval(() => {
+      setCuriosityIdx((i) => (i + 1) % CURIOSITY_LINES.length);
+    }, 4500);
+    return () => clearInterval(t);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#F9F8F6]" data-testid="landing-page">
       <Header />
@@ -45,17 +78,41 @@ export default function Landing() {
                 A Sharath Mascarenhas initiative
               </span>
             </div>
+            {/* HOOK — Option C: declarative, on-brand */}
             <h1
               className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-[#0F1E47] leading-[0.95]"
               data-testid="hero-heading"
             >
-              Measure the <em className="text-[#C6A052] not-italic" style={{ fontFamily: "Caveat, cursive", fontWeight: 600, fontSize: "1.15em", lineHeight: 0.9 }}>strength</em>
-              <br className="hidden sm:block" /> of your financial life.
+              Your income doesn't determine your financial
+              {" "}
+              <em className="text-[#C6A052] not-italic" style={{ fontFamily: "Caveat, cursive", fontWeight: 600, fontSize: "1.15em", lineHeight: 0.9 }}>fitness</em>.
+              <br className="hidden sm:block" />
+              {" "}Your habits do.
             </h1>
             <p className="font-script text-xl md:text-2xl text-[#606D71] mt-3 italic">…from financial stress to financial success.</p>
-            <p className="mt-6 md:mt-8 text-base md:text-xl text-[#606D71] max-w-xl leading-relaxed">
-              The Financial Fitness Quotient is a 6-minute assessment of your money habits across{" "}
-              <span className="text-[#0F1E47] font-semibold">four dimensions</span> — designed to give you a clear, honest baseline and a clear path forward.
+
+            {/* Curiosity strip — rotating tension line, sits between hero and CTA */}
+            <div
+              className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#0F1E47] text-[#F9F8F6] pl-4 pr-5 py-2.5 max-w-full"
+              data-testid="curiosity-strip"
+              aria-live="polite"
+            >
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C6A052] shrink-0" />
+              <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#C6A052] shrink-0">Did you know</span>
+              <motion.span
+                key={curiosityIdx}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="text-sm md:text-[15px] font-medium truncate"
+                data-testid="curiosity-line"
+              >
+                {CURIOSITY_LINES[curiosityIdx]}
+              </motion.span>
+            </div>
+
+            <p className="mt-6 md:mt-7 text-base md:text-xl text-[#606D71] max-w-xl leading-relaxed">
+              The Financial Fitness Quotient is a 6-minute audit of how your money <em className="not-italic font-semibold text-[#0F1E47]">actually behaves</em> — across <span className="text-[#0F1E47] font-semibold">four dimensions</span>. Small blind spots compound silently; knowing yours is the cheapest fix you'll make this year.
             </p>
             <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4">
               <Link
@@ -63,29 +120,37 @@ export default function Landing() {
                 data-testid="hero-cta-start"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1E47] text-white px-7 md:px-8 py-3.5 md:py-4 font-medium hover:bg-[#0F1E47]/90 transition-colors"
               >
-                Start the free test
+                Reveal My Score
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <div className="inline-flex items-center gap-2 text-sm text-[#A1A39D]">
                 <Clock className="h-4 w-4" strokeWidth={1.5} />
-                6 minutes · No credit card · Private
+                6 minutes · No credit card · No bank access
               </div>
             </div>
 
-            <div className="mt-12 md:mt-16 flex items-center gap-6 md:gap-8 flex-wrap">
+            {/* Live social-proof strip */}
+            <div className="mt-10 md:mt-12 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] px-5 md:px-6 py-4" data-testid="social-proof-strip">
               <div>
-                <div className="font-display text-3xl md:text-4xl font-black text-[#0F1E47]">32</div>
-                <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">honest questions</div>
+                <div className="font-display text-2xl md:text-3xl font-black text-[#0F1E47] leading-none">
+                  {stats ? stats.total_assessments.toLocaleString() : "—"}
+                  <span className="text-[#C6A052]">+</span>
+                </div>
+                <div className="text-[10px] uppercase tracking-[0.18em] text-[#A1A39D] mt-1">dossiers generated</div>
               </div>
-              <div className="h-12 w-px bg-[#D8D6D0]" />
+              <div className="h-10 w-px bg-[#D8D6D0]" />
               <div>
-                <div className="font-display text-3xl md:text-4xl font-black text-[#0F1E47]">4</div>
-                <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">life dimensions</div>
+                <div className="font-display text-2xl md:text-3xl font-black text-[#0F1E47] leading-none">
+                  {stats && stats.average_score != null ? stats.average_score : "—"}<span className="text-[#A1A39D] text-base">/100</span>
+                </div>
+                <div className="text-[10px] uppercase tracking-[0.18em] text-[#A1A39D] mt-1">avg fitness score</div>
               </div>
-              <div className="h-12 w-px bg-[#D8D6D0]" />
+              <div className="h-10 w-px bg-[#D8D6D0]" />
               <div>
-                <div className="font-display text-3xl md:text-4xl font-black text-[#0F1E47]">1</div>
-                <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A1A39D] mt-1">clear plan</div>
+                <div className="font-display text-2xl md:text-3xl font-black text-[#0F1E47] leading-none">
+                  <span className="text-[#C6A052]">+</span>{stats ? stats.this_week_count : "—"}
+                </div>
+                <div className="text-[10px] uppercase tracking-[0.18em] text-[#A1A39D] mt-1">this week</div>
               </div>
             </div>
           </motion.div>
@@ -186,13 +251,13 @@ export default function Landing() {
       <section className="px-6 md:px-12 py-20 md:py-28 bg-[#0F1E47] text-[#F9F8F6]" data-testid="share-section">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-7">
-            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#0F1E47] mb-4">Built to share</div>
+            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-4">Built to share</div>
             <h2 className="font-display text-3xl md:text-5xl tracking-tight">
               Challenge your friends to beat your score.
             </h2>
             <p className="mt-6 text-lg text-[#EFECE5]/85 max-w-xl">
               Every result generates a beautiful shareable card for WhatsApp, X, LinkedIn, Facebook
-              and Instagram. Money conversations shouldn’t be taboo — start one.
+              and Instagram. Money conversations shouldn't be taboo — start one.
             </p>
             <Link
               to="/quiz"
@@ -200,7 +265,7 @@ export default function Landing() {
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#C6A052] text-[#0F1E47] px-8 py-4 font-medium hover:bg-[#C6A052]/85 transition-colors"
             >
               <Share2 className="h-4 w-4" strokeWidth={2} />
-              Get your score
+              Analyze My Financial Fitness
             </Link>
           </div>
           <div className="md:col-span-5">
@@ -226,14 +291,14 @@ export default function Landing() {
             Ready to find out?
           </h2>
           <p className="mt-6 text-lg text-[#606D71]">
-            No credit card. No spam. Just a clear picture of where you stand — and where to go next.
+            Six minutes. No credit card. No bank access. Just a clear picture of where you actually stand — and where to go from here.
           </p>
           <Link
             to="/quiz"
             data-testid="final-cta-start"
             className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#0F1E47] text-white px-10 py-5 text-lg font-medium hover:bg-[#0F1E47]/90 transition-colors"
           >
-            Start your free assessment
+            Reveal My Score
             <ArrowRight className="h-5 w-5" />
           </Link>
         </div>

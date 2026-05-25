@@ -243,7 +243,7 @@ export default function Quiz() {
                   type="submit"
                   className="group inline-flex items-center gap-2 rounded-full bg-[#0F1E47] text-white px-8 py-4 font-medium hover:bg-[#0F1E47]/90 transition-colors"
                 >
-                  Begin the test
+                  Reveal My Score
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </form>
@@ -428,10 +428,10 @@ export default function Quiz() {
                 One last step
               </div>
               <h1 className="font-display text-3xl md:text-5xl font-black text-[#0F1E47] tracking-tight">
-                Where should we send your scorecard, {lead.name.split(" ")[0]}?
+                Where should we send your dossier, {lead.name.split(" ")[0]}?
               </h1>
               <p className="mt-4 text-[#606D71]">
-                We'll email your detailed results. No spam — ever.
+                We'll email your full Financial Fitness Dossier — score, archetype, blueprint, and the patterns the data picked up about you. No spam — ever.
               </p>
 
               <form onSubmit={submitAll} className="mt-10 space-y-8">
@@ -571,7 +571,7 @@ export default function Quiz() {
                   disabled={submitting}
                   className="group inline-flex items-center gap-2 rounded-full bg-[#0F1E47] text-white px-8 py-4 font-medium hover:bg-[#0F1E47]/90 transition-colors disabled:opacity-60"
                 >
-                  {submitting ? "Calculating…" : (coupleParam ? "Complete & see comparison" : "Get my score")}
+                  {submitting ? "Calculating…" : (coupleParam ? "Complete & see comparison" : "Generate My Financial Dossier")}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </form>

@@ -1801,6 +1801,29 @@ async def delete_request(payload: DeleteRequest):
     return {"deleted": res.deleted_count, "ok": True}
 
 
+# ----- Public stats (live social proof on Landing) -----
+@api_router.get("/stats/public")
+async def public_stats():
+    """Lightweight live counters for the Landing social-proof strip.
+    Cheap to compute, safe to expose, no PII."""
+    total = await db.leads.count_documents({})
+    if total == 0:
+        return {"total_assessments": 0, "average_score": None, "this_week_count": 0}
+    # Avg overall score
+    pipeline = [{"$group": {"_id": None, "avg": {"$avg": "$result.overall_percent"}}}]
+    avg = 0
+    async for d in db.leads.aggregate(pipeline):
+        avg = round(d.get("avg") or 0)
+    # This-week count (ISO compare)
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    this_week = await db.leads.count_documents({"created_at": {"$gte": week_ago}})
+    return {
+        "total_assessments": total,
+        "average_score": avg,
+        "this_week_count": this_week,
+    }
+
+
 # ----- Event ingestion (whitelisted client-side events) -----
 @api_router.post("/events")
 async def ingest_event(payload: EventIn, request: Request):

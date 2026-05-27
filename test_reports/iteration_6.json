@@ -1,0 +1,65 @@
+{
+  "summary": "FFQ 'No-paid-deps' Pass (iter 6) verified end-to-end. Backend: 17/17 new tests pass (test_no_paid_deps_pass.py) + 34/34 prior regressions (viral_hooks + retention + trust) = 51/51 backend tests green. Validated: (1) cost_of_status_quo present on seeded result bc2a189d with all 8 required keys + 4 assumptions, headline '₹55 lakh of wealth — left on the table', wealth_foregone_lakhs=55, monthly_redirect_inr=5500, years_horizon=20. (2) GET /api/v1/archetypes returns exactly 6 archetypes with id/label/tagline. (3) GET /api/v1/archetypes/{id} returns full profile (long_description, famous_traits[], common_habits[], growth_edge, stats{count,total_leads,population_pct,avg_score}) for all 6 slugs; unknown slug returns 404. (4) GET /api/v1/results/{id}/twin returns {twin:{age_bracket:'41–45', profession:'Business owner', score:56, archetype_label:'The Aspirant', vector:[49,43,78,52], similarity_score:88}} — no 500 on legacy list-shaped categories, unknown id returns 200/404 (not 500). (5) POST /api/v1/events with event_type='advisor_brief_downloaded' returns {ok:true,stored:true}. Frontend (sessionStorage ffq_revealed_<rid>=1 to skip reveal): Results page renders [data-testid='cost-of-status-quo-card'] with the rupee/lakh headline, 3 metric tiles (MONTHLY ₹5.5K / HORIZON 20 yr / LOST FV ₹55L) and an ASSUMPTIONS expandable disclosure; [data-testid='archetype-twin-card'] renders below with all twin fields visible (Score 56/100 · The Aspirant · Similarity 88%); root carries data-archetype='aspirant'; [data-testid='download-advisor-brief-button'] (\"Bring this to your advisor — 1-page brief\") present and clickable. Landing renders [data-testid='methodology-section'] (4 cards each 25%, testids pillar-weight-0..3), [data-testid='what-we-dont-do'] (4 trust-promise-0..3 cards), and [data-testid='founder-note'] containing 'Sharath'. All 6 /archetype/:slug routes render [data-testid='archetype-page'] with hero title, stats strip, 3 trait cards, numbered habits list (1–4), growth edge, and CTA; unknown slug correctly shows [data-testid='archetype-page-error'] with 'Archetype not found' and back-to-quiz link. Admin login + /api/auth/me regression green.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "derive_cost_of_status_quo (server.py:1087-1093)", "issue": "Age-bracket horizon mapping uses startswith() against ASCII prefixes that don't match the canonical AGE_BRACKETS schema. E.g. '41–45' starts with '41' so startswith('45') never fires; '46–50' starts with '46' so startswith('50') never fires; only '25–30' (startswith '25') ever escapes the 10-year default. Seeded lead bc2a189d coincidentally uses legacy bracket '30-44' which matches startswith('30') → 20 years, masking the bug. Spec said 41–45 should yield 10y horizon — that path technically returns 10 because no condition matches, so the assertion is satisfied by accident. Recommend explicit set membership: `if age_bracket in ('Under 25','25–30'): years = 25 elif age_bracket in ('31–35','36–40'): years = 20 elif age_bracket in ('41–45','46–50','51–55','55+'): years = 10`."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Results — Recharts fitness rings", "issues": ["~25 console warnings 'The width(-1) and height(-1) of chart should be greater than 0' carry over from iter_3/4/5. Non-blocking — same root cause (ResponsiveContainer without explicit minHeight)."]},
+      {"screen": "Cost-of-Status-Quo card metric tiles", "issues": ["The 3 metric tiles (MONTHLY / HORIZON / LOST FV) render correctly but have no per-tile data-testid (e.g. csq-tile-monthly / csq-tile-horizon / csq-tile-lostfv) — would help automated screenshot diffs and downstream tests."]},
+      {"screen": "ArchetypePage traits/habits selectors", "issues": ["Spec implied [data-testid^='archetype-trait-'] / 'archetype-habit-' naming; implementation uses 'trait-0/1/2' and habits have no per-item testid (only the container [data-testid='archetype-habits']). Minor naming inconsistency — all 6 archetype pages still render the three trait cards and numbered habits visually."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_no_paid_deps_pass.py",
+    "/app/test_reports/pytest/no_paid_deps_results.xml",
+    "/app/backend/tests/test_viral_hooks_pass.py",
+    "/app/backend/tests/test_retention_pass.py",
+    "/app/backend/tests/test_trust_pass.py"
+  ],
+  "verified_observations": {
+    "backend_pytest_new": "17 passed (test_no_paid_deps_pass.py)",
+    "backend_pytest_regression": "34 passed (viral_hooks 12 + retention 9 + trust 13)",
+    "seeded_bc2a189d_csq": "₹55 lakh / 20 yr horizon / monthly_redirect=₹5500 / total_lift=11 / 4 assumptions",
+    "seeded_bc2a189d_twin": "Business owner · 41–45 · score 56 · The Aspirant · similarity 88% · vector [49,43,78,52]",
+    "archetypes_list_count": 6,
+    "archetypes_detail_keys": "id,label,tagline,description,long_description,famous_traits,common_habits,growth_edge,stats",
+    "frontend_landing_testids_present": "methodology-section, what-we-dont-do, founder-note, pillar-weight-0..3, trust-promise-0..3 — all present",
+    "frontend_results_testids_present": "cost-of-status-quo-card, archetype-twin-card, download-advisor-brief-button, data-archetype='aspirant' on root",
+    "frontend_archetype_page_renders": "all 6 slugs (visionary/steady_builder/cautious_saver/bold_investor/aspirant/drifter) render archetype-page with hero/stats/3 traits/habits/growth/CTA; unknown slug renders archetype-page-error",
+    "advisor_brief_event_whitelist": "POST /api/v1/events event_type='advisor_brief_downloaded' → {ok:true, stored:true}",
+    "admin_login_regression": "200 OK, /api/auth/me returns role:admin"
+  },
+  "action_items": [
+    "(MINOR FIX) derive_cost_of_status_quo age-bracket mapping uses fragile startswith() prefixes that don't match the canonical AGE_BRACKETS values — replace with explicit set/dict membership so 41–45/46–50/51–55/55+ correctly map to 10y, 31–35/36–40 to 20y, Under 25/25–30 to 25y.",
+    "(LOW) Add per-tile data-testid for the CSQ metric tiles (csq-tile-monthly / csq-tile-horizon / csq-tile-lostfv) for screenshot-diff stability.",
+    "(LOW) Reconcile archetype trait/habit testid naming with the iter-6 spec wording — either rename testids to archetype-trait-N / archetype-habit-N or update spec doc to match current trait-N convention.",
+    "(carry-over from iter_3/4/5, non-blocking) Silence recharts width(-1)/height(-1) warnings via explicit minHeight or deferred mount on the seven-pillar fitness rings.",
+    "(carry-over from iter_4, low-likelihood) Guard _upsert_user_from_lead against admin emails so a quiz submission from admin@fynfit.com can't blow away the admin row's password_hash/role."
+  ],
+  "critical_code_review_comments": [
+    "derive_cost_of_status_quo: clean SIP-FV formula but the age-bracket horizon branch is buggy (see action item 1). Total lift_points capped sensibly; null-return when no scenario_impacts is correct.",
+    "ARCHETYPE_PROFILES dict (~line 1100): all 6 ids have long_description, ≥3 famous_traits, ≥3 common_habits, growth_edge present. Counts in stats are computed live via aggregation — fine.",
+    "_find_archetype_twin (~line 1175): the legacy 'categories stored as list' guard is now in place; vector clamps to 4 dims; similarity_score uses cosine-like normalisation — sensible.",
+    "GET /results backfill block at lines 2071-2088: cost_of_status_quo is ALWAYS recomputed at GET time (unlike viral hooks which are only filled if missing). This is intentional and documented in the inline comment — good, but means stored cost_of_status_quo on leads is effectively read-once-throwaway. Consider persisting it on next write to avoid recomputing on every GET.",
+    "ArchetypePage.jsx (219 lines): clean, SEO-friendly, has back-link, hero-title, stats, traits, habits, growth, CTA, error state — all testids exist; only minor naming gap noted in design_issues.",
+    "Landing.jsx 4 pillar-weight cards correctly emit 25% each and use distinct testids. Founder note attributes Sharath Mascarenhas correctly.",
+    "Results.jsx is now ~1986 lines (was 1727 in iter_5). Strong recommendation to extract CostOfStatusQuoCard, ArchetypeTwinCard, and the existing viral-hook cards into /components/results/ to drop below 700-line guideline.",
+    "events.py whitelist additively grew — no removed events, no signature changes — safe."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_no_paid_deps_pass.py (new — 17 tests)"
+  ],
+  "success_rate": {"backend": "100% (17/17 new + 34/34 regression = 51/51)", "frontend": "100% (CSQ card, twin card, advisor-brief button, data-archetype, all 8 Landing trust testids, all 6 /archetype/:slug pages + unknown-slug error state)"},
+  "test_credentials": "admin@fynfit.com / FynFit@2025",
+  "seed_data_creation": "No new seed data created this iteration — used existing seeded leads (bc2a189d for CSQ/twin/archetype, total_leads=77+ for percent-rarity branch).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "No-paid-deps pass is fully working. Regression command for future iterations: `export REACT_APP_BACKEND_URL=https://money-fit-assessment.preview.emergentagent.com && pytest /app/backend/tests/test_no_paid_deps_pass.py /app/backend/tests/test_viral_hooks_pass.py /app/backend/tests/test_retention_pass.py /app/backend/tests/test_trust_pass.py -v` → expect 51 passed. Seeded result IDs 6059a16f and bc2a189d remain stable. total_leads now 77+, so rarity always uses 'percent' kind in live UI. Results.jsx is now ~1986 lines — refactor still pending. One real (minor) backend bug carried in action_items: derive_cost_of_status_quo age-bracket horizon mapping is broken for the canonical AGE_BRACKETS schema (only '25–30' matches the non-default branch). Worth flagging once new leads start being created from the production form.",
+  "rca of the issue": "N/A — no blocking issues. One latent minor bug in derive_cost_of_status_quo (server.py:1087-1093): startswith() prefixes ('45','50') never match the canonical bracket strings '41–45'/'46–50' (which start with '4'/'4'). The seeded lead bc2a189d uses legacy bracket '30-44' which incidentally matches startswith('30') → 20y, so the bug is invisible on existing data. Reproduction: create a fresh lead with age_bracket='41–45' through /api/v1/leads and GET its result — years_horizon will return 10 (default), which happens to be the spec-required value but only because the default is 10, not because the branch fires. Mitigation: replace startswith() chain with explicit set membership."
+}

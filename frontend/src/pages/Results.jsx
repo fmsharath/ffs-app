@@ -9,7 +9,7 @@ import {
   Download, Copy, Check, Sparkles, ArrowLeft, Trophy, Users, Share2,
   FileText, Image as ImageIcon, Target, TrendingUp, Award, Crown, Heart, Clock as ClockIcon, Layers,
   ShieldCheck, Microscope, ChevronDown, ArrowUpRight, ArrowDownRight, MoveRight, Compass, Calendar,
-  Gem, Zap, AlertTriangle, GitBranch,
+  Gem, Zap, AlertTriangle, GitBranch, AlertOctagon, UserCircle2,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
@@ -67,12 +67,23 @@ export default function Results() {
   const wrap3Ref = useRef(null);
   const wrap4Ref = useRef(null);
   const [wrappedBusy, setWrappedBusy] = useState(false);
+  const [twin, setTwin] = useState(null);
 
   useEffect(() => {
     api.get(`/results/${resultId}`)
       .then((r) => setData(r.data))
       .catch((e) => setErr(formatApiErrorDetail(e.response?.data?.detail) || "Result not found"));
   }, [resultId]);
+
+  // Lazy-load the Archetype Twin after main result is available
+  useEffect(() => {
+    if (!data?.result?.archetype?.id) return;
+    let alive = true;
+    api.get(`/results/${resultId}/twin`)
+      .then((r) => { if (alive) setTwin(r.data?.twin || null); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [data, resultId]);
 
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
   const referralUrl = useMemo(() => {
@@ -189,6 +200,143 @@ Think you can beat it? Run yours (4 mins, no fluff):`
       toast.error("Could not generate Wrapped slides");
     } finally {
       setWrappedBusy(false);
+    }
+  }
+
+  // Single-page Advisor Brief — designed to be handed/sent to a wealth manager
+  async function downloadAdvisorBrief() {
+    if (!data) return;
+    try {
+      const pdf = new jsPDF({ unit: "pt", format: "a4" });
+      const pageW = pdf.internal.pageSize.getWidth();
+      const margin = 40;
+
+      // Header band
+      pdf.setFillColor(15, 30, 71);
+      pdf.rect(0, 0, pageW, 110, "F");
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(20);
+      pdf.text("Advisor Brief", margin, 55);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      pdf.text("The Financial Fitness Quotient · 1-page summary for your advisor", margin, 75);
+      pdf.setTextColor(198, 160, 82);
+      pdf.text(new Date().toLocaleDateString(), pageW - margin, 75, { align: "right" });
+
+      let y = 140;
+      pdf.setTextColor(15, 30, 71);
+
+      // Client block
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(11);
+      pdf.text("CLIENT", margin, y);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(13);
+      pdf.text(`${data.name}  ·  age ${data.age_bracket || "—"}`, margin + 80, y);
+      y += 22;
+
+      // Headline metrics row
+      pdf.setFillColor(239, 236, 229);
+      pdf.rect(margin, y, pageW - margin * 2, 70, "F");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(28);
+      pdf.text(`${data.result.overall_percent}`, margin + 16, y + 42);
+      pdf.setFontSize(11);
+      pdf.setFont("helvetica", "normal");
+      pdf.text("/100 score", margin + 70, y + 42);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(12);
+      pdf.text(data.result.archetype.label, margin + 160, y + 30);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(9);
+      pdf.text("Archetype", margin + 160, y + 44);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(12);
+      const fl = data.result.financial_level;
+      pdf.text(fl ? `${fl.label} (L${fl.index}/${fl.of})` : "—", margin + 300, y + 30);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(9);
+      pdf.text("Financial level", margin + 300, y + 44);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(12);
+      pdf.text(`Top ${data.rank_top_pct}%`, margin + 440, y + 30);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(9);
+      pdf.text("Percentile", margin + 440, y + 44);
+      y += 90;
+
+      // Pillars row
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(11);
+      pdf.text("PILLAR SCORES", margin, y);
+      y += 16;
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      (data.result.categories || []).forEach((c) => {
+        pdf.text(`${c.label}: ${c.percent}/100`, margin, y);
+        y += 14;
+      });
+      y += 8;
+
+      // Top 3 areas advisor should focus on
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(11);
+      pdf.text("WHERE I'D LIKE HELP — TOP 3 GAPS", margin, y);
+      y += 16;
+      (data.result.top_improvements || []).slice(0, 3).forEach((t, i) => {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(10);
+        pdf.text(`${i + 1}. ${t.section_label}`, margin, y);
+        y += 12;
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+        const lines = pdf.splitTextToSize(t.action, pageW - margin * 2 - 16);
+        pdf.text(lines, margin + 16, y);
+        y += lines.length * 10 + 6;
+      });
+
+      // Cost of standing still
+      if (data.result.cost_of_status_quo) {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.text("COST OF NOT ACTING", margin, y);
+        y += 14;
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(10);
+        pdf.text(`Directional estimate: ₹${data.result.cost_of_status_quo.wealth_foregone_lakhs}L of compounded wealth over ${data.result.cost_of_status_quo.years_horizon} years.`, margin, y);
+        y += 16;
+      }
+
+      // Hidden blocker + Superpower
+      if (data.result.wealth_superpower || data.result.wealth_blocker) {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.text("STRENGTH & GAP", margin, y);
+        y += 14;
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(10);
+        if (data.result.wealth_superpower) {
+          pdf.text(`Strength: ${data.result.wealth_superpower.label}`, margin, y);
+          y += 14;
+        }
+        if (data.result.wealth_blocker) {
+          pdf.text(`Hidden gap: ${data.result.wealth_blocker.label}`, margin, y);
+          y += 14;
+        }
+      }
+
+      // Footer
+      pdf.setFontSize(8);
+      pdf.setTextColor(160, 163, 157);
+      pdf.text(`fynfit.app · ref ${data.referral_code || ""}`, margin, 800);
+      pdf.text("Directional summary. Not financial advice. Source: 32-question Financial Fitness Quotient assessment.", margin, 815);
+
+      pdf.save(`fynfit-advisor-brief-${data.name.replace(/\s+/g, "-")}.pdf`);
+      toast.success("Advisor Brief downloaded");
+      logEvent("advisor_brief_downloaded", { resultId });
+    } catch (e) {
+      toast.error("Could not generate Advisor Brief");
     }
   }
 
@@ -352,8 +500,24 @@ Think you can beat it? Run yours (4 mins, no fluff):`
     );
   }
 
+  // Subtle personality-driven background tint per archetype (calm, never loud)
+  const archetypeId = data?.result?.archetype?.id || "default";
+  const archetypeTint = {
+    visionary:      "linear-gradient(180deg, rgba(198,160,82,0.05) 0%, transparent 280px), #F9F8F6",
+    steady_builder: "linear-gradient(180deg, rgba(96,109,113,0.05) 0%, transparent 280px), #F9F8F6",
+    cautious_saver: "linear-gradient(180deg, rgba(15,30,71,0.04) 0%, transparent 280px), #F9F8F6",
+    bold_investor:  "linear-gradient(180deg, rgba(198,160,82,0.08) 0%, transparent 280px), #F9F8F6",
+    aspirant:       "linear-gradient(180deg, rgba(198,160,82,0.05) 0%, transparent 280px), #F9F8F6",
+    drifter:        "linear-gradient(180deg, rgba(96,109,113,0.06) 0%, transparent 280px), #F9F8F6",
+  }[archetypeId] || "#F9F8F6";
+
   return (
-    <div className="min-h-screen bg-[#F9F8F6]" data-testid="results-page">
+    <div
+      className="min-h-screen"
+      data-testid="results-page"
+      data-archetype={archetypeId}
+      style={{ background: archetypeTint }}
+    >
       <Header />
 
       <section className="px-6 md:px-12 py-12 md:py-20">
@@ -495,6 +659,15 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                 <FileText className="h-4 w-4" /> PDF
               </button>
             </div>
+
+            {/* Advisor Brief — single page, "hand to your advisor" */}
+            <button
+              onClick={downloadAdvisorBrief}
+              data-testid="download-advisor-brief-button"
+              className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1E47] text-[#C6A052] px-4 py-3 text-sm font-bold tracking-wide hover:bg-[#0F1E47]/90 transition-colors"
+            >
+              <FileText className="h-4 w-4" /> Bring this to your advisor — 1-page brief
+            </button>
 
             {/* Share buttons */}
             <div className="mt-6">
@@ -658,6 +831,93 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                         </span>
                       );
                     })()}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {/* Cost of Status Quo — loss-aversion conversion lever */}
+            {result.cost_of_status_quo && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="rounded-2xl bg-gradient-to-br from-[#0F1E47] to-[#1B2E5E] text-[#F9F8F6] p-6 md:p-7 relative overflow-hidden"
+                data-testid="cost-of-status-quo-card"
+              >
+                <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full opacity-25 blur-3xl"
+                     style={{ background: "radial-gradient(circle, #C6A052 0%, transparent 60%)" }} />
+                <div className="relative">
+                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052]">
+                    <AlertOctagon className="h-3.5 w-3.5" /> The Cost of Standing Still
+                  </div>
+                  <div className="font-display text-3xl md:text-5xl font-black mt-3 tracking-tight leading-[1.05]">
+                    {result.cost_of_status_quo.headline}
+                  </div>
+                  <p className="text-sm md:text-[15px] text-[#EFECE5]/85 mt-3 max-w-2xl leading-relaxed">
+                    {result.cost_of_status_quo.subheadline}
+                  </p>
+                  <div className="mt-5 grid grid-cols-3 gap-3 max-w-md">
+                    <div className="rounded-xl bg-[#F9F8F6]/10 backdrop-blur border border-[#C6A052]/30 px-3 py-3">
+                      <div className="text-[10px] uppercase tracking-widest font-bold text-[#C6A052]">Monthly</div>
+                      <div className="font-display text-lg md:text-xl font-black mt-1">₹{(result.cost_of_status_quo.monthly_redirect_inr / 1000).toFixed(1)}K</div>
+                      <div className="text-[10px] text-[#EFECE5]/55">redirect</div>
+                    </div>
+                    <div className="rounded-xl bg-[#F9F8F6]/10 backdrop-blur border border-[#C6A052]/30 px-3 py-3">
+                      <div className="text-[10px] uppercase tracking-widest font-bold text-[#C6A052]">Horizon</div>
+                      <div className="font-display text-lg md:text-xl font-black mt-1">{result.cost_of_status_quo.years_horizon} yr</div>
+                      <div className="text-[10px] text-[#EFECE5]/55">compounding</div>
+                    </div>
+                    <div className="rounded-xl bg-[#C6A052] text-[#0F1E47] px-3 py-3">
+                      <div className="text-[10px] uppercase tracking-widest font-bold">Lost FV</div>
+                      <div className="font-display text-lg md:text-xl font-black mt-1">₹{result.cost_of_status_quo.wealth_foregone_lakhs}L</div>
+                      <div className="text-[10px] opacity-70">at 12% CAGR</div>
+                    </div>
+                  </div>
+                  <details className="mt-4">
+                    <summary className="cursor-pointer text-[11px] uppercase tracking-[0.18em] font-bold text-[#C6A052]/85 hover:text-[#C6A052] inline-flex items-center gap-1.5">
+                      <ChevronDown className="h-3.5 w-3.5" /> Assumptions
+                    </summary>
+                    <ul className="mt-3 pl-4 space-y-1.5 text-xs text-[#EFECE5]/75 list-disc list-outside">
+                      {result.cost_of_status_quo.assumptions.map((a, i) => <li key={i}>{a}</li>)}
+                    </ul>
+                  </details>
+                </div>
+              </motion.div>
+            )}
+
+            {/* Archetype Twin — anonymised closest peer match */}
+            {twin && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.05 }}
+                className="rounded-2xl bg-[#F9F8F6] border border-[#D8D6D0] p-5 md:p-6"
+                data-testid="archetype-twin-card"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="h-12 w-12 shrink-0 rounded-full bg-[#0F1E47] text-[#C6A052] flex items-center justify-center">
+                    <UserCircle2 className="h-7 w-7" strokeWidth={1.5} />
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#C6A052]">Your Archetype Twin</div>
+                    <div className="font-display text-lg md:text-xl font-bold text-[#0F1E47] mt-1">
+                      A {twin.profession || "Professional"} in your age bracket ({twin.age_bracket || "—"}) with the closest financial fingerprint to yours.
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1E47] text-[#F9F8F6] px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-bold">
+                        Score {twin.score}/100
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C6A052] text-[#0F1E47] px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-bold">
+                        {twin.archetype_label}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECE5] text-[#0F1E47] border border-[#D8D6D0] px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-bold">
+                        Similarity {twin.similarity_score}%
+                      </span>
+                    </div>
+                    <p className="mt-3 text-xs text-[#A1A39D] leading-relaxed">
+                      Privacy first: all identifying details are stripped — only directional context shown.
+                    </p>
                   </div>
                 </div>
               </motion.div>

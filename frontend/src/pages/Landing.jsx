@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, TrendingUp, PiggyBank, HeartPulse, Share2, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, ShieldCheck, TrendingUp, PiggyBank, HeartPulse, Share2, Clock, Sparkles, Lock, EyeOff, Ban, Scale, Microscope, BookOpen } from "lucide-react";
 import Header, { HERO_BG_URL } from "../components/Header";
 import { api } from "../lib/api";
 
@@ -216,6 +216,130 @@ export default function Landing() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* HOW YOUR SCORE WORKS — methodology trust signal */}
+      <section className="px-6 md:px-12 py-20 md:py-28" data-testid="methodology-section">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <motion.div {...fadeUp} className="lg:col-span-5">
+            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-4 flex items-center gap-2">
+              <Microscope className="h-3.5 w-3.5" /> Methodology
+            </div>
+            <h2 className="font-display text-3xl md:text-5xl tracking-tight text-[#0F1E47] leading-tight">
+              Built on proven<br />financial principles.
+            </h2>
+            <p className="mt-6 text-base md:text-lg text-[#606D71] leading-relaxed">
+              Behavioural finance. Emergency-planning frameworks. Long-term wealth resilience. We adapted the rigour of institutional financial planning into a 32-signal personal audit — calibrated for Indian household realities.
+            </p>
+            <p className="mt-4 text-sm text-[#A1A39D] leading-relaxed">
+              The composite score is computed across four pillars, each weighted at 25%. Within each pillar, 8 questions probe distinct behavioural and structural signals. Every result includes the assumptions, the answer-grounded observations, and the confidence rating behind the number.
+            </p>
+          </motion.div>
+          <motion.div {...fadeUp} className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { label: "Habits & Discipline", weight: "25%", desc: "How you manage daily money — cashflow, planning, automation." },
+              { label: "Savings & Preparedness", weight: "25%", desc: "Emergency fund, debt load, insurance, nominees, estate." },
+              { label: "Investing & Wealth", weight: "25%", desc: "Income sources, asset allocation, goals, tax efficiency." },
+              { label: "Mindset & Wellbeing", weight: "25%", desc: "Knowledge, confidence, risk posture, learning curve." },
+            ].map((p, i) => (
+              <motion.div
+                key={p.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.07 }}
+                className="rounded-xl bg-[#EFECE5] border border-[#D8D6D0] px-5 py-4"
+                data-testid={`pillar-weight-${i}`}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#C6A052]">Pillar 0{i + 1}</div>
+                  <div className="font-display text-2xl font-black text-[#0F1E47]">{p.weight}</div>
+                </div>
+                <div className="font-display text-lg font-bold text-[#0F1E47] mt-2 leading-snug">{p.label}</div>
+                <p className="text-sm text-[#606D71] mt-1 leading-relaxed">{p.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* WHAT WE DON'T DO — high-trust card */}
+      <section className="px-6 md:px-12 py-20 md:py-28 bg-[#0F1E47] text-[#F9F8F6]" data-testid="what-we-dont-do">
+        <div className="max-w-5xl mx-auto">
+          <motion.div {...fadeUp}>
+            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-4 flex items-center gap-2">
+              <Scale className="h-3.5 w-3.5" /> What we don't do
+            </div>
+            <h2 className="font-display text-3xl md:text-5xl tracking-tight">
+              The trust list.
+            </h2>
+            <p className="mt-5 text-base md:text-lg text-[#EFECE5]/80 max-w-2xl leading-relaxed">
+              Most fintech tools become quietly extractive — your data becomes their product. We're built on the opposite premise.
+            </p>
+          </motion.div>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              { icon: Lock,   title: "We don't ask for your bank login",                desc: "Not via Account Aggregator, not via screen-scraping. Period." },
+              { icon: EyeOff, title: "We don't sell your data",                          desc: "Not to brokers, not to advertisers, not to insurance lead-gen networks." },
+              { icon: Ban,    title: "We don't recommend commission-driven products",   desc: "No affiliate kickbacks, no upsell of policies with shared incentives." },
+              { icon: ShieldCheck, title: "We delete on request",                        desc: "Email + name + answers wiped within 30 days under DPDP 2023 / GDPR." },
+            ].map((c, i) => (
+              <motion.div
+                key={c.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.07 }}
+                className="rounded-xl bg-[#F9F8F6]/[0.06] border border-[#F9F8F6]/15 px-5 py-5 backdrop-blur"
+                data-testid={`trust-promise-${i}`}
+              >
+                <div className="flex items-start gap-3.5">
+                  <div className="h-10 w-10 rounded-full bg-[#C6A052] text-[#0F1E47] flex items-center justify-center shrink-0">
+                    <c.icon className="h-5 w-5" strokeWidth={2} />
+                  </div>
+                  <div>
+                    <div className="font-display text-lg font-bold leading-snug">{c.title}</div>
+                    <p className="text-sm text-[#EFECE5]/75 mt-1.5 leading-relaxed">{c.desc}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FOUNDER NOTE — Sharath */}
+      <section className="px-6 md:px-12 py-20 md:py-28" data-testid="founder-note">
+        <div className="max-w-4xl mx-auto">
+          <motion.div {...fadeUp}>
+            <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#C6A052] mb-4 flex items-center gap-2">
+              <BookOpen className="h-3.5 w-3.5" /> A note from the founder
+            </div>
+            <h2 className="font-display text-3xl md:text-5xl tracking-tight text-[#0F1E47]">
+              Why I built this.
+            </h2>
+          </motion.div>
+          <motion.div {...fadeUp} className="mt-10 rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] p-6 md:p-10">
+            <div className="flex items-start gap-5">
+              <div className="h-14 w-14 shrink-0 rounded-full bg-[#0F1E47] text-[#C6A052] flex items-center justify-center font-display text-xl font-black">
+                SM
+              </div>
+              <div className="flex-1 space-y-4 text-[15px] md:text-base text-[#0F1E47] leading-relaxed">
+                <p>
+                  After two decades helping people in wealth management and financial services, I kept seeing the same pattern: <b>income wasn't the problem</b>. Sharp earners ending up financially fragile. Modest earners quietly building generational stability. The gap was almost always behavioural — and almost always invisible to the people living it.
+                </p>
+                <p>
+                  Most assessment tools out there are either gated behind sales calls or built to feed lead funnels. I wanted to build something genuinely useful — a private, 6-minute audit that gives you a clear picture of where you actually stand. No bank logins. No data sale. No commission games.
+                </p>
+                <p>
+                  This is the first piece of a longer project to make financial fitness a calmer, more measurable, more shareable conversation in Indian households. If even a few people walk away with one clearer next move, it's worth the build.
+                </p>
+                <p className="font-script text-2xl md:text-3xl text-[#C6A052] mt-6">— Sharath Mascarenhas</p>
+                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">Founder · MishMash Finserve</div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

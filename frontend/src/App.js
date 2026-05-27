@@ -9,6 +9,7 @@ import AdminAnalytics from "./pages/AdminAnalytics";
 import Leaderboard from "./pages/Leaderboard";
 import Couple from "./pages/Couple";
 import Privacy from "./pages/Privacy";
+import ArchetypePage from "./pages/ArchetypePage";
 import { Toaster } from "sonner";
 import CookieBanner from "./components/CookieBanner";
 
@@ -23,6 +24,7 @@ function App() {
           <Route path="/couples/:coupleId" element={<Couple />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/archetype/:slug" element={<ArchetypePage />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/leads" element={<AdminLeads />} />
           <Route path="/admin/analytics" element={<AdminAnalytics />} />

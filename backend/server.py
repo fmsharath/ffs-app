@@ -936,6 +936,11 @@ def compute_results(answers: List[Dict[str, str]]) -> Dict[str, Any]:
         "wealth_superpower": derive_wealth_superpower(seven_pillars),
         "wealth_blocker": derive_wealth_blocker(specific_obs),
         "contradictions": derive_contradictions(seven_pillars),
+        "cost_of_status_quo": derive_cost_of_status_quo(
+            derive_scenario_impacts(answer_map, top3, overall_percent),
+            top3,
+            None,  # age_bracket is applied at GET /results time (more accurate context)
+        ),
         "methodology": {
             "label": "Built on proven financial principles",
             "summary": "Composite score across four pillars — Habits & Discipline, Savings & Preparedness, Investing & Wealth, Mindset & Wellbeing — drawn from behavioural finance, emergency-planning frameworks, and long-term wealth-resilience benchmarks. Each pillar contributes 25%.",
@@ -1049,6 +1054,152 @@ def derive_contradictions(seven_pillars: List[Dict[str, Any]]) -> List[Dict[str,
             })
     hits.sort(key=lambda h: -h["spread"])
     return hits[:2]
+
+
+# ---------------------------------------------------------------------------
+# Cost-of-Status-Quo — projected wealth lost over 10-year horizon if user
+# doesn't act on their top 3 gaps. Pure loss-aversion conversion lever.
+# ---------------------------------------------------------------------------
+def derive_cost_of_status_quo(scenario_impacts: List[Dict[str, Any]],
+                              top_improvements: List[Dict[str, Any]],
+                              age_bracket: Optional[str]) -> Optional[Dict[str, Any]]:
+    """Computes a directional 'wealth foregone' figure assuming the user
+    doesn't fix their top gaps over the next ten years. Tuned for
+    Indian middle-class context — conservative SIP-based projection.
+    Returns None when there are no genuine gaps to fix.
+    """
+    if not scenario_impacts:
+        return None
+    total_lift = sum(max(0, s.get("lift", 0)) for s in scenario_impacts)
+    if total_lift <= 0:
+        return None
+
+    # Each gap "point of overall score" maps to an assumed monthly investing
+    # rupee delta the user could redirect once the gap is fixed. The mapping
+    # is intentionally conservative (₹500 / point / month) and labelled as
+    # directional, not financial advice.
+    monthly_delta_per_point = 500
+    monthly_delta = total_lift * monthly_delta_per_point
+
+    # Years horizon depends on user's age bracket — younger users see longer
+    # compounding windows for higher emotional resonance.
+    years = 10
+    if age_bracket:
+        if age_bracket.startswith("18") or age_bracket.startswith("19") or age_bracket.startswith("20"):
+            years = 25
+        elif age_bracket.startswith("25") or age_bracket.startswith("30"):
+            years = 20
+        elif age_bracket.startswith("45") or age_bracket.startswith("50"):
+            years = 10
+
+    # Future value of a series of monthly SIPs at 12% p.a. (post-tax-ish).
+    rate_monthly = 0.12 / 12
+    months = years * 12
+    fv = monthly_delta * (((1 + rate_monthly) ** months - 1) / rate_monthly) * (1 + rate_monthly)
+    fv_lakhs = round(fv / 100000)
+
+    return {
+        "total_lift_points": total_lift,
+        "monthly_redirect_inr": monthly_delta,
+        "years_horizon": years,
+        "wealth_foregone_inr": int(round(fv)),
+        "wealth_foregone_lakhs": fv_lakhs,
+        "headline": f"₹{fv_lakhs} lakh of wealth — left on the table",
+        "subheadline": f"Directional estimate: if you don't close your top {len(scenario_impacts)} gaps, what compounds quietly out of your future net worth over the next {years} years.",
+        "assumptions": [
+            f"Each fixed gap point ≈ ₹{monthly_delta_per_point}/month redirected to investing",
+            "Conservative SIP return of 12% p.a. (post-tax-ish)",
+            f"Horizon: {years} years based on your age bracket",
+            "Directional — not financial advice. Real outcomes vary with discipline, market cycles, and life events.",
+        ],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Archetype profile catalogue — public-facing content for SEO pages
+# ---------------------------------------------------------------------------
+ARCHETYPE_PROFILES = {
+    "visionary": {
+        "long_description": "Visionaries combine clarity of intent with the discipline to execute. They have automated systems for the boring parts (savings, insurance, taxes) and intentionality in the high-leverage parts (investing, goals, taxes). The risk they face is complacency — at the top, the only direction left is sideways.",
+        "famous_traits": ["Multi-generational thinkers", "Comfort with delayed gratification", "Treat money as a tool, not a goal"],
+        "common_habits": ["Auto-debited investments on payday", "Annual financial review with a written plan", "Insurance reviewed every 3 years", "Estate paperwork up to date"],
+        "growth_edge": "Avoid stagnation: keep pushing your tax efficiency, asset diversification, and legacy planning. Mentor someone earlier in their journey.",
+    },
+    "steady_builder": {
+        "long_description": "Steady Builders are the backbone of compounding wealth in India. Solid daily habits, a respectable safety net, and consistent saving — but the growth engine is under-tuned. Often they over-allocate to fixed deposits and PPF and under-invest in equities relative to their long horizon.",
+        "famous_traits": ["Risk-averse but consistent", "Strong cashflow discipline", "Value long-term security"],
+        "common_habits": ["Multiple recurring deposits", "Conservative MF allocation", "Adequate term insurance", "Low EMI exposure"],
+        "growth_edge": "Shift 10–15% of stable savings into equity SIPs for the long-horizon goals. The cost of being too cautious shows up in 15+ years as inflation drag.",
+    },
+    "cautious_saver": {
+        "long_description": "Cautious Savers protect what they earn but freeze when it comes to growing it. The savings account or FD becomes a comfort zone — and money sitting still in 7% accounts loses ground to 6% inflation. Often shaped by witnessing a parent's financial setback.",
+        "famous_traits": ["Strong emergency reserves", "Discomfort with market volatility", "Prefer predictability"],
+        "common_habits": ["Sizeable FD ladders", "Cash buffer well above 6 months", "Avoidance of MFs and equities", "Heavy reliance on traditional insurance"],
+        "growth_edge": "Start one small equity SIP (₹2,000–₹5,000) for a 10+ year goal. Comfort grows with exposure, not study. The first SIP is the hardest.",
+    },
+    "bold_investor": {
+        "long_description": "Bold Investors compound wealth aggressively — but operate without an airbag. Heavy equity exposure, often direct stocks or sector funds, with thin insurance and emergency reserves. One unplanned event (medical, layoff, family) can force selling at the worst moment.",
+        "famous_traits": ["High risk tolerance", "Active market participation", "Often self-taught investors"],
+        "common_habits": ["Direct stock picking", "Sector-bet mutual funds", "Underweight on term + health insurance", "Light emergency fund"],
+        "growth_edge": "The next ₹50K you earn shouldn't go into the market. It should go into a 6-month emergency fund and a ₹50L health top-up. Boring, structural, non-negotiable.",
+    },
+    "aspirant": {
+        "long_description": "Aspirants are mid-flight: aware, trying, and inconsistent. The intent is right but the systems are unbuilt — savings happen when leftover, insurance is half-renewed, goals are vague. The path forward is structural, not motivational.",
+        "famous_traits": ["High motivation, low automation", "Lifestyle creep prone", "Goal-aware but goal-unclear"],
+        "common_habits": ["Ad-hoc savings", "Multiple half-completed financial 'projects'", "Inconsistent SIPs", "Goals without numbers"],
+        "growth_edge": "Pick ONE thing this quarter. Automate it. Don't touch it. Aspirants stay Aspirants by switching focus every month; they evolve by finishing one thing.",
+    },
+    "drifter": {
+        "long_description": "Drifters let money happen to them. Income flows in, expenses flow out, and the gap is whatever's left — usually nothing. There's no shame in being here; most people start here. The first systematic decision (even a ₹500 SIP) flips the identity.",
+        "famous_traits": ["Reactive money posture", "Anxiety around financial conversations", "Often unclear on actual net worth"],
+        "common_habits": ["No emergency fund", "Credit-card revolving", "No clear monthly savings", "Insurance gaps"],
+        "growth_edge": "Don't try to fix everything. Set up ONE auto-debit of any amount on payday. Identity follows action — not the other way round.",
+    },
+}
+
+
+# ---------------------------------------------------------------------------
+# Archetype Twin — finds the closest anonymised user profile by score vector
+# ---------------------------------------------------------------------------
+async def _find_archetype_twin(user_archetype_id: str, score_vector: List[int],
+                               exclude_lead_id: str) -> Optional[Dict[str, Any]]:
+    """Find the closest same-archetype user by Euclidean distance on the
+    4-pillar score vector. Returns anonymised + safe-to-show profile."""
+    cursor = db.leads.find(
+        {"result.archetype.id": user_archetype_id, "id": {"$ne": exclude_lead_id}},
+        {"_id": 0, "id": 1, "age_bracket": 1, "profession": 1,
+         "result.overall_percent": 1, "result.categories": 1,
+         "result.archetype.label": 1},
+    ).limit(50)
+    candidates: List[Dict[str, Any]] = []
+    async for c in cursor:
+        cats_raw = (c.get("result") or {}).get("categories") or []
+        cat_map: Dict[str, int] = {}
+        if isinstance(cats_raw, list):
+            for x in cats_raw:
+                if isinstance(x, dict) and "id" in x:
+                    cat_map[x["id"]] = x.get("percent", 0)
+        elif isinstance(cats_raw, dict):
+            cat_map = cats_raw
+        v = [
+            cat_map.get("habits", 0), cat_map.get("preparedness", 0),
+            cat_map.get("investing", 0), cat_map.get("mindset", 0),
+        ]
+        dist = sum((a - b) ** 2 for a, b in zip(score_vector, v)) ** 0.5
+        candidates.append({"doc": c, "dist": dist, "v": v})
+    if not candidates:
+        return None
+    candidates.sort(key=lambda x: x["dist"])
+    best = candidates[0]
+    bd = best["doc"]
+    return {
+        "age_bracket": bd.get("age_bracket"),
+        "profession": bd.get("profession"),
+        "score": (bd.get("result") or {}).get("overall_percent"),
+        "archetype_label": ((bd.get("result") or {}).get("archetype") or {}).get("label"),
+        "vector": best["v"],
+        "similarity_score": max(0, round(100 - best["dist"])),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1824,6 +1975,72 @@ async def public_stats():
     }
 
 
+# ----- Public archetype profile pages (SEO-friendly content surface) -----
+@api_router.get("/archetypes/{archetype_id}")
+async def archetype_profile(archetype_id: str):
+    archetype_id = (archetype_id or "").strip().lower()
+    base = ARCHETYPES.get(archetype_id)
+    if not base:
+        raise HTTPException(status_code=404, detail="Archetype not found")
+    profile = ARCHETYPE_PROFILES.get(archetype_id, {})
+    # Population stats (anonymous aggregate over all leads of this archetype).
+    total = await db.leads.count_documents({})
+    count = await db.leads.count_documents({"result.archetype.id": archetype_id})
+    population_pct = round((count / total) * 100) if total else 0
+    pipeline = [
+        {"$match": {"result.archetype.id": archetype_id}},
+        {"$group": {"_id": None, "avg": {"$avg": "$result.overall_percent"}}},
+    ]
+    avg_score = 0
+    async for d in db.leads.aggregate(pipeline):
+        avg_score = round(d.get("avg") or 0)
+    return {
+        **base,
+        **profile,
+        "stats": {
+            "count": count,
+            "total_leads": total,
+            "population_pct": population_pct,
+            "avg_score": avg_score,
+        },
+    }
+
+
+@api_router.get("/archetypes")
+async def archetype_list():
+    return {"archetypes": [
+        {"id": a["id"], "label": a["label"], "tagline": a["tagline"]}
+        for a in ARCHETYPES.values()
+    ]}
+
+
+# ----- Archetype Twin: find the closest anonymous user with same archetype -----
+@api_router.get("/results/{result_id}/twin")
+async def result_twin(result_id: str):
+    doc = await db.leads.find_one({"id": result_id}, {"_id": 0})
+    if not doc:
+        raise HTTPException(status_code=404, detail="Result not found")
+    r = doc.get("result") or {}
+    arche = (r.get("archetype") or {}).get("id")
+    cats_raw = r.get("categories") or []
+    # categories is stored as a list of {id, percent, ...}; normalise to map
+    cat_map: Dict[str, int] = {}
+    if isinstance(cats_raw, list):
+        for c in cats_raw:
+            if isinstance(c, dict) and "id" in c:
+                cat_map[c["id"]] = c.get("percent", 0)
+    elif isinstance(cats_raw, dict):
+        cat_map = cats_raw
+    vec = [
+        cat_map.get("habits", 0), cat_map.get("preparedness", 0),
+        cat_map.get("investing", 0), cat_map.get("mindset", 0),
+    ]
+    if not arche:
+        return {"twin": None}
+    twin = await _find_archetype_twin(arche, vec, result_id)
+    return {"twin": twin}
+
+
 # ----- Event ingestion (whitelisted client-side events) -----
 @api_router.post("/events")
 async def ingest_event(payload: EventIn, request: Request):
@@ -1863,6 +2080,11 @@ async def get_result(result_id: str, request: Request):
         result_doc["wealth_blocker"] = derive_wealth_blocker(so) if so else None
     if "contradictions" not in result_doc:
         result_doc["contradictions"] = derive_contradictions(sp) if sp else []
+    # Cost-of-Status-Quo: always recompute here so we can use the user's age
+    # bracket (more accurate than the compute-time placeholder).
+    si = result_doc.get("scenario_impacts") or []
+    ti = result_doc.get("top_improvements") or []
+    result_doc["cost_of_status_quo"] = derive_cost_of_status_quo(si, ti, doc.get("age_bracket"))
     doc["result"] = result_doc
 
     score = doc["result"]["overall_percent"]

@@ -40,6 +40,7 @@ WRAPPED_DOWNLOADED   = "wrapped_downloaded"
 CARD_DOWNLOADED      = "card_downloaded"
 STORY_DOWNLOADED     = "story_downloaded"
 PDF_DOWNLOADED       = "pdf_downloaded"
+ADVISOR_BRIEF_DOWNLOADED = "advisor_brief_downloaded"
 REFERRAL_COPIED      = "referral_copied"
 
 CLIENT_EVENT_ALLOWLIST = {
@@ -51,6 +52,7 @@ CLIENT_EVENT_ALLOWLIST = {
     CARD_DOWNLOADED,
     STORY_DOWNLOADED,
     PDF_DOWNLOADED,
+    ADVISOR_BRIEF_DOWNLOADED,
     REFERRAL_COPIED,
 }
 

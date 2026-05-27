@@ -6,6 +6,21 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+### Feb 2026 — "No-paid-deps" feature pass (iter 6)
+Built every brainstorm-list item that doesn't require new paid third-party services:
+- **Cost-of-Status-Quo Calculator** on Results — projected lakhs of wealth lost over 10–25y horizon (age-bracket-aware) if user doesn't act on their top gaps. Pure SIP FV math at 12% CAGR. Loss-aversion conversion lever.
+- **Advisor Brief PDF** — 1-page jsPDF download labelled "Bring this to your advisor". Lean summary: client + score + level + 4 pillars + top 3 gaps + cost-of-status-quo + strength/blocker. Designed as a hand-off artefact.
+- **Public Archetype pages** — new `/archetype/:slug` route (visionary, steady_builder, cautious_saver, bold_investor, aspirant, drifter). SEO-friendly with hero, live aggregate stats (population %, avg score, count), famous traits, common habits, growth edge, CTA. Compounding organic-search asset.
+- **Archetype Twin Match card** on Results — anonymised closest peer by Euclidean distance on the 4-pillar score vector. Lazy-loaded after main result. Privacy-stripped output: age + profession + score + archetype + similarity %.
+- **Personality-driven UI theming** — subtle archetype-specific background tint on Results page root (`data-archetype` attribute + CSS gradient). Calm, never loud.
+- **Foundation Trust on Landing** (Cluster 🅰 finally landed):
+  - "Built on proven financial principles" methodology section with 4 pillar weight cards (each 25%)
+  - "What we don't do" trust list (4 promises: no bank login, no data sale, no commissions, DPDP deletion)
+  - **Founder Note from Sharath Mascarenhas** (Cluster 🅲 partial) — personal "why I built this"
+- New endpoints: `GET /api/v1/archetypes`, `GET /api/v1/archetypes/{id}`, `GET /api/v1/results/{id}/twin`
+- New client event: `advisor_brief_downloaded` (whitelisted)
+- Fix: derive_cost_of_status_quo age-bracket horizon mapping (was using broken startswith()) → now explicit set membership with en-dash + ASCII hyphen normalisation
+
 ### Feb 2026 — Conversion polish pass (Landing hook + CTA microcopy + live social proof)
 Light copy / 1 new endpoint. Sits on existing data — no schema changes.
 - **Hero hook** (option C, on-brand declarative): "Your income doesn't determine your financial fitness. Your habits do." Caveat-script accent on the word *fitness*.

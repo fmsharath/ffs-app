@@ -1082,14 +1082,18 @@ def derive_cost_of_status_quo(scenario_impacts: List[Dict[str, Any]],
     monthly_delta = total_lift * monthly_delta_per_point
 
     # Years horizon depends on user's age bracket — younger users see longer
-    # compounding windows for higher emotional resonance.
-    years = 10
+    # compounding windows for higher emotional resonance. Uses explicit set
+    # membership against the canonical AGE_BRACKETS values (en-dash separator).
+    years = 10  # safe default
     if age_bracket:
-        if age_bracket.startswith("18") or age_bracket.startswith("19") or age_bracket.startswith("20"):
+        ab = age_bracket.strip()
+        # Match both en-dash ("–") and ASCII hyphen ("-") variants seen in older leads.
+        ab_norm = ab.replace("\u2013", "-")
+        if ab_norm in {"Under 25", "25-30"}:
             years = 25
-        elif age_bracket.startswith("25") or age_bracket.startswith("30"):
+        elif ab_norm in {"31-35", "36-40", "30-44"}:
             years = 20
-        elif age_bracket.startswith("45") or age_bracket.startswith("50"):
+        elif ab_norm in {"41-45", "46-50", "51-55", "55+", "45+"}:
             years = 10
 
     # Future value of a series of monthly SIPs at 12% p.a. (post-tax-ish).

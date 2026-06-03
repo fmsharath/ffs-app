@@ -109,7 +109,7 @@ export default function AdminAnalytics() {
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie data={data.archetype_mix} dataKey="count" nameKey="archetype" innerRadius={50} outerRadius={90}>
-                      {data.archetype_mix.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                      {data.archetype_mix.map((slice, i) => <Cell key={slice.archetype || `slice-${i}`} fill={COLORS[i % COLORS.length]} />)}
                     </Pie>
                     <Tooltip />
                   </PieChart>

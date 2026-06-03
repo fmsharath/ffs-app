@@ -879,7 +879,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                       <ChevronDown className="h-3.5 w-3.5" /> Assumptions
                     </summary>
                     <ul className="mt-3 pl-4 space-y-1.5 text-xs text-[#EFECE5]/75 list-disc list-outside">
-                      {result.cost_of_status_quo.assumptions.map((a, i) => <li key={i}>{a}</li>)}
+                      {result.cost_of_status_quo.assumptions.map((a) => <li key={a}>{a}</li>)}
                     </ul>
                   </details>
                 </div>
@@ -1277,11 +1277,11 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                     { label: "Next 60 days", items: result.roadmap.next_60_days, color: "bg-[#EFECE5] text-[#0F1E47] border border-[#D8D6D0]" },
                     { label: "Next 90 days", items: result.roadmap.next_90_days, color: "bg-[#EFECE5] text-[#0F1E47] border border-[#D8D6D0]" },
                   ].map((bucket, bi) => (
-                    <div key={bi} className={`rounded-2xl ${bucket.color} p-5`} data-testid={`roadmap-bucket-${bi}`}>
+                    <div key={bucket.label} className={`rounded-2xl ${bucket.color} p-5`} data-testid={`roadmap-bucket-${bi}`}>
                       <div className="text-xs uppercase tracking-[0.2em] font-bold opacity-80 mb-3">{bucket.label}</div>
                       <div className="space-y-3">
                         {bucket.items.map((it, ii) => (
-                          <div key={ii} className="flex gap-3">
+                          <div key={`${bucket.label}-${it.area}-${ii}`} className="flex gap-3">
                             <div className="font-display text-base font-black opacity-70 w-5 shrink-0">{ii + 1}.</div>
                             <div className="flex-1">
                               <div className="text-[10px] uppercase tracking-widest font-bold opacity-70">{it.area}</div>
@@ -1407,7 +1407,7 @@ Think you can beat it? Run yours (4 mins, no fluff):`
                 </div>
                 <div className="space-y-2">
                   {data.friends.map((f, i) => (
-                    <div key={i} className="flex items-center justify-between bg-[#F9F8F6] rounded-xl px-4 py-3 border border-[#D8D6D0]">
+                    <div key={`${f.name}-${i}`} className="flex items-center justify-between bg-[#F9F8F6] rounded-xl px-4 py-3 border border-[#D8D6D0]">
                       <div>
                         <div className="text-[#0F1E47] font-medium">{f.name}</div>
                         {f.archetype && <div className="text-xs text-[#A1A39D]">{f.archetype}</div>}

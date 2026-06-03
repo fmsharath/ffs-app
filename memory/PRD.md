@@ -6,6 +6,17 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+### Feb 2026 — Landing video-feedback visual refresh (iter 7)
+Applied the user's 10-point Landing.jsx feedback from `Financial Fitness Quotient App.mp4`, verified on 1440x900 desktop + 390x844 mobile (frontend testing agent 100% pass):
+- **Hero backdrop** — replaced corporate/AI-looking blobs with a CSS-only luxury navy + gold flowing SVG-curves backdrop (4 bezier paths with gradient strokes, viewBox 1440x900). Subtle radial gold/navy tints on the cream canvas. No image asset.
+- **Sample score card readability** — restored visible cream panel (`bg-[#F9F8F6]/95` + xl shadow + gold border) — 73/100 + 4 pillars (Habits 88, Preparedness 75, Investing 84, Mindset 79) all crisp.
+- **Our Framework icons** — gold lucide icons on navy badges with gold border/inset shadow (was white-on-navy). Premium luxury feel.
+- **Methodology section** — heading→paragraph gap widened (mt-6→mt-8) + right-side pillar cards keep tight grid with leading-[1.85] on the body copy.
+- **Trust list ("What we don't do")** — gap between h2 and paragraph tightened (mt-5→mt-3, measured 12px in test). 4 trust cards now use `items-stretch + h-full + flex` for equal heights and perfect bottom-alignment per row (testing reported 0.0px diff).
+- **Final CTA spacing** — reduced top/bottom padding (py-24/32 → py-20/24) + mt-10→mt-8 for the button. Less excessive whitespace.
+- **Footer** — restructured with max-w-7xl + bordered AMFI disclaimer row. Disclaimer copy ("MishMash Finserve · An AMFI Registered Mutual Fund Distributor. Mutual fund investments are subject to market risks...") rendered in 11px tracking-wide muted text as a true disclaimer, not prominent (per the AMFI brand reference image).
+- **Mobile responsiveness** — verified: no horizontal overflow at 390px, hero stacks (sample-score above text), categories 1-col, pillar-weights 1-col, all 4 trust cards visible.
+
 ### Feb 2026 — "No-paid-deps" feature pass (iter 6)
 Built every brainstorm-list item that doesn't require new paid third-party services:
 - **Cost-of-Status-Quo Calculator** on Results — projected lakhs of wealth lost over 10–25y horizon (age-bracket-aware) if user doesn't act on their top gaps. Pure SIP FV math at 12% CAGR. Loss-aversion conversion lever.

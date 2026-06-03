@@ -31,7 +31,10 @@ export default function AdminLeads() {
   async function logout() {
     try {
       await api.post("/auth/logout");
-    } catch {}
+    } catch {
+      // Intentional: even if server-side logout fails (offline / already expired),
+      // the client must still navigate away. There is no useful UX action here.
+    }
     navigate("/admin/login", { replace: true });
   }
 

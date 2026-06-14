@@ -3,6 +3,77 @@
 **Status:** FROZEN — these answers are now constitutional for the V3 build.
 **Source:** User-provided ChatGPT-mediated decisions, all 22 open questions resolved.
 **Lock date:** 2026-02
+**DCP coverage:** DCP-035 through DCP-045 (constitutional amendments)
+
+---
+
+## 🛑 Conflict Resolution Hierarchy (must be applied before any deterministic ambiguity is resolved)
+
+If two specifications conflict, resolve in this order:
+
+1. Project Constitution
+2. Approved Constitutional DCPs
+3. DFMRS
+4. Canonical Attribute Dictionary (CAD)
+5. Rules Engine
+6. FFQ Master
+7. Canonical Truth Tables (CTT)
+8. Derived Intelligence Mapping Matrix (DIMM)
+9. AINC
+10. Emergent AI Build Contract (EABC)
+11. Emergent AI Instructions (EAI)
+12. Sprint Specifications
+13. Production Build Playbook (PBP)
+14. Release Management Framework (RMF)
+15. UXRB / Design Documents
+16. Marketing Assets
+
+**If ambiguity remains after applying this hierarchy, STOP and report the conflict. Never invent behaviour.**
+
+This hierarchy supersedes the original Constitution v2 §5 dependency hierarchy where the two differ (it inserts DCPs and DIMM and adds operational tiers like EABC/EAI/PBP/RMF).
+
+---
+
+## 🧭 Product boundary — FFQ vs PFA (frozen by DCP-038 + DCP-045)
+
+```
+              FFQ (Cross-sectional Snapshot)
+                    │
+Responses ──► Behavioural Truth ──► Identity ──► Age ──► Readiness ──► CTA
+                    │
+─────────────────────────────────────────────────────────
+                    │
+              PFA (Longitudinal Behaviour Engine)
+                    │
+Assessment 1 ─► Assessment 2 ─► Assessment 3 ─► …
+                    │
+                    ▼
+        Momentum · Trajectory · Behaviour Change ·
+        Identity Drift · Age Progression · Habit Evolution ·
+        Decision Stability
+```
+
+FFQ is a **single-point snapshot of behavioural truth at a moment in time.**
+PFA is **trajectory across multiple FFQ snapshots.**
+**Nothing in FFQ v1 may compute longitudinal behaviour.**
+
+---
+
+## 📋 DCP-numbered decision register
+
+| DCP | Decision | Status |
+|---|---|---|
+| **DCP-035** | Full Results never gated behind email/OTP. Lead capture is invitation-based after value delivery. | ✅ Frozen |
+| **DCP-036** | Canonical Results Order = Mirror → FLN → Identity → Age → Reflection Gaps → Strengths → Opportunities → Readiness → CTA | ✅ Frozen |
+| **DCP-037** | FFQ Score = secondary supporting metric only. Never hero, never share card, never primary CTA driver. | ✅ Frozen |
+| **DCP-038** | Behavioural Momentum removed from FFQ v1 and deferred entirely to PFA. | ✅ Frozen |
+| **DCP-039** | ATTR Store uses append-only immutable history. No update-in-place. | ✅ Frozen |
+| **DCP-040** | Returning-user identity resolution priority = Authenticated User → Verified Email → Verified Mobile → Cookie/Device. | ✅ Frozen |
+| **DCP-041** | Existing leads archived. No retroactive behavioural migration or rescoring. | ✅ Frozen |
+| **DCP-042** | Configuration auto-loads from frozen config directory with schema + version + checksum validation. | ✅ Frozen |
+| **DCP-043** | Overall FFQ Score computed only via Rules Engine, never by direct averaging. | ✅ Frozen |
+| **DCP-044** | Lead Signals stored as per-channel confidence scores (0.0–1.0), never booleans. | ✅ Frozen |
+| **DCP-045** | Every assessment is a historical behavioural document — permanently replayable and immutable. | ✅ Frozen |
 
 ---
 

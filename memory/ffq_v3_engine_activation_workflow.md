@@ -35,6 +35,9 @@ For every certified governed artifact (1 of the 5 Sprint 5 specs OR `contradicti
 - **No engine may become executable** without all of: certified JSON artifact, SHA-locked manifest entry, passing boot invariants, and a passing spot audit.
 - **`sprint5_engine_status` must be accurate at all times.** Pytest `TestForwardCompatibilityTripwire` enforces — any silent transition from stub to executable fails the build.
 - **GVD xfail count is monotonically decreasing.** It may only go down per activation (or stay the same when an activation doesn't pay down any CVCs). Adding to `GVD_AWAITING_SPRINT_4_5` requires explicit user approval recorded in the PR description.
+- **Engines declare hard runtime dependencies.** An engine MAY NOT derive its output if a declared upstream dependency is non-executable or invalid. The engine MUST fail closed with `reason: "dependency_unmet:<upstream_engine>"`. Specifically:
+  - **Identity → Primary FLN.** Identity's evaluator MUST check the executable status of `primary_fln` first. If FLN is non-executable, Identity emits `dependency_unmet:primary_fln` regardless of its own artifact status. (User directive 2026-06-15: *"If FLN is non-executable or invalid, Identity must fail closed rather than derive independently."*)
+  - **Dependency cascade is enforced in `sprint5_engines.py`**, not just documented. Pytest `TestDependencyCascade` enforces the rule at suite level.
 - **No PR may**:
   - Skip the spot audit step
   - Add a new engine to `EXPECTED_ENGINES_NOT_YET_EXECUTABLE` without a documented blocking artifact + spec path

@@ -80,9 +80,18 @@ class TestSprint5EngineStubs:
         ("financial_age_confidence",  sprint5_engines.evaluate_financial_age_confidence),
     ])
     def test_stub_returns_pending(self, engine_key, fn):
+        # Pass empty pipeline_result so engines with hard_runtime_deps will
+        # cascade-fail. Engines without deps land on their own pending_artifact.
         out = fn({})
         assert out["executable"] is False
-        assert out["reason"].startswith("pending_artifact:")
+        # Reason precedence: dependency_unmet > pending_artifact
+        catalogue_deps = sprint5_engines.SPRINT5_ENGINE_CATALOGUE[engine_key]["hard_runtime_deps"]
+        if catalogue_deps:
+            # Hard-dep engine + empty pipeline → cascade reason
+            assert out["reason"] == f"dependency_unmet:{catalogue_deps[0]}"
+        else:
+            # No deps → own artifact reason
+            assert out["reason"] == f"pending_artifact:{EXPECTED_ARTIFACTS[engine_key]}"
         assert out["missing_artifact"] == EXPECTED_ARTIFACTS[engine_key]
         assert out["specification"].endswith(".md")
         assert out["output"] is None
@@ -143,6 +152,56 @@ class TestSprint5PipelineIntegration:
         block = result["sprint5_engine_status"]
         for key in EXPECTED_ENGINES:
             assert block[key]["executable"] is False
+
+
+# ---------------------------------------------------------------------------
+# Dependency cascade (AC directive 2026-06-15)
+# ---------------------------------------------------------------------------
+class TestDependencyCascade:
+    """Identity declares a hard runtime dependency on Primary FLN. Even when
+    fln_identity_mapping_v1.json eventually certifies, Identity MUST fail
+    closed if FLN is non-executable for any reason.
+
+    Today both engines are stubs — Identity's reason should already be
+    `dependency_unmet:primary_fln` (not `pending_artifact:fln_identity_mapping_v1.json`),
+    because the cascade takes precedence over the artifact reason.
+    """
+
+    def test_identity_declares_fln_dependency(self):
+        spec = sprint5_engines.SPRINT5_ENGINE_CATALOGUE["financial_identity"]
+        assert "primary_fln" in spec["hard_runtime_deps"]
+
+    def test_identity_fails_closed_when_fln_is_stub(self):
+        # Both stubs today. Identity should cascade-fail on FLN.
+        snap = {f"Q{i}": {"normalized_score": 5, "excluded_from_scoring": False, "is_na": False}
+                for i in range(1, 25)}
+        result = scoring_pipeline.run_pipeline(snap)
+        identity = result["financial_identity"]
+        assert identity["executable"] is False
+        assert identity["reason"] == "dependency_unmet:primary_fln"
+        assert identity["unmet_dependencies"] == ["primary_fln"]
+
+    def test_identity_reason_changes_when_fln_becomes_executable(self):
+        """Synthetic test: if we *fake* FLN being executable in the
+        intermediate dict, Identity's reason should switch from
+        `dependency_unmet:primary_fln` to `pending_artifact:fln_identity_mapping_v1.json`."""
+        fake_pipeline = {
+            "primary_fln": {"executable": True, "fln_id": "FLN_001", "fln_label": "Fake"},
+        }
+        out = sprint5_engines.evaluate_financial_identity(fake_pipeline)
+        assert out["executable"] is False  # Identity artifact still pending
+        assert out["reason"] == "pending_artifact:fln_identity_mapping_v1.json"
+        assert out["unmet_dependencies"] == []
+
+    def test_other_engines_have_no_hard_runtime_deps(self):
+        """Per AC: Archetype is a presentation/classification layer
+        independent of Identity. Readiness, Age confidence, FLN have no
+        engine-level runtime dependencies (they consume Sprint 3/4
+        canonical outputs, which are always available)."""
+        for key in ("primary_fln", "archetype", "behavioural_readiness", "financial_age_confidence"):
+            spec = sprint5_engines.SPRINT5_ENGINE_CATALOGUE[key]
+            assert spec["hard_runtime_deps"] == [], \
+                f"{key} should not declare hard_runtime_deps (per AC); got {spec['hard_runtime_deps']}"
 
 
 # ---------------------------------------------------------------------------

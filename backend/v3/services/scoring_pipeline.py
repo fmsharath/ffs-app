@@ -475,7 +475,10 @@ def run_pipeline(
         "readiness": readiness_res,
         "financial_age": fin_age,
     }
+    # Evaluation order per AC dependency cascade:
+    # FLN first (Identity hard-depends on FLN). Other engines are independent.
     primary_fln_out          = sprint5_engines.evaluate_primary_fln(sprint5_intermediate)
+    sprint5_intermediate["primary_fln"] = primary_fln_out  # expose FLN result so Identity can cascade-check
     financial_identity_out   = sprint5_engines.evaluate_financial_identity(sprint5_intermediate)
     archetype_out            = sprint5_engines.evaluate_archetype(sprint5_intermediate)
     behavioural_readiness_out = sprint5_engines.evaluate_behavioural_readiness(sprint5_intermediate)

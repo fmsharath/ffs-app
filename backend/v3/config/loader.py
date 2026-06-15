@@ -40,6 +40,7 @@ from types import MappingProxyType
 from typing import Any, Dict, List, Optional, Tuple
 
 from .manifest import CONFIG_DIR, MANIFEST_FILENAME
+from . import normalization as norm
 
 logger = logging.getLogger("ffq.v3.config")
 
@@ -57,6 +58,8 @@ class ConfigFileMissingError(FailClosedError): ...
 class ChecksumMismatchError(FailClosedError): ...
 class BootInvariantError(FailClosedError): ...
 class MetadataMissingError(FailClosedError): ...
+class VersionCompatibilityError(FailClosedError): ...
+class ReferenceOrphanError(FailClosedError): ...
 
 
 # ---------------------------------------------------------------------------
@@ -64,6 +67,8 @@ class MetadataMissingError(FailClosedError): ...
 # ---------------------------------------------------------------------------
 _manifest_frozen: Optional[Dict[str, Any]] = None
 _ffq_master_frozen: Optional[Dict[str, Any]] = None
+_cad_frozen: Optional[Dict[str, Any]] = None
+_rules_engine_frozen: Optional[Dict[str, Any]] = None
 # Lookup tables built once.
 _questions_by_id: Dict[str, Dict[str, Any]] = {}
 _questions_in_order: List[Dict[str, Any]] = []
@@ -72,6 +77,8 @@ _pillars_frozen: List[Dict[str, Any]] = []
 _option_score_map: Dict[str, Dict[str, int]] = {}
 # Routing metadata posture (Sprint 2: defaults to linear).
 _routing_policy: str = "linear_default_no_metadata"
+# Sprint 3: SHA bundle for assessment_runtime_hash composition.
+_sha_bundle: Dict[str, Optional[str]] = {}
 
 
 def _sha256_of(path: Path) -> str:
@@ -93,7 +100,7 @@ def load_or_die() -> None:
     on any validation failure — the caller (server.py) must let the exception
     propagate so the app refuses to serve.
     """
-    global _manifest_frozen, _ffq_master_frozen, _routing_policy
+    global _manifest_frozen, _ffq_master_frozen, _cad_frozen, _rules_engine_frozen, _routing_policy
 
     # Idempotent: don't re-load if already validated.
     if _manifest_frozen is not None:
@@ -113,34 +120,61 @@ def load_or_die() -> None:
     for required in ("schema_version", "constitution_version", "configs"):
         if required not in manifest:
             raise ManifestSchemaError(f"Manifest missing required key: {required}")
-    if "ffq_master" not in manifest["configs"]:
-        raise ManifestSchemaError("Manifest.configs.ffq_master is required for Sprint 2")
+
+    # Sprint 3 requires ffq_master + cad + rules_engine to all be registered.
+    for cfg_key in ("ffq_master", "cad", "rules_engine"):
+        if cfg_key not in manifest["configs"]:
+            raise ManifestSchemaError(
+                f"Manifest.configs.{cfg_key} is required (Sprint 3 invariant)"
+            )
+        entry = manifest["configs"][cfg_key]
+        for required in ("version", "file", "sha256", "status"):
+            if required not in entry:
+                raise ManifestSchemaError(
+                    f"{cfg_key} manifest entry missing required field: {required}"
+                )
+        if entry["status"] != "CERTIFIED":
+            raise ManifestSchemaError(
+                f"{cfg_key} status must be CERTIFIED, got {entry['status']!r}"
+            )
+
     ffq_entry = manifest["configs"]["ffq_master"]
-    for required in ("version", "file", "sha256", "status"):
-        if required not in ffq_entry:
-            raise ManifestSchemaError(f"ffq_master manifest entry missing: {required}")
-    if ffq_entry["status"] != "CERTIFIED":
-        raise ManifestSchemaError(f"ffq_master status must be CERTIFIED, got {ffq_entry['status']!r}")
+    cad_entry = manifest["configs"]["cad"]
+    re_entry = manifest["configs"]["rules_engine"]
 
-    # ── 2. ffq_master.json file ──────────────────────────────────────────
-    ffq_path = CONFIG_DIR / ffq_entry["file"]
-    if not ffq_path.exists():
-        raise ConfigFileMissingError(f"ffq_master file not found: {ffq_path}")
-
-    actual_sha = _sha256_of(ffq_path)
-    if actual_sha != ffq_entry["sha256"]:
-        raise ChecksumMismatchError(
-            f"ffq_master SHA-256 mismatch: manifest declares {ffq_entry['sha256']}, "
-            f"file is {actual_sha}"
-        )
-
+    # ── 2. Cross-version compatibility matrix (Sprint 3 boot invariant) ──
     try:
-        with ffq_path.open("r", encoding="utf-8") as fp:
-            ffq_master = json.load(fp)
-    except json.JSONDecodeError as e:
-        raise ManifestSchemaError(f"ffq_master JSON malformed: {e}") from e
+        norm.assert_version_compatibility(
+            manifest=manifest,
+            ffq_master_version=ffq_entry["version"],
+            rules_engine_version=re_entry["version"],
+            cad_version=cad_entry["version"],
+        )
+    except ValueError as e:
+        raise VersionCompatibilityError(str(e)) from e
 
-    # ── 3. Boot invariants ───────────────────────────────────────────────
+    # ── 3. Load + checksum-validate each config file ─────────────────────
+    def _load_validated(entry: dict, label: str) -> dict:
+        path = CONFIG_DIR / entry["file"]
+        if not path.exists():
+            raise ConfigFileMissingError(f"{label} file not found: {path}")
+        actual = _sha256_of(path)
+        if actual != entry["sha256"]:
+            raise ChecksumMismatchError(
+                f"{label} SHA-256 mismatch: manifest declares {entry['sha256']}, "
+                f"file is {actual}"
+            )
+        try:
+            with path.open("r", encoding="utf-8") as fp:
+                return json.load(fp)
+        except json.JSONDecodeError as e:
+            raise ManifestSchemaError(f"{label} JSON malformed: {e}") from e
+
+    ffq_master = _load_validated(ffq_entry, "ffq_master")
+    cad = _load_validated(cad_entry, "cad")
+    rules_engine = _load_validated(re_entry, "rules_engine")
+
+    # ── 4. ffq_master boot invariants (existing Sprint 2 rules) ──────────
     questions = ffq_master.get("questions", [])
     pillars = ffq_master.get("pillars", [])
 
@@ -188,7 +222,52 @@ def load_or_die() -> None:
                 f"INVARIANT_FAILED: {q['question_id']} has option(s) without label"
             )
 
-    # ── 5. Routing posture ───────────────────────────────────────────────
+    # ── 5. CAD boot invariants (Sprint 3) ────────────────────────────────
+    cad_attrs = cad.get("attributes", [])
+    if len(cad_attrs) != 45:
+        raise BootInvariantError(
+            f"INVARIANT_FAILED: cad.attributes count expected 45, got {len(cad_attrs)}"
+        )
+    cad_attr_ids = {a["attribute_id"] for a in cad_attrs}
+    if len(cad_attr_ids) != 45:
+        raise BootInvariantError(
+            f"INVARIANT_FAILED: cad.attribute_id must be unique, found {len(cad_attr_ids)}"
+        )
+
+    # ── 6. Rules Engine boot invariants (Sprint 3) ───────────────────────
+    if len(rules_engine.get("scoring_engine", [])) != 24:
+        raise BootInvariantError(
+            f"INVARIANT_FAILED: rules_engine.scoring_engine expected 24, got "
+            f"{len(rules_engine.get('scoring_engine', []))}"
+        )
+    if len(rules_engine.get("pillar_score_rules", [])) != 6:
+        raise BootInvariantError(
+            f"INVARIANT_FAILED: rules_engine.pillar_score_rules expected 6, got "
+            f"{len(rules_engine.get('pillar_score_rules', []))}"
+        )
+
+    # ── 7. Cross-reference validation (delegated to normalization layer) ─
+    ffq_qids = set(qids)
+    try:
+        referenced_attrs, _ = norm.validate_references_or_die(
+            rules_engine=rules_engine,
+            cad_attribute_ids=cad_attr_ids,
+            ffq_master_question_ids=ffq_qids,
+        )
+        norm.assert_pillar_consistency(rules_engine)
+        norm.assert_scoring_engine_invariants(rules_engine)
+    except ValueError as e:
+        raise ReferenceOrphanError(str(e)) from e
+
+    # Soft warning: CAD attributes not referenced anywhere in RE.
+    orphan_cad = cad_attr_ids - referenced_attrs
+    if orphan_cad:
+        logger.warning(
+            "CAD_ATTR_UNREFERENCED: %d CAD attributes have no Rules Engine reference: %s",
+            len(orphan_cad), sorted(orphan_cad),
+        )
+
+    # ── 8. Routing posture ───────────────────────────────────────────────
     # Sprint 2 ffq_master has no routing_dependencies column. Per spec, we
     # default to linear flow and log the metadata warning ONCE at boot.
     if not any(q.get("routing_dependencies") for q in questions):
@@ -198,9 +277,24 @@ def load_or_die() -> None:
         )
         _routing_policy = "linear_default_no_metadata"
 
-    # ── 6. Freeze state. After this point nothing mutates. ───────────────
-    _manifest_frozen = MappingProxyType(dict(manifest))  # shallow read-only view
+    # ── 9. Freeze state. After this point nothing mutates. ───────────────
+    _manifest_frozen = MappingProxyType(dict(manifest))
     _ffq_master_frozen = MappingProxyType(dict(ffq_master))
+    _cad_frozen = MappingProxyType(dict(cad))
+    _rules_engine_frozen = MappingProxyType(dict(rules_engine))
+
+    # SHA bundle composes assessment_runtime_hash per Architecture Council.
+    manifest_sha = _sha256_of(manifest_path)
+    _sha_bundle.clear()
+    _sha_bundle.update({
+        "manifest_sha": manifest_sha,
+        "ffq_master_json_sha": ffq_entry["sha256"],
+        "ffq_master_source_sha": ffq_entry.get("source_sha256"),
+        "cad_json_sha": cad_entry["sha256"],
+        "cad_source_sha": cad_entry.get("source_sha256"),
+        "rules_engine_json_sha": re_entry["sha256"],
+        "rules_engine_source_sha": re_entry.get("source_sha256"),
+    })
 
     # Build lookup tables.
     _questions_in_order.clear()
@@ -210,10 +304,6 @@ def load_or_die() -> None:
     for q in questions:
         _questions_in_order.append(q)
         _questions_by_id[q["question_id"]] = q
-        # option_id is synthesised deterministically as opt_<score>.
-        # Client never sees the relationship; this server-side map is what
-        # the renderer/normalizer uses to resolve a chosen option_id back to
-        # its score.
         _option_score_map[q["question_id"]] = {
             f"opt_{o['score']}": o["score"] for o in q["response_options"]
         }
@@ -221,8 +311,11 @@ def load_or_die() -> None:
         _pillars_frozen.append(p)
 
     logger.info(
-        "ffq_v3.config.loader booted OK: ffq_master v=%s sha=%s questions=%d pillars=%d routing=%s",
-        ffq_entry["version"], actual_sha[:12], len(questions), len(pillars), _routing_policy,
+        "ffq_v3.config.loader booted OK: ffq_master=%s cad=%s rules_engine=%s "
+        "manifest_sha=%s questions=%d cad_attrs=%d re_scoring=%d routing=%s",
+        ffq_entry["version"], cad_entry["version"], re_entry["version"],
+        manifest_sha[:12], len(questions), len(cad_attrs),
+        len(rules_engine.get("scoring_engine", [])), _routing_policy,
     )
 
 
@@ -343,3 +436,51 @@ def get_versions() -> Dict[str, Optional[str]]:
         "gvd_version":           cfgs.get("gvd", {}).get("version"),
         "constitution_version":  m.get("constitution_version"),
     }
+
+
+
+# ---------------------------------------------------------------------------
+# Sprint 3: CAD + Rules Engine accessors + SHA bundle + runtime hash
+# ---------------------------------------------------------------------------
+def get_cad() -> Dict[str, Any]:
+    """Full CAD document — server-side. Never serialize wholesale to clients."""
+    if _cad_frozen is None:
+        raise FailClosedError("Config not loaded")
+    return dict(_cad_frozen)
+
+
+def get_rules_engine() -> Dict[str, Any]:
+    """Full Rules Engine document — server-side. Never serialize wholesale to clients."""
+    if _rules_engine_frozen is None:
+        raise FailClosedError("Config not loaded")
+    return dict(_rules_engine_frozen)
+
+
+def get_sha_bundle() -> Dict[str, Optional[str]]:
+    """SHA bundle written to every Version Ledger record (per AC directive).
+
+    Returns a copy so callers can't mutate the boot-frozen view.
+    """
+    if not _sha_bundle:
+        raise FailClosedError("Config not loaded")
+    return dict(_sha_bundle)
+
+
+def compute_assessment_runtime_hash() -> str:
+    """Composite SHA-256 fingerprint for replay-determinism.
+
+    Combines all canonical SHAs into one stable hash. Stamped on every
+    assessment's Version Ledger. If any underlying config changes, this hash
+    changes — historical assessments remain reproducibly tied to the exact
+    build they ran against.
+    """
+    if not _sha_bundle:
+        raise FailClosedError("Config not loaded")
+    # Deterministic concatenation order — never sort, never modify.
+    parts = [
+        _sha_bundle.get("manifest_sha") or "",
+        _sha_bundle.get("ffq_master_json_sha") or "",
+        _sha_bundle.get("cad_json_sha") or "",
+        _sha_bundle.get("rules_engine_json_sha") or "",
+    ]
+    return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()

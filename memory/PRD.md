@@ -6,6 +6,20 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 
 ## Implemented (Dec 2025 → Feb 2026)
 
+
+### Feb 2026 — FFQ-DESIGN-V3 Sprint 3 (deterministic Rules Engine execution) ✅
+Greenfield V3 namespace (`/api/v3/*`, `/v3/*`) — V1 untouched.
+- **Frozen configuration** — `cad.json` (45 ATTRs) + `rules_engine.json` (98 BAR + 106 BER + 98 contradiction + 51 opportunity + 5 readiness + 6 age + 90 lead + 8 archetype + 3 module + 10 narrative rules) generated from certified XLSX via `/app/scripts/v3_sprint3_convert.py`. SHAs locked in `config_manifest.json` with cross-version compatibility matrix.
+- **Fail-closed loader** boots on every restart with 10 invariants (counts, uniqueness, version compatibility, no orphan ATTR_*, no orphan Q-ids, pillar consistency, weight_multiplier > 0). Any violation → app refuses to serve.
+- **Shared normalization layer** (`v3/config/normalization.py`) — single source of truth for regex token extraction; used by loader + scoring pipeline + GVD harness. Versioned (NORMALIZATION_VERSION).
+- **Append-only Canonical ATTR Store** (`v3_attr_aggregations`) — never mutated; recomputation increments `derivation_seq`. 277 records per assessment.
+- **Snapshot-only scoring pipeline** (`v3/services/scoring_pipeline.py`) — pure deterministic function. Inputs → normalize → weight → pillar → overall → ATTR aggregation → score band → behaviour labels → readiness → financial age.
+- **Version Ledger enhanced** — every assessment records manifest_sha + source_shas + `assessment_runtime_hash` (composite SHA-256 fingerprint). Same configs → identical hash; any change → new fingerprint.
+- **`/api/v3/assessments/{id}/finalize`** — runs pipeline on snapshot (409 if in_progress), persists ATTR Store + `v3_pipeline_runs` record.
+- **GVD regression firewall** — pytest `test_sprint3.py` with 4 locked goldens. Any pipeline drift fails CI.
+- 19/19 tests passing. End-to-end smoke verified: 24 responses (opt_5) → FFQ 66.67 → SCORE_BAND_004 "Drifting Potential" / AGE_BAND_003 "Strategic Builder".
+- Acceptance doc: `/app/memory/ffq_v3_sprint3_acceptance.md`
+
 ### Feb 2026 — Landing video-feedback visual refresh (iter 7)
 Applied the user's 10-point Landing.jsx feedback from `Financial Fitness Quotient App.mp4`, verified on 1440x900 desktop + 390x844 mobile (frontend testing agent 100% pass):
 - **Hero backdrop** — replaced corporate/AI-looking blobs with a CSS-only luxury navy + gold flowing SVG-curves backdrop (4 bezier paths with gradient strokes, viewBox 1440x900). Subtle radial gold/navy tints on the cream canvas. No image asset.

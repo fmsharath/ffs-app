@@ -17,7 +17,8 @@ from pydantic import BaseModel, Field
 from ..config import loader as config_loader
 from ..models import AssessmentSession, QuestionResponse, RuntimeTrace, ConfigVersion
 from ..models.base import utcnow_iso
-from ..services import question_engine
+from ..services import question_engine, attr_store, scoring_pipeline
+from ..services.attr_store import AttrAggregation
 
 
 # ---------------------------------------------------------------------------
@@ -30,6 +31,8 @@ COL_SESSIONS = _db["v3_assessment_sessions"]
 COL_RESPONSES = _db["v3_question_responses"]
 COL_TRACE = _db["v3_runtime_trace"]
 COL_LEDGER = _db["v3_config_versions"]
+COL_ATTR_STORE = _db["v3_attr_aggregations"]  # Sprint 3: append-only ATTR Store
+COL_PIPELINE_RUNS = _db["v3_pipeline_runs"]  # Sprint 3: snapshot evaluation results
 
 
 router = APIRouter()
@@ -131,9 +134,15 @@ async def create_assessment(body: CreateAssessmentRequest):
     )
     await COL_SESSIONS.insert_one(session.to_mongo())
 
-    # Version Ledger — Sprint 2 freezes ffq_master_version + constitution_version.
-    # Other configs land in their own sprints with their own version locks.
+    # Version Ledger — Sprint 3 stamps every assessment with full provenance.
+    # Per AC directive: manifest_sha + source_shas + assessment_runtime_hash
+    # together produce a unique replay fingerprint.
     versions = config_loader.get_versions() if config_loader.is_booted() else {}
+    sha_bundle = config_loader.get_sha_bundle() if config_loader.is_booted() else {}
+    runtime_hash = (
+        config_loader.compute_assessment_runtime_hash()
+        if config_loader.is_booted() else None
+    )
     ledger = ConfigVersion(
         assessment_id=assessment_id,
         ffq_master_version=versions.get("ffq_master_version"),
@@ -144,6 +153,14 @@ async def create_assessment(body: CreateAssessmentRequest):
         ainc_version=versions.get("ainc_version"),
         gvd_version=versions.get("gvd_version"),
         constitution_version=versions.get("constitution_version"),
+        manifest_sha=sha_bundle.get("manifest_sha"),
+        ffq_master_json_sha=sha_bundle.get("ffq_master_json_sha"),
+        ffq_master_source_sha=sha_bundle.get("ffq_master_source_sha"),
+        cad_json_sha=sha_bundle.get("cad_json_sha"),
+        cad_source_sha=sha_bundle.get("cad_source_sha"),
+        rules_engine_json_sha=sha_bundle.get("rules_engine_json_sha"),
+        rules_engine_source_sha=sha_bundle.get("rules_engine_source_sha"),
+        assessment_runtime_hash=runtime_hash,
         build_hash=os.environ.get("BUILD_HASH"),
     )
     await COL_LEDGER.insert_one(ledger.to_mongo())
@@ -398,3 +415,128 @@ async def complete_assessment(assessment_id: str):
         {"$set": {"status": "completed", "completed_at": now, "updated_at": now}},
     )
     return CompleteResponse(assessment_id=assessment_id, status="completed", completed_at=now)
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v3/assessments/{id}/finalize — Sprint 3 deterministic evaluation.
+#
+# Snapshot-only: refuses to run while the assessment is in_progress unless the
+# caller explicitly opts into a snapshot evaluation (force=true). The pipeline
+# is the single deterministic entry point — same inputs → identical outputs.
+# Results are persisted to v3_attr_aggregations (append-only) + v3_pipeline_runs.
+#
+# Per Architecture Council: contradictions, opportunities, readiness, identity,
+# FLN are evaluated on the SNAPSHOT, not incrementally during answering.
+# ---------------------------------------------------------------------------
+class FinalizeRequest(BaseModel):
+    force: bool = Field(default=False, description="Allow evaluation while in_progress (for partial snapshots / dev).")
+
+
+class FinalizeResponse(BaseModel):
+    assessment_id: str
+    pipeline_run_id: str
+    assessment_runtime_hash: str
+    overall_ffq: Dict[str, Any]
+    score_band: Optional[Dict[str, Any]] = None
+    pillar_scores: List[Dict[str, Any]]
+    readiness: List[Dict[str, Any]]
+    financial_age: Dict[str, Any]
+    behaviour_labels_count: int
+    attr_aggregations_count: int
+    derivation_seq: int
+
+
+@router.post("/assessments/{assessment_id}/finalize", response_model=FinalizeResponse)
+async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
+    _require_booted_config()
+    session_doc = await COL_SESSIONS.find_one({"assessment_id": assessment_id})
+    if not session_doc:
+        raise HTTPException(status_code=404, detail="Assessment not found")
+    session = AssessmentSession.from_mongo(session_doc)
+
+    if session.status != "completed" and not body.force:
+        raise HTTPException(
+            status_code=409,
+            detail="assessment_not_completed_snapshot_required",
+        )
+
+    # Materialize the latest response per qid (server-side scores preserved).
+    pipeline = [
+        {"$match": {"assessment_id": assessment_id}},
+        {"$sort": {"version_seq": -1}},
+        {"$group": {"_id": "$question_id", "doc": {"$first": "$$ROOT"}}},
+        {"$replaceRoot": {"newRoot": "$doc"}},
+    ]
+    docs = await COL_RESPONSES.aggregate(pipeline).to_list(length=500)
+    responses_by_qid = {d["question_id"]: d for d in docs}
+
+    # Run the snapshot pipeline (pure, deterministic).
+    result = scoring_pipeline.run_pipeline(responses_by_qid)
+
+    # Persist ATTR aggregations — append-only.
+    runtime_hash = config_loader.compute_assessment_runtime_hash()
+    versions = config_loader.get_versions()
+    # Next derivation_seq across all attribute_ids for this assessment.
+    last = await COL_ATTR_STORE.find_one(
+        {"assessment_id": assessment_id},
+        sort=[("derivation_seq", -1)],
+    )
+    next_seq = (last["derivation_seq"] + 1) if last else 1
+
+    if result["attr_aggregations"]:
+        records = []
+        for agg in result["attr_aggregations"]:
+            rec = AttrAggregation(
+                assessment_id=assessment_id,
+                attribute_id=agg["attribute_id"],
+                derivation_seq=next_seq,
+                contributing_question_ids=agg["contributing_question_ids"],
+                inputs=agg["inputs"],
+                aggregated_value=agg["aggregated_value"],
+                band=agg["band"],
+                assessment_runtime_hash=runtime_hash,
+                rules_engine_version=versions.get("rules_engine_version"),
+                cad_version=versions.get("cad_version"),
+            )
+            records.append(rec.to_mongo())
+        await COL_ATTR_STORE.insert_many(records)
+
+    # Persist a single pipeline_runs record summarizing the whole snapshot.
+    pipeline_run_id = str(uuid.uuid4())
+    await COL_PIPELINE_RUNS.insert_one({
+        "pipeline_run_id": pipeline_run_id,
+        "assessment_id": assessment_id,
+        "trace_id": session.trace_id,
+        "assessment_runtime_hash": runtime_hash,
+        "derivation_seq": next_seq,
+        "overall_ffq": result["overall_ffq"],
+        "score_band": result["score_band"],
+        "pillar_scores": result["pillar_scores"],
+        "behaviour_labels": result["behaviour_labels"],
+        "readiness": result["readiness"],
+        "financial_age": result["financial_age"],
+        "created_at": utcnow_iso(),
+    })
+
+    await _emit(assessment_id, session.trace_id, "metadata_warning", {
+        "event": "pipeline_evaluated",
+        "derivation_seq": next_seq,
+        "overall_ffq_status": result["overall_ffq"]["status"],
+        "behaviour_labels_count": len(result["behaviour_labels"]),
+        "attr_count": len(result["attr_aggregations"]),
+    })
+
+    return FinalizeResponse(
+        assessment_id=assessment_id,
+        pipeline_run_id=pipeline_run_id,
+        assessment_runtime_hash=runtime_hash,
+        overall_ffq=result["overall_ffq"],
+        score_band=result["score_band"],
+        pillar_scores=result["pillar_scores"],
+        readiness=result["readiness"],
+        financial_age=result["financial_age"],
+        behaviour_labels_count=len(result["behaviour_labels"]),
+        attr_aggregations_count=len(result["attr_aggregations"]),
+        derivation_seq=next_seq,
+    )
+

@@ -1,14 +1,15 @@
 """Version Ledger — every assessment carries its full provenance.
 
-Per Sprint 7: ffq_master, rules_engine, cad, dimm, ctt, ainc, gvd,
-constitution, build_hash, timestamp. Sprint 1 creates this record at
-assessment_started with all config versions nullable; later sprints fill in
-each field as the corresponding config gets loaded.
+Sprint 3 enhancements (per Architecture Council directive):
+  - manifest_sha           — SHA-256 of the config_manifest.json at boot
+  - source_sha_*           — SHA-256 of each canonical XLSX source workbook
+  - assessment_runtime_hash — composite hash of all canonical SHAs
 
-A missing version in production is a constitutional violation (Sprint 7
-acceptance criterion 7: "No missing versions allowed"). For Sprint 1, we
-record what's known and mark the rest as `null` — Sprint 2 freezes the
-ffq_master version, Sprint 3 freezes rules_engine, etc.
+Every assessment is bound to a unique replay fingerprint. If any config
+changes between assessments, the runtime_hash changes, and historical
+assessments remain reproducibly tied to the exact build they ran against.
+
+Per Sprint 7 constitutional requirement #7: "No missing versions allowed".
 """
 from typing import Optional
 from pydantic import Field
@@ -20,7 +21,7 @@ class ConfigVersion(BaseDocument):
     """Per-assessment Version Ledger record. Immutable once written."""
     assessment_id: str = Field(...)
 
-    # Sprint 2+ populate these as the corresponding config loads.
+    # Semantic version per config (declared in manifest)
     ffq_master_version: Optional[str] = Field(default=None)
     rules_engine_version: Optional[str] = Field(default=None)
     cad_version: Optional[str] = Field(default=None)
@@ -30,6 +31,15 @@ class ConfigVersion(BaseDocument):
     gvd_version: Optional[str] = Field(default=None)
     constitution_version: Optional[str] = Field(default=None)
 
-    # Sprint 1 can populate build_hash today from env/SHA file if present.
+    # Sprint 3: cryptographic provenance — replay fingerprint per assessment.
+    manifest_sha: Optional[str] = Field(default=None)
+    ffq_master_json_sha: Optional[str] = Field(default=None)
+    ffq_master_source_sha: Optional[str] = Field(default=None)
+    cad_json_sha: Optional[str] = Field(default=None)
+    cad_source_sha: Optional[str] = Field(default=None)
+    rules_engine_json_sha: Optional[str] = Field(default=None)
+    rules_engine_source_sha: Optional[str] = Field(default=None)
+    assessment_runtime_hash: Optional[str] = Field(default=None)
+
     build_hash: Optional[str] = Field(default=None)
     timestamp: str = Field(default_factory=utcnow_iso)

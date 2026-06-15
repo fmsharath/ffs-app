@@ -1,0 +1,72 @@
+{
+  "attr_aggregations_count": 277,
+  "behaviour_labels_count": 27,
+  "financial_age_band_id": "AGE_BAND_004",
+  "financial_age_score": 45.8333,
+  "overall_ffq": {
+    "overall_ffq_score": 45.6018,
+    "status": "VALID",
+    "total_pillar_count": 6,
+    "valid_pillar_count": 6
+  },
+  "pillar_scores": [
+    {
+      "pillar": "FINANCIAL RESILIENCE",
+      "pillar_score": 25.0,
+      "status": "VALID"
+    },
+    {
+      "pillar": "FINANCIAL CONTROL",
+      "pillar_score": 61.1111,
+      "status": "VALID"
+    },
+    {
+      "pillar": "Intentional Wealth Creation",
+      "pillar_score": 41.6667,
+      "status": "VALID"
+    },
+    {
+      "pillar": "FUTURE READINESS",
+      "pillar_score": 50.0,
+      "status": "VALID"
+    },
+    {
+      "pillar": "Financial Confidence",
+      "pillar_score": 58.3333,
+      "status": "VALID"
+    },
+    {
+      "pillar": "FINANCIAL STEWARDSHIP",
+      "pillar_score": 37.5,
+      "status": "VALID"
+    }
+  ],
+  "readiness_summary": [
+    {
+      "band": "Low",
+      "dim": "Awareness",
+      "value": 43.7729
+    },
+    {
+      "band": "Medium",
+      "dim": "Willingness",
+      "value": 61.1111
+    },
+    {
+      "band": "Low",
+      "dim": "Openness",
+      "value": 45.0
+    },
+    {
+      "band": "Low",
+      "dim": "Accountability",
+      "value": 43.5185
+    },
+    {
+      "band": "Low",
+      "dim": "Capacity for Change",
+      "value": 41.6667
+    }
+  ],
+  "score_band_id": "SCORE_BAND_005"
+}

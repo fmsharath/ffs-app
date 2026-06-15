@@ -1,8 +1,8 @@
 # FFQ-DESIGN-V3 — Living Spec Index
 
-**Last updated:** 2026-02 (after Batch A intake)
-**Total files received:** 8 of ~25 expected
-**Status:** Ingestion in progress — NO code changes until full intake complete (per Constitution: "Validate First" + "Pillar Freeze Rule")
+**Last updated:** 2026-02 (after Sprint 1 execution)
+**Total files received:** 16 of ~20 expected (4 still pending or absorbed: EABC, EAI, PBP, RMF, full CTT)
+**Status:** Sprint 1 ✅ FROZEN. Constitution v2 Build First Principle ACTIVE. Sprint 2 ready to start.
 
 ---
 

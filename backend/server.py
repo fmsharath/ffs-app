@@ -2474,6 +2474,12 @@ async def export_leads_csv(request: Request, admin: Dict[str, Any] = Depends(get
 
 app.include_router(api_router)
 
+# ---- V3 router (Sprint 1: infrastructure-only, no behavioural logic) -------
+# Mounted ABOVE the /api/v1 alias middleware so v3 paths pass through cleanly.
+# The middleware below only rewrites /api/v1/* → /api/*, so /api/v3/* is safe.
+from v3.routes import v3_router  # noqa: E402
+app.include_router(v3_router)
+
 # ---- /api/v1 alias --------------------------------------------------------
 # Mirrors every /api/* route at /api/v1/* via a zero-overhead path rewrite.
 # Lets us evolve a versioned public surface (SDK / B2B Score-API in future)

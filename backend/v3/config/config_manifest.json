@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "constitution_version": "2.0",
-  "manifest_generated_at": "2026-06-15T06:00:15+00:00",
+  "manifest_generated_at": "2026-06-15T07:59:29Z",
   "dcp_register": [
     "DCP-035",
     "DCP-036",
@@ -25,13 +25,49 @@
       "source_sha256": "14c794b922ebca619bed039999b06f0299ae19275f8fea0b76ae09864ee5c5bf",
       "status": "CERTIFIED",
       "questions_count": 24
+    },
+    "cad": {
+      "version": "1.0.0",
+      "file": "cad.json",
+      "sha256": "bf75b1393d846561131038d17cc4c898f4d329bebf9858382dc48eda9a5395b5",
+      "source_file": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+      "source_sha256": "e38e9e269a336ee3279bc149fa207eab1119c6f738841f656cbc6b2a001099e4",
+      "status": "CERTIFIED",
+      "attributes_count": 45
+    },
+    "rules_engine": {
+      "version": "3.0.0",
+      "file": "rules_engine.json",
+      "sha256": "0f448e448be50e1b779b9ce38c5bd1a7921198d526844c97e32d9d55ef6e20c3",
+      "source_file": "FFQ_Rules_Engine_v3_0_Certified_Frozen.xlsx",
+      "source_sha256": "ea6dc15f5a65fb10b160b553142029c3e08f1fd5d0852fd83592f1240d763a2b",
+      "status": "CERTIFIED",
+      "cad_reference_required": "cad@1.0.0"
     }
   },
   "configs_awaiting_delivery": [
-    "rules_engine",
-    "cad",
     "dimm",
     "ainc",
     "gvd"
-  ]
+  ],
+  "version_compatibility": {
+    "ffq_master@3.0.0": {
+      "compatible_with": [
+        "rules_engine@3.0.0",
+        "cad@1.0.0"
+      ]
+    },
+    "rules_engine@3.0.0": {
+      "requires": [
+        "cad@1.0.0",
+        "ffq_master@3.0.0"
+      ]
+    },
+    "cad@1.0.0": {
+      "compatible_with": [
+        "rules_engine@3.0.0",
+        "ffq_master@3.0.0"
+      ]
+    }
+  }
 }

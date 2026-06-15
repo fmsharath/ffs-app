@@ -19,6 +19,7 @@ from ..models import AssessmentSession, QuestionResponse, RuntimeTrace, ConfigVe
 from ..models.base import utcnow_iso
 from ..services import question_engine, attr_store, scoring_pipeline
 from ..services.attr_store import AttrAggregation
+from ..services.followup_store import FollowupResponse
 
 
 # ---------------------------------------------------------------------------
@@ -33,6 +34,7 @@ COL_TRACE = _db["v3_runtime_trace"]
 COL_LEDGER = _db["v3_config_versions"]
 COL_ATTR_STORE = _db["v3_attr_aggregations"]  # Sprint 3: append-only ATTR Store
 COL_PIPELINE_RUNS = _db["v3_pipeline_runs"]  # Sprint 3: snapshot evaluation results
+COL_FOLLOWUPS = _db["v3_followup_responses"]  # Sprint 4: enrichment-only follow-ups
 
 
 router = APIRouter()
@@ -439,14 +441,35 @@ class FinalizeResponse(BaseModel):
     pipeline_run_id: str
     assessment_runtime_hash: str
     replay_fingerprint: str
+    contradiction_coverage: str
     overall_ffq: Dict[str, Any]
     score_band: Optional[Dict[str, Any]] = None
     pillar_scores: List[Dict[str, Any]]
+    reflection_gaps: List[Dict[str, Any]]
+    opportunity_stack: Dict[str, List[Dict[str, Any]]]
+    lead_signals: List[Dict[str, Any]]  # client-safe subset
     readiness: List[Dict[str, Any]]
     financial_age: Dict[str, Any]
     behaviour_labels_count: int
     attr_aggregations_count: int
+    contradictions_fired_count: int
+    contradictions_pending_structured_condition_count: int
     derivation_seq: int
+
+
+class CaptureFollowupRequest(BaseModel):
+    question_id: str = Field(...)
+    signal_label: Optional[str] = Field(default=None)
+    signal_value: Optional[bool] = Field(default=None,
+        description="True = follow-up qualifies as a triggering enrichment signal.")
+    payload: Dict[str, Optional[str]] = Field(default_factory=dict)
+
+
+class CaptureFollowupResponse(BaseModel):
+    assessment_id: str
+    question_id: str
+    followup_version_seq: int
+    captured_at: str
 
 
 @router.post("/assessments/{assessment_id}/finalize", response_model=FinalizeResponse)
@@ -473,8 +496,22 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
     docs = await COL_RESPONSES.aggregate(pipeline).to_list(length=500)
     responses_by_qid = {d["question_id"]: d for d in docs}
 
+    # Sprint 4: load latest follow-up signal per qid (enrichment only).
+    fu_pipeline = [
+        {"$match": {"assessment_id": assessment_id}},
+        {"$sort": {"followup_version_seq": -1}},
+        {"$group": {"_id": "$question_id", "doc": {"$first": "$$ROOT"}}},
+        {"$replaceRoot": {"newRoot": "$doc"}},
+    ]
+    fu_docs = await COL_FOLLOWUPS.aggregate(fu_pipeline).to_list(length=500)
+    followup_signals_by_qid: Dict[str, bool] = {
+        d["question_id"]: bool(d.get("signal_value"))
+        for d in fu_docs
+        if d.get("signal_value") is True
+    }
+
     # Run the snapshot pipeline (pure, deterministic).
-    result = scoring_pipeline.run_pipeline(responses_by_qid)
+    result = scoring_pipeline.run_pipeline(responses_by_qid, followup_signals_by_qid)
 
     # Persist ATTR aggregations — append-only.
     runtime_hash = config_loader.compute_assessment_runtime_hash()
@@ -512,6 +549,7 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         "trace_id": session.trace_id,
         "assessment_runtime_hash": runtime_hash,
         "replay_fingerprint": result["replay_fingerprint"],
+        "contradiction_coverage": result["contradiction_coverage"],
         "derivation_seq": next_seq,
         "overall_ffq": result["overall_ffq"],
         "score_band": result["score_band"],
@@ -519,6 +557,13 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         "behaviour_labels": result["behaviour_labels"],
         "readiness": result["readiness"],
         "financial_age": result["financial_age"],
+        # Sprint 4 outputs (server-side store; keep full lead_signals_internal
+        # for CRM/advisor flows. The /finalize response uses the client subset.)
+        "contradictions": result["contradictions"],
+        "reflection_gaps": result["reflection_gaps"]["reflection_gaps"],
+        "opportunity_stack": result["opportunities"]["opportunity_stack"],
+        "opportunities_full": result["opportunities"]["triggered"],
+        "lead_signals_internal": result["lead_signals"]["lead_signals_internal"],
         "created_at": utcnow_iso(),
     })
 
@@ -535,13 +580,60 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         pipeline_run_id=pipeline_run_id,
         assessment_runtime_hash=runtime_hash,
         replay_fingerprint=result["replay_fingerprint"],
+        contradiction_coverage=result["contradiction_coverage"],
         overall_ffq=result["overall_ffq"],
         score_band=result["score_band"],
         pillar_scores=result["pillar_scores"],
+        reflection_gaps=result["reflection_gaps"]["reflection_gaps"],
+        opportunity_stack=result["opportunities"]["opportunity_stack"],
+        lead_signals=result["lead_signals"]["lead_signals_client"],
         readiness=result["readiness"],
         financial_age=result["financial_age"],
         behaviour_labels_count=len(result["behaviour_labels"]),
         attr_aggregations_count=len(result["attr_aggregations"]),
+        contradictions_fired_count=result["contradictions"]["fired_count"],
+        contradictions_pending_structured_condition_count=result["contradictions"]["pending_structured_condition_count"],
         derivation_seq=next_seq,
+    )
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v3/assessments/{id}/followups — Sprint 4 enrichment-only capture.
+# Follow-up signals are ADDITIVE and NEVER mutate canonical outputs. They
+# influence Opportunity / Lead trigger evaluation (additive) but do not
+# change Identity / Age / FLN / Reflection Gaps / Score / ATTR Store.
+# Append-only collection (followup_version_seq increments per qid).
+# ---------------------------------------------------------------------------
+@router.post(
+    "/assessments/{assessment_id}/followups",
+    response_model=CaptureFollowupResponse,
+)
+async def capture_followup(assessment_id: str, body: CaptureFollowupRequest):
+    _require_booted_config()
+    session_doc = await COL_SESSIONS.find_one({"assessment_id": assessment_id})
+    if not session_doc:
+        raise HTTPException(status_code=404, detail="Assessment not found")
+
+    last = await COL_FOLLOWUPS.find_one(
+        {"assessment_id": assessment_id, "question_id": body.question_id},
+        sort=[("followup_version_seq", -1)],
+    )
+    next_seq = (last["followup_version_seq"] + 1) if last else 1
+
+    rec = FollowupResponse(
+        assessment_id=assessment_id,
+        question_id=body.question_id,
+        followup_version_seq=next_seq,
+        signal_label=body.signal_label,
+        signal_value=body.signal_value,
+        payload=body.payload or {},
+    )
+    await COL_FOLLOWUPS.insert_one(rec.to_mongo())
+
+    return CaptureFollowupResponse(
+        assessment_id=assessment_id,
+        question_id=body.question_id,
+        followup_version_seq=next_seq,
+        captured_at=rec.captured_at,
     )
 

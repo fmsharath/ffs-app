@@ -7,6 +7,19 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 ## Implemented (Dec 2025 → Feb 2026)
 
 
+### Feb 2026 — FFQ-DESIGN-V3 Sprint 4 (Contradictions · Reflection Gaps · Opportunities · Lead Signals · Follow-ups) ✅
+Snapshot-only deterministic engines layered onto Sprint 3 pipeline. No prose interpretation.
+- **Deterministic Contradiction Evaluator** (`v3/services/contradiction_evaluator.py`) — parses ONLY structured conditions. **6 Cross-Question rules (C093–C098) execute**; **92 Question-Level rules (C001–C092) marked `not_executable_pending_structured_condition`** (loaded + traceable but never fired without certified structured conditions). Pipeline stamps `contradiction_coverage: "partial"` until C001–C092 are certified.
+- **Reflection Gap generator** (`v3/services/reflection_gaps.py`) — max 3 per assessment (constitutional ceiling). Sourced from fired contradictions only. Deterministic severity-ranked ordering.
+- **Opportunity Stack engine** (`v3/services/opportunity_engine.py`) — uniform trigger across all 51 certified rules. Three-tier output `{immediate, next, later}` per uniform priority_logic.
+- **Lead Signal engine** (`v3/services/lead_signals.py`) — uniform trigger across all 90 certified rules. Confidence-tagged (`High|Medium|Low`, never binary). Server-side fields (severity_rule, crm_tag, why_it_matters, suggested_internal_action) stripped from client payload.
+- **Follow-up Response capture** (`v3/services/followup_store.py` + `POST /api/v3/assessments/{id}/followups`) — append-only enrichment. Pytest invariant `test_followup_enrichment_does_not_change_score_path` proves canonical outputs (Identity/Age/FLN/Score/ATTR) are byte-identical with/without follow-ups.
+- **Pipeline chain** per AC order: score → ATTR → contradictions → reflection gaps → opportunities → lead signals → readiness → financial age → replay_fingerprint.
+- **Persistence** extends `v3_pipeline_runs` with contradictions, reflection_gaps, opportunity_stack, opportunities_full, lead_signals_internal, contradiction_coverage.
+- **Test suite: 53 passed, 38 xfailed** (xfails = GVD CVCs awaiting Sprint 5 DI/Identity/FLN engines).
+- **Backlog item filed**: `/app/memory/ffq_v3_contradiction_conditions_backlog.md` — governed `contradiction_conditions_v1.json` artifact spec covering C001–C098. Workflow: mapping spec → review → generation → SHA lock → boot validation → freeze approval.
+- Acceptance doc: `/app/memory/ffq_v3_sprint4_acceptance.md`
+
 ### Feb 2026 — FFQ-DESIGN-V3 Sprint 3 (deterministic Rules Engine + 50-case GVD) ✅
 Greenfield V3 namespace (`/api/v3/*`, `/v3/*`) — V1 untouched.
 - **Frozen configuration** — `cad.json` (45 ATTRs) + `rules_engine.json` (598 governance rows across 14 sheets) + `gvd.json` (50 certified validation cases) generated/byte-verified via `/app/scripts/v3_sprint3_*.py`. SHAs locked in `config_manifest.json` with cross-version compatibility matrix.

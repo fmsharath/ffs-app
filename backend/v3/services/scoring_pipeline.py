@@ -42,6 +42,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..config import loader as config_loader, normalization as norm
 from .attr_store import classify_band
+from . import contradiction_evaluator, reflection_gaps, opportunity_engine, lead_signals
 
 
 # ---------------------------------------------------------------------------
@@ -425,9 +426,19 @@ def compute_replay_fingerprint(result: Dict[str, Any]) -> str:
 
 def run_pipeline(
     responses_by_qid: Dict[str, Dict[str, Any]],
+    followup_signals_by_qid: Optional[Dict[str, bool]] = None,
 ) -> Dict[str, Any]:
     """End-to-end snapshot evaluation. Returns the full deterministic result
-    block. Sprint 3 scope; Sprint 4 adds DI / BCON / Identity / FLN / CTA.
+    block.
+
+    Sprint 4 chain order (per AC: Mirror → FLN → Identity → Age → Reflection
+    Gaps → Strengths → Opportunities → Readiness → CTA):
+      score-path → ATTR Store → contradictions → reflection gaps →
+      opportunities → lead signals → readiness → financial age.
+
+    Follow-ups (if any) are PURE ENRICHMENT — they may trigger additional
+    opportunity/lead entries but NEVER modify canonical score/pillar/Identity/
+    Age/FLN/Reflection-Gap outputs.
     """
     weighted = normalize_and_weight(responses_by_qid)
     pillars = compute_pillar_scores(weighted)
@@ -435,8 +446,16 @@ def run_pipeline(
     score_band = resolve_score_band(overall.get("overall_ffq_score"))
     attrs = aggregate_attributes(weighted)
     behaviour_labels = evaluate_behaviour_labels(attrs)
-    readiness = evaluate_readiness(weighted)
+
+    # Sprint 4: deterministic engines
+    contradictions = contradiction_evaluator.evaluate_contradictions(responses_by_qid)
+    reflect = reflection_gaps.generate_reflection_gaps(contradictions)
+    opps = opportunity_engine.evaluate_opportunities(responses_by_qid, followup_signals_by_qid)
+    leads = lead_signals.evaluate_lead_signals(responses_by_qid, followup_signals_by_qid)
+
+    readiness_res = evaluate_readiness(weighted)
     fin_age = evaluate_financial_age(weighted)
+
     result = {
         "weighted_by_qid": weighted,
         "pillar_scores": pillars,
@@ -444,8 +463,18 @@ def run_pipeline(
         "score_band": score_band,
         "attr_aggregations": attrs,
         "behaviour_labels": behaviour_labels,
-        "readiness": readiness,
+        # Sprint 4 outputs
+        "contradictions": contradictions,
+        "reflection_gaps": reflect,
+        "opportunities": opps,
+        "lead_signals": leads,
+        # Existing snapshot stages
+        "readiness": readiness_res,
         "financial_age": fin_age,
+        # Coverage stamp propagates from the contradiction evaluator: until
+        # C001–C092 are certified via contradiction_conditions_v1.json,
+        # every assessment output carries `partial`.
+        "contradiction_coverage": contradictions.get("contradiction_coverage", "partial"),
     }
     result["replay_fingerprint"] = compute_replay_fingerprint(result)
     return result

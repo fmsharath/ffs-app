@@ -30,11 +30,15 @@ For every certified governed artifact (1 of the 5 Sprint 5 specs OR `contradicti
 
 ## Hard rules
 
-- **Engines may be activated independently.** No inter-dependency in scaffolding even when one engine logically depends on another (e.g. Identity ← FLN). The catalogue records dependency for governance but stubs are decoupled.
+- **Engines may be activated independently** in the order specified below. No inter-dependency in scaffolding code even when one engine logically depends on another (e.g. Identity ← FLN). The catalogue records dependency for governance; stubs are decoupled.
+- **Every activation is ATOMIC.** Generator → Spot Audit → Freeze → Manifest → Boot → Activation → GVD paydown all live in the same change set. No partial activations.
+- **No engine may become executable** without all of: certified JSON artifact, SHA-locked manifest entry, passing boot invariants, and a passing spot audit.
+- **`sprint5_engine_status` must be accurate at all times.** Pytest `TestForwardCompatibilityTripwire` enforces — any silent transition from stub to executable fails the build.
+- **GVD xfail count is monotonically decreasing.** It may only go down per activation (or stay the same when an activation doesn't pay down any CVCs). Adding to `GVD_AWAITING_SPRINT_4_5` requires explicit user approval recorded in the PR description.
 - **No PR may**:
   - Skip the spot audit step
   - Add a new engine to `EXPECTED_ENGINES_NOT_YET_EXECUTABLE` without a documented blocking artifact + spec path
-  - Add a new CVC to `GVD_AWAITING_SPRINT_4_5` without a documented engine dependency
+  - Add a new CVC to `GVD_AWAITING_SPRINT_4_5` without explicit user approval AND a documented engine dependency
   - Activate an engine without removing its tripwire entry in the same PR
   - Activate an engine without paying down any newly-passing GVD xfails in the same PR
 - **Failure on any boot invariant** at startup means the app refuses to serve. The activated engine's tests fall back to the previous build state until the violation is fixed.
@@ -53,11 +57,14 @@ For each artifact handover, expect:
 
 Each handover is a single PR / single commit reviewable in isolation.
 
-## Suggested ordering (lowest-risk first)
+## Activation ordering (locked by user 2026-06-15)
 
-1. `financial_age_confidence_rule_v1.json` — single table, 3 rules, smallest atom surface
-2. `readiness_composite_rule_v1.json` — single table, 4 rules, ≤5 dims
-3. `archetype_conditions_v1.json` — 8 rules, ATTR-band atoms
-4. `reflection_gap_fln_mapping_v1.json` — 10 FLNs, contradiction-id atoms
-5. `fln_identity_mapping_v1.json` — 7 identities, depends on (4)
-6. `contradiction_conditions_v1.json` — 92 rules, biggest single artifact, but every certified rule pays down GVD CVCs
+1. **`financial_age_confidence_rule_v1.json`** — smallest atom surface (3 confidence rules + evidence-metric vocabulary). Lowest-risk loop validator.
+2. **`readiness_composite_rule_v1.json`** — 4 composite states from ≤5 dimension bands. Self-contained.
+3. **`reflection_gap_fln_mapping_v1.json`** — produces the canonical Primary FLN. **Must precede Identity** (Identity derives from FLN per DIMM Section 7).
+4. **`fln_identity_mapping_v1.json`** — produces the canonical Financial Identity. Depends on FLN output.
+5. **`archetype_conditions_v1.json`** — presentation/classification layer. Activated after canonical behavioural outputs (Identity + FLN + Readiness) are stable; Identity-vs-Archetype display tie-break is meaningful only once Identity is executable.
+6. **`contradiction_conditions_v1.json`** — biggest single artifact (92 structured rules covering C001–C092). Flips `contradiction_coverage` from `"partial"` to `"full"` and pays down the largest single batch of GVD xfails.
+
+**Rationale for this order (per user 2026-06-15):**
+> *"Identity should derive from the FLN (or at minimum be resolved after it), while Archetype is a presentation/classification layer and should be activated after the canonical behavioural outputs are stable."*

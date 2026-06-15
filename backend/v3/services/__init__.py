@@ -8,6 +8,7 @@ from . import (
     opportunity_engine,
     lead_signals,
     followup_store,
+    sprint5_engines,
 )
 
 __all__ = [
@@ -19,4 +20,5 @@ __all__ = [
     "opportunity_engine",
     "lead_signals",
     "followup_store",
+    "sprint5_engines",
 ]

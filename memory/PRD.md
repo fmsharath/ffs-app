@@ -7,6 +7,18 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 ## Implemented (Dec 2025 → Feb 2026)
 
 
+### Feb 2026 — FFQ-DESIGN-V3 Sprint 5 Scaffolding (drafts-first + fail-closed stubs) ✅
+Per Architecture Council ruling: "Do not invent derivation logic or heuristic mappings." Sprint 5 ships SCAFFOLDING ONLY.
+- **Forensic finding**: DIMM v1.0, CTT v1.0, DFMRS v2.0, AINC v2.0 + frozen rules_engine.json contain ZERO certified mapping content for Identity / FLN / Archetype / Readiness composite / Age confidence. Same governance wall as contradictions C001–C092.
+- **5 governed mapping spec drafts published** in `/app/memory/`: `ffq_v3_fln_identity_mapping_spec.md`, `ffq_v3_reflection_gap_fln_mapping_spec.md`, `ffq_v3_archetype_conditions_spec.md`, `ffq_v3_readiness_composite_rule_spec.md`, `ffq_v3_financial_age_confidence_rule_spec.md`. Each follows the standard workflow (mapping spec → review → SHA-lock → freeze).
+- **5 engine stubs** (`v3/services/sprint5_engines.py`) — every engine returns `{executable: false, reason: "pending_artifact:<file>", specification: "<spec path>"}`. Single catalogue drives both pipeline + status block. Forward-compatible: when an artifact lands, only the per-engine evaluate_* changes; schema unchanged.
+- **Pipeline integration** — `primary_fln`, `financial_identity`, `archetype`, `behavioural_readiness`, `financial_age_confidence`, plus `sprint5_engine_status` dict all stamped on every `/finalize` response and persisted on `v3_pipeline_runs`.
+- **Replay invariant holds with stubs** — `replay_fingerprint` is computed AFTER Sprint 5 stubs land, so byte-stability covers the full Sprint 5 surface today and continues when stubs flip to real outputs.
+- **No-invention guarantee enforced** by pytest — forbidden output keys like `identity_id`, `fln_id`, `archetype`, `age`, `confidence` MUST NOT appear in stub output. `TestForwardCompatibilityTripwire.test_no_engine_silently_became_executable` will fail loudly when any engine flips, forcing engineer acknowledgement in the same PR (Sprint 5 equivalent of GVD strict-xfail).
+- **Test suite: 68 passed, 38 xfailed** (15 new Sprint 5 tests added).
+- Live verification: every /finalize response carries `sprint5_engine_status` with exact missing-artifact names + memory spec paths.
+- Acceptance doc: `/app/memory/ffq_v3_sprint5_acceptance.md`
+
 ### Feb 2026 — FFQ-DESIGN-V3 Sprint 4 (Contradictions · Reflection Gaps · Opportunities · Lead Signals · Follow-ups) ✅
 Snapshot-only deterministic engines layered onto Sprint 3 pipeline. No prose interpretation.
 - **Deterministic Contradiction Evaluator** (`v3/services/contradiction_evaluator.py`) — parses ONLY structured conditions. **6 Cross-Question rules (C093–C098) execute**; **92 Question-Level rules (C001–C092) marked `not_executable_pending_structured_condition`** (loaded + traceable but never fired without certified structured conditions). Pipeline stamps `contradiction_coverage: "partial"` until C001–C092 are certified.

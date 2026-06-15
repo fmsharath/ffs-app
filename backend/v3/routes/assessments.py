@@ -450,6 +450,14 @@ class FinalizeResponse(BaseModel):
     lead_signals: List[Dict[str, Any]]  # client-safe subset
     readiness: List[Dict[str, Any]]
     financial_age: Dict[str, Any]
+    # Sprint 5 — non-executable until governed artifacts certify
+    primary_fln: Dict[str, Any]
+    financial_identity: Dict[str, Any]
+    archetype: Dict[str, Any]
+    behavioural_readiness: Dict[str, Any]
+    financial_age_confidence: Dict[str, Any]
+    sprint5_engine_status: Dict[str, Dict[str, Any]]
+    # Counts
     behaviour_labels_count: int
     attr_aggregations_count: int
     contradictions_fired_count: int
@@ -564,6 +572,13 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         "opportunity_stack": result["opportunities"]["opportunity_stack"],
         "opportunities_full": result["opportunities"]["triggered"],
         "lead_signals_internal": result["lead_signals"]["lead_signals_internal"],
+        # Sprint 5 stubs (executable: false until certified)
+        "primary_fln": result["primary_fln"],
+        "financial_identity": result["financial_identity"],
+        "archetype": result["archetype"],
+        "behavioural_readiness": result["behavioural_readiness"],
+        "financial_age_confidence": result["financial_age_confidence"],
+        "sprint5_engine_status": result["sprint5_engine_status"],
         "created_at": utcnow_iso(),
     })
 
@@ -589,6 +604,14 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         lead_signals=result["lead_signals"]["lead_signals_client"],
         readiness=result["readiness"],
         financial_age=result["financial_age"],
+        # Sprint 5 stubs
+        primary_fln=result["primary_fln"],
+        financial_identity=result["financial_identity"],
+        archetype=result["archetype"],
+        behavioural_readiness=result["behavioural_readiness"],
+        financial_age_confidence=result["financial_age_confidence"],
+        sprint5_engine_status=result["sprint5_engine_status"],
+        # Counts
         behaviour_labels_count=len(result["behaviour_labels"]),
         attr_aggregations_count=len(result["attr_aggregations"]),
         contradictions_fired_count=result["contradictions"]["fired_count"],

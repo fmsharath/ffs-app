@@ -43,6 +43,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from ..config import loader as config_loader, normalization as norm
 from .attr_store import classify_band
 from . import contradiction_evaluator, reflection_gaps, opportunity_engine, lead_signals
+from . import sprint5_engines
 
 
 # ---------------------------------------------------------------------------
@@ -456,6 +457,30 @@ def run_pipeline(
     readiness_res = evaluate_readiness(weighted)
     fin_age = evaluate_financial_age(weighted)
 
+    # Sprint 5 — non-executable engine stubs. Each emits
+    # {executable: false, reason: "pending_artifact:..."} until the certified
+    # mapping artifact lands. Forward-compatible: when an artifact is
+    # certified, the corresponding evaluate_* swap-in produces real output
+    # in-place without changing the result dict shape.
+    sprint5_intermediate: Dict[str, Any] = {
+        "weighted_by_qid": weighted,
+        "attr_aggregations": attrs,
+        "pillar_scores": pillars,
+        "overall_ffq": overall,
+        "score_band": score_band,
+        "contradictions": contradictions,
+        "reflection_gaps": reflect,
+        "opportunities": opps,
+        "lead_signals": leads,
+        "readiness": readiness_res,
+        "financial_age": fin_age,
+    }
+    primary_fln_out          = sprint5_engines.evaluate_primary_fln(sprint5_intermediate)
+    financial_identity_out   = sprint5_engines.evaluate_financial_identity(sprint5_intermediate)
+    archetype_out            = sprint5_engines.evaluate_archetype(sprint5_intermediate)
+    behavioural_readiness_out = sprint5_engines.evaluate_behavioural_readiness(sprint5_intermediate)
+    age_confidence_out       = sprint5_engines.evaluate_financial_age_confidence(sprint5_intermediate)
+
     result = {
         "weighted_by_qid": weighted,
         "pillar_scores": pillars,
@@ -471,6 +496,13 @@ def run_pipeline(
         # Existing snapshot stages
         "readiness": readiness_res,
         "financial_age": fin_age,
+        # Sprint 5 stubs (pending artifact certification)
+        "primary_fln": primary_fln_out,
+        "financial_identity": financial_identity_out,
+        "archetype": archetype_out,
+        "behavioural_readiness": behavioural_readiness_out,
+        "financial_age_confidence": age_confidence_out,
+        "sprint5_engine_status": sprint5_engines.engine_status_block(),
         # Coverage stamp propagates from the contradiction evaluator: until
         # C001–C092 are certified via contradiction_conditions_v1.json,
         # every assessment output carries `partial`.

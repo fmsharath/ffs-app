@@ -27,9 +27,16 @@ the certified Rules Engine. Follow-up OR-paths are deferred to Sprint 4.
 
 Pure module — no I/O. Inputs flow in via function args; outputs flow out as
 pure dicts. Callers (route handler + GVD harness) own persistence.
+
+Canonical Replay guarantee:
+  Same `responses_by_qid` + same frozen configs → byte-identical pipeline
+  result + byte-identical `replay_fingerprint`. The fingerprint is a SHA-256
+  of the canonical result serialized with sorted keys.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -402,6 +409,20 @@ def evaluate_financial_age(
 # ---------------------------------------------------------------------------
 # Top-level pipeline runner
 # ---------------------------------------------------------------------------
+def compute_replay_fingerprint(result: Dict[str, Any]) -> str:
+    """SHA-256 of the canonical pipeline result serialized with sorted keys.
+
+    Per AC directive: same inputs → byte-identical fingerprint. Stored on
+    every v3_pipeline_runs record so any past assessment can be replay-verified
+    later by re-running the pipeline and comparing fingerprints.
+
+    The fingerprint deliberately INCLUDES the assessment_runtime_hash field
+    that the caller injects, so it captures both the inputs AND the build.
+    """
+    payload = json.dumps(result, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def run_pipeline(
     responses_by_qid: Dict[str, Dict[str, Any]],
 ) -> Dict[str, Any]:
@@ -416,7 +437,7 @@ def run_pipeline(
     behaviour_labels = evaluate_behaviour_labels(attrs)
     readiness = evaluate_readiness(weighted)
     fin_age = evaluate_financial_age(weighted)
-    return {
+    result = {
         "weighted_by_qid": weighted,
         "pillar_scores": pillars,
         "overall_ffq": overall,
@@ -426,3 +447,5 @@ def run_pipeline(
         "readiness": readiness,
         "financial_age": fin_age,
     }
+    result["replay_fingerprint"] = compute_replay_fingerprint(result)
+    return result

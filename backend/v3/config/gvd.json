@@ -1,0 +1,4924 @@
+{
+  "artifact": "FFQ Golden Validation Dataset",
+  "version": "v1.0",
+  "status": "production validation dataset",
+  "generated_at": "2026-06-14T04:39:41.474399",
+  "source_artifacts": [
+    "FFQ Master v3.0 Certified Frozen",
+    "Rules Engine v3.0 Certified Frozen",
+    "CTT/DIMM/AINC architecture decisions through DCP-027"
+  ],
+  "case_count": 50,
+  "cases": [
+    {
+      "cvc_id": "CVC_001",
+      "category": "Baseline",
+      "title": "Successful but Scattered Achiever - Baseline pattern",
+      "purpose": "Validate Successful but Scattered Achiever resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 36,
+        "profession": "CXO",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 3,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_002 Success ≠ Clarity",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Success ≠ Clarity",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_001 Successful but Scattered Achiever",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_001 Financial Organization",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your career appears highly intentional; your financial life may not yet be.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_002",
+      "category": "Behavioural Variant",
+      "title": "Successful but Scattered Achiever - Wealth/income variation",
+      "purpose": "Validate Successful but Scattered Achiever resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 37,
+        "profession": "Business Owner",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 6,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 3,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_002 Success ≠ Clarity",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Success ≠ Clarity",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_001 Successful but Scattered Achiever",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_001 Financial Organization",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your career appears highly intentional; your financial life may not yet be.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_003",
+      "category": "Boundary Case",
+      "title": "Successful but Scattered Achiever - Boundary-adjacent variant",
+      "purpose": "Validate Successful but Scattered Achiever resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 38,
+        "profession": "Doctor",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 3,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 4,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_002 Success ≠ Clarity",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Success ≠ Clarity",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_001 Successful but Scattered Achiever",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_001 Financial Organization",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your career appears highly intentional; your financial life may not yet be.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_004",
+      "category": "Behavioural Variant",
+      "title": "Successful but Scattered Achiever - Mixed-strength variant",
+      "purpose": "Validate Successful but Scattered Achiever resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 39,
+        "profession": "Senior Tech Professional",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 3,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 2,
+        "Q17": 4,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_002 Success ≠ Clarity",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Success ≠ Clarity",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_001 Successful but Scattered Achiever",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_001 Financial Organization",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your career appears highly intentional; your financial life may not yet be.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_005",
+      "category": "Extreme Guardrail",
+      "title": "Successful but Scattered Achiever - Extreme / negative guardrail variant",
+      "purpose": "Validate Successful but Scattered Achiever resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 40,
+        "profession": "Founder",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 7,
+        "Q2": 7,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 7,
+        "Q9": 7,
+        "Q10": 4,
+        "Q11": 3,
+        "Q12": 1,
+        "Q13": 4,
+        "Q14": 1,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 2,
+        "Q19": 3,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "High",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_002 Success ≠ Clarity",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Success ≠ Clarity",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_001 Successful but Scattered Achiever",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_001 Financial Organization",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your career appears highly intentional; your financial life may not yet be.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_006",
+      "category": "Baseline",
+      "title": "Knowledge Collector - Baseline pattern",
+      "purpose": "Validate Knowledge Collector resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 41,
+        "profession": "Finance Content Consumer",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 5,
+        "Q12": 3,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 5,
+        "Q18": 2,
+        "Q19": 5,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_001 Knowledge ≠ Action",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Knowledge ≠ Action",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_002 Knowledge Collector",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_006 Busy Professional"
+        ],
+        "financial_identity": "Thoughtful Learner",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_006 Execution Discipline",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your challenge may not be knowing more; it may be acting consistently on what you already know.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_007",
+      "category": "Behavioural Variant",
+      "title": "Knowledge Collector - Wealth/income variation",
+      "purpose": "Validate Knowledge Collector resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 42,
+        "profession": "Consultant",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 5,
+        "Q12": 3,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 5,
+        "Q18": 2,
+        "Q19": 5,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_001 Knowledge ≠ Action",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Knowledge ≠ Action",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_002 Knowledge Collector",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_006 Busy Professional"
+        ],
+        "financial_identity": "Thoughtful Learner",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_006 Execution Discipline",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your challenge may not be knowing more; it may be acting consistently on what you already know.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_008",
+      "category": "Boundary Case",
+      "title": "Knowledge Collector - Boundary-adjacent variant",
+      "purpose": "Validate Knowledge Collector resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 43,
+        "profession": "Senior Manager",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 5,
+        "Q12": 3,
+        "Q13": 4,
+        "Q14": 4,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 5,
+        "Q18": 3,
+        "Q19": 5,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Medium",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_001 Knowledge ≠ Action",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Knowledge ≠ Action",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_002 Knowledge Collector",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_006 Busy Professional"
+        ],
+        "financial_identity": "Thoughtful Learner",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_006 Execution Discipline",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your challenge may not be knowing more; it may be acting consistently on what you already know.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_009",
+      "category": "Behavioural Variant",
+      "title": "Knowledge Collector - Mixed-strength variant",
+      "purpose": "Validate Knowledge Collector resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 44,
+        "profession": "Engineer",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 5,
+        "Q12": 3,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 2,
+        "Q17": 5,
+        "Q18": 2,
+        "Q19": 5,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_001 Knowledge ≠ Action",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Knowledge ≠ Action",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_002 Knowledge Collector",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_006 Busy Professional"
+        ],
+        "financial_identity": "Thoughtful Learner",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_006 Execution Discipline",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your challenge may not be knowing more; it may be acting consistently on what you already know.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_010",
+      "category": "Extreme Guardrail",
+      "title": "Knowledge Collector - Extreme / negative guardrail variant",
+      "purpose": "Validate Knowledge Collector resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 45,
+        "profession": "Course Collector",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 4,
+        "Q11": 5,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 5,
+        "Q18": 1,
+        "Q19": 5,
+        "Q20": 1,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_001 Knowledge ≠ Action",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Knowledge ≠ Action",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_002 Knowledge Collector",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_006 Busy Professional"
+        ],
+        "financial_identity": "Thoughtful Learner",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_006 Execution Discipline",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your challenge may not be knowing more; it may be acting consistently on what you already know.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_011",
+      "category": "Baseline",
+      "title": "Accidental Wealth Builder - Baseline pattern",
+      "purpose": "Validate Accidental Wealth Builder resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 46,
+        "profession": "Startup Executive",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 5,
+        "Q8": 5,
+        "Q9": 6,
+        "Q10": 5,
+        "Q11": 4,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 4,
+        "Q19": 3,
+        "Q20": 4,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_003 Wealth ≠ Architecture",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Wealth ≠ Architecture",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_003 Accidental Wealth Builder",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_008 Disciplined Executor"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_008 Financial Integration",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "You have accumulated wealth; you may not yet have accumulated a strategy.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_012",
+      "category": "Behavioural Variant",
+      "title": "Accidental Wealth Builder - Wealth/income variation",
+      "purpose": "Validate Accidental Wealth Builder resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 47,
+        "profession": "Property-heavy Family Owner",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 5,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 5,
+        "Q11": 4,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 4,
+        "Q19": 3,
+        "Q20": 4,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_003 Wealth ≠ Architecture",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Wealth ≠ Architecture",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_003 Accidental Wealth Builder",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_008 Disciplined Executor"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_008 Financial Integration",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "You have accumulated wealth; you may not yet have accumulated a strategy.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_013",
+      "category": "Boundary Case",
+      "title": "Accidental Wealth Builder - Boundary-adjacent variant",
+      "purpose": "Validate Accidental Wealth Builder resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 48,
+        "profession": "Long-term SIP Investor",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 5,
+        "Q8": 5,
+        "Q9": 6,
+        "Q10": 5,
+        "Q11": 4,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 5,
+        "Q19": 3,
+        "Q20": 4,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_003 Wealth ≠ Architecture",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Wealth ≠ Architecture",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_003 Accidental Wealth Builder",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_008 Disciplined Executor"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_008 Financial Integration",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "You have accumulated wealth; you may not yet have accumulated a strategy.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_014",
+      "category": "Behavioural Variant",
+      "title": "Accidental Wealth Builder - Mixed-strength variant",
+      "purpose": "Validate Accidental Wealth Builder resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 49,
+        "profession": "Inheritance Recipient",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 5,
+        "Q8": 5,
+        "Q9": 6,
+        "Q10": 5,
+        "Q11": 4,
+        "Q12": 2,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 2,
+        "Q17": 4,
+        "Q18": 4,
+        "Q19": 3,
+        "Q20": 4,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_003 Wealth ≠ Architecture",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Wealth ≠ Architecture",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_003 Accidental Wealth Builder",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_008 Disciplined Executor"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_008 Financial Integration",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "You have accumulated wealth; you may not yet have accumulated a strategy.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_015",
+      "category": "Extreme Guardrail",
+      "title": "Accidental Wealth Builder - Extreme / negative guardrail variant",
+      "purpose": "Validate Accidental Wealth Builder resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 50,
+        "profession": "HNI Accumulator",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 7,
+        "Q2": 7,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 5,
+        "Q8": 7,
+        "Q9": 7,
+        "Q10": 5,
+        "Q11": 4,
+        "Q12": 1,
+        "Q13": 4,
+        "Q14": 1,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 1,
+        "Q24": 4
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "High",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_003 Wealth ≠ Architecture",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Wealth ≠ Architecture",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_003 Accidental Wealth Builder",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_008 Disciplined Executor"
+        ],
+        "financial_identity": "Fragmented Accumulator",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_008 Financial Integration",
+          "next": "OPP_002 Goal Architecture",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "You have accumulated wealth; you may not yet have accumulated a strategy.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_016",
+      "category": "Baseline",
+      "title": "Family Anchor - Baseline pattern",
+      "purpose": "Validate Family Anchor resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 51,
+        "profession": "Parent",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 2,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 4,
+        "Q17": 4,
+        "Q18": 4,
+        "Q19": 4,
+        "Q20": 4,
+        "Q21": 4,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 5
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_005 Responsibility ≠ Stewardship",
+        "BCON_010 Protection ≠ Coverage"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Responsibility ≠ Stewardship",
+        "Protection ≠ Coverage"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_004 Family Anchor",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_003 Protection Review",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your generosity may be stronger than your self-preservation.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_017",
+      "category": "Behavioural Variant",
+      "title": "Family Anchor - Wealth/income variation",
+      "purpose": "Validate Family Anchor resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 52,
+        "profession": "Single Parent",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 5,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 2,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 4,
+        "Q17": 4,
+        "Q18": 4,
+        "Q19": 4,
+        "Q20": 4,
+        "Q21": 4,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 5
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_005 Responsibility ≠ Stewardship",
+        "BCON_010 Protection ≠ Coverage"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Responsibility ≠ Stewardship",
+        "Protection ≠ Coverage"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_004 Family Anchor",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_003 Protection Review",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your generosity may be stronger than your self-preservation.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_018",
+      "category": "Boundary Case",
+      "title": "Family Anchor - Boundary-adjacent variant",
+      "purpose": "Validate Family Anchor resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 53,
+        "profession": "Sandwich Generation Professional",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 2,
+        "Q14": 4,
+        "Q15": 3,
+        "Q16": 4,
+        "Q17": 4,
+        "Q18": 5,
+        "Q19": 4,
+        "Q20": 4,
+        "Q21": 4,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 5
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Medium",
+        "DI_004": "Medium",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_005 Responsibility ≠ Stewardship",
+        "BCON_010 Protection ≠ Coverage"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Responsibility ≠ Stewardship",
+        "Protection ≠ Coverage"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_004 Family Anchor",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_003 Protection Review",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your generosity may be stronger than your self-preservation.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_019",
+      "category": "Behavioural Variant",
+      "title": "Family Anchor - Mixed-strength variant",
+      "purpose": "Validate Family Anchor resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 54,
+        "profession": "Family Business Steward",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": 4,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 2,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 4,
+        "Q19": 4,
+        "Q20": 4,
+        "Q21": 4,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 5
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Low",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_005 Responsibility ≠ Stewardship",
+        "BCON_010 Protection ≠ Coverage"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Responsibility ≠ Stewardship",
+        "Protection ≠ Coverage"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_004 Family Anchor",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_003 Protection Review",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your generosity may be stronger than your self-preservation.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_020",
+      "category": "Extreme Guardrail",
+      "title": "Family Anchor - Extreme / negative guardrail variant",
+      "purpose": "Validate Family Anchor resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 35,
+        "profession": "Caregiver",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": 3,
+        "Q16": 4,
+        "Q17": 4,
+        "Q18": 3,
+        "Q19": 4,
+        "Q20": 3,
+        "Q21": 4,
+        "Q22": 5,
+        "Q23": 2,
+        "Q24": 5
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_005 Responsibility ≠ Stewardship",
+        "BCON_010 Protection ≠ Coverage"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Responsibility ≠ Stewardship",
+        "Protection ≠ Coverage"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_004 Family Anchor",
+        "secondary_flns": [
+          "FLN_006 Busy Professional",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_003 Protection Review",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_009 Long-Term Planning"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Your generosity may be stronger than your self-preservation.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_021",
+      "category": "Baseline",
+      "title": "Outsourced Decision Maker - Baseline pattern",
+      "purpose": "Validate Outsourced Decision Maker resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 36,
+        "profession": "Advisor-led Professional",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 4,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 2,
+        "Q17": 3,
+        "Q18": 3,
+        "Q19": 2,
+        "Q20": 3,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 3,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_004 Delegation ≠ Ownership",
+        "BCON_006 Confidence ≠ Evidence"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Delegation ≠ Ownership",
+        "Confidence ≠ Evidence"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_005 Outsourced Decision Maker",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Delegated Steward",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_007 Ownership Development",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Delegation works best when it is accompanied by understanding, not replaced by it.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_022",
+      "category": "Behavioural Variant",
+      "title": "Outsourced Decision Maker - Wealth/income variation",
+      "purpose": "Validate Outsourced Decision Maker resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 37,
+        "profession": "CA-led Business Owner",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 4,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 2,
+        "Q17": 3,
+        "Q18": 3,
+        "Q19": 2,
+        "Q20": 3,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 3,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_004 Delegation ≠ Ownership",
+        "BCON_006 Confidence ≠ Evidence"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Delegation ≠ Ownership",
+        "Confidence ≠ Evidence"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_005 Outsourced Decision Maker",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Delegated Steward",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_007 Ownership Development",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Delegation works best when it is accompanied by understanding, not replaced by it.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_023",
+      "category": "Boundary Case",
+      "title": "Outsourced Decision Maker - Boundary-adjacent variant",
+      "purpose": "Validate Outsourced Decision Maker resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 38,
+        "profession": "Spouse-dependent Household",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 4,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 4,
+        "Q15": 3,
+        "Q16": 2,
+        "Q17": 3,
+        "Q18": 4,
+        "Q19": 2,
+        "Q20": 3,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 3,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Medium",
+        "DI_004": "Medium",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_004 Delegation ≠ Ownership",
+        "BCON_006 Confidence ≠ Evidence"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Delegation ≠ Ownership",
+        "Confidence ≠ Evidence"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_005 Outsourced Decision Maker",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Delegated Steward",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_007 Ownership Development",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Delegation works best when it is accompanied by understanding, not replaced by it.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_024",
+      "category": "Behavioural Variant",
+      "title": "Outsourced Decision Maker - Mixed-strength variant",
+      "purpose": "Validate Outsourced Decision Maker resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 39,
+        "profession": "Friend-influenced Investor",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 2,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 4,
+        "Q9": 4,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 1,
+        "Q17": 3,
+        "Q18": 3,
+        "Q19": 2,
+        "Q20": 3,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 3,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Low",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_004 Delegation ≠ Ownership",
+        "BCON_006 Confidence ≠ Evidence"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Delegation ≠ Ownership",
+        "Confidence ≠ Evidence"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_005 Outsourced Decision Maker",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Delegated Steward",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_007 Ownership Development",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Delegation works best when it is accompanied by understanding, not replaced by it.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_025",
+      "category": "Extreme Guardrail",
+      "title": "Outsourced Decision Maker - Extreme / negative guardrail variant",
+      "purpose": "Validate Outsourced Decision Maker resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 40,
+        "profession": "Delegating Executive",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 4,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 2,
+        "Q13": 3,
+        "Q14": 2,
+        "Q15": 3,
+        "Q16": 2,
+        "Q17": 3,
+        "Q18": 2,
+        "Q19": 2,
+        "Q20": 2,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 2,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_004 Delegation ≠ Ownership",
+        "BCON_006 Confidence ≠ Evidence"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Delegation ≠ Ownership",
+        "Confidence ≠ Evidence"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_005 Outsourced Decision Maker",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Delegated Steward",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_007 Ownership Development",
+          "next": "OPP_005 Decision Framework",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / High Intent",
+        "cta": "CTA_001 Advisor",
+        "mirror_theme": "Delegation works best when it is accompanied by understanding, not replaced by it.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_026",
+      "category": "Baseline",
+      "title": "Busy Professional - Baseline pattern",
+      "purpose": "Validate Busy Professional resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 41,
+        "profession": "Doctor",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 2,
+        "Q15": 3,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 2,
+        "Q19": 4,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_009 Planning ≠ Execution",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Busyness ≠ Progress",
+        "Planning ≠ Execution",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_006 Busy Professional",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_002 Knowledge Collector"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_004 Governance Rhythm",
+          "next": "OPP_001 Financial Organization",
+          "later": "OPP_006 Execution Discipline"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your schedule may be managing your finances more than you are.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_027",
+      "category": "Behavioural Variant",
+      "title": "Busy Professional - Wealth/income variation",
+      "purpose": "Validate Busy Professional resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 42,
+        "profession": "Founder",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 6,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 2,
+        "Q15": 3,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 2,
+        "Q19": 4,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_009 Planning ≠ Execution",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Busyness ≠ Progress",
+        "Planning ≠ Execution",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_006 Busy Professional",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_002 Knowledge Collector"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_004 Governance Rhythm",
+          "next": "OPP_001 Financial Organization",
+          "later": "OPP_006 Execution Discipline"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your schedule may be managing your finances more than you are.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_028",
+      "category": "Boundary Case",
+      "title": "Busy Professional - Boundary-adjacent variant",
+      "purpose": "Validate Busy Professional resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 43,
+        "profession": "Consultant",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 3,
+        "Q19": 4,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_009 Planning ≠ Execution",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Busyness ≠ Progress",
+        "Planning ≠ Execution",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_006 Busy Professional",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_002 Knowledge Collector"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_004 Governance Rhythm",
+          "next": "OPP_001 Financial Organization",
+          "later": "OPP_006 Execution Discipline"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your schedule may be managing your finances more than you are.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_029",
+      "category": "Behavioural Variant",
+      "title": "Busy Professional - Mixed-strength variant",
+      "purpose": "Validate Busy Professional resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 44,
+        "profession": "Coach",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 2,
+        "Q15": 3,
+        "Q16": 2,
+        "Q17": 4,
+        "Q18": 2,
+        "Q19": 4,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 3,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_009 Planning ≠ Execution",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Busyness ≠ Progress",
+        "Planning ≠ Execution",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_006 Busy Professional",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_002 Knowledge Collector"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_004 Governance Rhythm",
+          "next": "OPP_001 Financial Organization",
+          "later": "OPP_006 Execution Discipline"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your schedule may be managing your finances more than you are.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_030",
+      "category": "Extreme Guardrail",
+      "title": "Busy Professional - Extreme / negative guardrail variant",
+      "purpose": "Validate Busy Professional resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 45,
+        "profession": "Agency Owner",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 4,
+        "Q6": 4,
+        "Q7": 4,
+        "Q8": 7,
+        "Q9": 7,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 2,
+        "Q13": 3,
+        "Q14": 1,
+        "Q15": 3,
+        "Q16": 3,
+        "Q17": 4,
+        "Q18": 1,
+        "Q19": 4,
+        "Q20": 1,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Medium",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Medium",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_009 Planning ≠ Execution",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Busyness ≠ Progress",
+        "Planning ≠ Execution",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_006 Busy Professional",
+        "secondary_flns": [
+          "FLN_001 Successful but Scattered",
+          "FLN_002 Knowledge Collector"
+        ],
+        "financial_identity": "Emerging Organizer",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_004 Governance Rhythm",
+          "next": "OPP_001 Financial Organization",
+          "later": "OPP_006 Execution Discipline"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "Your schedule may be managing your finances more than you are.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_031",
+      "category": "Baseline",
+      "title": "Reactive Money Manager - Baseline pattern",
+      "purpose": "Validate Reactive Money Manager resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 46,
+        "profession": "Market Chaser",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 3,
+        "Q2": 3,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 2,
+        "Q7": 3,
+        "Q8": 3,
+        "Q9": 3,
+        "Q10": 2,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": 2,
+        "Q16": 2,
+        "Q17": 2,
+        "Q18": 2,
+        "Q19": 2,
+        "Q20": 2,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 2,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Low",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Low",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Low",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Low"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Low",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Low",
+        "DI_015": "Low"
+      },
+      "expected_bcons": [
+        "BCON_008 Activity ≠ Progress",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Activity ≠ Intentionality",
+        "Activity ≠ Progress",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_007 Reactive Money Manager",
+        "secondary_flns": [
+          "FLN_002 Knowledge Collector",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_001 Early",
+        "readiness": "READY_001 Low",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_006 Execution Discipline",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "You are responding to financial events, but events may still be setting your agenda.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_032",
+      "category": "Behavioural Variant",
+      "title": "Reactive Money Manager - Wealth/income variation",
+      "purpose": "Validate Reactive Money Manager resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 47,
+        "profession": "Tax-season Actor",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 2,
+        "Q7": 3,
+        "Q8": 4,
+        "Q9": 3,
+        "Q10": 2,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": 2,
+        "Q16": 2,
+        "Q17": 2,
+        "Q18": 2,
+        "Q19": 2,
+        "Q20": 2,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 2,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Low",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Low"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Low",
+        "DI_015": "Low"
+      },
+      "expected_bcons": [
+        "BCON_008 Activity ≠ Progress",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Activity ≠ Intentionality",
+        "Activity ≠ Progress",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_007 Reactive Money Manager",
+        "secondary_flns": [
+          "FLN_002 Knowledge Collector",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_001 Early",
+        "readiness": "READY_001 Low",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_006 Execution Discipline",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "You are responding to financial events, but events may still be setting your agenda.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_033",
+      "category": "Boundary Case",
+      "title": "Reactive Money Manager - Boundary-adjacent variant",
+      "purpose": "Validate Reactive Money Manager resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 48,
+        "profession": "Insurance Panic Buyer",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 3,
+        "Q2": 3,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 2,
+        "Q7": 3,
+        "Q8": 3,
+        "Q9": 3,
+        "Q10": 2,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 3,
+        "Q15": 2,
+        "Q16": 2,
+        "Q17": 2,
+        "Q18": 3,
+        "Q19": 2,
+        "Q20": 2,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 2,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Low",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Low",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Low",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Low"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Low",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Low",
+        "DI_015": "Low"
+      },
+      "expected_bcons": [
+        "BCON_008 Activity ≠ Progress",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Activity ≠ Intentionality",
+        "Activity ≠ Progress",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_007 Reactive Money Manager",
+        "secondary_flns": [
+          "FLN_002 Knowledge Collector",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_001 Early",
+        "readiness": "READY_001 Low",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_006 Execution Discipline",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "You are responding to financial events, but events may still be setting your agenda.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_034",
+      "category": "Behavioural Variant",
+      "title": "Reactive Money Manager - Mixed-strength variant",
+      "purpose": "Validate Reactive Money Manager resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 49,
+        "profession": "SIP Stop-Start Investor",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 3,
+        "Q2": 3,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": 3,
+        "Q6": 2,
+        "Q7": 3,
+        "Q8": 3,
+        "Q9": 3,
+        "Q10": 2,
+        "Q11": 2,
+        "Q12": 2,
+        "Q13": 2,
+        "Q14": 2,
+        "Q15": 2,
+        "Q16": 1,
+        "Q17": 2,
+        "Q18": 2,
+        "Q19": 2,
+        "Q20": 2,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 2,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Low",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Low",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Low",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Low"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Low",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Low",
+        "DI_015": "Low"
+      },
+      "expected_bcons": [
+        "BCON_008 Activity ≠ Progress",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Activity ≠ Intentionality",
+        "Activity ≠ Progress",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_007 Reactive Money Manager",
+        "secondary_flns": [
+          "FLN_002 Knowledge Collector",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_001 Early",
+        "readiness": "READY_001 Low",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_006 Execution Discipline",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "You are responding to financial events, but events may still be setting your agenda.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_035",
+      "category": "Extreme Guardrail",
+      "title": "Reactive Money Manager - Extreme / negative guardrail variant",
+      "purpose": "Validate Reactive Money Manager resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 50,
+        "profession": "Crisis Planner",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 2,
+        "Q7": 3,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 2,
+        "Q11": 2,
+        "Q12": 1,
+        "Q13": 2,
+        "Q14": 1,
+        "Q15": 2,
+        "Q16": 2,
+        "Q17": 2,
+        "Q18": 1,
+        "Q19": 2,
+        "Q20": 1,
+        "Q21": 2,
+        "Q22": 2,
+        "Q23": 1,
+        "Q24": 2
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "Low",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Low"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Low",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Low",
+        "DI_014": "Low",
+        "DI_015": "Low"
+      },
+      "expected_bcons": [
+        "BCON_008 Activity ≠ Progress",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Activity ≠ Intentionality",
+        "Activity ≠ Progress",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_007 Reactive Money Manager",
+        "secondary_flns": [
+          "FLN_002 Knowledge Collector",
+          "FLN_009 Financially Overconfident"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_001 Early",
+        "readiness": "READY_001 Low",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_006 Execution Discipline",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_002 Workshop",
+        "mirror_theme": "You are responding to financial events, but events may still be setting your agenda.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_036",
+      "category": "Baseline",
+      "title": "Disciplined Executor Without Direction - Baseline pattern",
+      "purpose": "Validate Disciplined Executor Without Direction resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 51,
+        "profession": "Consistent Saver",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 5,
+        "Q4": 5,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 5,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 5,
+        "Q12": 4,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 4,
+        "Q17": 5,
+        "Q18": 6,
+        "Q19": 5,
+        "Q20": 6,
+        "Q21": 5,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Medium",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "High",
+        "DI_005": "Medium",
+        "DI_006": "Medium",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Medium",
+        "DI_014": "High",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_007 Discipline ≠ Direction",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Discipline ≠ Direction",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_008 Disciplined Executor Without Direction",
+        "secondary_flns": [
+          "FLN_010 Financially Aligned",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Disciplined Executor",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_003 High",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_002 Goal Architecture",
+          "next": "OPP_009 Long-Term Planning",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_003 Guided Self",
+        "mirror_theme": "Consistency is powerful; direction makes it transformational.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_037",
+      "category": "Behavioural Variant",
+      "title": "Disciplined Executor Without Direction - Wealth/income variation",
+      "purpose": "Validate Disciplined Executor Without Direction resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 52,
+        "profession": "Long-term SIP Investor",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 5,
+        "Q4": 5,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 5,
+        "Q8": 7,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 5,
+        "Q12": 4,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 4,
+        "Q17": 5,
+        "Q18": 6,
+        "Q19": 5,
+        "Q20": 6,
+        "Q21": 5,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Medium",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "High",
+        "DI_005": "Medium",
+        "DI_006": "Medium",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "High",
+        "DI_011": "Medium",
+        "DI_012": "Medium",
+        "DI_014": "High",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_007 Discipline ≠ Direction",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Discipline ≠ Direction",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_008 Disciplined Executor Without Direction",
+        "secondary_flns": [
+          "FLN_010 Financially Aligned",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Disciplined Executor",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_003 High",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_002 Goal Architecture",
+          "next": "OPP_009 Long-Term Planning",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_003 Guided Self",
+        "mirror_theme": "Consistency is powerful; direction makes it transformational.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_038",
+      "category": "Boundary Case",
+      "title": "Disciplined Executor Without Direction - Boundary-adjacent variant",
+      "purpose": "Validate Disciplined Executor Without Direction resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 53,
+        "profession": "Expense Tracker",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 5,
+        "Q4": 5,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 5,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 5,
+        "Q12": 4,
+        "Q13": 4,
+        "Q14": 4,
+        "Q15": 4,
+        "Q16": 4,
+        "Q17": 5,
+        "Q18": 7,
+        "Q19": 5,
+        "Q20": 6,
+        "Q21": 5,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Medium",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "Medium",
+        "DI_004": "High",
+        "DI_005": "Medium",
+        "DI_006": "Medium",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Medium",
+        "DI_014": "High",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_007 Discipline ≠ Direction",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Discipline ≠ Direction",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_008 Disciplined Executor Without Direction",
+        "secondary_flns": [
+          "FLN_010 Financially Aligned",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Disciplined Executor",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_003 High",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_002 Goal Architecture",
+          "next": "OPP_009 Long-Term Planning",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_003 Guided Self",
+        "mirror_theme": "Consistency is powerful; direction makes it transformational.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_039",
+      "category": "Behavioural Variant",
+      "title": "Disciplined Executor Without Direction - Mixed-strength variant",
+      "purpose": "Validate Disciplined Executor Without Direction resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 54,
+        "profession": "Protection-conscious Earner",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 4,
+        "Q4": 4,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 5,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 5,
+        "Q12": 4,
+        "Q13": 4,
+        "Q14": 3,
+        "Q15": 4,
+        "Q16": 3,
+        "Q17": 5,
+        "Q18": 6,
+        "Q19": 5,
+        "Q20": 6,
+        "Q21": 5,
+        "Q22": 5,
+        "Q23": 3,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Medium",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "High",
+        "DI_005": "Medium",
+        "DI_006": "Medium",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Medium",
+        "DI_012": "Medium",
+        "DI_014": "High",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_007 Discipline ≠ Direction",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Discipline ≠ Direction",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_008 Disciplined Executor Without Direction",
+        "secondary_flns": [
+          "FLN_010 Financially Aligned",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Disciplined Executor",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_003 High",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_002 Goal Architecture",
+          "next": "OPP_009 Long-Term Planning",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_003 Guided Self",
+        "mirror_theme": "Consistency is powerful; direction makes it transformational.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_040",
+      "category": "Extreme Guardrail",
+      "title": "Disciplined Executor Without Direction - Extreme / negative guardrail variant",
+      "purpose": "Validate Disciplined Executor Without Direction resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 35,
+        "profession": "Process-driven Professional",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 7,
+        "Q2": 7,
+        "Q3": 5,
+        "Q4": 5,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 5,
+        "Q8": 7,
+        "Q9": 7,
+        "Q10": 6,
+        "Q11": 5,
+        "Q12": 3,
+        "Q13": 4,
+        "Q14": 2,
+        "Q15": 4,
+        "Q16": 4,
+        "Q17": 5,
+        "Q18": 5,
+        "Q19": 5,
+        "Q20": 5,
+        "Q21": 5,
+        "Q22": 5,
+        "Q23": 2,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "Medium",
+        "ATTR_DECISION_FILTER": "Medium",
+        "ATTR_DELEGATION_QUALITY": "Medium",
+        "ATTR_FINANCIAL_CONFIDENCE": "Medium",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Medium",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Medium",
+        "DI_006": "Low",
+        "DI_007": "Medium",
+        "DI_008": "Medium",
+        "DI_010": "High",
+        "DI_011": "Medium",
+        "DI_012": "Medium",
+        "DI_014": "High",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_007 Discipline ≠ Direction",
+        "BCON_009 Planning ≠ Execution"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Discipline ≠ Direction",
+        "Planning ≠ Execution"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_008 Disciplined Executor Without Direction",
+        "secondary_flns": [
+          "FLN_010 Financially Aligned",
+          "FLN_003 Accidental Wealth Builder"
+        ],
+        "financial_identity": "Disciplined Executor",
+        "financial_age": "AGE_003 Established",
+        "readiness": "READY_003 High",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_002 Goal Architecture",
+          "next": "OPP_009 Long-Term Planning",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_003 Guided Self",
+        "mirror_theme": "Consistency is powerful; direction makes it transformational.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_041",
+      "category": "Baseline",
+      "title": "Financially Overconfident - Baseline pattern",
+      "purpose": "Validate Financially Overconfident resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 36,
+        "profession": "Self-directed Investor",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 3,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 2,
+        "Q15": 5,
+        "Q16": 2,
+        "Q17": 6,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Low",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_006 Confidence ≠ Evidence",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Confidence ≠ Evidence",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_009 Financially Overconfident",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_004 Governance Rhythm",
+          "later": "OPP_003 Protection Review"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_004 Resources",
+        "mirror_theme": "Confidence is most valuable when it is supported by evidence.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_042",
+      "category": "Behavioural Variant",
+      "title": "Financially Overconfident - Wealth/income variation",
+      "purpose": "Validate Financially Overconfident resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 37,
+        "profession": "High-income Executive",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 5,
+        "Q2": 5,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 3,
+        "Q7": 4,
+        "Q8": 6,
+        "Q9": 5,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 2,
+        "Q15": 5,
+        "Q16": 2,
+        "Q17": 6,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Low",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_006 Confidence ≠ Evidence",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Confidence ≠ Evidence",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_009 Financially Overconfident",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_004 Governance Rhythm",
+          "later": "OPP_003 Protection Review"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_004 Resources",
+        "mirror_theme": "Confidence is most valuable when it is supported by evidence.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_043",
+      "category": "Boundary Case",
+      "title": "Financially Overconfident - Boundary-adjacent variant",
+      "purpose": "Validate Financially Overconfident resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 38,
+        "profession": "Market Confident Founder",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 3,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 3,
+        "Q15": 5,
+        "Q16": 2,
+        "Q17": 6,
+        "Q18": 4,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Medium",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Low",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_006 Confidence ≠ Evidence",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Confidence ≠ Evidence",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_009 Financially Overconfident",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_004 Governance Rhythm",
+          "later": "OPP_003 Protection Review"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_004 Resources",
+        "mirror_theme": "Confidence is most valuable when it is supported by evidence.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_044",
+      "category": "Behavioural Variant",
+      "title": "Financially Overconfident - Mixed-strength variant",
+      "purpose": "Validate Financially Overconfident resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 39,
+        "profession": "Opinionated Saver",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 4,
+        "Q2": 4,
+        "Q3": 2,
+        "Q4": 2,
+        "Q5": 4,
+        "Q6": 3,
+        "Q7": 4,
+        "Q8": 5,
+        "Q9": 5,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 2,
+        "Q15": 5,
+        "Q16": 1,
+        "Q17": 6,
+        "Q18": 3,
+        "Q19": 3,
+        "Q20": 3,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 2,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "Medium",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "Low",
+        "ATTR_GOAL_ALIGNMENT": "Medium",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "Medium",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Low",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_006 Confidence ≠ Evidence",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Confidence ≠ Evidence",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_009 Financially Overconfident",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_004 Governance Rhythm",
+          "later": "OPP_003 Protection Review"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_004 Resources",
+        "mirror_theme": "Confidence is most valuable when it is supported by evidence.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_045",
+      "category": "Extreme Guardrail",
+      "title": "Financially Overconfident - Extreme / negative guardrail variant",
+      "purpose": "Validate Financially Overconfident resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 40,
+        "profession": "Unreviewed HNI",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 4,
+        "Q6": 3,
+        "Q7": 4,
+        "Q8": 7,
+        "Q9": 7,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 2,
+        "Q13": 3,
+        "Q14": 1,
+        "Q15": 5,
+        "Q16": 2,
+        "Q17": 6,
+        "Q18": 2,
+        "Q19": 3,
+        "Q20": 2,
+        "Q21": 3,
+        "Q22": 3,
+        "Q23": 1,
+        "Q24": 3
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "Low",
+        "ATTR_DECISION_FILTER": "Low",
+        "ATTR_DELEGATION_QUALITY": "Low",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "Medium",
+        "ATTR_GOAL_ALIGNMENT": "Low",
+        "ATTR_INVESTMENT_DISCIPLINE": "Low",
+        "ATTR_LEGACY_AWARENESS": "Low",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "Low",
+        "ATTR_PREPAREDNESS": "Low",
+        "ATTR_SPENDING_CONTROL": "Medium"
+      },
+      "expected_di_store": {
+        "DI_002": "Low",
+        "DI_004": "Low",
+        "DI_005": "Low",
+        "DI_006": "Low",
+        "DI_007": "Low",
+        "DI_008": "Medium",
+        "DI_010": "Medium",
+        "DI_011": "Low",
+        "DI_012": "Medium",
+        "DI_014": "Low",
+        "DI_015": "Medium"
+      },
+      "expected_bcons": [
+        "BCON_006 Confidence ≠ Evidence",
+        "BCON_008 Activity ≠ Progress"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Confidence ≠ Evidence",
+        "Activity ≠ Progress"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_009 Financially Overconfident",
+        "secondary_flns": [
+          "FLN_007 Reactive Money Manager",
+          "FLN_005 Outsourced Decision Maker"
+        ],
+        "financial_identity": "Reactive Operator",
+        "financial_age": "AGE_002 Developing",
+        "readiness": "READY_002 Medium",
+        "behavioural_momentum": "MOM_003 Declining",
+        "opportunity_stack": {
+          "immediate": "OPP_005 Decision Framework",
+          "next": "OPP_004 Governance Rhythm",
+          "later": "OPP_003 Protection Review"
+        },
+        "lead_signal": "High Need / Medium Intent",
+        "cta": "CTA_004 Resources",
+        "mirror_theme": "Confidence is most valuable when it is supported by evidence.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_046",
+      "category": "Baseline",
+      "title": "Financially Aligned Individual - Baseline pattern",
+      "purpose": "Validate Financially Aligned Individual resolution under baseline pattern conditions.",
+      "non_scoring_context": {
+        "age": 41,
+        "profession": "Intentional Couple",
+        "family_structure": "Single",
+        "income_band": "₹25-50L",
+        "net_worth_band": "<₹50L"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 6,
+        "Q4": 6,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 6,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 6,
+        "Q12": 6,
+        "Q13": 6,
+        "Q14": 6,
+        "Q15": 6,
+        "Q16": 6,
+        "Q17": 6,
+        "Q18": 6,
+        "Q19": 6,
+        "Q20": 6,
+        "Q21": 6,
+        "Q22": 6,
+        "Q23": 6,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "High",
+        "ATTR_DELEGATION_QUALITY": "High",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "High",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "High",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "High",
+        "ATTR_PREPAREDNESS": "High",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "High",
+        "DI_004": "High",
+        "DI_005": "High",
+        "DI_006": "High",
+        "DI_007": "High",
+        "DI_008": "High",
+        "DI_010": "High",
+        "DI_011": "High",
+        "DI_012": "High",
+        "DI_014": "High",
+        "DI_015": "High"
+      },
+      "expected_bcons": [
+        "BCON_000 Minimal contradiction",
+        "BCON_011 Continuous Improvement"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Alignment ≠ Perfection",
+        "Continuous improvement"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_010 Financially Aligned Individual",
+        "secondary_flns": [
+          "FLN_008 Disciplined Executor",
+          "FLN_004 Family Anchor"
+        ],
+        "financial_identity": "Calm Architect",
+        "financial_age": "AGE_005 Highly Intentional",
+        "readiness": "READY_004 Exceptional",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_009 Long-Term Planning",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_005 Maintain & Review",
+        "mirror_theme": "Calm is often the result of systems quietly doing their job.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_047",
+      "category": "Behavioural Variant",
+      "title": "Financially Aligned Individual - Wealth/income variation",
+      "purpose": "Validate Financially Aligned Individual resolution under wealth/income variation conditions.",
+      "non_scoring_context": {
+        "age": 42,
+        "profession": "Engaged Advisor Client",
+        "family_structure": "Married",
+        "income_band": "₹50L-1Cr",
+        "net_worth_band": "₹50L-₹2Cr"
+      },
+      "input_responses": {
+        "Q1": 7,
+        "Q2": 7,
+        "Q3": 6,
+        "Q4": 6,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 6,
+        "Q8": 7,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 6,
+        "Q12": 6,
+        "Q13": 6,
+        "Q14": 6,
+        "Q15": 6,
+        "Q16": 6,
+        "Q17": 6,
+        "Q18": 6,
+        "Q19": 6,
+        "Q20": 6,
+        "Q21": 6,
+        "Q22": 6,
+        "Q23": 6,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "High",
+        "ATTR_DELEGATION_QUALITY": "High",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "High",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "High",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "High",
+        "ATTR_PREPAREDNESS": "High",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "High",
+        "DI_004": "High",
+        "DI_005": "High",
+        "DI_006": "High",
+        "DI_007": "High",
+        "DI_008": "High",
+        "DI_010": "High",
+        "DI_011": "High",
+        "DI_012": "High",
+        "DI_014": "High",
+        "DI_015": "High"
+      },
+      "expected_bcons": [
+        "BCON_000 Minimal contradiction",
+        "BCON_011 Continuous Improvement"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Alignment ≠ Perfection",
+        "Continuous improvement"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_010 Financially Aligned Individual",
+        "secondary_flns": [
+          "FLN_008 Disciplined Executor",
+          "FLN_004 Family Anchor"
+        ],
+        "financial_identity": "Calm Architect",
+        "financial_age": "AGE_005 Highly Intentional",
+        "readiness": "READY_004 Exceptional",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_009 Long-Term Planning",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_005 Maintain & Review",
+        "mirror_theme": "Calm is often the result of systems quietly doing their job.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_048",
+      "category": "Boundary Case",
+      "title": "Financially Aligned Individual - Boundary-adjacent variant",
+      "purpose": "Validate Financially Aligned Individual resolution under boundary-adjacent variant conditions.",
+      "non_scoring_context": {
+        "age": 43,
+        "profession": "Disciplined DIY Planner",
+        "family_structure": "Married with children",
+        "income_band": "₹1Cr+",
+        "net_worth_band": "₹2Cr-₹5Cr"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 6,
+        "Q4": 6,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 6,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 6,
+        "Q12": 6,
+        "Q13": 6,
+        "Q14": 7,
+        "Q15": 6,
+        "Q16": 6,
+        "Q17": 6,
+        "Q18": 7,
+        "Q19": 6,
+        "Q20": 6,
+        "Q21": 6,
+        "Q22": 6,
+        "Q23": 6,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "High",
+        "ATTR_DELEGATION_QUALITY": "High",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "High",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "High",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "High",
+        "ATTR_PREPAREDNESS": "High",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "High",
+        "DI_004": "High",
+        "DI_005": "High",
+        "DI_006": "High",
+        "DI_007": "High",
+        "DI_008": "High",
+        "DI_010": "High",
+        "DI_011": "High",
+        "DI_012": "High",
+        "DI_014": "High",
+        "DI_015": "High"
+      },
+      "expected_bcons": [
+        "BCON_000 Minimal contradiction",
+        "BCON_011 Continuous Improvement"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Alignment ≠ Perfection",
+        "Continuous improvement"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_010 Financially Aligned Individual",
+        "secondary_flns": [
+          "FLN_008 Disciplined Executor",
+          "FLN_004 Family Anchor"
+        ],
+        "financial_identity": "Calm Architect",
+        "financial_age": "AGE_005 Highly Intentional",
+        "readiness": "READY_004 Exceptional",
+        "behavioural_momentum": "MOM_001 Improving",
+        "opportunity_stack": {
+          "immediate": "OPP_009 Long-Term Planning",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_005 Maintain & Review",
+        "mirror_theme": "Calm is often the result of systems quietly doing their job.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_049",
+      "category": "Behavioural Variant",
+      "title": "Financially Aligned Individual - Mixed-strength variant",
+      "purpose": "Validate Financially Aligned Individual resolution under mixed-strength variant conditions.",
+      "non_scoring_context": {
+        "age": 44,
+        "profession": "Retired Planner",
+        "family_structure": "Single parent",
+        "income_band": "₹15-25L",
+        "net_worth_band": "₹5Cr+"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 5,
+        "Q4": 5,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 6,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 6,
+        "Q12": 6,
+        "Q13": 6,
+        "Q14": 6,
+        "Q15": 6,
+        "Q16": 5,
+        "Q17": 6,
+        "Q18": 6,
+        "Q19": 6,
+        "Q20": 6,
+        "Q21": 6,
+        "Q22": 6,
+        "Q23": 6,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "High",
+        "ATTR_DELEGATION_QUALITY": "High",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "High",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "High",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "High",
+        "ATTR_PREPAREDNESS": "High",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "High",
+        "DI_004": "High",
+        "DI_005": "Medium",
+        "DI_006": "High",
+        "DI_007": "High",
+        "DI_008": "High",
+        "DI_010": "High",
+        "DI_011": "High",
+        "DI_012": "High",
+        "DI_014": "High",
+        "DI_015": "High"
+      },
+      "expected_bcons": [
+        "BCON_000 Minimal contradiction",
+        "BCON_011 Continuous Improvement"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Alignment ≠ Perfection",
+        "Continuous improvement"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_010 Financially Aligned Individual",
+        "secondary_flns": [
+          "FLN_008 Disciplined Executor",
+          "FLN_004 Family Anchor"
+        ],
+        "financial_identity": "Calm Architect",
+        "financial_age": "AGE_005 Highly Intentional",
+        "readiness": "READY_004 Exceptional",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_009 Long-Term Planning",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_005 Maintain & Review",
+        "mirror_theme": "Calm is often the result of systems quietly doing their job.",
+        "confidence": "MEDIUM"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    },
+    {
+      "cvc_id": "CVC_050",
+      "category": "Extreme Guardrail",
+      "title": "Financially Aligned Individual - Extreme / negative guardrail variant",
+      "purpose": "Validate Financially Aligned Individual resolution under extreme / negative guardrail variant conditions.",
+      "non_scoring_context": {
+        "age": 45,
+        "profession": "Financially Organized Family",
+        "family_structure": "Caring for parents",
+        "income_band": "₹3Cr+ net-worth context",
+        "net_worth_band": "Asset-rich/cash-poor"
+      },
+      "input_responses": {
+        "Q1": 6,
+        "Q2": 6,
+        "Q3": 6,
+        "Q4": 6,
+        "Q5": 6,
+        "Q6": 6,
+        "Q7": 6,
+        "Q8": 6,
+        "Q9": 6,
+        "Q10": 6,
+        "Q11": 6,
+        "Q12": 6,
+        "Q13": 6,
+        "Q14": 7,
+        "Q15": 6,
+        "Q16": 6,
+        "Q17": 6,
+        "Q18": 7,
+        "Q19": 6,
+        "Q20": 7,
+        "Q21": 6,
+        "Q22": 6,
+        "Q23": 7,
+        "Q24": 6
+      },
+      "expected_attr_store": {
+        "ATTR_CASHFLOW_AWARENESS": "High",
+        "ATTR_CONFIDENCE_SOURCE": "High",
+        "ATTR_DECISION_FILTER": "High",
+        "ATTR_DELEGATION_QUALITY": "High",
+        "ATTR_FINANCIAL_CONFIDENCE": "High",
+        "ATTR_FIN_RESILIENCE": "High",
+        "ATTR_GOAL_ALIGNMENT": "High",
+        "ATTR_INVESTMENT_DISCIPLINE": "High",
+        "ATTR_LEGACY_AWARENESS": "High",
+        "ATTR_LIQUIDITY_PLANNING": "High",
+        "ATTR_PORTFOLIO_STRUCTURE": "High",
+        "ATTR_PREPAREDNESS": "High",
+        "ATTR_SPENDING_CONTROL": "High"
+      },
+      "expected_di_store": {
+        "DI_002": "High",
+        "DI_004": "High",
+        "DI_005": "High",
+        "DI_006": "High",
+        "DI_007": "High",
+        "DI_008": "High",
+        "DI_010": "High",
+        "DI_011": "High",
+        "DI_012": "High",
+        "DI_014": "High",
+        "DI_015": "High"
+      },
+      "expected_bcons": [
+        "BCON_000 Minimal contradiction",
+        "BCON_011 Continuous Improvement"
+      ],
+      "expected_reflection_gaps_ordered": [
+        "Alignment ≠ Perfection",
+        "Continuous improvement"
+      ],
+      "expected_crp": {
+        "primary_fln": "FLN_010 Financially Aligned Individual",
+        "secondary_flns": [
+          "FLN_008 Disciplined Executor",
+          "FLN_004 Family Anchor"
+        ],
+        "financial_identity": "Calm Architect",
+        "financial_age": "AGE_005 Highly Intentional",
+        "readiness": "READY_004 Exceptional",
+        "behavioural_momentum": "MOM_004 Unknown",
+        "opportunity_stack": {
+          "immediate": "OPP_009 Long-Term Planning",
+          "next": "OPP_010 Stewardship Enhancement",
+          "later": "OPP_004 Governance Rhythm"
+        },
+        "lead_signal": "Medium Need / High Intent",
+        "cta": "CTA_005 Maintain & Review",
+        "mirror_theme": "Calm is often the result of systems quietly doing their job.",
+        "confidence": "HIGH"
+      },
+      "ainc_narrative_constraints": "Reflective, calm, evidence-linked; no product advice; no shame; no raw scores as identity.",
+      "regression_assertions": "Non-behavioural changes must not change Primary FLN or Identity. AINC must preserve deterministic meaning.",
+      "certification_assertions": "Same responses + same artifact versions must reproduce identical CRP fields."
+    }
+  ]
+}

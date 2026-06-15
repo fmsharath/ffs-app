@@ -1,12 +1,61 @@
 # Sprint 3 — Implementation Acceptance
 
-**Status:** ✅ COMPLETE — frozen, tested, regression-guarded.
+**Status:** ✅ COMPLETE (including Sprint 3 Upgrade — 50-case GVD + Canonical Replay).
 **Date:** 2026-06-15
-**Constitutional posture:** Architecture Council approved (Option A — FREEZE).
+**Constitutional posture:** Architecture Council approved (Option A — FREEZE + 50-case GVD upgrade).
 
 ---
 
-## What landed in Sprint 3
+## Sprint 3 Upgrade — 50-case GVD regression firewall + Canonical Replay
+
+### GVD ingestion (byte-for-byte verified)
+- `/app/scripts/v3_sprint3_gvd_convert.py` deterministically converts `FFQ_Golden_Validation_Dataset_v1_0.xlsx` and verifies the result against the certified `ffq_gvd_v1_0.json`. Both SHAs locked.
+- New manifest entry `configs.gvd@1.0.0` (json sha `7a475c0228491abf32a707ae148f6a9f17a8802ffe28c969f40ff0c2e909182d`, source xlsx sha `d3d6923967fddae882b0689199961aa4233c2f78322f2205b96ca5b16e575519`).
+- `version_compatibility["gvd@1.0.0"]` requires ffq_master@3.0.0 + rules_engine@3.0.0 + cad@1.0.0.
+- Loader extended with new boot invariants: gvd.case_count == 50, every GVD ATTR reference resolves in CAD, every input Q-id resolves in FFQ Master. Fails closed on violation.
+- `assessment_runtime_hash` now includes `gvd_json_sha` in the composite — historical assessments are bound to the exact GVD version they were certified against.
+
+### Canonical Replay invariant (per AC directive)
+- `scoring_pipeline.compute_replay_fingerprint(result)` produces SHA-256 of canonical-sorted-key JSON of the pipeline result. Same inputs → byte-identical fingerprint, guaranteed.
+- Persisted on every `v3_pipeline_runs` record + surfaced in `/finalize` API response.
+- Pytest invariants:
+  - `test_replay_fingerprint_deterministic_mixed` (synthetic)
+  - `test_replay_fingerprint_deterministic_gvd_case` (GVD CVC_001)
+  - `test_different_inputs_different_fingerprint` (negative control)
+- Production-verified: re-finalize on same snapshot returned the same `replay_fingerprint=f810e9e2…`; derivation_seq incremented (append-only ATTR Store).
+
+### 50-case GVD baseline locked
+The harness is the regression firewall. **Current baseline: 12 PASS, 38 strict-xfail** awaiting Sprint 4/5 engines.
+
+| Status | Count | CVCs |
+|---|---:|---|
+| PASS (ATTR bands match certified) | 12 | CVC_011, 014, 021, 022, 031, 033, 034, 046, 047, 048, 049, 050 |
+| `xfail(strict=True)` awaiting Sprint 4 (Contradictions, Reflection Gaps, BCON) or Sprint 5 (DI Sub-engines) | 38 | CVC_001–010, 012, 013, 015–020, 023–030, 032, 035–045 |
+
+`strict=True` means any xfailed case that starts passing FAILS the suite — forcing the engineer to remove it from the baseline set in the same PR. Drift in either direction (PASS → FAIL, or XFAIL → XPASS) is a visible signal.
+
+### Test suite final score
+```
+34 passed, 38 xfailed in 0.39s
+```
+- 5 normalization unit tests
+- 6 loader boot-invariant tests
+- 4 pipeline edge-case tests
+- 3 canonical replay invariant tests
+- 4 synthetic golden tests
+- 12 GVD CVCs passing (baseline)
+- 38 GVD CVCs strict-xfail (Sprint 4/5 targets)
+
+### Confidence contract (Sprint 5 prerequisite — locked now)
+Per Architecture Council:
+- `Financial Age` = exactly one integer (e.g. `42`).
+- `Confidence` = exactly one label (`"High" | "Medium" | "Low"`).
+- **No age ranges, no probabilistic spreads.** Confidence describes certainty, not multiple possible ages.
+- This contract is baked into the Version Ledger + ATTR Store now so Sprint 5 inherits it without scope drift.
+
+---
+
+## What landed in Sprint 3 (core)
 
 ### 1. Frozen configuration artefacts
 | File | Version | SHA-256 |

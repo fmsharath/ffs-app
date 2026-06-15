@@ -7,17 +7,18 @@ FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin)
 ## Implemented (Dec 2025 → Feb 2026)
 
 
-### Feb 2026 — FFQ-DESIGN-V3 Sprint 3 (deterministic Rules Engine execution) ✅
+### Feb 2026 — FFQ-DESIGN-V3 Sprint 3 (deterministic Rules Engine + 50-case GVD) ✅
 Greenfield V3 namespace (`/api/v3/*`, `/v3/*`) — V1 untouched.
-- **Frozen configuration** — `cad.json` (45 ATTRs) + `rules_engine.json` (98 BAR + 106 BER + 98 contradiction + 51 opportunity + 5 readiness + 6 age + 90 lead + 8 archetype + 3 module + 10 narrative rules) generated from certified XLSX via `/app/scripts/v3_sprint3_convert.py`. SHAs locked in `config_manifest.json` with cross-version compatibility matrix.
-- **Fail-closed loader** boots on every restart with 10 invariants (counts, uniqueness, version compatibility, no orphan ATTR_*, no orphan Q-ids, pillar consistency, weight_multiplier > 0). Any violation → app refuses to serve.
-- **Shared normalization layer** (`v3/config/normalization.py`) — single source of truth for regex token extraction; used by loader + scoring pipeline + GVD harness. Versioned (NORMALIZATION_VERSION).
+- **Frozen configuration** — `cad.json` (45 ATTRs) + `rules_engine.json` (598 governance rows across 14 sheets) + `gvd.json` (50 certified validation cases) generated/byte-verified via `/app/scripts/v3_sprint3_*.py`. SHAs locked in `config_manifest.json` with cross-version compatibility matrix.
+- **Fail-closed loader** boots with 12 invariants (counts, version compat, 0 orphan ATTR_*, 0 orphan Q-ids, pillar consistency, GVD case ATTRs resolve, GVD case Qs resolve). Any violation → app refuses to serve.
+- **Shared normalization layer** (`v3/config/normalization.py`, versioned) — single source of truth for regex token extraction; used by loader + scoring pipeline + GVD harness (no parser drift).
 - **Append-only Canonical ATTR Store** (`v3_attr_aggregations`) — never mutated; recomputation increments `derivation_seq`. 277 records per assessment.
 - **Snapshot-only scoring pipeline** (`v3/services/scoring_pipeline.py`) — pure deterministic function. Inputs → normalize → weight → pillar → overall → ATTR aggregation → score band → behaviour labels → readiness → financial age.
-- **Version Ledger enhanced** — every assessment records manifest_sha + source_shas + `assessment_runtime_hash` (composite SHA-256 fingerprint). Same configs → identical hash; any change → new fingerprint.
-- **`/api/v3/assessments/{id}/finalize`** — runs pipeline on snapshot (409 if in_progress), persists ATTR Store + `v3_pipeline_runs` record.
-- **GVD regression firewall** — pytest `test_sprint3.py` with 4 locked goldens. Any pipeline drift fails CI.
-- 19/19 tests passing. End-to-end smoke verified: 24 responses (opt_5) → FFQ 66.67 → SCORE_BAND_004 "Drifting Potential" / AGE_BAND_003 "Strategic Builder".
+- **Version Ledger enhanced** — every assessment records manifest_sha + 4 source_shas + 4 json_shas + `assessment_runtime_hash` (composite SHA-256 of all canonical SHAs). Same configs → identical hash; any change → new fingerprint.
+- **Canonical Replay invariant** — every `v3_pipeline_runs` record carries `replay_fingerprint` (SHA-256 of canonical-sorted-key result JSON). Same inputs → byte-identical fingerprint, guaranteed. Production-verified.
+- **`/api/v3/assessments/{id}/finalize`** — runs pipeline on snapshot (409 if in_progress), persists ATTR Store + pipeline_runs + surfaces `replay_fingerprint`.
+- **50-case GVD regression firewall** — pytest with strict-xfail baseline (12 pass, 38 xfailed awaiting Sprint 4/5 engines). Any drift in either direction → visible CI signal. **`34 passed, 38 xfailed`**.
+- End-to-end verified twice: re-finalize on same snapshot returns byte-identical replay_fingerprint with derivation_seq incremented.
 - Acceptance doc: `/app/memory/ffq_v3_sprint3_acceptance.md`
 
 ### Feb 2026 — Landing video-feedback visual refresh (iter 7)

@@ -69,6 +69,7 @@ _manifest_frozen: Optional[Dict[str, Any]] = None
 _ffq_master_frozen: Optional[Dict[str, Any]] = None
 _cad_frozen: Optional[Dict[str, Any]] = None
 _rules_engine_frozen: Optional[Dict[str, Any]] = None
+_gvd_frozen: Optional[Dict[str, Any]] = None
 # Lookup tables built once.
 _questions_by_id: Dict[str, Dict[str, Any]] = {}
 _questions_in_order: List[Dict[str, Any]] = []
@@ -100,7 +101,7 @@ def load_or_die() -> None:
     on any validation failure — the caller (server.py) must let the exception
     propagate so the app refuses to serve.
     """
-    global _manifest_frozen, _ffq_master_frozen, _cad_frozen, _rules_engine_frozen, _routing_policy
+    global _manifest_frozen, _ffq_master_frozen, _cad_frozen, _rules_engine_frozen, _gvd_frozen, _routing_policy
 
     # Idempotent: don't re-load if already validated.
     if _manifest_frozen is not None:
@@ -121,8 +122,8 @@ def load_or_die() -> None:
         if required not in manifest:
             raise ManifestSchemaError(f"Manifest missing required key: {required}")
 
-    # Sprint 3 requires ffq_master + cad + rules_engine to all be registered.
-    for cfg_key in ("ffq_master", "cad", "rules_engine"):
+    # Sprint 3 requires ffq_master + cad + rules_engine + gvd to all be registered.
+    for cfg_key in ("ffq_master", "cad", "rules_engine", "gvd"):
         if cfg_key not in manifest["configs"]:
             raise ManifestSchemaError(
                 f"Manifest.configs.{cfg_key} is required (Sprint 3 invariant)"
@@ -141,6 +142,7 @@ def load_or_die() -> None:
     ffq_entry = manifest["configs"]["ffq_master"]
     cad_entry = manifest["configs"]["cad"]
     re_entry = manifest["configs"]["rules_engine"]
+    gvd_entry = manifest["configs"]["gvd"]
 
     # ── 2. Cross-version compatibility matrix (Sprint 3 boot invariant) ──
     try:
@@ -173,6 +175,7 @@ def load_or_die() -> None:
     ffq_master = _load_validated(ffq_entry, "ffq_master")
     cad = _load_validated(cad_entry, "cad")
     rules_engine = _load_validated(re_entry, "rules_engine")
+    gvd = _load_validated(gvd_entry, "gvd")
 
     # ── 4. ffq_master boot invariants (existing Sprint 2 rules) ──────────
     questions = ffq_master.get("questions", [])
@@ -267,6 +270,29 @@ def load_or_die() -> None:
             len(orphan_cad), sorted(orphan_cad),
         )
 
+    # ── 7b. GVD boot invariants (Sprint 3 Upgrade) ───────────────────────
+    if gvd.get("case_count") != 50 or len(gvd.get("cases", [])) != 50:
+        raise BootInvariantError(
+            f"INVARIANT_FAILED: gvd.case_count expected 50, got "
+            f"count={gvd.get('case_count')} cases_len={len(gvd.get('cases', []))}"
+        )
+    # Every GVD-referenced ATTR must exist in CAD.
+    gvd_attr_refs: set = set()
+    for case in gvd["cases"]:
+        gvd_attr_refs.update((case.get("expected_attr_store") or {}).keys())
+    gvd_orphan_attrs = sorted(gvd_attr_refs - cad_attr_ids)
+    if gvd_orphan_attrs:
+        raise ReferenceOrphanError(
+            f"GVD_ATTR_ORPHAN: gvd.cases reference unknown attributes {gvd_orphan_attrs}"
+        )
+    # Every GVD input_responses qid must exist in FFQ Master.
+    for case in gvd["cases"]:
+        bad = sorted(set((case.get("input_responses") or {}).keys()) - ffq_qids)
+        if bad:
+            raise ReferenceOrphanError(
+                f"GVD_Q_ORPHAN: {case.get('cvc_id')} input_responses has unknown qids {bad}"
+            )
+
     # ── 8. Routing posture ───────────────────────────────────────────────
     # Sprint 2 ffq_master has no routing_dependencies column. Per spec, we
     # default to linear flow and log the metadata warning ONCE at boot.
@@ -282,6 +308,7 @@ def load_or_die() -> None:
     _ffq_master_frozen = MappingProxyType(dict(ffq_master))
     _cad_frozen = MappingProxyType(dict(cad))
     _rules_engine_frozen = MappingProxyType(dict(rules_engine))
+    _gvd_frozen = MappingProxyType(dict(gvd))
 
     # SHA bundle composes assessment_runtime_hash per Architecture Council.
     manifest_sha = _sha256_of(manifest_path)
@@ -294,6 +321,8 @@ def load_or_die() -> None:
         "cad_source_sha": cad_entry.get("source_sha256"),
         "rules_engine_json_sha": re_entry["sha256"],
         "rules_engine_source_sha": re_entry.get("source_sha256"),
+        "gvd_json_sha": gvd_entry["sha256"],
+        "gvd_source_sha": gvd_entry.get("source_sha256"),
     })
 
     # Build lookup tables.
@@ -456,6 +485,15 @@ def get_rules_engine() -> Dict[str, Any]:
     return dict(_rules_engine_frozen)
 
 
+def get_gvd() -> Dict[str, Any]:
+    """Full Golden Validation Dataset — server-side. 50 certified cases.
+    Used by the regression firewall (pytest test_sprint3.py).
+    """
+    if _gvd_frozen is None:
+        raise FailClosedError("Config not loaded")
+    return dict(_gvd_frozen)
+
+
 def get_sha_bundle() -> Dict[str, Optional[str]]:
     """SHA bundle written to every Version Ledger record (per AC directive).
 
@@ -482,5 +520,6 @@ def compute_assessment_runtime_hash() -> str:
         _sha_bundle.get("ffq_master_json_sha") or "",
         _sha_bundle.get("cad_json_sha") or "",
         _sha_bundle.get("rules_engine_json_sha") or "",
+        _sha_bundle.get("gvd_json_sha") or "",
     ]
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()

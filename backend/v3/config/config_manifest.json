@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "constitution_version": "2.0",
-  "manifest_generated_at": "2026-06-15T07:59:29Z",
+  "manifest_generated_at": "2026-06-15T08:21:28Z",
   "dcp_register": [
     "DCP-035",
     "DCP-036",
@@ -43,12 +43,20 @@
       "source_sha256": "ea6dc15f5a65fb10b160b553142029c3e08f1fd5d0852fd83592f1240d763a2b",
       "status": "CERTIFIED",
       "cad_reference_required": "cad@1.0.0"
+    },
+    "gvd": {
+      "version": "1.0.0",
+      "file": "gvd.json",
+      "sha256": "7a475c0228491abf32a707ae148f6a9f17a8802ffe28c969f40ff0c2e909182d",
+      "source_file": "FFQ_Golden_Validation_Dataset_v1_0.xlsx",
+      "source_sha256": "d3d6923967fddae882b0689199961aa4233c2f78322f2205b96ca5b16e575519",
+      "status": "CERTIFIED",
+      "case_count": 50
     }
   },
   "configs_awaiting_delivery": [
     "dimm",
-    "ainc",
-    "gvd"
+    "ainc"
   ],
   "version_compatibility": {
     "ffq_master@3.0.0": {
@@ -67,6 +75,13 @@
       "compatible_with": [
         "rules_engine@3.0.0",
         "ffq_master@3.0.0"
+      ]
+    },
+    "gvd@1.0.0": {
+      "requires": [
+        "ffq_master@3.0.0",
+        "rules_engine@3.0.0",
+        "cad@1.0.0"
       ]
     }
   }

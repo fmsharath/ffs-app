@@ -1,6 +1,4 @@
 {
-  "attr_aggregations_count": 277,
-  "behaviour_labels_count": 20,
   "financial_age_band_id": null,
   "financial_age_score": 44.2361,
   "overall_ffq": {
@@ -9,64 +7,65 @@
     "total_pillar_count": 6,
     "valid_pillar_count": 6
   },
-  "pillar_scores": [
+  "pillars": [
     {
-      "pillar": "FINANCIAL RESILIENCE",
-      "pillar_score": 22.2222,
-      "status": "VALID"
+      "p": "FINANCIAL RESILIENCE",
+      "s": "VALID",
+      "v": 22.2222
     },
     {
-      "pillar": "FINANCIAL CONTROL",
-      "pillar_score": 46.9697,
-      "status": "VALID"
+      "p": "FINANCIAL CONTROL",
+      "s": "VALID",
+      "v": 46.9697
     },
     {
-      "pillar": "Intentional Wealth Creation",
-      "pillar_score": 38.8889,
-      "status": "VALID"
+      "p": "Intentional Wealth Creation",
+      "s": "VALID",
+      "v": 38.8889
     },
     {
-      "pillar": "FUTURE READINESS",
-      "pillar_score": 50.0,
-      "status": "VALID"
+      "p": "FUTURE READINESS",
+      "s": "VALID",
+      "v": 50.0
     },
     {
-      "pillar": "Financial Confidence",
-      "pillar_score": 66.6667,
-      "status": "VALID"
+      "p": "Financial Confidence",
+      "s": "VALID",
+      "v": 66.6667
     },
     {
-      "pillar": "FINANCIAL STEWARDSHIP",
-      "pillar_score": 37.5,
-      "status": "VALID"
+      "p": "FINANCIAL STEWARDSHIP",
+      "s": "VALID",
+      "v": 37.5
     }
   ],
-  "readiness_summary": [
+  "readiness": [
     {
-      "band": "Low",
-      "dim": "Awareness",
-      "value": 41.5556
+      "b": "Low",
+      "d": "Awareness",
+      "v": 41.5556
     },
     {
-      "band": "Medium",
-      "dim": "Willingness",
-      "value": 61.1111
+      "b": "Medium",
+      "d": "Willingness",
+      "v": 61.1111
     },
     {
-      "band": "Low",
-      "dim": "Openness",
-      "value": 47.6191
+      "b": "Low",
+      "d": "Openness",
+      "v": 47.6191
     },
     {
-      "band": "Low",
-      "dim": "Accountability",
-      "value": 40.0
+      "b": "Low",
+      "d": "Accountability",
+      "v": 40.0
     },
     {
-      "band": "Low",
-      "dim": "Capacity for Change",
-      "value": 41.6667
+      "b": "Low",
+      "d": "Capacity for Change",
+      "v": 41.6667
     }
   ],
+  "replay_fingerprint": "84a153834ff4b1cdd0008515966b7d8e0700dba33864f9595d8215680e21e5a1",
   "score_band_id": "SCORE_BAND_006"
 }

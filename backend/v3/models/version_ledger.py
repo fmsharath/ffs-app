@@ -39,6 +39,8 @@ class ConfigVersion(BaseDocument):
     cad_source_sha: Optional[str] = Field(default=None)
     rules_engine_json_sha: Optional[str] = Field(default=None)
     rules_engine_source_sha: Optional[str] = Field(default=None)
+    gvd_json_sha: Optional[str] = Field(default=None)
+    gvd_source_sha: Optional[str] = Field(default=None)
     assessment_runtime_hash: Optional[str] = Field(default=None)
 
     build_hash: Optional[str] = Field(default=None)

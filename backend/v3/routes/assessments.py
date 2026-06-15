@@ -160,6 +160,8 @@ async def create_assessment(body: CreateAssessmentRequest):
         cad_source_sha=sha_bundle.get("cad_source_sha"),
         rules_engine_json_sha=sha_bundle.get("rules_engine_json_sha"),
         rules_engine_source_sha=sha_bundle.get("rules_engine_source_sha"),
+        gvd_json_sha=sha_bundle.get("gvd_json_sha"),
+        gvd_source_sha=sha_bundle.get("gvd_source_sha"),
         assessment_runtime_hash=runtime_hash,
         build_hash=os.environ.get("BUILD_HASH"),
     )
@@ -436,6 +438,7 @@ class FinalizeResponse(BaseModel):
     assessment_id: str
     pipeline_run_id: str
     assessment_runtime_hash: str
+    replay_fingerprint: str
     overall_ffq: Dict[str, Any]
     score_band: Optional[Dict[str, Any]] = None
     pillar_scores: List[Dict[str, Any]]
@@ -508,6 +511,7 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         "assessment_id": assessment_id,
         "trace_id": session.trace_id,
         "assessment_runtime_hash": runtime_hash,
+        "replay_fingerprint": result["replay_fingerprint"],
         "derivation_seq": next_seq,
         "overall_ffq": result["overall_ffq"],
         "score_band": result["score_band"],
@@ -530,6 +534,7 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         assessment_id=assessment_id,
         pipeline_run_id=pipeline_run_id,
         assessment_runtime_hash=runtime_hash,
+        replay_fingerprint=result["replay_fingerprint"],
         overall_ffq=result["overall_ffq"],
         score_band=result["score_band"],
         pillar_scores=result["pillar_scores"],

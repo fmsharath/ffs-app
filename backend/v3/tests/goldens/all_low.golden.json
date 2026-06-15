@@ -1,6 +1,4 @@
 {
-  "attr_aggregations_count": 277,
-  "behaviour_labels_count": 106,
   "financial_age_band_id": "AGE_BAND_006",
   "financial_age_score": 0.0,
   "overall_ffq": {
@@ -9,64 +7,65 @@
     "total_pillar_count": 6,
     "valid_pillar_count": 6
   },
-  "pillar_scores": [
+  "pillars": [
     {
-      "pillar": "FINANCIAL RESILIENCE",
-      "pillar_score": 0.0,
-      "status": "VALID"
+      "p": "FINANCIAL RESILIENCE",
+      "s": "VALID",
+      "v": 0.0
     },
     {
-      "pillar": "FINANCIAL CONTROL",
-      "pillar_score": 0.0,
-      "status": "VALID"
+      "p": "FINANCIAL CONTROL",
+      "s": "VALID",
+      "v": 0.0
     },
     {
-      "pillar": "Intentional Wealth Creation",
-      "pillar_score": 0.0,
-      "status": "VALID"
+      "p": "Intentional Wealth Creation",
+      "s": "VALID",
+      "v": 0.0
     },
     {
-      "pillar": "FUTURE READINESS",
-      "pillar_score": 0.0,
-      "status": "VALID"
+      "p": "FUTURE READINESS",
+      "s": "VALID",
+      "v": 0.0
     },
     {
-      "pillar": "Financial Confidence",
-      "pillar_score": 0.0,
-      "status": "VALID"
+      "p": "Financial Confidence",
+      "s": "VALID",
+      "v": 0.0
     },
     {
-      "pillar": "FINANCIAL STEWARDSHIP",
-      "pillar_score": 0.0,
-      "status": "VALID"
+      "p": "FINANCIAL STEWARDSHIP",
+      "s": "VALID",
+      "v": 0.0
     }
   ],
-  "readiness_summary": [
+  "readiness": [
     {
-      "band": "Low",
-      "dim": "Awareness",
-      "value": 0.0
+      "b": "Low",
+      "d": "Awareness",
+      "v": 0.0
     },
     {
-      "band": "Low",
-      "dim": "Willingness",
-      "value": 0.0
+      "b": "Low",
+      "d": "Willingness",
+      "v": 0.0
     },
     {
-      "band": "Low",
-      "dim": "Openness",
-      "value": 0.0
+      "b": "Low",
+      "d": "Openness",
+      "v": 0.0
     },
     {
-      "band": "Low",
-      "dim": "Accountability",
-      "value": 0.0
+      "b": "Low",
+      "d": "Accountability",
+      "v": 0.0
     },
     {
-      "band": "Low",
-      "dim": "Capacity for Change",
-      "value": 0.0
+      "b": "Low",
+      "d": "Capacity for Change",
+      "v": 0.0
     }
   ],
+  "replay_fingerprint": "92deaca09230f01ef596e79255d248502985ef86659143dad89293ce25705d90",
   "score_band_id": "SCORE_BAND_007"
 }

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "constitution_version": "2.0",
+  "manifest_generated_at": "2026-06-15T06:00:15+00:00",
+  "dcp_register": [
+    "DCP-035",
+    "DCP-036",
+    "DCP-037",
+    "DCP-038",
+    "DCP-039",
+    "DCP-040",
+    "DCP-041",
+    "DCP-042",
+    "DCP-043",
+    "DCP-044",
+    "DCP-045",
+    "DCP-046"
+  ],
+  "configs": {
+    "ffq_master": {
+      "version": "3.0.0",
+      "file": "ffq_master.json",
+      "sha256": "53206f29a3097ea3dc1b5615ec367c8db5cbd66352e46a59ac8ffd5055eb25c7",
+      "source_file": "FFQ_Master_v3_0_Certified_Frozen.xlsx",
+      "source_sha256": "14c794b922ebca619bed039999b06f0299ae19275f8fea0b76ae09864ee5c5bf",
+      "status": "CERTIFIED",
+      "questions_count": 24
+    }
+  },
+  "configs_awaiting_delivery": [
+    "rules_engine",
+    "cad",
+    "dimm",
+    "ainc",
+    "gvd"
+  ]
+}

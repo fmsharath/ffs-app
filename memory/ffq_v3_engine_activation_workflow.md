@@ -71,3 +71,29 @@ Each handover is a single PR / single commit reviewable in isolation.
 
 **Rationale for this order (per user 2026-06-15):**
 > *"Identity should derive from the FLN (or at minimum be resolved after it), while Archetype is a presentation/classification layer and should be activated after the canonical behavioural outputs are stable."*
+
+---
+
+## Per-artifact activation requirements (locked at PR time)
+
+### `financial_age_confidence_rule_v1.json` (first activation)
+
+User directive 2026-06-15. The activation PR for this artifact MUST include:
+
+1. **Determinism replay test** — proves identical `{age: <int>, confidence: "High|Medium|Low"}` output for identical inputs across repeated runs. Same shape as the existing `TestCanonicalReplay` invariants, scoped specifically to the age + confidence pair.
+2. **Confidence-level coverage** — at least one GVD case (or synthetic equivalent until GVD cases are available for this confidence axis) covering EACH confidence level: High, Medium, Low. Three minimum.
+3. **Non-interference invariant** — a regression test proving that toggling/replacing the confidence label does NOT alter:
+   - `financial_age.financial_age_score`
+   - `financial_age.band.age_band_id`
+   - `financial_identity` output
+   - `primary_fln` output
+   - any pillar score, ATTR aggregation, score band, behaviour label, reflection gap, opportunity, lead signal, or readiness state.
+
+The non-interference test is the constitutional guarantee that confidence is descriptive only.
+
+### Future-artifact requirements (pattern)
+
+Subsequent activation PRs should follow the same pattern adapted to the artifact's domain:
+- Determinism replay test for the artifact's output(s).
+- Coverage across every certified output category (e.g. each FLN, each Identity, each Archetype) — minimum one CVC per certified bucket.
+- Non-interference invariant proving canonical outputs upstream of the activated engine are unchanged.

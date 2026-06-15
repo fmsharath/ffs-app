@@ -21,6 +21,22 @@ SPRINT1_EVENTS = {
     "session_resumed",  # Sprint 1 already needs this for the resume flow.
 }
 
+# Sprint 2 — config + engine + render events. Accepted alongside Sprint 1 set.
+SPRINT2_EVENTS = {
+    "config_loaded",
+    "question_config_validated",
+    "question_rendered",
+    "response_recorded",
+    "response_normalized",
+    "n_a_selected",
+    "route_evaluated",
+    "follow_up_trigger_checked",
+    "progress_updated",
+    "metadata_warning",
+}
+
+ACCEPTED_TRACE_EVENTS = SPRINT1_EVENTS | SPRINT2_EVENTS
+
 
 class RuntimeTrace(BaseDocument):
     """One event in the runtime trace.

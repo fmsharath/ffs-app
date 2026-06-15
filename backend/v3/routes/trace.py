@@ -14,7 +14,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
 
 from ..models import RuntimeTrace
-from ..models.trace import SPRINT1_EVENTS
+from ..models.trace import ACCEPTED_TRACE_EVENTS
 
 
 _client = AsyncIOMotorClient(os.environ["MONGO_URL"])
@@ -39,16 +39,10 @@ class EmitTraceResponse(BaseModel):
     reason: Optional[str] = None
 
 
-# Whitelist of accepted event types at this sprint. Sprints 2+ extend this set.
-ACCEPTED_EVENTS = SPRINT1_EVENTS
-
-
 @router.post("/trace", response_model=EmitTraceResponse)
 async def emit_trace(body: EmitTraceRequest):
-    if body.event_type not in ACCEPTED_EVENTS:
-        # Silent drop matches the live build pattern; honest response shape
-        # so the client can log if it wants to.
-        return EmitTraceResponse(accepted=False, reason="event_type_not_whitelisted_in_sprint_1")
+    if body.event_type not in ACCEPTED_TRACE_EVENTS:
+        return EmitTraceResponse(accepted=False, reason="event_type_not_whitelisted")
 
     event = RuntimeTrace(
         assessment_id=body.assessment_id,

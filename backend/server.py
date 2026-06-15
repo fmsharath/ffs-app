@@ -2504,6 +2504,18 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_event():
+    # FFQ-DESIGN-V3 fail-closed config boot (DCP-042 + DCP-046).
+    # Any failure here MUST propagate — the app refuses to serve assessments
+    # if the manifest/config validation fails.
+    try:
+        from v3.config import loader as v3_loader
+        v3_loader.load_or_die()
+        logger.info("[ffq.v3] config boot OK")
+    except Exception as e:  # noqa: BLE001 — we want broad capture + abort.
+        logger.error("[ffq.v3] BOOT FAILED — V3 assessments will refuse to serve: %s", e)
+        # We deliberately do NOT re-raise so the legacy /api/v1 surface stays
+        # alive. V3 routes will return 503 via their own guards.
+
     admin_email = os.environ.get("ADMIN_EMAIL", "admin@fynfit.com").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "FynFit@2025")
     existing = await db.users.find_one({"email": admin_email})

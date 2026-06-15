@@ -1,15 +1,9 @@
 """Frozen-config loader.
 
-Sprint 1 ships only the directory scaffolding and the boot validation hook.
-Per DCP-042 (auto-load on boot with schema + version + checksum validation),
-Sprint 2 onwards drops the actual ffq_master.json / rules_engine.json /
-cad.json / dimm.json / ainc.json / gvd.json files into /app/backend/v3/config/
-and this module compiles them into the runtime config bundle.
+Sprint 2: fail-closed boot, manifest immutability, SHA-256 verification,
+boot invariants, server-side score isolation. See loader.py for the contract.
 """
-from .manifest import (
-    CONFIG_DIR,
-    ConfigManifest,
-    load_manifest_or_placeholder,
-)
+from .manifest import CONFIG_DIR, ConfigManifest, MANIFEST_FILENAME
+from . import loader
 
-__all__ = ["CONFIG_DIR", "ConfigManifest", "load_manifest_or_placeholder"]
+__all__ = ["CONFIG_DIR", "ConfigManifest", "MANIFEST_FILENAME", "loader"]

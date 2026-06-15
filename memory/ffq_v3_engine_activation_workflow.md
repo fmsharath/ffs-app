@@ -91,6 +91,14 @@ User directive 2026-06-15. The activation PR for this artifact MUST include:
 
 The non-interference test is the constitutional guarantee that confidence is descriptive only.
 
+4. **Historical immutability (user directive 2026-06-15)** — when this artifact activates, both `age` and `confidence` MUST be persisted into the assessment snapshot at derivation time. They MUST NEVER be recomputed from newer rule versions during replay, historical view, or any downstream display. Concretely:
+   - `v3_pipeline_runs.financial_age_confidence.output = { "age": <int>, "confidence": "High|Medium|Low" }` is written ONCE at finalize.
+   - Replay endpoints (Sprint 7) MUST read this stored value verbatim — never re-run the engine against the historical snapshot using a newer artifact version.
+   - The `assessment_runtime_hash` already binds the assessment to the specific artifact SHA, so historical-replay determinism is preserved.
+   - Pytest invariant: re-running `/finalize` on a completed assessment after the artifact upgrades MUST NOT change the originally-stored age + confidence in `v3_pipeline_runs` for prior records (append-only `derivation_seq` semantics extend to age+confidence too).
+
+This applies to every Sprint 5 activation — once any canonical output (Identity, FLN, Age, Age confidence, Readiness state, Archetype) is persisted, it is **frozen in the historical record**.
+
 ### Future-artifact requirements (pattern)
 
 Subsequent activation PRs should follow the same pattern adapted to the artifact's domain:

@@ -227,9 +227,20 @@ This principle is itself amendable only via the AC-approval-then-versioning proc
 - A proposal of the shape "the introduction test needs sub-criteria for marginal-benefit quantification" is **rejected by default** as recursive expansion.
 - A proposal that genuinely closes a determinism / integrity / replayability / compatibility / production-risk gap, and happens to interact with the Minimalism Principle as a consequence, is **not** recursive expansion — it is a legitimate governance addition under the standard introduction test. The Self-limiting clause is not a shield against substantive gap-closing rules; it is a barrier against meta-procedural ones.
 
-**This Self-limiting clause is itself NOT amendable.** It is the terminal node of the governance framework. Any proposal to amend it is rejected at the introduction stage by definition — amending the terminator IS recursive expansion, and the terminator forbids recursive expansion. This is the only rule in the framework that is permanently frozen.
+**This Self-limiting clause is presumed immutable and may only be amended under an extraordinary constitutional override requiring unanimous Architecture Council approval AND a demonstrable existential threat to one or more of the five protected concerns (determinism / integrity / replayability / compatibility / production risk).**
 
-**Framework status: PERMANENTLY FROZEN as of 2026-06-15.**
+Operational consequences of the override gate:
+
+- **Unanimity is binary, not consensus-by-quorum.** Every seated AC member must affirmatively approve, in writing, with their rationale recorded in the governance memory. A single abstention or absence is a veto.
+- **The existential threat must be demonstrable, not speculative.** The proponent must cite a concrete scenario (with worked example, code path, or production incident) in which the Self-limiting clause as written would force the framework to permit an undesirable outcome that violates one of the five protected concerns. Theoretical, hypothetical, or "future-proofing" arguments are insufficient.
+- **The override is one-shot.** Each invocation amends the clause exactly once, scoped to the demonstrated threat. Standing rights to invoke further overrides are not granted by a successful override.
+- **The override invocation is itself a Breaking Change** under the Governance Compatibility Principle and requires the full Breaking-Change evidence (migration strategy or explicit no-migration policy, legacy verify path preserved, fail-closed boundary tests).
+- **The override invocation is auditable and irreversible.** The pre-override text of the clause is preserved verbatim in the governance memory alongside the new text; the amendment is dated, signed by every AC member, and cannot be silently reverted. Reverting requires a fresh constitutional override under the same gate.
+- **The override gate itself is subject to the Self-limiting clause.** Adding sub-criteria to the override gate, easing the unanimity requirement, broadening the definition of "existential threat," or creating a fast-path exemption are all recursive expansion under the Self-limiting clause and are rejected by default. The gate is the strictest amendment path in the framework by design.
+
+This refinement preserves the terminator's function — preventing infinite meta-governance — while leaving a single, deliberately narrow constitutional escape hatch for the rare case where the framework's own immovability would itself become a production-risk concern.
+
+**Framework status: PERMANENTLY FROZEN as of 2026-06-15, subject only to constitutional override.**
 
 ---
 

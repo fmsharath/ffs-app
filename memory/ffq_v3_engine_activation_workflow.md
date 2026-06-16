@@ -159,6 +159,80 @@ Every subsequent activation PR MUST include an explicit checklist confirming the
 This doctrine is itself amendable only via the AC-approval-then-versioning process defined in the standing instruction above.
 
 ---
+## Governance Minimalism Principle (user directive 2026-06-15, immutable; closing meta-rule)
+
+**No new governance rule may be introduced unless it closes a demonstrable gap in one of the five protected concerns that cannot be addressed by existing governance:**
+
+1. **Determinism** — identical inputs MUST always produce identical outputs across runs, processes, machines, library versions.
+2. **Integrity** — stored canonical outputs MUST be verifiable as unaltered (content-addressable hashing, fail-closed verification).
+3. **Replayability** — historical assessments MUST be reproducible from their persisted snapshot + bound artifact/engine versions, without drift.
+4. **Compatibility** — changes MUST declare and honour their Backward / Forward / Breaking classification with transitive reduction.
+5. **Production risk** — fail-closed semantics, dependency cascades, write-once persistence, governance precedence over implementation.
+
+### The introduction test
+
+Before the Architecture Council accepts any new governance rule, the proponent MUST answer **all** of the following in writing:
+
+- **Which protected concern does this rule close a gap in?** (Cite one of determinism / integrity / replayability / compatibility / production risk.)
+- **What is the concrete gap?** Describe a specific scenario where existing governance permits an undesirable outcome.
+- **Can the gap be closed by an existing rule, by clarification or restatement?** If yes, the new rule is rejected; instead, the existing rule is clarified.
+- **What is the cost of the rule?** Operational overhead, PR friction, learning curve, false-rejection risk.
+- **What is the marginal benefit over existing rules?** Quantified where possible (e.g. "blocks N additional misuse patterns").
+
+A rule whose answers do not demonstrate a closed gap AND a positive benefit/cost ratio is **rejected** at the introduction stage. It does not reach the standing-instruction governance process.
+
+### Rejection bias
+
+When in doubt, the AC's bias is **rejection**. Governance debt compounds: every additional rule increases PR friction, raises the bar for contribution, and risks creating contradictions with future rules. The framework as of this document is treated as **sufficiently complete for the foreseeable activation surface** (Sprint 5 + Sprint 4 contradiction backlog + Sprint 6 narrative/results + Sprint 7 replay/admin). New rules are presumed unnecessary unless proven otherwise.
+
+### What this principle does NOT cover
+
+This principle restricts the **introduction of new rules**. It does NOT restrict:
+
+- **Clarification or restatement** of existing rules in response to ambiguity. Clarifications must preserve the rule's intent and produce no behavioural change for compliant PRs; they are recorded as workflow-document amendments under Backward Compatible.
+- **Amendment of existing rules** to close a newly-discovered gap within an already-protected concern. Amendments follow the full standing-instruction process (AC approval, versioning, compatibility classification).
+- **Removal or relaxation of existing rules** when they are demonstrated to no longer close any gap. Removal is a Breaking Change by default and requires the full Breaking-Change evidence.
+
+### Application to this document
+
+The governance framework as of this commit comprises:
+
+1. Standing instruction: governance precedes implementation.
+2. Governance Compatibility Principle (Backward / Forward / Breaking, with transitive reduction).
+3. Reference-template doctrine (normative, not prescriptive).
+4. The 7-step atomic activation loop.
+5. Hard rules (write-once, content-addressable, runtime-hash composition + versioning, dependency cascades, GVD discipline, fail-closed boot invariants).
+6. Per-artifact activation requirements (initial activation locked for `financial_age_confidence_rule_v1.json`).
+7. Activation ordering (locked: Age Confidence → Readiness → FLN → Identity → Archetype → Contradiction Conditions).
+8. This Governance Minimalism Principle.
+
+These eight sections constitute the complete governance surface. **Any future proposal to add a ninth section bears the burden of the introduction test above.**
+
+This principle is itself amendable only via the AC-approval-then-versioning process defined in the standing instruction above. The bar for amending the Governance Minimalism Principle is intentionally high: it exists to prevent the framework from devouring its own coherence.
+
+### Self-limiting clause (user directive 2026-06-15, immutable; framework terminator)
+
+**The Governance Minimalism Principle is exempt from recursive expansion.** No meta-governance rule may be introduced to govern the Governance Minimalism Principle itself — i.e. no rule about how the Minimalism Principle is applied, interpreted, exempted, escalated, audited, or extended — unless that meta-rule:
+
+1. Addresses one of the five protected concerns (determinism / integrity / replayability / compatibility / production risk), AND
+2. Satisfies the introduction test in the same form required for any new governance rule (concrete gap, no existing-rule remedy, positive benefit/cost ratio), AND
+3. Carries explicit Architecture Council approval citing this self-limiting clause and demonstrating why the proposed meta-rule is not itself an instance of recursive expansion.
+
+**This is the framework's terminator.** It exists to prevent infinite meta-governance — rules about rules about rules — that would erode the framework's coherence faster than any single bad rule could.
+
+**Operational consequences:**
+
+- A proposal of the shape "we need a process to evaluate Minimalism-Principle exemptions" is **rejected by default** as recursive expansion, unless it independently satisfies all three conditions above.
+- A proposal of the shape "the Minimalism Principle should have its own classification taxonomy" is **rejected by default** as recursive expansion.
+- A proposal of the shape "the introduction test needs sub-criteria for marginal-benefit quantification" is **rejected by default** as recursive expansion.
+- A proposal that genuinely closes a determinism / integrity / replayability / compatibility / production-risk gap, and happens to interact with the Minimalism Principle as a consequence, is **not** recursive expansion — it is a legitimate governance addition under the standard introduction test. The Self-limiting clause is not a shield against substantive gap-closing rules; it is a barrier against meta-procedural ones.
+
+**This Self-limiting clause is itself NOT amendable.** It is the terminal node of the governance framework. Any proposal to amend it is rejected at the introduction stage by definition — amending the terminator IS recursive expansion, and the terminator forbids recursive expansion. This is the only rule in the framework that is permanently frozen.
+
+**Framework status: PERMANENTLY FROZEN as of 2026-06-15.**
+
+---
+
 
 ## The 7-step activation loop
 

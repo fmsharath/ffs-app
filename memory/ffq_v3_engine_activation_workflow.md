@@ -31,6 +31,41 @@ This rule itself may only be amended via the same AC-approval-then-versioning pr
 
 ---
 
+## Governance Compatibility Principle (user directive 2026-06-15, immutable)
+
+**Every governed change MUST declare an explicit compatibility class BEFORE implementation begins.** The class is stated in the AC approval record, in the workflow PR description, and (where relevant) persisted as metadata on the governed artifact itself. The three permitted classes:
+
+### 1. Backward Compatible
+- Existing historical assessments remain valid **without migration**.
+- All previously-persisted `canonical_outputs`, `canonical_outputs_hash`, `assessment_runtime_hash`, and `runtime_hash_version` rows continue to verify under their original recipe.
+- New runtimes can read and serve old rows verbatim.
+- Examples: adding a new optional field to a future `canonical_outputs` schema that is absent on old rows; activating a new engine that produces a new canonical output not previously emitted.
+- **Required evidence in PR:** regression test loading a historical fixture row and asserting it still verifies and serves end-to-end.
+
+### 2. Forward Compatible
+- Older runtimes may not understand the new artifact / output, but **historical data remains intact** and verifiable under the new runtime.
+- A new runtime serving old rows must dispatch on the row's stored version (`runtime_hash_version`, artifact SHA, engine version) and apply the matching legacy recipe / interpretation.
+- Older runtime binaries CANNOT be expected to read new rows produced after the change. New rows are gated to new runtimes only.
+- Examples: bumping `runtime_hash_version` to v1.1.0 by adding a new field to the hash composition; introducing a new `canonical_outputs` field that older display layers will not render.
+- **Required evidence in PR:** (a) regression test proving historical fixture rows still verify under the new runtime using the legacy recipe; (b) explicit declaration of the minimum runtime version required to consume rows produced after the change.
+
+### 3. Breaking Change
+- Requires a **new MAJOR version** on the affected artifact / hash / schema (e.g. `runtime_hash_version` v2.0.0; `canonical_outputs_schema_version` v2.0.0).
+- Requires an **explicit migration strategy** OR an **intentional no-migration policy** (e.g. "historical pre-v2.0.0 rows remain read-only under v1.x verify path; no v1→v2 backfill"). The chosen policy MUST be stated in the AC approval.
+- Requires **explicit Architecture Council approval** citing the rationale, the migration plan, the rollback plan, and the operational impact.
+- Examples: changing the canonicalization recipe (sort order, separator choice); removing a field from `canonical_outputs`; redefining the meaning of an existing field; changing `derivation_seq` semantics.
+- **Required evidence in PR:** (a) AC approval citation; (b) migration script OR no-migration policy doc; (c) test that historical fixture rows produced under the prior major version are STILL served correctly via the legacy verify path (no silent corruption); (d) test that new-major rows cannot be cross-verified against the old recipe (fail-closed boundary).
+
+### Rules common to all classes
+
+- **Compatibility class is declared FIRST** — before any implementation code is written, before any test is authored. It is part of the governance citation, not a post-hoc label.
+- **Misclassification is itself a governance violation.** If a change advertised as Backward Compatible breaks a historical fixture, the PR is rejected and the change must be re-classified and re-approved.
+- **Class downgrade is not permitted mid-PR.** If a change reveals it requires Breaking-Change semantics, the PR is closed, re-submitted under the higher class with fresh AC approval.
+- **No "soft breaking" changes.** Any change that risks invalidating a historical row's verification is Breaking Change by definition, regardless of perceived blast radius.
+- **The compatibility class itself is amendable only via the AC-approval-then-versioning process** defined above. Reclassifying a historical change requires a new governance amendment, not a silent edit.
+
+---
+
 ## The 7-step activation loop
 
 For every certified governed artifact (1 of the 5 Sprint 5 specs OR `contradiction_conditions_v1.json`):

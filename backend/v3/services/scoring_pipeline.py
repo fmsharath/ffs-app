@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 """Sprint 3 — Deterministic Scoring Pipeline (snapshot-only).
 
 Per Architecture Council directive: this pipeline operates on a COMPLETED
@@ -33,7 +35,9 @@ Canonical Replay guarantee:
   result + byte-identical `replay_fingerprint`. The fingerprint is a SHA-256
   of the canonical result serialized with sorted keys.
 """
-from __future__ import annotations
+# Version stamp — included in assessment_runtime_hash composition. Bump on any
+# behaviour-affecting change to the pipeline (new stage, formula change, etc.).
+PIPELINE_VERSION = "1.0.0"
 
 import hashlib
 import json

@@ -6,6 +6,31 @@
 
 ---
 
+## Standing instruction — Governance precedes implementation (user directive 2026-06-15, immutable)
+
+**Implementation may not lead governance.** No future change to any of the following may be introduced by code alone:
+
+- The activation order (Age Confidence → Readiness → FLN → Identity → Archetype → Contradiction Conditions, or any successor sequence).
+- The 7-step atomic loop (Generator → Spot Audit → Freeze → Manifest → Boot Invariants → Engine Activation → GVD Paydown).
+- Hash composition recipes (`canonical_outputs_hash`, `assessment_runtime_hash`, the canonicalization recipe in `canonical_hash.py`, or any successor) — including bumping `RUNTIME_HASH_VERSION_CURRENT`.
+- Canonical output schema (fields inside `canonical_outputs`, their types, their persistence semantics).
+- Persistence semantics (write-once `canonical_outputs`, append-only `derivation_seq`, immutable assessment snapshot, ATTR append-only history).
+- Integrity guarantees (content-addressable hashing, fail-closed verification at every consumer, no client-supplied payloads, no lazy recompute).
+- Dependency cascade rules (e.g. Identity → Primary FLN).
+- Engine fail-closed contracts (`pending_artifact:*`, `dependency_unmet:*`).
+
+**Process for any future modification:**
+1. Architectural Council reviews and approves the proposed change in writing (memory doc or PR description quoting AC approval).
+2. The change is **versioned as a governed change** — e.g. a new `runtime_hash_version`, a new artifact SHA, a new `RUNTIME_GOVERNANCE_VERSION` entry, or an explicitly dated amendment to this workflow document.
+3. **Only after** (1) and (2) are recorded may code be written that implements the change.
+4. Implementation lands as an atomic PR carrying the governance citation and the corresponding test invariants.
+
+**The main agent MUST refuse to implement any modification to the items above without prior AC approval and governance versioning.** If a user request implies such a modification, the agent's first response is to surface the governance gate and request AC approval — never to write code first and seek approval after.
+
+This rule itself may only be amended via the same AC-approval-then-versioning process.
+
+---
+
 ## The 7-step activation loop
 
 For every certified governed artifact (1 of the 5 Sprint 5 specs OR `contradiction_conditions_v1.json`):

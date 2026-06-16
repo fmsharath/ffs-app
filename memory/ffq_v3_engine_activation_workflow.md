@@ -100,32 +100,61 @@ Backward Compatible  <  Forward Compatible  <  Breaking Change
 
 ---
 
-## Reference-template doctrine (user directive 2026-06-15, immutable)
+## Reference-template doctrine (user directive 2026-06-15, immutable; refined 2026-06-15 — normative-not-prescriptive)
 
 **The `financial_age_confidence_rule_v1.json` activation PR — once landed — becomes the canonical reference template for every subsequent Sprint 5 activation in the locked sequence: Readiness → FLN → Identity → Archetype → Contradiction Conditions.**
 
-Required behaviour:
+### The reference template is NORMATIVE, not PRESCRIPTIVE
 
-- **Pattern fidelity.** Every subsequent activation PR MUST follow the same shape, file layout, naming conventions, test taxonomy, persistence semantics, and consumer wiring established by the Age Confidence PR. Specifically:
-  - Same 8-file delivery shape (generator script, spot-audit doc, frozen JSON artifact, manifest entry, loader boot invariants, engine module, test additions, PRD + acceptance doc).
-  - Same 7-step atomic loop in the same order, in a single PR / single commit.
-  - Same canonicalization recipe via `backend/v3/services/canonical_hash.py` (no per-engine variants).
-  - Same persistence shape: write-once `canonical_outputs`, content-addressable `canonical_outputs_hash`, versioned `runtime_hash_version`.
-  - Same fail-closed conventions for stubs and dependency cascades (`pending_artifact:*`, `dependency_unmet:*`).
-  - Same test taxonomy: determinism replay, output-bucket coverage (minimum one CVC per certified bucket), non-interference invariant, historical immutability, content-hash tamper detection, runtime-hash forward-compatibility, governance compatibility classification.
-  - Same documentation citations: AC approval, compatibility class declaration, dependency chain disclosure, effective-class reduction.
+**The reference template standard applies to behavioural guarantees and governance outcomes, not necessarily to file layout or implementation mechanics.** If a future implementation achieves identical governance guarantees with a different internal structure — while preserving the 7-step loop, the five integrity axes, the compatibility rules, and the fail-closed semantics — it MAY be classified as Backward Compatible without requiring a Breaking change.
 
-- **Deviation is a governed event.** Any departure from the reference-template pattern — different loop, different file layout, different test taxonomy, different persistence shape, alternate canonicalization, novel fail-closed reason code, etc. — MUST itself go through the standing-instruction governance process:
-  1. AC reviews and approves the deviation rationale in writing.
-  2. Deviation is versioned (e.g. workflow document amendment dated; new `RUNTIME_GOVERNANCE_VERSION` entry; new section in this doc).
-  3. Compatibility class declared (Backward / Forward / Breaking) with transitivity applied across the dependency chain.
-  4. Only after (1)–(3) may the deviating PR be authored.
+This is the explicit anti-ossification clause: engineering details (module names, directory structure, helper organisation, generator script shape, test-class naming, file count) are NOT part of the governed contract. Only outcomes are.
 
-- **No "convenience deviations."** Pattern drift that is justified only on the grounds of brevity, perceived simplification, or engine-specific shortcuts is rejected. The reference template is the source of truth; deviation is the exception, not the default.
+### What is normatively required (the behavioural contract)
 
-- **Reference template is itself versioned.** Once the Age Confidence PR lands, this document is updated with a `REFERENCE_TEMPLATE_VERSION = 1.0.0` constant and a pointer to the exact commit / files that constitute the template. Any AC-approved deviation increments the reference-template version and updates the pointer.
+A subsequent activation PR MUST preserve **all** of the following outcomes, by any sound implementation:
 
-- **Auditor's checklist.** Every subsequent activation PR description MUST include an explicit checklist confirming pattern fidelity against the reference template, with any deviation enumerated and linked to its governance approval. PRs that omit the checklist are rejected on procedural grounds, independent of code quality.
+1. **The 7-step atomic loop** (Generator → Spot Audit → Freeze → Manifest → Boot Invariants → Engine Activation → GVD Paydown) executed as a single change set.
+2. **The five integrity axes:**
+   - Execution-context integrity via `assessment_runtime_hash` (versioned via `runtime_hash_version`).
+   - Output-content integrity via `canonical_outputs_hash` (SHA-256 over canonicalized JSON).
+   - Historical immutability via write-once `canonical_outputs`.
+   - Replay determinism via the canonicalization recipe + per-row version dispatch.
+   - Consumer safety via fail-closed verification at every consumption point.
+3. **Compatibility classification** declared upfront (Backward / Forward / Breaking), with transitive reduction across the full dependency-chain closure.
+4. **Fail-closed semantics** for all stubs and dependency cascades (`pending_artifact:*`, `dependency_unmet:*`), with the cascade enforced in code (not only documented) and proved by pytest at suite level.
+5. **GVD discipline:** xfail count monotonically decreasing; no engine activation without paying down newly-passing CVCs in the same PR; no new entry to `EXPECTED_ENGINES_NOT_YET_EXECUTABLE` or `GVD_AWAITING_SPRINT_4_5` without governance citation.
+6. **Mandatory test taxonomy (by outcome, not by class name):** determinism replay; output-bucket coverage (minimum one CVC per certified bucket); non-interference invariant against upstream canonical outputs; historical immutability against artifact upgrades; content-hash tamper detection; runtime-hash forward-compatibility regression; misclassification-fails-closed for compatibility class.
+7. **Governance citations** in PR description: AC approval reference, compatibility class declaration, dependency chain disclosure, effective-class reduction, auditor's checklist.
+8. **Documentation deliverables (by purpose, not by filename):** an acceptance doc capturing what was activated and how it was verified; a spot-audit doc capturing what was hand-verified before freeze; updates to the PRD reflecting the new canonical output.
+
+### What is NOT normatively required (the prescriptive surface, free to evolve)
+
+The following are illustrative of the Age Confidence PR but are **not** part of the governed contract; subsequent activations may diverge here under **Backward Compatible** without AC approval, provided the behavioural contract above is preserved:
+
+- Specific file count, file names, directory layout under `backend/v3/`.
+- Specific module factoring (e.g. whether the generator is one script or several; whether the engine and its rule-loader share a module or split).
+- Specific test class names, test file organisation, or fixture layout.
+- Specific helper utilities or internal abstractions.
+- Specific naming of internal variables, constants, or intermediate types — provided externally-visible names (canonical output field names, `canonical_outputs_hash`, `runtime_hash_version`, fail-closed reason codes, etc.) are preserved.
+- Specific generator-script shape (e.g. JSON-from-spec vs XLSX→JSON) — provided the output artifact is byte-deterministic, SHA-locked, and spot-audited.
+
+### Classification rules for deviations
+
+- **Mechanics-only deviation that preserves the behavioural contract → Backward Compatible.** No AC approval required beyond the standard activation governance; PR description still notes the deviation in the auditor's checklist so reviewers can confirm the contract is intact.
+- **Any deviation that changes a behavioural-contract item (any of the eight items above) → governed deviation.** Must follow the standing-instruction process (AC approval, versioned amendment, compatibility class with transitivity, then code). Classification follows the compatibility matrix (Backward / Forward / Breaking) under the standard rules — likely Forward or Breaking depending on whether historical rows remain verifiable under the change.
+- **Misuse of this clause is itself a governance violation.** Claiming a deviation is mechanics-only when it materially affects an outcome (e.g. silently changing canonicalization byte-output, weakening a fail-closed code path, dropping a test that proved a behavioural invariant) is misclassification and rejected.
+
+### Reference-template versioning under the normative reading
+
+- On Age Confidence PR landing, this document records `REFERENCE_TEMPLATE_VERSION = 1.0.0` with a pointer to the exact commit/files that demonstrate the behavioural contract. The pointer is **illustrative** — it shows one sound implementation; it is not the only sound implementation.
+- A mechanics-only divergence in a later activation does NOT increment the reference-template version (the contract is unchanged).
+- A behavioural-contract amendment (e.g. adding a sixth integrity axis, redefining the 7-step loop) increments the reference-template version under AC approval + compatibility classification.
+- The auditor's checklist evolves alongside the contract; if the contract gains a new outcome requirement, every subsequent PR's checklist gains a new line.
+
+### Auditor's checklist (template — outcomes only)
+
+Every subsequent activation PR MUST include an explicit checklist confirming the eight behavioural-contract items above are satisfied, with any mechanics-only deviation enumerated and a one-line rationale (e.g. "engine module split into evaluator + rule-loader for testability — no contract change"). PRs that omit the checklist are rejected on procedural grounds, independent of code quality.
 
 This doctrine is itself amendable only via the AC-approval-then-versioning process defined in the standing instruction above.
 

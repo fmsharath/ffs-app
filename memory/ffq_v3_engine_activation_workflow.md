@@ -65,7 +65,6 @@ This rule itself may only be amended via the same AC-approval-then-versioning pr
 - **The compatibility class itself is amendable only via the AC-approval-then-versioning process** defined above. Reclassifying a historical change requires a new governance amendment, not a silent edit.
 
 ### Compatibility is transitive (user directive 2026-06-15, immutable)
-
 When a governed change **depends on** another governed change (artifact dependency, engine dependency, hash-recipe dependency, schema dependency, or any other declared upstream coupling), the **effective compatibility class of the dependent change is the highest (most restrictive) class in the entire dependency chain**.
 
 **Ordering (least → most restrictive):**
@@ -315,6 +314,54 @@ For each artifact handover, expect:
 8. `/app/memory/PRD.md` + activation-specific acceptance doc
 
 Each handover is a single PR / single commit reviewable in isolation.
+
+---
+
+## Independent release + reversibility guardrail (user directive 2026-06-16, immutable)
+
+**Every Sprint 5 engine activation MUST be independently releasable AND independently reversible.** This is a structural constraint on activation PRs — not an optional pattern.
+
+### Independent release
+
+Each activation lands as a self-contained PR that:
+- Activates exactly ONE engine (matches the locked activation order; no batching multiple engines into a single PR).
+- Does not require concurrent changes to engines that are still pending their certified artifacts.
+- Pays down only the GVD CVCs unblocked by *this* engine (no opportunistic flips of unrelated xfails).
+- Adds no implicit dependencies on engines that are themselves not yet activated (explicit `dependency_unmet:*` cascades are the only allowed coupling, and they continue to be enforced by the loader).
+
+### Independent reversibility (rollback semantics)
+
+**Rollback NEVER mutates existing canonical_outputs.** Rollback is forward-looking only: it prevents future derivations from using the affected engine version/artifact, while every historical row remains byte-identical and re-verifiable under its original recipe.
+
+Required rollback properties (enforced in every activation PR):
+
+1. **Artifact-SHA-pinned engine dispatch.** The engine version stored in each row's `runtime_hash` composition input encodes the artifact SHA, so rollback simply means deregistering that engine version from the dispatch table for new finalizes. Historical rows continue to verify under their stored `runtime_hash_version` + the engine version they recorded.
+2. **Manifest-level deactivation.** Rollback is a manifest edit (registering the artifact as `rolled_back: true` with a rollback rationale), not a code deletion. The engine module itself remains in the codebase — it is the manifest that decides whether new finalizes invoke it.
+3. **Loader fail-closed on rolled-back artifacts.** If a finalize attempt would dispatch to a rolled-back engine, the loader returns the engine to its prior fail-closed stub (`pending_artifact:*` or `dependency_unmet:*`) for new derivations. Historical rows are not affected.
+4. **No `canonical_outputs` mutation.** No service method, admin tool, migration, or rollback procedure may modify or shadow any persisted `canonical_outputs` row. The write-once invariant in the Hard Rules section is the operational lock; this guardrail confirms rollback inherits it.
+5. **GVD xfail re-introduction on rollback.** When an engine rolls back, the GVD CVCs that were paid down by that engine's activation are re-introduced as `xfail(strict=True)` in the same rollback PR. The xfail count snapshot is part of the rollback audit trail.
+6. **Downstream cascade.** Rolling back engine N forces all downstream engines that depend on N (per dependency cascade) to revert to `dependency_unmet:<rolled_back_upstream>` for new finalizes. Historical rows that recorded the downstream engine's output remain intact and verifiable.
+7. **Rollback is a governed event.** It follows the same standing-instruction process: AC approval citing the certification failure or regression evidence, compatibility class declared (Backward Compatible by definition, since no historical row is mutated), and the rollback PR includes the operational rationale + a pytest invariant proving historical rows still verify post-rollback.
+
+### Required artifacts in EVERY activation PR
+
+To satisfy this guardrail, each activation PR adds the following (extending the reference-template behavioural contract — items 1–8 in the doctrine section remain unchanged; this is item 9):
+
+- **9. Rollback rehearsal.** A pytest test that:
+  - Finalises an assessment with the engine active → row stored.
+  - Programmatically rolls back the engine in a sandboxed config (no production manifest mutation in the test).
+  - Verifies: (a) the original row still verifies bit-for-bit under its stored `runtime_hash_version` + engine version; (b) a fresh finalize after rollback returns the engine to its fail-closed stub; (c) downstream engines that depended on the rolled-back engine revert to `dependency_unmet:*`.
+  - Failure of any of (a)–(c) blocks the activation PR.
+
+### What rollback is NOT
+
+- **Not a delete.** Rolled-back engines remain in the codebase, on disk, and discoverable. Re-activation under a corrected artifact does not require a fresh code merge.
+- **Not a migration.** Historical rows are never rewritten. There is no v1→v2 backfill, no canonical_outputs recompute. Replay endpoints continue to serve the original rows under their original recipe.
+- **Not a global pause.** Rolling back engine N does not pause other independently-released engines. Engines M ≠ N continue to operate per their own activation status.
+
+This guardrail is itself amendable only via the standing-instruction governance process.
+
+---
 
 ## Activation ordering (locked by user 2026-06-15)
 

@@ -22,7 +22,9 @@ For every certified governed artifact (1 of the 5 Sprint 5 specs OR `contradicti
 5. Boot Invariants (loader extends with artifact-specific checks; fails closed on any violation)
         ↓
 6. Engine Activation (corresponding evaluate_* stub swapped for data-driven impl;
-                     EXPECTED_ENGINES_NOT_YET_EXECUTABLE entry removed in SAME PR)
+                     EXPECTED_ENGINES_NOT_YET_EXECUTABLE entry removed in SAME PR;
+                     canonical outputs persisted IMMUTABLY into the assessment snapshot
+                     — never recomputed against newer artifacts/rules on replay)
         ↓
 7. GVD xfail Paydown (any CVCs now passing removed from GVD_AWAITING_SPRINT_4_5 in SAME PR;
                      strict-xfail enforces this discipline)
@@ -91,13 +93,15 @@ User directive 2026-06-15. The activation PR for this artifact MUST include:
 
 The non-interference test is the constitutional guarantee that confidence is descriptive only.
 
-4. **Historical immutability (user directive 2026-06-15)** — when this artifact activates, both `age` and `confidence` MUST be persisted into the assessment snapshot at derivation time. They MUST NEVER be recomputed from newer rule versions during replay, historical view, or any downstream display. Concretely:
-   - `v3_pipeline_runs.financial_age_confidence.output = { "age": <int>, "confidence": "High|Medium|Low" }` is written ONCE at finalize.
-   - Replay endpoints (Sprint 7) MUST read this stored value verbatim — never re-run the engine against the historical snapshot using a newer artifact version.
-   - The `assessment_runtime_hash` already binds the assessment to the specific artifact SHA, so historical-replay determinism is preserved.
-   - Pytest invariant: re-running `/finalize` on a completed assessment after the artifact upgrades MUST NOT change the originally-stored age + confidence in `v3_pipeline_runs` for prior records (append-only `derivation_seq` semantics extend to age+confidence too).
+4. **Historical immutability — canonical assessment-snapshot persistence (user directive 2026-06-15, refined 2026-06-15)** — when this artifact activates, BOTH `age` AND `confidence` are treated as **canonical assessment outputs** and MUST be persisted into the **immutable assessment snapshot itself**, not merely into the ATTR snapshot. They MUST NEVER be recomputed from newer artifacts or rules during replay, historical view, share-card rendering, lead-export, CRM push, or any downstream consumer. Concretely:
+   - `v3_pipeline_runs.canonical_outputs.financial_age = { "age": <int>, "confidence": "High|Medium|Low" }` is written ONCE at finalize, alongside Identity, FLN, Readiness, Archetype, pillar scores, score band, age band, behaviour labels, reflection gaps, opportunities, and lead signals — i.e. as a first-class field of the canonical snapshot.
+   - The ATTR snapshot continues to carry age + confidence as ATTRs for downstream rule evaluation, but the **authoritative historical value lives in `canonical_outputs`** of the assessment snapshot. Any consumer (replay, share-card, CRM, admin portal, narrative engine) MUST read from `canonical_outputs`, never recompute.
+   - Replay endpoints (Sprint 7) MUST read these stored values verbatim — never re-run the engine against the historical snapshot using a newer artifact version. The same rule applies to every other canonical output (Identity, FLN, Readiness state, Archetype, scores, bands).
+   - The `assessment_runtime_hash` binds the assessment to the specific artifact SHA(s) + engine version(s) used at derivation time, so the persisted canonical outputs are forensically tied to the exact ruleset that produced them.
+   - **Pytest invariant (mandatory in the activation PR):** re-running `/finalize` on a completed assessment after the artifact upgrades MUST NOT change the originally-stored age + confidence (or any other canonical output) in `v3_pipeline_runs.canonical_outputs` for prior records. Append-only `derivation_seq` semantics extend to every canonical output. The new derivation produces a new row; the old row remains byte-identical.
+   - **No "lazy recompute" path is permitted.** There is no endpoint, no service method, no admin tool that recomputes a historical assessment's canonical outputs from a newer artifact. Re-derivation, if ever required, MUST create a new `derivation_seq` row and MUST NOT overwrite or shadow the prior row.
 
-This applies to every Sprint 5 activation — once any canonical output (Identity, FLN, Age, Age confidence, Readiness state, Archetype) is persisted, it is **frozen in the historical record**.
+This applies to every Sprint 5 activation — once any canonical output (Identity, FLN, Age, Age confidence, Readiness state, Archetype, pillar scores, score band, age band) is persisted into the assessment snapshot, it is **frozen in the historical record**.
 
 ### Future-artifact requirements (pattern)
 

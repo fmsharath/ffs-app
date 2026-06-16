@@ -27,6 +27,7 @@ from fastapi import APIRouter, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
 
+from ..services import observability
 from ..services.integrity_verifier import verify_pipeline_run_or_fail
 
 _log = logging.getLogger("ffq.v3.share_card")
@@ -141,11 +142,24 @@ async def share_card_latest(assessment_id: str) -> ShareCardResponse:
     Verifies canonical_outputs_hash BEFORE building the response. On
     integrity violation, fails closed (no partial card returned).
     """
-    row = await _col_pipeline_runs().find_one(
-        {"assessment_id": assessment_id},
-        sort=[("derivation_seq", -1)],
-    )
-    if not row:
-        raise HTTPException(status_code=404, detail="no_pipeline_run_for_assessment")
-    verify_pipeline_run_or_fail(row)  # fail-closed before any read
-    return _build_share_card(row)
+    with observability.time_block("v3.share_card.ms",
+                                  assessment_id=assessment_id) as obs:
+        row = await _col_pipeline_runs().find_one(
+            {"assessment_id": assessment_id},
+            sort=[("derivation_seq", -1)],
+        )
+        if not row:
+            observability.increment("v3.share_card.not_found")
+            obs["outcome"] = "not_found"
+            raise HTTPException(status_code=404, detail="no_pipeline_run_for_assessment")
+        try:
+            verify_pipeline_run_or_fail(row)
+        except HTTPException as e:
+            observability.increment(
+                f"v3.share_card.verify_fail.{(e.detail or {}).get('code', 'unknown') if isinstance(e.detail, dict) else 'unknown'}"
+            )
+            obs["outcome"] = "verify_fail"
+            raise
+        observability.increment("v3.share_card.served")
+        obs["outcome"] = "served"
+        return _build_share_card(row)

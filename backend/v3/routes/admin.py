@@ -23,7 +23,7 @@ from fastapi import APIRouter, HTTPException, Query
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
 
-from ..services import canonical_hash, runtime_hash
+from ..services import canonical_hash, runtime_hash, observability
 
 _log = logging.getLogger("ffq.v3.admin")
 
@@ -111,25 +111,54 @@ async def integrity_audit(
     truncated = False
     total = 0
 
-    cursor = _col_pipeline_runs().find({}, projection=None)
-    async for row in cursor:
-        total += 1
-        status = _classify_row(row)
-        counts[status] += 1
-        if status != "verified":
-            if len(issues) < limit:
-                issues.append(RowOutcome(
-                    assessment_id=row.get("assessment_id", "<missing>"),
-                    pipeline_run_id=row.get("pipeline_run_id", "<missing>"),
-                    derivation_seq=row.get("derivation_seq", -1),
-                    status=status,
-                ))
-            else:
-                truncated = True
+    with observability.time_block("v3.admin.integrity_audit_ms") as obs:
+        cursor = _col_pipeline_runs().find({}, projection=None)
+        async for row in cursor:
+            total += 1
+            status = _classify_row(row)
+            counts[status] += 1
+            if status != "verified":
+                if len(issues) < limit:
+                    issues.append(RowOutcome(
+                        assessment_id=row.get("assessment_id", "<missing>"),
+                        pipeline_run_id=row.get("pipeline_run_id", "<missing>"),
+                        derivation_seq=row.get("derivation_seq", -1),
+                        status=status,
+                    ))
+                else:
+                    truncated = True
+        obs["total_rows"] = total
+        obs["verified"] = counts["verified"]
+        obs["non_verified"] = total - counts["verified"]
+        observability.increment("v3.admin.integrity_audit.runs")
 
     return IntegrityAuditResponse(
         total_rows=total,
         counts=counts,
         issues=issues,
         truncated=truncated,
+    )
+
+
+class ObservabilityResponse(BaseModel):
+    counters: dict[str, int]
+    histograms: dict[str, dict[str, float]]
+
+
+@router.get(
+    "/admin/observability",
+    response_model=ObservabilityResponse,
+    summary="Read-only snapshot of in-process counters + timing histograms",
+)
+async def observability_snapshot() -> ObservabilityResponse:
+    """Returns a snapshot of counters and timing histograms maintained by
+    the route-layer instrumentation.
+
+    Read-only. Diagnostic only. These metrics MUST NEVER be inputs to any
+    canonical output. The behavioural pipeline is pure and deterministic;
+    observability data is collected for operators, not for the engines.
+    """
+    return ObservabilityResponse(
+        counters=observability.counters_snapshot(),
+        histograms=observability.histograms_snapshot(),
     )

@@ -529,13 +529,18 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
     }
 
     # Run the snapshot pipeline (pure, deterministic).
-    result = scoring_pipeline.run_pipeline(responses_by_qid, followup_signals_by_qid)
+    with observability.time_block("v3.finalize.pipeline_ms",
+                                  assessment_id=assessment_id) as obs_pipe:
+        result = scoring_pipeline.run_pipeline(responses_by_qid, followup_signals_by_qid)
+        obs_pipe["attr_count"] = len(result.get("attr_aggregations", []))
 
     # Extract canonical_outputs (pure key-selection, no recomputation) and
     # compute the content-addressable hash. NO behavioural truth is derived
     # here — only existing deterministic outputs are hashed.
-    canonical_outputs = canonical_hash.extract_canonical_outputs(result)
-    canonical_outputs_hash_value = canonical_hash.hash_canonical(canonical_outputs)
+    with observability.time_block("v3.finalize.hash_ms",
+                                  assessment_id=assessment_id):
+        canonical_outputs = canonical_hash.extract_canonical_outputs(result)
+        canonical_outputs_hash_value = canonical_hash.hash_canonical(canonical_outputs)
 
     # Compose v1.0.0 runtime hash from (manifest_sha + artifact_shas +
     # engine_versions + canonical_outputs_hash). The recipe is implemented
@@ -639,6 +644,14 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         "behaviour_labels_count": len(result["behaviour_labels"]),
         "attr_count": len(result["attr_aggregations"]),
     })
+
+    observability.increment("v3.finalize.served")
+    observability.emit_event(
+        "v3.finalize.completed",
+        assessment_id=assessment_id,
+        derivation_seq=next_seq,
+        canonical_outputs_hash=canonical_outputs_hash_value,
+    )
 
     return FinalizeResponse(
         assessment_id=assessment_id,

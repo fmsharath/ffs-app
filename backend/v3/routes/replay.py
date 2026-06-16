@@ -28,7 +28,7 @@ from fastapi import APIRouter, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
 
-from ..services import canonical_hash, runtime_hash
+from ..services import canonical_hash, runtime_hash, observability
 from ..services.integrity_verifier import verify_pipeline_run_or_fail
 
 _log = logging.getLogger("ffq.v3.replay")
@@ -125,14 +125,27 @@ async def replay_latest(assessment_id: str) -> ReplayResponse:
     - 500 with `runtime_hash_version_unsupported` if the stored recipe
       version is not implemented by this runtime
     """
-    row = await _col_pipeline_runs().find_one(
-        {"assessment_id": assessment_id},
-        sort=[("derivation_seq", -1)],
-    )
-    if not row:
-        raise HTTPException(status_code=404, detail="no_pipeline_run_for_assessment")
-    _verify_or_fail(row)
-    return _row_to_response(row)
+    with observability.time_block("v3.replay.latest_ms",
+                                  assessment_id=assessment_id) as obs:
+        row = await _col_pipeline_runs().find_one(
+            {"assessment_id": assessment_id},
+            sort=[("derivation_seq", -1)],
+        )
+        if not row:
+            observability.increment("v3.replay.not_found")
+            obs["outcome"] = "not_found"
+            raise HTTPException(status_code=404, detail="no_pipeline_run_for_assessment")
+        try:
+            _verify_or_fail(row)
+        except HTTPException as e:
+            code = (e.detail or {}).get("code", "unknown") if isinstance(e.detail, dict) else "unknown"
+            observability.increment(f"v3.replay.verify_fail.{code}")
+            obs["outcome"] = "verify_fail"
+            raise
+        observability.increment("v3.replay.served")
+        obs["outcome"] = "served"
+        obs["derivation_seq"] = row.get("derivation_seq")
+        return _row_to_response(row)
 
 
 @router.get(
@@ -145,17 +158,30 @@ async def replay_seq(assessment_id: str, derivation_seq: int) -> ReplayResponse:
 
     Same fail-closed semantics as `replay_latest`.
     """
-    row = await _col_pipeline_runs().find_one(
-        {"assessment_id": assessment_id, "derivation_seq": derivation_seq},
-    )
-    if not row:
-        raise HTTPException(
-            status_code=404,
-            detail={
-                "code": "no_pipeline_run_for_derivation_seq",
-                "assessment_id": assessment_id,
-                "derivation_seq": derivation_seq,
-            },
+    with observability.time_block("v3.replay.seq_ms",
+                                  assessment_id=assessment_id,
+                                  derivation_seq=derivation_seq) as obs:
+        row = await _col_pipeline_runs().find_one(
+            {"assessment_id": assessment_id, "derivation_seq": derivation_seq},
         )
-    _verify_or_fail(row)
-    return _row_to_response(row)
+        if not row:
+            observability.increment("v3.replay.seq.not_found")
+            obs["outcome"] = "not_found"
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "code": "no_pipeline_run_for_derivation_seq",
+                    "assessment_id": assessment_id,
+                    "derivation_seq": derivation_seq,
+                },
+            )
+        try:
+            _verify_or_fail(row)
+        except HTTPException as e:
+            code = (e.detail or {}).get("code", "unknown") if isinstance(e.detail, dict) else "unknown"
+            observability.increment(f"v3.replay.seq.verify_fail.{code}")
+            obs["outcome"] = "verify_fail"
+            raise
+        observability.increment("v3.replay.seq.served")
+        obs["outcome"] = "served"
+        return _row_to_response(row)

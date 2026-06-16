@@ -23,6 +23,7 @@ from fastapi import APIRouter, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
 
+from ..services import observability
 from ..services.integrity_verifier import verify_pipeline_run_or_fail
 
 _log = logging.getLogger("ffq.v3.ainc")
@@ -143,11 +144,25 @@ async def narrative_latest(assessment_id: str) -> NarrativeResponse:
     Integrity is verified BEFORE the response is built. On violation,
     fails closed with 500 — no partial narrative returned.
     """
-    row = await _col_pipeline_runs().find_one(
-        {"assessment_id": assessment_id},
-        sort=[("derivation_seq", -1)],
-    )
-    if not row:
-        raise HTTPException(status_code=404, detail="no_pipeline_run_for_assessment")
-    verify_pipeline_run_or_fail(row)
-    return _build_narrative(row)
+    with observability.time_block("v3.narrative.ms",
+                                  assessment_id=assessment_id) as obs:
+        row = await _col_pipeline_runs().find_one(
+            {"assessment_id": assessment_id},
+            sort=[("derivation_seq", -1)],
+        )
+        if not row:
+            observability.increment("v3.narrative.not_found")
+            obs["outcome"] = "not_found"
+            raise HTTPException(status_code=404, detail="no_pipeline_run_for_assessment")
+        try:
+            verify_pipeline_run_or_fail(row)
+        except HTTPException as e:
+            observability.increment(
+                f"v3.narrative.verify_fail.{(e.detail or {}).get('code', 'unknown') if isinstance(e.detail, dict) else 'unknown'}"
+            )
+            obs["outcome"] = "verify_fail"
+            raise
+        observability.increment("v3.narrative.served")
+        obs["outcome"] = "served"
+        obs["executable"] = False  # AINC currently fail-closed
+        return _build_narrative(row)

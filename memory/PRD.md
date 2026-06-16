@@ -255,3 +255,21 @@ Locked at `/app/memory/ffq_v3_engine_activation_workflow.md` (8 sections, perman
   - Dedicated error UI for: `pre_hash_infrastructure_row` (409), `canonical_outputs_integrity_violation` (500), `runtime_hash_version_unsupported` (500), `no_pipeline_run_for_assessment` (404)
 - Live verified: 9 slots rendered, 6 pending states correctly labeled, integrity footer displays SHA + recipe version
 - Backend baseline preserved: **152 passed / 38 strict xfailed**
+
+### P1 Observability (2026-06-16)
+- ✅ `backend/v3/services/observability.py` — diagnostic-only, fail-open instrumentation
+  - In-process counters + histograms (p50/p95/p99/max)
+  - `time_block()` context manager for stage timing
+  - `emit_event()` for structured logs
+  - Histogram cap (2048 samples FIFO eviction) keeps memory bounded
+- ✅ Wired into route layer ONLY (compute layer purity preserved by structural anti-drift test)
+- ✅ Instrumented endpoints: `/finalize` (pipeline_ms + hash_ms + served), `/replay`, `/replay/{seq}`, `/share-card`, `/narrative`, `/admin/integrity-audit`
+- ✅ NEW: `GET /api/v3/admin/observability` — read-only counter + histogram snapshot
+- Live verified: counters increment per request, histograms populate with elapsed timings, fail-open behaviour holds under simulated lock failure
+- Backend baseline: **167 passed / 38 strict xfailed** (15 new observability tests + 1 anti-drift purity test)
+
+### Governance invariants enforced by observability layer
+- Compute layer (`scoring_pipeline`, `sprint5_engines`, etc.) does NOT import observability — enforced by structural pytest invariant
+- All telemetry primitives fail-open (catch all internal exceptions)
+- Business exceptions propagate transparently through `time_block`
+- Counters/histograms NEVER feed back into canonical_outputs

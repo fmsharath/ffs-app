@@ -9,6 +9,8 @@ from . import (
     lead_signals,
     followup_store,
     sprint5_engines,
+    canonical_hash,
+    runtime_hash,
 )
 
 __all__ = [
@@ -21,4 +23,6 @@ __all__ = [
     "lead_signals",
     "followup_store",
     "sprint5_engines",
+    "canonical_hash",
+    "runtime_hash",
 ]

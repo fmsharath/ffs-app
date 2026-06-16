@@ -18,8 +18,10 @@ from ..config import loader as config_loader
 from ..models import AssessmentSession, QuestionResponse, RuntimeTrace, ConfigVersion
 from ..models.base import utcnow_iso
 from ..services import question_engine, attr_store, scoring_pipeline
+from ..services import canonical_hash, runtime_hash
 from ..services.attr_store import AttrAggregation
 from ..services.followup_store import FollowupResponse
+from ..services.sprint5_engines import SPRINT5_ENGINE_CATALOGUE
 
 
 # ---------------------------------------------------------------------------
@@ -141,7 +143,7 @@ async def create_assessment(body: CreateAssessmentRequest):
     # together produce a unique replay fingerprint.
     versions = config_loader.get_versions() if config_loader.is_booted() else {}
     sha_bundle = config_loader.get_sha_bundle() if config_loader.is_booted() else {}
-    runtime_hash = (
+    runtime_hash_legacy = (
         config_loader.compute_assessment_runtime_hash()
         if config_loader.is_booted() else None
     )
@@ -164,7 +166,7 @@ async def create_assessment(body: CreateAssessmentRequest):
         rules_engine_source_sha=sha_bundle.get("rules_engine_source_sha"),
         gvd_json_sha=sha_bundle.get("gvd_json_sha"),
         gvd_source_sha=sha_bundle.get("gvd_source_sha"),
-        assessment_runtime_hash=runtime_hash,
+        assessment_runtime_hash=runtime_hash_legacy,
         build_hash=os.environ.get("BUILD_HASH"),
     )
     await COL_LEDGER.insert_one(ledger.to_mongo())
@@ -441,6 +443,14 @@ class FinalizeResponse(BaseModel):
     pipeline_run_id: str
     assessment_runtime_hash: str
     replay_fingerprint: str
+    # New (Sprint 5 prep, Backward Compatible): content-addressable integrity.
+    # `canonical_outputs_hash` is SHA-256 over the canonicalized canonical_outputs
+    # subobject. `runtime_hash` is the v1.0.0 composition; `runtime_hash_version`
+    # identifies the recipe so historical rows can always be re-verified under
+    # their original recipe. See /app/memory/ffq_v3_engine_activation_workflow.md
+    canonical_outputs_hash: str
+    runtime_hash: str
+    runtime_hash_version: str
     contradiction_coverage: str
     overall_ffq: Dict[str, Any]
     score_band: Optional[Dict[str, Any]] = None
@@ -521,8 +531,38 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
     # Run the snapshot pipeline (pure, deterministic).
     result = scoring_pipeline.run_pipeline(responses_by_qid, followup_signals_by_qid)
 
+    # Extract canonical_outputs (pure key-selection, no recomputation) and
+    # compute the content-addressable hash. NO behavioural truth is derived
+    # here — only existing deterministic outputs are hashed.
+    canonical_outputs = canonical_hash.extract_canonical_outputs(result)
+    canonical_outputs_hash_value = canonical_hash.hash_canonical(canonical_outputs)
+
+    # Compose v1.0.0 runtime hash from (manifest_sha + artifact_shas +
+    # engine_versions + canonical_outputs_hash). The recipe is implemented
+    # in services.runtime_hash and is versioned via runtime_hash_version
+    # so future-version rows verify under their stored recipe.
+    sha_bundle_for_hash = config_loader.get_sha_bundle()
+    artifact_shas_for_hash = [
+        v for k, v in sha_bundle_for_hash.items()
+        if k.endswith("_json_sha") and v
+    ]
+    # Sprint 5 engines remain stubs at this PR (no engine activation). Their
+    # versions are recorded as "0.0.0-stub" so the hash will change when any
+    # engine activates. PIPELINE_VERSION captures scoring-pipeline behaviour.
+    engine_versions_for_hash: List[tuple[str, str]] = [
+        ("scoring_pipeline", scoring_pipeline.PIPELINE_VERSION),
+    ] + [
+        (engine_key, "0.0.0-stub") for engine_key in sorted(SPRINT5_ENGINE_CATALOGUE.keys())
+    ]
+    runtime_hash_value = runtime_hash.compute(
+        manifest_sha=sha_bundle_for_hash.get("manifest_sha") or "",
+        artifact_shas=artifact_shas_for_hash,
+        engine_versions=engine_versions_for_hash,
+        canonical_outputs_hash=canonical_outputs_hash_value,
+    )
+
     # Persist ATTR aggregations — append-only.
-    runtime_hash = config_loader.compute_assessment_runtime_hash()
+    runtime_hash_legacy = config_loader.compute_assessment_runtime_hash()
     versions = config_loader.get_versions()
     # Next derivation_seq across all attribute_ids for this assessment.
     last = await COL_ATTR_STORE.find_one(
@@ -542,7 +582,7 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
                 inputs=agg["inputs"],
                 aggregated_value=agg["aggregated_value"],
                 band=agg["band"],
-                assessment_runtime_hash=runtime_hash,
+                assessment_runtime_hash=runtime_hash_legacy,
                 rules_engine_version=versions.get("rules_engine_version"),
                 cad_version=versions.get("cad_version"),
             )
@@ -555,8 +595,18 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
         "pipeline_run_id": pipeline_run_id,
         "assessment_id": assessment_id,
         "trace_id": session.trace_id,
-        "assessment_runtime_hash": runtime_hash,
+        "assessment_runtime_hash": runtime_hash_legacy,
         "replay_fingerprint": result["replay_fingerprint"],
+        # Sprint 5 prep — Backward Compatible additive fields.
+        # `canonical_outputs` is a first-class subobject (write-once;
+        # governance: never recomputed for this derivation_seq).
+        # `canonical_outputs_hash` is the content-addressable integrity hash.
+        # `runtime_hash` + `runtime_hash_version` carry the v1.0.0 composition
+        # so this row can always be re-verified under its original recipe.
+        "canonical_outputs": canonical_outputs,
+        "canonical_outputs_hash": canonical_outputs_hash_value,
+        "runtime_hash": runtime_hash_value,
+        "runtime_hash_version": runtime_hash.RUNTIME_HASH_VERSION_CURRENT,
         "contradiction_coverage": result["contradiction_coverage"],
         "derivation_seq": next_seq,
         "overall_ffq": result["overall_ffq"],
@@ -593,8 +643,11 @@ async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
     return FinalizeResponse(
         assessment_id=assessment_id,
         pipeline_run_id=pipeline_run_id,
-        assessment_runtime_hash=runtime_hash,
+        assessment_runtime_hash=runtime_hash_legacy,
         replay_fingerprint=result["replay_fingerprint"],
+        canonical_outputs_hash=canonical_outputs_hash_value,
+        runtime_hash=runtime_hash_value,
+        runtime_hash_version=runtime_hash.RUNTIME_HASH_VERSION_CURRENT,
         contradiction_coverage=result["contradiction_coverage"],
         overall_ffq=result["overall_ffq"],
         score_band=result["score_band"],

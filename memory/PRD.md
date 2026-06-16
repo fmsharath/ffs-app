@@ -196,3 +196,39 @@ On Results, makes the score feel rigorous & analytical rather than generic:
 - **Weekly drip email sequence** — Resend wiring exists; templates + scheduler TBD
 - **UTM / paid-ads attribution** dashboard
 - **Scale infra tuning** (Mongo connection pool, indexes already added for leads/couples)
+
+---
+
+## V3 RE-PLATFORM — Status (governed; live alongside V1)
+
+V3 is being built under `/app/backend/v3/` and `/api/v3/*`. V1 is untouched.
+
+### Sprint status
+- ✅ Sprints 1–4: ATTR Store, Snapshot Scoring Pipeline, Contradictions (partial), Opportunity Engine, Reflection Gaps, Lead Signals, /finalize, 50-case GVD regression harness
+- 🔒 Sprint 5: Scaffolding in place; all engines fail-closed stubs awaiting certified artifacts (FROZEN STATE)
+- 🟢 Sprint 5 prep PR (2026-06-16): Hash infrastructure + persistence schema for content-addressable integrity (Backward Compatible)
+
+### Governance framework
+Locked at `/app/memory/ffq_v3_engine_activation_workflow.md` (8 sections, permanently frozen subject only to constitutional override):
+1. Standing instruction — governance precedes implementation
+2. Compatibility Principle (Backward/Forward/Breaking + transitivity)
+3. Reference-template doctrine (normative, not prescriptive)
+4. 7-step atomic activation loop
+5. Hard rules (5 integrity axes, write-once, content-addressable, versioning, cascades, GVD discipline)
+6. Per-artifact activation requirements
+7. Activation ordering: Age Confidence → Readiness → FLN → Identity → Archetype → Contradiction Conditions
+8. Governance Minimalism Principle (with constitutional-override-gated Self-limiting clause)
+
+### Hash infrastructure (2026-06-16)
+- `backend/v3/services/canonical_hash.py` — canonicalization recipe + SHA-256
+- `backend/v3/services/runtime_hash.py` — versioned composition (v1.0.0); per-row dispatch
+- `/finalize` now persists: `canonical_outputs`, `canonical_outputs_hash`, `runtime_hash`, `runtime_hash_version`
+- Legacy fields preserved unchanged: `assessment_runtime_hash`, `replay_fingerprint`
+- Verified deterministic across re-finalize; tamper detection working
+
+### Test baseline
+- 114 passed / 38 strict xfailed (was 72/38 pre-hash-infra PR)
+- 38 xfails are Sprint 5 GVD cases awaiting certified artifacts
+
+### Blockers
+- 🔴 P0: Certified `financial_age_confidence_rule_v1.json` from Architectural Council

@@ -100,6 +100,37 @@ Backward Compatible  <  Forward Compatible  <  Breaking Change
 
 ---
 
+## Reference-template doctrine (user directive 2026-06-15, immutable)
+
+**The `financial_age_confidence_rule_v1.json` activation PR — once landed — becomes the canonical reference template for every subsequent Sprint 5 activation in the locked sequence: Readiness → FLN → Identity → Archetype → Contradiction Conditions.**
+
+Required behaviour:
+
+- **Pattern fidelity.** Every subsequent activation PR MUST follow the same shape, file layout, naming conventions, test taxonomy, persistence semantics, and consumer wiring established by the Age Confidence PR. Specifically:
+  - Same 8-file delivery shape (generator script, spot-audit doc, frozen JSON artifact, manifest entry, loader boot invariants, engine module, test additions, PRD + acceptance doc).
+  - Same 7-step atomic loop in the same order, in a single PR / single commit.
+  - Same canonicalization recipe via `backend/v3/services/canonical_hash.py` (no per-engine variants).
+  - Same persistence shape: write-once `canonical_outputs`, content-addressable `canonical_outputs_hash`, versioned `runtime_hash_version`.
+  - Same fail-closed conventions for stubs and dependency cascades (`pending_artifact:*`, `dependency_unmet:*`).
+  - Same test taxonomy: determinism replay, output-bucket coverage (minimum one CVC per certified bucket), non-interference invariant, historical immutability, content-hash tamper detection, runtime-hash forward-compatibility, governance compatibility classification.
+  - Same documentation citations: AC approval, compatibility class declaration, dependency chain disclosure, effective-class reduction.
+
+- **Deviation is a governed event.** Any departure from the reference-template pattern — different loop, different file layout, different test taxonomy, different persistence shape, alternate canonicalization, novel fail-closed reason code, etc. — MUST itself go through the standing-instruction governance process:
+  1. AC reviews and approves the deviation rationale in writing.
+  2. Deviation is versioned (e.g. workflow document amendment dated; new `RUNTIME_GOVERNANCE_VERSION` entry; new section in this doc).
+  3. Compatibility class declared (Backward / Forward / Breaking) with transitivity applied across the dependency chain.
+  4. Only after (1)–(3) may the deviating PR be authored.
+
+- **No "convenience deviations."** Pattern drift that is justified only on the grounds of brevity, perceived simplification, or engine-specific shortcuts is rejected. The reference template is the source of truth; deviation is the exception, not the default.
+
+- **Reference template is itself versioned.** Once the Age Confidence PR lands, this document is updated with a `REFERENCE_TEMPLATE_VERSION = 1.0.0` constant and a pointer to the exact commit / files that constitute the template. Any AC-approved deviation increments the reference-template version and updates the pointer.
+
+- **Auditor's checklist.** Every subsequent activation PR description MUST include an explicit checklist confirming pattern fidelity against the reference template, with any deviation enumerated and linked to its governance approval. PRs that omit the checklist are rejected on procedural grounds, independent of code quality.
+
+This doctrine is itself amendable only via the AC-approval-then-versioning process defined in the standing instruction above.
+
+---
+
 ## The 7-step activation loop
 
 For every certified governed artifact (1 of the 5 Sprint 5 specs OR `contradiction_conditions_v1.json`):

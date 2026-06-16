@@ -64,6 +64,40 @@ This rule itself may only be amended via the same AC-approval-then-versioning pr
 - **No "soft breaking" changes.** Any change that risks invalidating a historical row's verification is Breaking Change by definition, regardless of perceived blast radius.
 - **The compatibility class itself is amendable only via the AC-approval-then-versioning process** defined above. Reclassifying a historical change requires a new governance amendment, not a silent edit.
 
+### Compatibility is transitive (user directive 2026-06-15, immutable)
+
+When a governed change **depends on** another governed change (artifact dependency, engine dependency, hash-recipe dependency, schema dependency, or any other declared upstream coupling), the **effective compatibility class of the dependent change is the highest (most restrictive) class in the entire dependency chain**.
+
+**Ordering (least → most restrictive):**
+
+```
+Backward Compatible  <  Forward Compatible  <  Breaking Change
+```
+
+**Combination matrix (applied pairwise across the full chain):**
+
+| Self | × | Upstream | = | Effective Class |
+|---|---|---|---|---|
+| Backward | × | Backward | = | Backward |
+| Backward | × | Forward | = | **Forward** |
+| Backward | × | Breaking | = | **Breaking** |
+| Forward | × | Forward | = | Forward |
+| Forward | × | Breaking | = | **Breaking** |
+| Breaking | × | Breaking | = | Breaking |
+
+**Operational rules:**
+
+- The dependent PR MUST cite every upstream governed change in its dependency chain, with each upstream's declared compatibility class.
+- The effective class is computed by reducing the chain via the matrix above (max over the ordering). The result is stated explicitly in the PR description as `effective_compatibility_class`.
+- If the effective class is **higher** than the change's self-declared class, the higher class governs — the PR must satisfy all evidence requirements of the higher class (AC approval citation, migration strategy or no-migration policy, breaking-boundary tests, etc.).
+- **Hidden dependencies are a governance violation.** Every upstream coupling that could affect compatibility MUST be declared explicitly. A PR that fails to declare a dependency whose class would have raised the effective class is rejected and re-submitted with the full chain disclosed.
+- **Transitivity applies recursively.** If upstream A depends on upstream B, the effective class folds B into A before A folds into the dependent change. The reduction is a fold over the full transitive closure of dependencies, not just the direct upstreams.
+- **The dependency chain itself is auditable.** Every governed artifact carries a `governed_dependencies` field listing the SHAs/versions it depends on; the verify path can reconstruct the chain and recompute the effective class for any historical change.
+- **Examples:**
+  - `readiness_composite_rule_v1.json` (self: Backward) depends on no prior governed change → effective: Backward.
+  - A hypothetical `fln_identity_mapping_v2.json` (self: Forward, adds a new optional Identity attribute) depending on a hypothetical `runtime_hash_version` v2.0.0 (Breaking) → effective: **Breaking**. The Identity v2 PR must carry AC approval and a migration strategy even though the Identity change itself looked Forward.
+  - A hypothetical `archetype_conditions_v1.json` (self: Backward) depending on a hypothetical `runtime_hash_version` v1.1.0 (Forward) → effective: **Forward**. The Archetype PR must declare the minimum runtime version required to consume archetype-producing rows.
+
 ---
 
 ## The 7-step activation loop

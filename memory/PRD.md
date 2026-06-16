@@ -232,3 +232,11 @@ Locked at `/app/memory/ffq_v3_engine_activation_workflow.md` (8 sections, perman
 
 ### Blockers
 - 🔴 P0: Certified `financial_age_confidence_rule_v1.json` from Architectural Council
+
+### P1 scaffolds (2026-06-16)
+- ✅ `GET /api/v3/assessments/{id}/replay` + `.../replay/{seq}` — Sprint 7 replay endpoint with fail-closed `canonical_outputs_hash` verification (HTTP 500 `canonical_outputs_integrity_violation` on tamper; 409 `pre_hash_infrastructure_row` on legacy rows; 500 `runtime_hash_version_unsupported` on unknown version)
+- ✅ `GET /api/v3/admin/integrity-audit` — sweeps `v3_pipeline_runs`, classifies every row (verified / pre-hash / violation / unsupported version); read-only, no auto-repair
+- ✅ `GET /api/v3/assessments/{id}/share-card` — identity-first share-card payload with 9 layout slots; fail-closed (None + pending_reason) on stub canonical outputs; `SHARE_CARD_LAYOUT_VERSION=1.0.0`
+- ✅ `GET /api/v3/assessments/{id}/narrative` — AINC narrative engine stub; 7-block taxonomy locked; all blocks fail-closed (`prose=None`, `pending_reason=pending_artifact:narrative_spec`); `AINC_ENGINE_VERSION=0.0.0-stub`
+- Test baseline: **152 passed / 38 strict xfailed**
+- All consumers verify `canonical_outputs_hash` via shared `services/integrity_verifier.py` before reading

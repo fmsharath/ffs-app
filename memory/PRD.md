@@ -240,3 +240,18 @@ Locked at `/app/memory/ffq_v3_engine_activation_workflow.md` (8 sections, perman
 - ✅ `GET /api/v3/assessments/{id}/narrative` — AINC narrative engine stub; 7-block taxonomy locked; all blocks fail-closed (`prose=None`, `pending_reason=pending_artifact:narrative_spec`); `AINC_ENGINE_VERSION=0.0.0-stub`
 - Test baseline: **152 passed / 38 strict xfailed**
 - All consumers verify `canonical_outputs_hash` via shared `services/integrity_verifier.py` before reading
+
+### P1 Frontend + Docs (2026-06-16)
+- ✅ `/app/docs/V3_DEVELOPER_GUIDE.md` — V3 stack onboarding (3-layer architecture, 5 integrity axes, 7-step activation loop, repo layout, common pitfalls)
+- ✅ `frontend/src/v3/lib/v3api.js` — extended with `fetchReplay()`, `fetchShareCard()`, `fetchNarrative()`
+- ✅ `frontend/src/v3/pages/V3ResultsScaffold.jsx` — new route `/v3/results/:assessmentId`
+  - Consumes `/share-card` + `/narrative` in parallel
+  - Identity-first 9-slot layout with hero treatment
+  - Fail-closed UI states (no client-side prose substitution)
+    - `pending_artifact:*` → "Composing soon"
+    - `dependency_unmet:*` → "Awaiting upstream"
+    - `not_yet_persisted` → "Pending"
+  - Integrity footer surfaces `canonical_outputs_hash` (truncated) + `runtime_hash_version` + `ainc_engine_version` as trust signals
+  - Dedicated error UI for: `pre_hash_infrastructure_row` (409), `canonical_outputs_integrity_violation` (500), `runtime_hash_version_unsupported` (500), `no_pipeline_run_for_assessment` (404)
+- Live verified: 9 slots rendered, 6 pending states correctly labeled, integrity footer displays SHA + recipe version
+- Backend baseline preserved: **152 passed / 38 strict xfailed**

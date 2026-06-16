@@ -14,6 +14,7 @@ import V3Landing from "./v3/pages/V3Landing";
 import V3AssessStart from "./v3/pages/V3AssessStart";
 import V3AssessShell from "./v3/pages/V3AssessShell";
 import V3Done from "./v3/pages/V3Done";
+import V3ResultsScaffold from "./v3/pages/V3ResultsScaffold";
 import { Toaster } from "sonner";
 import CookieBanner from "./components/CookieBanner";
 
@@ -37,6 +38,7 @@ function App() {
           <Route path="/v3/assess" element={<V3AssessStart />} />
           <Route path="/v3/assess/q" element={<V3AssessShell />} />
           <Route path="/v3/done" element={<V3Done />} />
+          <Route path="/v3/results/:assessmentId" element={<V3ResultsScaffold />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <CookieBanner />

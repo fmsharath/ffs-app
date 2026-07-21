@@ -2,8 +2,21 @@
   "$schema_version": "1.0",
   "artifact_id": "narrative_spec_v1",
   "narrative_spec_version": "1.0.0",
-  "state": "recovery_draft_pending_ac_review",
+  "state": "recovery_draft_ac_approved_certification_ready",
   "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Approved as Recovery Draft only. FROZEN STATE remains until runtime activation.",
+    "conditions": [
+      "Compatibility class confirmed: Forward Compatible",
+      "Supersession of 7-block AINC scaffold approved; scaffold preserved for backward compatibility until activation",
+      "Mechanical derivations approved as 'recovered_derivation' — deterministic recovery decisions, NOT new constitutional rules; replaceable if certified constitutional source later defines them",
+      "All prose templates remain pending_ac_authorship — do not generate narrative wording",
+      "Structure, ordering, placeholders, dependencies, metadata may activate independently from prose",
+      "Runtime activation must wait until required prose content is certified",
+      "Final narrative reconciliation pass required after engine artifact recoveries complete"
+    ]
+  },
   "recovery_provenance": {
     "recovered_at": "2026-06-16",
     "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
@@ -179,7 +192,9 @@
       },
       "mechanically_derivable_constraints": {
         "top_n_pillars": 2,
-        "derivation_rationale": "K2 uses singular 'Strengths' section; existing scoring_pipeline emits 6 pillar_scores. Standard practice: surface top 2. Marked as mechanically derived from 'positive framing balance vs Section 5 Reflection Gaps (max 3)'."
+        "recovered_derivation": true,
+        "derivation_rationale": "K2 uses singular 'Strengths' section; existing scoring_pipeline emits 6 pillar_scores. Standard practice: surface top 2. Marked as mechanically derived from 'positive framing balance vs Section 5 Reflection Gaps (max 3)'.",
+        "ac_note_2026_06_16": "Approved as recovered_derivation, NOT elevated to constitutional rule. Replaceable if certified constitutional source later defines the top-N pillar count for Section 6."
       },
       "guardrails": [
         "FFQ Score allowed as supporting context.",
@@ -242,6 +257,8 @@
       "artefact_id": "share_card",
       "block_key": "share_card",
       "section_position": null,
+      "recovered_derivation": true,
+      "recovered_derivation_note": "share_card as the 10th artefact is mechanically derived from Sprint 6 mandate of '10 narrative artefacts' and K2's 9 sections (residual = 1). AC-approved 2026-06-16 as recovered_derivation, NOT constitutional rule. Replaceable if certified source later enumerates the 10 artefacts explicitly.",
       "surface": "share_card_prose",
       "canonical_output_keys": ["financial_identity", "primary_fln", "archetype"],
       "purpose_from_master_review": "Sprint 6 mandate: 'Identity-first share card'. 10th narrative artefact per Sprint 6 pillar row ('10 narrative artefacts from CRP').",

@@ -401,14 +401,24 @@ Every recovered artifact goes through two phases:
 - **Narrative template recovery** (narrative_spec_v1) — allowed from AINC v2 + UXRB v1.1 + Sprint 6 K1/K2/K3 decisions.
 - **Behavioural mapping recovery** (readiness / fln_identity / reflection_gap_fln / contradiction_conditions / archetype / age_confidence) — MUST cite Rules Engine / CAD / GVD / Constitution sources. MUST NOT infer new behavioural truth.
 
-### Priority order (locked)
-1. `narrative_spec_v1` (lowest behavioural-truth risk; almost entirely present in AINC + UXRB)
-2. `readiness_composite_rule_v1`
-3. `fln_identity_mapping_v1`
-4. `reflection_gap_fln_mapping_v1`
-5. `contradiction_conditions_v1`
-6. `archetype_conditions_v1`
-7. `financial_age_confidence_rule_v1` (extract existing Financial Age logic + add deterministic confidence reducer only)
+### Priority order (revised by AC 2026-06-16 after narrative_spec_v1 draft review)
+
+Original order placed narrative_spec_v1 first because it has the lowest behavioural-truth risk. AC subsequently observed that narrative_spec_v1 is a **consumer** of every engine — it cannot become executable until the engine artifacts exist. Recovering the engines first reduces later rework and lets AINC become "almost a packaging exercise."
+
+**Revised recovery order (locked 2026-06-16):**
+
+1. `readiness_composite_rule_v1`
+2. `reflection_gap_fln_mapping_v1` (produces Primary FLN)
+3. `fln_identity_mapping_v1` (Identity from FLN)
+4. `archetype_conditions_v1`
+5. `financial_age_confidence_rule_v1` (existing Financial Age logic + deterministic confidence reducer)
+6. `contradiction_conditions_v1` (92 structured rules)
+7. **Final narrative reconciliation pass** — re-open `narrative_spec_v1.draft.json`, resolve every prose slot that was blocked on an engine label set, produce the fully-populated spec for AC approval, then run Phase 2 activation.
+
+**narrative_spec_v1 draft remains in `recovery_draft_ac_approved_certification_ready` status** through recoveries 1–6. Its structure is locked; its prose completion is deferred to step 7.
+
+### Superseded order (retained for provenance)
+Original order (2026-06-16 initial): narrative → readiness → fln_identity → reflection_gap_fln → contradiction → archetype → age_confidence.
 
 ### Terminology update
 "Awaiting certified artifact" → "Awaiting recovered-and-certified artifact derived from existing constitutional sources."

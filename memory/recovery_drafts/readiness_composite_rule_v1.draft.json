@@ -1,0 +1,198 @@
+{
+  "$schema_version": "1.0",
+  "artifact_id": "readiness_composite_rule_v1",
+  "artifact_version": "1.0.0",
+  "state": "recovery_draft_pending_ac_review",
+  "phase": 1,
+  "recovery_provenance": {
+    "recovered_at": "2026-06-16",
+    "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
+    "governance_amendment": "Artifact Recovery Amendment 2026-06-16 (Forward Compatible)",
+    "constitutional_sources": [
+      {
+        "source": "memory/ffq_v3_readiness_composite_rule_spec.md",
+        "content_used": "Full proposed schema, atom grammar, 4-state target (READY_001..004), boot invariants, success criteria",
+        "usage": "Structural skeleton — used AS-IS"
+      },
+      {
+        "source": "backend/v3/config/rules_engine.json § readiness_rules",
+        "content_used": "5 certified readiness dimensions with canonical_attribute_id + high/low thresholds",
+        "usage": "Dimension list + threshold values (verbatim from certified rules engine)"
+      },
+      {
+        "source": "memory/ffq_v3_readiness_composite_rule_spec.md § DIMM Section 9 reference",
+        "content_used": "Readiness derives from Willingness, Capacity, Openness, Accountability",
+        "usage": "Alternative 4-dim view — conflict with rules_engine's 5 dims surfaced as PENDING gap"
+      },
+      {
+        "source": "backend/v3/config/gvd.json (50 CVCs)",
+        "content_used": "State distribution: READY_001=5, READY_002=35, READY_003=5, READY_004=5",
+        "usage": "Certifies all 4 states are reachable; READY_002 (Medium) is the most common outcome"
+      },
+      {
+        "source": "backend/v3/services/sprint5_engines.py § SPRINT5_ENGINE_CATALOGUE.readiness_composite",
+        "content_used": "canonical_invariant='exactly_one_composite_state'; depends_on='per_dimension_readiness'; hard_runtime_deps=[]",
+        "usage": "Engine metadata verbatim; no external engine dependency (unblocked to activate first)"
+      }
+    ]
+  },
+  "governance": {
+    "compatibility_class_at_activation": "Forward Compatible",
+    "compatibility_rationale": "readiness_composite_rule_v1 introduces a new canonical output (behavioural_readiness composite state). No historical canonical_outputs row is mutated. Existing pipeline result already emits per-dimension bands internally — activation exposes the composite label. Older runtimes see fail-closed stub; newer runtimes see composite state. No Breaking surface.",
+    "dependencies": {
+      "governed_upstreams": [
+        "rules_engine_v1 (per-dimension readiness bands)"
+      ],
+      "engine_dependencies": [],
+      "note": "Per sprint5_engines catalogue: hard_runtime_deps=[]. Readiness is independently releasable. No other engine must be activated first."
+    },
+    "reference_template_contract_item_9_rollback": "Rollback rehearsal test required in Phase 2 activation PR. On rollback, behavioural_readiness reverts to fail-closed stub for new derivations; historical rows unchanged."
+  },
+  "dimensions": [
+    {
+      "dimension_name": "Awareness",
+      "canonical_attribute_id": "ATTR_AWARENESS",
+      "high_threshold": "≥ 75",
+      "low_threshold": "< 50",
+      "medium_threshold_derivation": "50 ≤ value < 75 (mechanically derived complement of high + low thresholds)",
+      "included_in_dimm_4_dim_view": false,
+      "source": "rules_engine.readiness_rules.READY_RULE_001"
+    },
+    {
+      "dimension_name": "Willingness",
+      "canonical_attribute_id": "ATTR_WILLINGNESS",
+      "high_threshold": "≥ 75",
+      "low_threshold": "< 50",
+      "medium_threshold_derivation": "50 ≤ value < 75",
+      "included_in_dimm_4_dim_view": true,
+      "source": "rules_engine.readiness_rules.READY_RULE_002"
+    },
+    {
+      "dimension_name": "Openness",
+      "canonical_attribute_id": "ATTR_OPENNESS",
+      "high_threshold": "≥ 75",
+      "low_threshold": "< 50",
+      "medium_threshold_derivation": "50 ≤ value < 75",
+      "included_in_dimm_4_dim_view": true,
+      "source": "rules_engine.readiness_rules.READY_RULE_003"
+    },
+    {
+      "dimension_name": "Accountability",
+      "canonical_attribute_id": "ATTR_ACCOUNTABILITY",
+      "high_threshold": "≥ 75",
+      "low_threshold": "< 50",
+      "medium_threshold_derivation": "50 ≤ value < 75",
+      "included_in_dimm_4_dim_view": true,
+      "source": "rules_engine.readiness_rules.READY_RULE_004"
+    },
+    {
+      "dimension_name": "Capacity for Change",
+      "canonical_attribute_id": "ATTR_CAPACITY_FOR_CHANGE",
+      "high_threshold": "≥ 75",
+      "low_threshold": "< 50",
+      "medium_threshold_derivation": "50 ≤ value < 75",
+      "included_in_dimm_4_dim_view": true,
+      "source": "rules_engine.readiness_rules.READY_RULE_005"
+    }
+  ],
+  "composite_states": [
+    {
+      "state_id": "READY_004",
+      "state_label": "Exceptional",
+      "condition": {
+        "status": "pending_ac_authorship",
+        "gap_description": "Exceptional threshold not defined in any constitutional source. Candidate formulations (require AC selection): (A) ALL 4 DIMM dims at High; (B) ALL 5 rules_engine dims at High; (C) At least 4 of 5 dims at High + zero dims at Low; (D) weighted score above certified cutoff. AC MUST select ONE — cannot be mechanically derived."
+      },
+      "gvd_coverage": "5 CVCs (10%) certify READY_004 output — coverage exists but does not disambiguate threshold"
+    },
+    {
+      "state_id": "READY_003",
+      "state_label": "High",
+      "condition": {
+        "status": "pending_ac_authorship",
+        "gap_description": "High threshold not defined. Candidate: at least 3 of 4-or-5 dims at High + zero dims at Low. AC selection required."
+      },
+      "gvd_coverage": "5 CVCs (10%)"
+    },
+    {
+      "state_id": "READY_002",
+      "state_label": "Medium",
+      "condition": {
+        "status": "pending_ac_authorship",
+        "gap_description": "Medium threshold not defined. Candidate: mixed bands, not qualifying for High/Exceptional, not falling to Low. Likely default-adjacent — GVD shows READY_002 as most common (70% of CVCs)."
+      },
+      "gvd_coverage": "35 CVCs (70%) — most common outcome"
+    },
+    {
+      "state_id": "READY_001",
+      "state_label": "Low",
+      "condition": "default",
+      "condition_note": "Per spec doc: last rule MUST be 'default' to ensure no assessment is left without a state. This IS mechanically derivable from the boot invariants (spec doc L80).",
+      "gvd_coverage": "5 CVCs (10%)"
+    }
+  ],
+  "evaluation_order": {
+    "value": ["READY_004", "READY_003", "READY_002", "READY_001"],
+    "derivation": "Mechanically derived from spec doc L63 'evaluation_order' + universal 'strictest-first' pattern (Exceptional > High > Medium > Low). First matching rule wins per spec doc L79."
+  },
+  "boot_invariants": [
+    "exactly_4_states — one per certified state (READY_001..004)",
+    "evaluation_order_is_permutation — evaluation_order contains all 4 state_ids exactly once",
+    "last_rule_is_default — READY_001 (Low) MUST have condition='default'",
+    "dimensions_referenced_in_conditions_exist — every 'dim' field in composite_states.condition references a dimension present in the dimensions array (validated post-authorship)",
+    "canonical_invariant_exactly_one_composite_state — pipeline emits exactly 1 behavioural_readiness value per assessment (per sprint5_engines catalogue)"
+  ],
+  "output_contract": {
+    "canonical_output_key": "behavioural_readiness",
+    "canonical_output_shape": {
+      "state_id": "string (e.g. 'READY_002')",
+      "state_label": "string (e.g. 'Medium')"
+    },
+    "internal_debug_availability": "Per-dimension scores remain in internal pipeline result for debug/trace but are NOT canonical outputs (per spec doc L91-92)"
+  },
+  "atom_grammar": {
+    "supported_atoms": [
+      {"atom": "{ \"dim\": \"<dim name>\", \"band\": \"High|Medium|Low\" }", "meaning": "Exact band match"},
+      {"atom": "{ \"dim\": \"<dim>\", \"band\": { \"any_of\": [...] } }", "meaning": "Band in a set"},
+      {"atom": "{ \"dim_count_at_band\": { \"band\": \"High\", \"min\": 3 } }", "meaning": "At least N dimensions at band"},
+      {"atom": "{ \"all_of\": [...] } | { \"any_of\": [...] } | { \"not\": ... }", "meaning": "Logical combinators"}
+    ],
+    "source": "spec doc L67-74 verbatim"
+  },
+  "pending_ac_authorship_summary": {
+    "gaps_requiring_ac_input": [
+      {
+        "gap_id": "READINESS_GAP_001",
+        "gap_title": "Dimension set — 4 vs 5",
+        "detail": "DIMM Section 9 declares Readiness from Willingness/Capacity/Openness/Accountability (4 dims, excludes Awareness). rules_engine.readiness_rules certifies 5 dims INCLUDING Awareness. Conflict must be resolved by AC. Recommendation to AC: reconcile the two constitutional sources OR declare one as primary.",
+        "impact": "Composite state conditions depend on which dim set is authoritative"
+      },
+      {
+        "gap_id": "READINESS_GAP_002",
+        "gap_title": "Exceptional (READY_004) threshold",
+        "detail": "No constitutional source defines threshold. AC must select from candidates (A-D listed in state definition). Cannot be mechanically derived — arbitrary choice among structurally-valid options.",
+        "impact": "Determines when a respondent achieves Exceptional"
+      },
+      {
+        "gap_id": "READINESS_GAP_003",
+        "gap_title": "High (READY_003) threshold",
+        "detail": "Same as GAP_002 for High state."
+      },
+      {
+        "gap_id": "READINESS_GAP_004",
+        "gap_title": "Medium (READY_002) threshold",
+        "detail": "Same as GAP_002 for Medium state. Note GVD distribution suggests Medium is the modal outcome (70%), which likely constrains the threshold width."
+      },
+      {
+        "gap_id": "READINESS_GAP_005",
+        "gap_title": "insufficient_information dimension handling",
+        "detail": "Spec doc open question #3. If a dimension's underlying ATTR is INSUFFICIENT_INFORMATION, is that dim treated as Low, Medium, excluded, or does it force a fail-closed 'insufficient_readiness_evidence' composite state? AC selection required."
+      }
+    ]
+  },
+  "certification_readiness_notes": {
+    "structural_readiness": "READY — schema, dimensions, state IDs, evaluation order, boot invariants, output contract all recovered from constitutional sources.",
+    "operational_readiness": "BLOCKED — cannot execute conditions until GAP_001..005 resolved by AC. Threshold conditions are entirely pending.",
+    "activation_readiness": "PENDING AC review of this draft + resolution of the 5 gaps. On resolution, produce final SHA-locked artifact and run Phase 2 activation."
+  }
+}

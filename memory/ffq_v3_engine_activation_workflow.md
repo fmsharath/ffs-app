@@ -368,6 +368,56 @@ This guardrail is itself amendable only via the standing-instruction governance 
 
 ---
 
+## Artifact Recovery Amendment (user directive 2026-06-16, Forward Compatible)
+
+**Governance amendment authored by AC 2026-06-16.** Changes the future activation workflow only; no historical row, config, or public output is affected.
+
+### Motivation
+Sprint 5 activation as originally governed required the AC to author each certified artifact from scratch. Substantial constitutional content already exists across Constitution, Rules Engine, UXRB, AINC, CAD, and GVD sources. Rewriting from scratch would be wasteful and risks contradicting existing certified truth.
+
+### Amendment
+The activation contract for Sprint 5 + AINC artifacts is amended to permit **artifact recovery**:
+
+- **Recovery** = extraction of existing certified content (verbatim or trivially normalized) from constitutional sources, with objectively missing gaps filled ONLY by mechanically-derivable interpolation from neighbouring governed patterns.
+- **Synthesis** = invention of behavioural logic without constitutional ancestor. **Remains forbidden** at all times.
+- **Gap surfacing (mandatory).** Any gap not mechanically derivable from existing governed patterns MUST be surfaced explicitly in the recovery draft as `pending_ac_authorship: <precise description>`. **Inventing gap content is a governance violation** and rejects the draft.
+
+### Two-phase gate
+Every recovered artifact goes through two phases:
+
+**Phase 1 — Recovery draft (non-activating):**
+- Output: `/app/memory/recovery_drafts/<artifact>.draft.json` + spot-audit memo at `/app/memory/recovery_drafts/<artifact>.spot_audit.md`
+- MUST cite constitutional source for every extracted content block (source file + section/decision reference)
+- MUST enumerate all `pending_ac_authorship:*` gaps
+- Draft is NOT placed in `/backend/v3/config/`, NOT registered in manifest, NOT loaded at runtime
+- Existing FROZEN STATE preserved
+
+**Phase 2 — AC approval + full activation:**
+- AC reviews the draft + spot-audit
+- On approval: standard 8-step staged atomic activation + side-effect-free certification protocol runs
+- On rejection: draft is discarded or amended; no activation occurs
+
+### Boundaries by artifact class
+- **Narrative template recovery** (narrative_spec_v1) — allowed from AINC v2 + UXRB v1.1 + Sprint 6 K1/K2/K3 decisions.
+- **Behavioural mapping recovery** (readiness / fln_identity / reflection_gap_fln / contradiction_conditions / archetype / age_confidence) — MUST cite Rules Engine / CAD / GVD / Constitution sources. MUST NOT infer new behavioural truth.
+
+### Priority order (locked)
+1. `narrative_spec_v1` (lowest behavioural-truth risk; almost entirely present in AINC + UXRB)
+2. `readiness_composite_rule_v1`
+3. `fln_identity_mapping_v1`
+4. `reflection_gap_fln_mapping_v1`
+5. `contradiction_conditions_v1`
+6. `archetype_conditions_v1`
+7. `financial_age_confidence_rule_v1` (extract existing Financial Age logic + add deterministic confidence reducer only)
+
+### Terminology update
+"Awaiting certified artifact" → "Awaiting recovered-and-certified artifact derived from existing constitutional sources."
+
+### Compatibility class
+**Forward Compatible.** Changes the activation workflow for future artifacts only. Does not mutate historical assessments, existing configs, public outputs, or canonical data.
+
+---
+
 ## Activation ordering (locked by user 2026-06-15)
 
 1. **`financial_age_confidence_rule_v1.json`** — smallest atom surface (3 confidence rules + evidence-metric vocabulary). Lowest-risk loop validator.

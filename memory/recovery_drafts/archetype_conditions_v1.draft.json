@@ -2,8 +2,22 @@
   "$schema_version": "1.0",
   "artifact_id": "archetype_conditions_v1",
   "artifact_version": "1.0.0",
-  "state": "recovery_draft_pending_ac_review",
+  "state": "recovery_accepted_activation_blocked_pending_structural_normalization_and_gvd_extension",
   "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Phase 1 recovery approved. Activation deferred until (a) structural normalisation is certified, (b) GVD contains archetype-certified cases, (c) exactly-one resolution is empirically validated.",
+    "compatibility_class_confirmed": "Forward Compatible",
+    "governance_clarification_bound_2026_06_16": "Archetype is a PRESENTATION-LAYER engine only. Dependency chain: Readiness → Primary FLN → Identity → Archetype. Archetype never alters Identity, FLN, scores, or canonical behavioural truth. Consumes deterministic upstream outputs only.",
+    "gap_decisions": {
+      "GAP_ARCH_001_primary_conditions_translation": "Do NOT translate during recovery. Preserve prose verbatim as canonical source material. Structural atomisation is a SEPARATE governed normalisation step before activation.",
+      "GAP_ARCH_002_secondary_conditions_translation": "Same as GAP_ARCH_001. No inference or NLP translation permitted.",
+      "GAP_ARCH_003_no_gvd_coverage": "Option (c) approved: do NOT activate Archetype until GVD is extended with certified archetype outputs. Recovery may complete; activation remains blocked.",
+      "GAP_ARCH_004_tie_break": "First recover structural rule set. Tie-break policy becomes its OWN governed artifact/appendix if multiple rules can legitimately fire. Until then, ambiguous evaluation MUST fail closed with reason='ambiguous_archetype_resolution'.",
+      "GAP_ARCH_005_q_band_semantics": "Extend atom grammar rather than interpreting prose. Introduce a governed band operator (or equivalent normalised representation) during structural normalisation. This is normalisation, not behavioural invention.",
+      "GAP_ARCH_006_multi_rule_firing": "Preserve constitutional principle: exactly ONE Archetype per assessment. If multiple rules fire before a certified resolver exists, fail closed. Do NOT invent precedence."
+    }
+  },
   "recovery_provenance": {
     "recovered_at": "2026-06-16",
     "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",

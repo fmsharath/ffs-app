@@ -2,8 +2,21 @@
   "$schema_version": "1.0",
   "artifact_id": "readiness_composite_rule_v1",
   "artifact_version": "1.0.0",
-  "state": "recovery_draft_pending_ac_review",
+  "state": "recovery_draft_ac_approved_gaps_deferred_pending_cross_engine_reconciliation",
   "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Approved as Recovery Draft. FROZEN STATE preserved. All 5 gaps deferred; final threshold certification and dim-set reconciliation will occur after FLN, Identity, Archetype, and Financial Age recoveries.",
+    "compatibility_class_confirmed": "Forward Compatible",
+    "recovered_derivations_confirmed": "Approved as recovered_derivation only; NOT elevated to constitutional rules; replaceable if certified source later defines them",
+    "gap_decisions": {
+      "GAP_001_dim_set": "constitutional_conflict — preserve both DIMM (4-dim) and rules_engine (5-dim) interpretations with citations; do not choose until cross-engine evidence enables reconciliation",
+      "GAP_002_exceptional_threshold": "deferred — retain all candidate formulations; certify after FLN/Identity/Archetype/Financial Age recoveries",
+      "GAP_003_high_threshold": "deferred — same",
+      "GAP_004_medium_threshold": "deferred — same",
+      "GAP_005_insufficient_information": "unresolved_governance_question — do NOT implement fallback behaviour"
+    }
+  },
   "recovery_provenance": {
     "recovered_at": "2026-06-16",
     "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",

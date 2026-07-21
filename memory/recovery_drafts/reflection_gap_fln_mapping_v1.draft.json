@@ -1,0 +1,246 @@
+{
+  "$schema_version": "1.0",
+  "artifact_id": "reflection_gap_fln_mapping_v1",
+  "artifact_version": "1.0.0",
+  "state": "recovery_draft_pending_ac_review",
+  "phase": 1,
+  "recovery_provenance": {
+    "recovered_at": "2026-06-16",
+    "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
+    "governance_amendment": "Artifact Recovery Amendment 2026-06-16 (Forward Compatible)",
+    "constitutional_sources": [
+      {
+        "source": "memory/ffq_v3_reflection_gap_fln_mapping_spec.md",
+        "content_used": "Full proposed schema, atom grammar, 10-FLN target, boot invariants, constitutional invariants",
+        "usage": "Structural skeleton — used AS-IS"
+      },
+      {
+        "source": "backend/v3/config/gvd.json (50 CVCs, expected_crp.primary_fln + expected_reflection_gaps_ordered)",
+        "content_used": "Complete certified 10-FLN catalog + certified 1:1 reflection-gap-pattern → Primary FLN mappings (all 10 FLNs, 5 CVCs each = uniform coverage)",
+        "usage": "Verbatim extraction — every FLN's signature reflection-gap pattern is derived from GVD, not invented"
+      },
+      {
+        "source": "backend/v3/config/rules_engine.json § contradiction_rules",
+        "content_used": "98 contradiction rules with contradiction_rule_id + contradiction_label",
+        "usage": "Referenced for atom grammar; TAXONOMY MISMATCH with GVD reflection-gap labels surfaced as constitutional gap"
+      },
+      {
+        "source": "Project Constitution v2.0 Frozen Principles (via spec doc L28)",
+        "content_used": "Single Primary FLN Principle",
+        "usage": "Verbatim invariant"
+      },
+      {
+        "source": "Architecture Council ruling 2026-06-15 (via spec doc L29)",
+        "content_used": "'No Secondary FLNs as canonical outputs'",
+        "usage": "Verbatim invariant"
+      }
+    ]
+  },
+  "governance": {
+    "compatibility_class_at_activation": "Forward Compatible",
+    "compatibility_rationale": "Introduces new canonical output `primary_fln`. No historical row mutated. Older runtimes see fail-closed stub. Newer runtimes emit primary_fln. Public-contract addition only.",
+    "dependencies": {
+      "governed_upstreams": [
+        "rules_engine_v1 (contradiction rules)",
+        "cad_v1 (ATTR definitions for secondary attr-based match_criteria)"
+      ],
+      "engine_dependencies": [],
+      "downstream_engines_this_unblocks": [
+        "fln_identity_mapping_v1 (Identity engine reads primary_fln as input)"
+      ],
+      "note": "Per sprint5_engines catalogue: hard_runtime_deps=[]. Primary FLN engine is independently releasable. Sprint 5 activation order per user directive 2026-06-15: this is the 3rd engine to activate (after Readiness in the revised recovery order 2026-06-16)."
+    }
+  },
+  "fln_catalog": {
+    "FLN_001": {"fln_id": "FLN_001", "fln_label": "Successful but Scattered Achiever", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_002": {"fln_id": "FLN_002", "fln_label": "Knowledge Collector", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_003": {"fln_id": "FLN_003", "fln_label": "Accidental Wealth Builder", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_004": {"fln_id": "FLN_004", "fln_label": "Family Anchor", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_005": {"fln_id": "FLN_005", "fln_label": "Outsourced Decision Maker", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_006": {"fln_id": "FLN_006", "fln_label": "Busy Professional", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_007": {"fln_id": "FLN_007", "fln_label": "Reactive Money Manager", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_008": {"fln_id": "FLN_008", "fln_label": "Disciplined Executor Without Direction", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_009": {"fln_id": "FLN_009", "fln_label": "Financially Overconfident", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"},
+    "FLN_010": {"fln_id": "FLN_010", "fln_label": "Financially Aligned Individual", "gvd_cvc_count": 5, "source": "gvd.expected_crp.primary_fln"}
+  },
+  "constitutional_invariants": [
+    "exactly_1_primary_fln_per_assessment (Project Constitution v2.0 Frozen Principles — Single Primary FLN Principle)",
+    "no_secondary_flns_as_canonical_outputs (AC ruling 2026-06-15)",
+    "candidate_flns_may_exist_internally (debug/confidence only, not rendered)",
+    "deterministic (same reflection-gap set → same Primary FLN, always)",
+    "tie_break_policy_mandatory (spec doc L32)"
+  ],
+  "rules": [
+    {
+      "rule_id": "FLN_RULE_001",
+      "primary_fln_id": "FLN_001",
+      "reflection_gap_signature": {
+        "labels": ["Success ≠ Clarity", "Planning ≠ Execution"],
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_001 (5 CVCs, all identical)"
+      },
+      "match_criteria": {
+        "status": "pending_ac_authorship",
+        "gap_description": "Signature is extractable but match logic (ordered vs unordered, rank constraints, additional_attr_evidence) is not defined. AC must select match semantics."
+      }
+    },
+    {
+      "rule_id": "FLN_RULE_002",
+      "primary_fln_id": "FLN_002",
+      "reflection_gap_signature": {
+        "labels": ["Knowledge ≠ Action", "Planning ≠ Execution"],
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_002 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_003",
+      "primary_fln_id": "FLN_003",
+      "reflection_gap_signature": {
+        "labels": ["Wealth ≠ Architecture", "Activity ≠ Progress"],
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_003 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_004",
+      "primary_fln_id": "FLN_004",
+      "reflection_gap_signature": {
+        "labels": ["Responsibility ≠ Stewardship", "Protection ≠ Coverage"],
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_004 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_005",
+      "primary_fln_id": "FLN_005",
+      "reflection_gap_signature": {
+        "labels": ["Delegation ≠ Ownership", "Confidence ≠ Evidence"],
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_005 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_006",
+      "primary_fln_id": "FLN_006",
+      "reflection_gap_signature": {
+        "labels": ["Busyness ≠ Progress", "Planning ≠ Execution", "Activity ≠ Progress"],
+        "note": "3-gap signature (uses the max of 3 reflection gaps allowed per K2 § 5)",
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_006 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_007",
+      "primary_fln_id": "FLN_007",
+      "reflection_gap_signature": {
+        "labels": ["Activity ≠ Intentionality", "Activity ≠ Progress", "Planning ≠ Execution"],
+        "note": "3-gap signature",
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_007 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_008",
+      "primary_fln_id": "FLN_008",
+      "reflection_gap_signature": {
+        "labels": ["Discipline ≠ Direction", "Planning ≠ Execution"],
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_008 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_009",
+      "primary_fln_id": "FLN_009",
+      "reflection_gap_signature": {
+        "labels": ["Confidence ≠ Evidence", "Activity ≠ Progress"],
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_009 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    },
+    {
+      "rule_id": "FLN_RULE_010",
+      "primary_fln_id": "FLN_010",
+      "reflection_gap_signature": {
+        "labels": ["Alignment ≠ Perfection", "Continuous improvement"],
+        "irregularity_flag": true,
+        "irregularity_note": "Second element 'Continuous improvement' does NOT match the standard 'X ≠ Y' gap-label pattern. Appears to be a state label, not a reflection-gap label. Surfaced as GAP_FLN_003 for AC ruling.",
+        "source": "gvd.cvcs where expected_crp.primary_fln == FLN_010 (5 CVCs, all identical)"
+      },
+      "match_criteria": {"status": "pending_ac_authorship"}
+    }
+  ],
+  "atom_grammar": {
+    "supported_atoms": [
+      {"atom": "{ \"reflection_gap_label\": \"<label>\" }", "meaning": "Reflection gap with this label appears in the ordered top-N", "note": "NEW atom introduced to match GVD taxonomy"},
+      {"atom": "{ \"contradiction_rule_id\": \"C0nn\", \"fired\": true|false, \"rank_max\": int? }", "meaning": "Existing rules_engine contradiction reference", "note": "Per spec doc L81 — usable IF taxonomy mismatch is resolved (see GAP_FLN_001)"},
+      {"atom": "{ \"attr_id\": \"ATTR_X\", \"band\": \"High|Medium|Low\" }", "meaning": "ATTR Store band check"},
+      {"atom": "{ \"qid\": \"Qn\", \"op\": \"...\", \"value\": int }", "meaning": "Q-score"},
+      {"atom": "Logical: all_of / any_of / not", "meaning": "Composition"}
+    ]
+  },
+  "boot_invariants": [
+    "exactly_10_fln_catalog_entries (FLN_001..FLN_010)",
+    "every_primary_fln_id_in_rules_exists_in_catalog",
+    "every_fln_catalog_key_matches_pattern_FLN_[0-9]{3}",
+    "every_rule_has_non_empty_match_criteria (once pending_ac_authorship resolved)",
+    "tie_break_policy_present_and_non_empty",
+    "canonical_invariant_exactly_one_primary_fln_per_assessment"
+  ],
+  "tie_break_policy": {
+    "status": "pending_ac_authorship",
+    "gap_description": "Spec doc L32 declares tie-break mandatory but does not specify policy. Candidates for AC: (A) rule-order priority (lowest FLN_RULE_id wins); (B) reflection-gap magnitude sum (highest wins); (C) internal confidence score (highest wins). Cannot be mechanically derived."
+  },
+  "output_contract": {
+    "canonical_output_key": "primary_fln",
+    "canonical_output_shape": {"fln_id": "string (e.g. 'FLN_001')", "fln_label": "string (e.g. 'Successful but Scattered Achiever')"},
+    "forbidden_output_fields": ["secondary_flns", "candidate_flns"],
+    "forbidden_output_source": "AC ruling 2026-06-15 + Project Constitution Single Primary FLN Principle"
+  },
+  "pending_ac_authorship_summary": {
+    "gaps_requiring_ac_input": [
+      {
+        "gap_id": "GAP_FLN_001",
+        "gap_title": "Reflection-gap taxonomy vs contradiction_rules taxonomy — MAJOR MISMATCH",
+        "detail": "GVD reflection-gap labels ('Success ≠ Clarity', 'Planning ≠ Execution', 'Knowledge ≠ Action', etc.) are NOT present in rules_engine.contradiction_rules (which uses labels like 'Perception-Behaviour Gap'). Two distinct taxonomies coexist in the constitutional corpus. This mapping engine will emit FLN based on reflection-gap labels, but the reflection_gaps output from Sprint 4 uses contradiction_rule references. AC MUST resolve: (A) provide a taxonomy mapping table (contradiction_rule_id → reflection_gap_label); (B) declare the reflection-gap labels as a superseding taxonomy and re-generate the reflection_gaps output; (C) confirm the two taxonomies are the same and provide the alignment.",
+        "impact": "Without resolution, the engine cannot match its match_criteria against the actual reflection_gaps output produced by the pipeline. Structurally certified; operationally blocked.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_FLN_002",
+        "gap_title": "Match criteria semantics (ordered vs unordered; rank constraints; additional_attr_evidence)",
+        "detail": "Spec doc L97 open question: 'Reflection Gaps are capped at 3 per assessment — does the FLN matcher key on the ORDERED top-3, or on the UNORDERED set?' GVD data appears consistent with either — every CVC for a given FLN shows the same gaps in the same order, so we cannot infer whether order is significant. Additionally, spec doc L59-64 suggests additional_attr_evidence (ATTR band checks) may supplement the gap signature; whether it's REQUIRED or OPTIONAL is undefined.",
+        "impact": "Determines the match logic per rule; affects tie-breaking and edge cases",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_FLN_003",
+        "gap_title": "FLN_010 signature irregularity ('Continuous improvement')",
+        "detail": "9 of 10 FLNs have signatures of the form 'X ≠ Y' (reflection gap labels). FLN_010 signature ends with 'Continuous improvement' which is a state label, not a gap label. Two candidate resolutions: (A) treat 'Continuous improvement' as a special positive marker (state label) — requires new atom type; (B) treat FLN_010 as a corner case that fires when reflection_gaps is minimal/empty (a 'default happy path' FLN). AC must select.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_FLN_004",
+        "gap_title": "No-reflection-gaps-fired fallback",
+        "detail": "Spec doc L98 open question: 'If no reflection gaps fire, is there a default FLN, or does the engine emit executable=false, reason=no_reflection_gaps_fired?' Related to GAP_FLN_003 if FLN_010 is the default path.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_FLN_005",
+        "gap_title": "Tie-break policy specification",
+        "detail": "See tie_break_policy.gap_description above. Candidates A/B/C enumerated; AC selection required.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_FLN_006",
+        "gap_title": "Internal candidate confidence surfacing",
+        "detail": "Spec doc L99 open question: does the internal candidate-confidence logic produce a confidence label used by the Identity engine, or stays entirely internal? Impacts fln_identity_mapping_v1 input shape.",
+        "blocking": false
+      }
+    ]
+  },
+  "certification_readiness_notes": {
+    "structural_readiness": "READY — 10 FLNs enumerated from GVD verbatim; catalogue, output contract, invariants all extracted.",
+    "operational_readiness": "BLOCKED — 5 blocking gaps (GAP_FLN_001..005). GAP_FLN_001 is the most consequential: the reflection-gap taxonomy conflict cannot be silently bridged.",
+    "activation_readiness": "PENDING AC ruling on all 5 blocking gaps + confirmation of Forward Compatible class + approval of this draft."
+  }
+}

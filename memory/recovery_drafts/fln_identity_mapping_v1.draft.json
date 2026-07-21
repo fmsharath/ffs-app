@@ -2,8 +2,22 @@
   "$schema_version": "1.0",
   "artifact_id": "fln_identity_mapping_v1",
   "artifact_version": "1.0.0",
-  "state": "recovery_draft_pending_ac_review",
+  "state": "recovery_accepted_activation_blocked_pending_upstream_and_shared_confidence",
   "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Recovery accepted. Synthetic IDs approved as implementation detail. No further recovery work required for this artifact. Activation blocked until (a) reflection_gap_fln_mapping_v1 activates, and (b) financial_age_confidence_rule_v1 is finalised (shared confidence model).",
+    "compatibility_class_confirmed": "Forward Compatible",
+    "governance_clarification_bound_2026_06_16": "Identity remains a PURE LOOKUP engine: Primary FLN → deterministic lookup → exactly one Identity. No scoring. No weighting. No heuristics. No probabilistic selection. No behavioural derivation beyond the certified mapping.",
+    "gap_decisions": {
+      "GAP_IDENTITY_001_confidence_split": "Identity does NOT define confidence. Ownership moved to financial_age_confidence_rule_v1 (or future dedicated confidence artifact). Identity returns identity_label only.",
+      "GAP_IDENTITY_002_low_confidence": "Identity NEVER emits LOW. If prerequisite evidence is insufficient, fail closed with executable=false, reason='dependency_unmet' or 'insufficient_evidence'. LOW is not emitted by this artifact.",
+      "GAP_IDENTITY_003_many_to_one": "Accept the faithful GVD mapping exactly as recovered. No discriminator rules added. Future refinement = separate governed artifact.",
+      "GAP_IDENTITY_004_tie_break": "Tie-breaks belong to upstream FLN engine. Identity accepts exactly one Primary FLN. If FLN cannot resolve deterministically, Identity fails closed with dependency_unmet:primary_fln.",
+      "GAP_IDENTITY_005_id_naming": "Synthetic IDs (IDENTITY_00N) accepted as internal stable identifiers. Identity labels remain canonical public contract. IDs immutable once frozen.",
+      "GAP_IDENTITY_006_confidence_model": "Deferred entirely until financial_age_confidence_rule_v1. No confidence field emitted by this artifact."
+    }
+  },
   "recovery_provenance": {
     "recovered_at": "2026-06-16",
     "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
@@ -112,13 +126,14 @@
   ],
   "output_contract": {
     "canonical_output_key": "financial_identity",
-    "canonical_output_shape": {
-      "identity_id": "string (optional pending GAP_IDENTITY_005; may be omitted)",
-      "identity_label": "string (REQUIRED, e.g. 'Calm Architect')",
-      "confidence": "string in {High, Medium, Low}"
+    "canonical_output_shape_post_ac_2026_06_16": {
+      "identity_id": "string (synthetic e.g. 'IDENTITY_001'; immutable once frozen)",
+      "identity_label": "string (canonical public contract, e.g. 'Calm Architect')"
     },
-    "canonical_over_archetype_rule": "When financial_identity and archetype disagree on their respective outputs, financial_identity is canonical (AC ruling 2026-06-15). Archetype engine consumes financial_identity as an input; not vice versa.",
-    "forbidden": ["multiple identities", "zero identity (fail-closed instead)", "tied identity (deterministic tie-break required)"]
+    "confidence_field_removed_note": "AC 2026-06-16: confidence field is NOT emitted by this artifact. Ownership moved to financial_age_confidence_rule_v1.",
+    "fail_closed_semantics": "If prerequisite evidence is insufficient OR upstream FLN is not deterministically resolved, engine returns executable=false with reason='dependency_unmet:primary_fln' or 'insufficient_evidence'. Never emits a low-confidence label.",
+    "canonical_over_archetype_rule": "When financial_identity and archetype disagree, financial_identity is canonical (AC ruling 2026-06-15). Archetype engine consumes financial_identity as an input.",
+    "forbidden": ["multiple identities", "zero identity (fail-closed instead)", "tied identity (upstream FLN engine responsibility)", "confidence field on output"]
   },
   "pending_ac_authorship_summary": {
     "gaps_requiring_ac_input": [

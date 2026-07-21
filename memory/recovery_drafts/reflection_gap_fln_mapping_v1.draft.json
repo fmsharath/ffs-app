@@ -2,8 +2,21 @@
   "$schema_version": "1.0",
   "artifact_id": "reflection_gap_fln_mapping_v1",
   "artifact_version": "1.0.0",
-  "state": "recovery_draft_pending_ac_review",
+  "state": "recovery_draft_ac_approved_gaps_deferred",
   "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Approved as Recovery Draft. FROZEN STATE preserved. Compatibility class: Forward Compatible.",
+    "gap_decisions": {
+      "GAP_FLN_001_taxonomy_mismatch": "Preserve both taxonomies as independent constitutional vocabularies. Introduce a FUTURE separate crosswalk artifact (NOT part of reflection_gap_fln_mapping_v1) that maps Reflection Gap ↔ Rules Engine taxonomies. Until then, recovery remains source-faithful with no forced normalisation.",
+      "GAP_FLN_002_match_semantics": "Deferred — preserve all candidate resolutions",
+      "GAP_FLN_003_fln_010_irregularity": "Deferred — preserve all candidate resolutions",
+      "GAP_FLN_004_no_gaps_fallback": "Deferred — preserve all candidate resolutions",
+      "GAP_FLN_005_tie_break_policy": "Deferred — preserve all candidate resolutions; no default behaviour implemented",
+      "GAP_FLN_006_candidate_confidence": "Informational only. Do NOT expose confidence until Identity and Financial Age recoveries establish a consistent confidence model."
+    },
+    "architectural_principle_bound_2026_06_16": "Where two constitutional sources use different terminology but describe related concepts, preserve both and introduce an explicit mapping layer rather than rewriting either source. Recovery remains faithful to original constitutional evidence."
+  },
   "recovery_provenance": {
     "recovered_at": "2026-06-16",
     "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",

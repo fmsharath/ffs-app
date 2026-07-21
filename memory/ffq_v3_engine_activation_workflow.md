@@ -420,6 +420,16 @@ Original order placed narrative_spec_v1 first because it has the lowest behaviou
 ### Superseded order (retained for provenance)
 Original order (2026-06-16 initial): narrative → readiness → fln_identity → reflection_gap_fln → contradiction → archetype → age_confidence.
 
+### Architectural principle — Faithful multi-source preservation (AC 2026-06-16)
+
+**Where two constitutional sources use different terminology but describe related concepts, preserve both and introduce an explicit mapping layer rather than rewriting either source.** Recovery must remain faithful to the original constitutional evidence.
+
+Practical consequence: when a recovery encounters a taxonomy conflict (as `reflection_gap_fln_mapping_v1` did between GVD reflection-gap labels and `rules_engine.contradiction_rules` labels), the correct output is:
+- Preserve both taxonomies verbatim in the recovery draft
+- Do NOT force normalisation of either source
+- Introduce a FUTURE separate crosswalk artifact as needed to bridge the taxonomies
+- The crosswalk artifact goes through the same Recovery → Spot Audit → AC Review → Freeze Candidate workflow
+
 ### Terminology update
 "Awaiting certified artifact" → "Awaiting recovered-and-certified artifact derived from existing constitutional sources."
 

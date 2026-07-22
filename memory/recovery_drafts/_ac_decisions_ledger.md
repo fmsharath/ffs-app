@@ -7,6 +7,8 @@
 **Cross-reference:** Every decision links back to `_cross_artifact_gaps.md#<group-anchor>` and to the affected artifact spot audits.
 **Author:** Recovery Agent, under AC directive to batch-approve ⭐ recommended options with the "Pending Final Activation Review" gate.
 **Date recorded:** 2026-06-16 (session under Artifact Recovery Amendment).
+**Amendments recorded on this file:**
+- 2026-06-16 · R02 approved (Q-band grammar spec). Deliverable: `q_band_grammar_spec_v1.draft.md`. All other residuals R01, R03–R10 remain pending. FROZEN STATE intact.
 
 ---
 
@@ -272,10 +274,22 @@ The following items are **not resolved by this provisional batch** and must be a
 - **Gates:** `financial_age_confidence_rule_v1` and `readiness_composite_rule_v1` activation.
 - **Decision required at final review:** Pass → thresholds certified. Fail → fall back to data-fit thresholds per G04 option B for failing dimensions, then re-verify.
 
-### R02 — Q-Band Grammar Spec Draft (G01)
+### R02 — Q-Band Grammar Spec Draft (G01) ✅ APPROVED
 - **Description:** Author the `{qid, band, in:[H|M|L]}` atom specification: which numeric window on each Q-question maps to which band label. Includes boot-invariant check that every Q-band atom's `qid` resolves to `rules_engine` and its `band` is a certified label.
 - **Gates:** G07 structural translation (cannot begin without grammar); `archetype_conditions_v1` and `contradiction_conditions_v1` activation.
-- **Decision required at final review:** Accept grammar draft or amend.
+- **Verdict:** **Approved.** Spec delivered at `/app/memory/recovery_drafts/q_band_grammar_spec_v1.draft.md`.
+- **Status:** *Provisional AC Approval – Pending Final Activation Review* (approval scope: grammar schema, operators, bands, precedence, validation rules only; NO behavioural changes; NO engine activation; backward-compatibility floor preserved byte-identically).
+- **Constraint set met:**
+  - ✅ Normative (V1..V10 validation rules; §6 evaluation semantics).
+  - ✅ Deterministic (§6.1 invariant; §6.6 unordered-children semantics; §9 hash stability).
+  - ✅ Backward compatible (§2 floor; V10 loader check; no existing atom altered).
+  - ✅ Operators, bands, precedence, validation rules defined (§§4–7).
+  - ✅ No behavioural changes (§1 non-goals; §11 explicit exclusions).
+  - ✅ No engine activation (§13 checklist deferred to first-use activation).
+- **Follow-up work (separate deliverable, still pending):**
+  - **`q_band_thresholds_v1.json`** — the per-`qid` numeric range table. Schema fixed in §4.2; content authored under R05/R08 gates.
+- **Rollback:** §12 — atom removal restores byte-identical pre-R02 state.
+- **Constitutional refs:** `q_band_grammar_spec_v1.draft.md §§1-15`; `_cross_artifact_gaps.md#g01`; `archetype_conditions_v1.spot_audit.md §3, §8`; `contradiction_conditions_v1.spot_audit.md §4, §8`.
 
 ### R03 — Contradiction Structural Translation Batch 1 Bit-Parity (G07 + G02)
 - **Description:** Batch 1 = 6 Cross-Question rules. Verify structured form emits bit-identical output vs current Sprint 4 evaluator across GVD 50 CVCs.
@@ -326,7 +340,7 @@ The following items are **not resolved by this provisional batch** and must be a
 
 With the provisional approvals above, the activation chain gates through the following residual sequence:
 
-1. **R02** (Q-band grammar spec draft) → enables R03 and G07.
+1. ~~**R02** (Q-band grammar spec draft)~~ ✅ **APPROVED** — spec delivered at `q_band_grammar_spec_v1.draft.md`. Unblocks G07 grammar target; content of `q_band_thresholds_v1.json` remains outstanding.
 2. **R01** (empirical validation replay) → certifies G03/G04 → **`financial_age_confidence_rule_v1`** becomes the first activation candidate.
 3. **R03** (contradiction Batch 1 bit-parity) → confirms G02.
 4. **R05** (GVD extension) → runs in parallel with R03; unblocks archetype + contradiction empirical certification.
@@ -336,7 +350,7 @@ With the provisional approvals above, the activation chain gates through the fol
 8. **R09** (prose deliverables) → spans the timeline.
 9. **R06, R10** — non-blocking / continuous audit.
 
-The next AC ruling required to break ground is **R02** (grammar spec draft). Once R02 is approved, R01 can execute in parallel and the first activation candidate (`financial_age_confidence_rule_v1`) enters Phase 2 readiness.
+The next AC ruling required to break ground is now **R01** (empirical validation replay for G03/G04 candidate thresholds). Once R01 is approved, `financial_age_confidence_rule_v1` enters Phase 2 readiness.
 
 ---
 

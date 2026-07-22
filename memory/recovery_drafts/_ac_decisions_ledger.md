@@ -10,6 +10,10 @@
 **Amendments recorded on this file:**
 - 2026-06-16 · R02 approved (Q-band grammar spec). Deliverable: `q_band_grammar_spec_v1.draft.md`. All other residuals R01, R03–R10 remain pending. FROZEN STATE intact.
 - 2026-06-16 · R01 executed — **FAIL**. Report: `r01_empirical_validation_report_v1.draft.md`. G03 = 60% precision (HIGH-vs-MEDIUM discriminator wrong axis); G04 = 20% precision (systematic under-prediction). No thresholds altered. 6 new AC review items opened (AI-R01-01..06). Follow-up = R01' after AC re-authors candidates. Baseline preserved. FROZEN STATE intact.
+- 2026-06-16 · R01 reclassified — **Failed Validation (expected and valuable).** RCAs delivered:
+  - `rca_confidence_v1.draft.md` — root cause: discriminator axis absent from response corpus (fixture-position pattern `[H,H,M,M,H]`). 3 alternative deterministic models proposed (Follow-up / Variance / Fixture-proxy). No winner.
+  - `rca_readiness_v1.draft.md` — root cause: classifier grain wrong (discrete band-count on a continuous signal). 3 alternative deterministic models proposed (Dim Mean / overall_ffq / Per-Dim Predicates). No winner.
+  - AC directive standing: re-author discriminator and classifier before revisiting thresholds. FROZEN STATE intact.
 
 ---
 
@@ -268,29 +272,33 @@
 
 The following items are **not resolved by this provisional batch** and must be addressed before any Phase 2 activation is authorised. They are the gates that convert *provisional* verdicts into *certified* verdicts for the specific engines they touch.
 
-### R01 — Empirical Validation Replay (G03 + G04) ⚠️ EXECUTED — FAIL (Returned to AC)
+### R01 — Empirical Validation Replay (G03 + G04) ⚠️ **FAILED VALIDATION (expected and valuable)** — RCAs delivered
 - **Description:** Execute a 50-CVC replay using G03 candidate confidence rule + G04 candidate thresholds; verify the rule reproduces:
   - Readiness distribution: 5 / 35 / 5 / 5 across READY_001..004.
   - Age-confidence distribution: 30 HIGH / 20 MEDIUM / 0 LOW.
 - **Gates:** `financial_age_confidence_rule_v1` and `readiness_composite_rule_v1` activation.
-- **Verdict:** **FAIL — neither candidate rule certified.** Report delivered at `/app/memory/recovery_drafts/r01_empirical_validation_report_v1.draft.md`.
-  - **G03 confidence:** 60.0% precision (30/50). All 50 CVCs have `valid_pillar_ratio = 1.0` → candidate collapses to a single HIGH branch; 20 MEDIUMs mis-predicted as HIGH. Discriminator axis is wrong.
-  - **G04 readiness:** 20.0% precision (10/50). READY_001 and READY_004 recall = 100% each; READY_002 (35 cases) misclassified as READY_001; READY_003 (5 cases) misclassified as READY_002. Systematic under-prediction by one band.
-- **Constraint honoured:** No threshold altered. No axis re-selected. Every mismatch returned to AC as a review item (AI-R01-01..06).
-- **AC review items opened by R01:**
-  - AI-R01-01 (P0) — G03 discriminator axis selection (options: min_pillar_status, contradiction count, ATTR spread, follow-up enrichment, composite).
-  - AI-R01-02 (P0) — G03 MEDIUM under-detection (coupled to AI-R01-01).
-  - AI-R01-03 (P0) — G04 dim-band threshold calibration or state-classifier grain.
-  - AI-R01-04 (P1) — G04 READY_003 misclassification (coupled to AI-R01-03).
-  - AI-R01-05 (advisory) — GVD lacks partial-response CVCs; couples with R05.
-  - AI-R01-06 (informational) — Baseline preservation confirmed post-replay.
-- **Effect on activation order:** `financial_age_confidence_rule_v1` and `readiness_composite_rule_v1` **DO NOT enter Phase 2 readiness** on R01 alone. They require:
-  1. AC rulings on AI-R01-01/02/03/04.
-  2. R01' re-execution against revised candidates.
-  3. Then the sealed 8-step atomic activation loop.
-- **Follow-up gate:** **R01'** — re-run the same validation harness (deterministic; pipeline unchanged) against AC's revised G03/G04 candidates. Predictor functions are the only surface that changes; report structure preserved.
-- **Baseline verification:** Post-replay pytest = `167 passed / 38 strict xfailed`. Unchanged. FROZEN STATE intact.
-- **Constitutional refs:** `r01_empirical_validation_report_v1.draft.md §§1-11`; `_cross_artifact_gaps.md#g03`, `#g04`; `readiness_composite_rule_v1.draft.json §composite_states`; `financial_age_confidence_rule_v1.draft.json`.
+- **Verdict:** **FAILED VALIDATION (expected and valuable).** Report delivered at `/app/memory/recovery_drafts/r01_empirical_validation_report_v1.draft.md`.
+  - **G03 confidence:** 60.0% precision (30/50). All 50 CVCs have `valid_pillar_ratio = 1.0` → candidate collapses to a single HIGH branch. Zero MEDIUM detection.
+  - **G04 readiness:** 20.0% precision (10/50). Extremes at 100% recall (READY_001, READY_004); middle bands systematically under-predicted (READY_002 → READY_001, READY_003 → READY_002).
+- **AC ruling on failure:**
+  - **AI-R01-01 / AI-R01-02:** Re-author the confidence discriminator. Do not tune thresholds until discriminator is defined. **RCA delivered:** `rca_confidence_v1.draft.md`.
+  - **AI-R01-03 / AI-R01-04:** Re-author the readiness classifier before revisiting thresholds. **RCA delivered:** `rca_readiness_v1.draft.md`.
+- **RCA findings (headline):**
+  - **Confidence:** The discriminator axis does not exist in the response corpus. GVD confidence labels follow a fixture-position pattern `[H, H, M, M, H]` across all 10 FLN blocks; every response-derived signal preserves the 3:2 ratio. **Structural, not tunable.** 3 alternative models proposed (A: Follow-up enrichment · B: Pipeline variance · C: Fixture-proxy). **No winner selected.**
+  - **Readiness:** Classifier grain is wrong (discrete-band-count on a signal that is continuous). Per-state `overall_ffq_score` and per-dim mean are cleanly separated across the 4 states; the count-based classifier collapses this signal. **Grain, not threshold.** 3 alternative models proposed (A: Dim mean · B: overall_ffq band · C: Per-dim min/max predicates). **No winner selected.**
+- **Constraint honoured:** No threshold altered. No discriminator or grain selected. No engine or code path modified. Every finding returned to AC.
+- **Effect on activation order:** `financial_age_confidence_rule_v1` and `readiness_composite_rule_v1` remain **NOT ready for Phase 2.** Now require:
+  1. AC ruling on discriminator axis (Confidence) and classifier grain (Readiness).
+  2. AC authorship of candidate rule on selected axis/grain (thresholds enter here).
+  3. Confidence requires GVD extension along the chosen axis (couples with R05); Readiness can validate against existing GVD once grain and thresholds are chosen.
+  4. **R01'** re-run against revised candidates.
+  5. Then the sealed 8-step atomic activation loop.
+- **Follow-up gate:** **R01'** — reusable predictor harness; new candidates plug into the same 50-CVC replay skeleton.
+- **Baseline verification:** Post-RCA pytest = `167 passed / 38 strict xfailed`. Unchanged. FROZEN STATE intact.
+- **Constitutional refs:**
+  - Report: `r01_empirical_validation_report_v1.draft.md §§1-11`.
+  - RCAs: `rca_confidence_v1.draft.md §§1-9`; `rca_readiness_v1.draft.md §§1-9`.
+  - `_cross_artifact_gaps.md#g03`, `#g04`; `readiness_composite_rule_v1.draft.json §composite_states`; `financial_age_confidence_rule_v1.draft.json`.
 
 ### R02 — Q-Band Grammar Spec Draft (G01) ✅ APPROVED
 - **Description:** Author the `{qid, band, in:[H|M|L]}` atom specification: which numeric window on each Q-question maps to which band label. Includes boot-invariant check that every Q-band atom's `qid` resolves to `rules_engine` and its `band` is a certified label.

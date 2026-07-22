@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import jsPDF from "jspdf";
 import { fetchShareCard, fetchNarrative } from "../lib/v3api";
 
 /**
@@ -77,11 +78,182 @@ export default function V3ResultsScaffold() {
         </div>
 
         <ShareCardSlots slots={shareCard?.slots ?? []} />
+        <OnboardingBanner narrative={narrative} />
         <NarrativeBlocks narrative={narrative} />
+        <DownloadSnapshotButton
+          assessmentId={assessmentId}
+          narrative={narrative}
+        />
         <IntegrityFooter shareCard={shareCard} narrative={narrative} />
       </main>
     </div>
   );
+}
+
+// ---------------------------------------------------------------------------
+// First-run onboarding banner — shown whenever any block is pending.
+// Explains that the reflection becomes richer as certified engines activate.
+// NEVER invents copy about what those engines will say.
+// ---------------------------------------------------------------------------
+function OnboardingBanner({ narrative }) {
+  if (!narrative) return null;
+  const blocks = narrative.blocks ?? [];
+  const pendingCount = blocks.filter((b) => b.prose === null || b.prose === undefined).length;
+  const activeCount  = blocks.length - pendingCount;
+  if (pendingCount === 0) return null;
+
+  return (
+    <section
+      className="mt-6 rounded-xl border border-[#C6A052]/40 bg-[#FDF9EF] px-5 py-4"
+      data-testid="v3-onboarding-banner"
+    >
+      <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#C6A052] mb-1">
+        Reflection preview
+      </div>
+      <p className="text-sm text-[#0F1E47] leading-relaxed">
+        This is an early view. {activeCount} of {blocks.length} sections are ready today.
+        The remaining {pendingCount} — listed below as <span className="font-mono text-[11px]">Composing soon</span> —
+        will fill in automatically as the underlying deterministic engines are certified.
+        No copy is written until the engine behind it is live, so you&apos;ll only ever see verified output.
+      </p>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Download deterministic snapshot as PDF — uses ONLY currently rendered
+// narrative blocks. No invented copy; no server round-trip; no API change.
+// ---------------------------------------------------------------------------
+function DownloadSnapshotButton({ assessmentId, narrative }) {
+  const [busy, setBusy] = useState(false);
+  if (!narrative) return null;
+
+  const activeBlocks = (narrative.blocks ?? []).filter(
+    (b) => b.prose !== null && b.prose !== undefined
+  );
+  const pendingBlocks = (narrative.blocks ?? []).filter(
+    (b) => b.prose === null || b.prose === undefined
+  );
+
+  async function handleClick() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      buildSnapshotPdf({ assessmentId, narrative, activeBlocks, pendingBlocks });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const disabled = busy || activeBlocks.length === 0;
+
+  return (
+    <div className="mt-8 flex justify-end" data-testid="v3-snapshot-download-wrap">
+      <button
+        type="button"
+        onClick={handleClick}
+        disabled={disabled}
+        data-testid="v3-snapshot-download-btn"
+        className={
+          "inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs uppercase tracking-[0.22em] font-bold " +
+          (disabled
+            ? "border-[#D8D6D0] text-[#A1A39D] cursor-not-allowed"
+            : "border-[#0F1E47] text-[#0F1E47] hover:bg-[#0F1E47] hover:text-white transition-colors")
+        }
+      >
+        {busy ? "Preparing…" : "Download snapshot"}
+      </button>
+    </div>
+  );
+}
+
+function buildSnapshotPdf({ assessmentId, narrative, activeBlocks, pendingBlocks }) {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const pageW = pdf.internal.pageSize.getWidth();
+  const pageH = pdf.internal.pageSize.getHeight();
+  const margin = 48;
+  const contentW = pageW - margin * 2;
+
+  // Header band
+  pdf.setFillColor(15, 30, 71);
+  pdf.rect(0, 0, pageW, 96, "F");
+  pdf.setTextColor(255, 255, 255);
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(18);
+  pdf.text("Your Reflection", margin, 46);
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(10);
+  pdf.text("Financial Fitness Quotient — deterministic snapshot", margin, 66);
+  pdf.setTextColor(198, 160, 82);
+  pdf.text(new Date().toLocaleDateString(), pageW - margin, 66, { align: "right" });
+
+  // Meta band
+  pdf.setTextColor(96, 109, 113);
+  pdf.setFontSize(8);
+  pdf.setFont("helvetica", "normal");
+  const shaShort = (narrative.canonical_outputs_hash || "").slice(0, 12);
+  const meta = `AINC ${narrative.ainc_engine_version} · Runtime ${narrative.runtime_hash_version} · SHA ${shaShort} · Assessment ${assessmentId.slice(0, 12)}`;
+  pdf.text(meta, margin, 116);
+
+  // Body
+  let y = 148;
+  pdf.setTextColor(15, 30, 71);
+
+  for (const b of activeBlocks) {
+    if (y > pageH - 96) {
+      pdf.addPage();
+      y = margin;
+    }
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(9);
+    pdf.setTextColor(161, 163, 157);
+    pdf.text((BLOCK_TITLES[b.block_key] ?? b.block_key).toUpperCase(), margin, y);
+    y += 14;
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(11);
+    pdf.setTextColor(15, 30, 71);
+    const lines = pdf.splitTextToSize(b.prose, contentW);
+    pdf.text(lines, margin, y);
+    y += lines.length * 14 + 14;
+  }
+
+  // Pending footer — no invented copy, just a truthful list of what's not yet live.
+  if (pendingBlocks.length > 0) {
+    if (y > pageH - 120) {
+      pdf.addPage();
+      y = margin;
+    }
+    y += 8;
+    pdf.setDrawColor(216, 214, 208);
+    pdf.line(margin, y, pageW - margin, y);
+    y += 20;
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(9);
+    pdf.setTextColor(161, 163, 157);
+    pdf.text("COMPOSING SOON", margin, y);
+    y += 16;
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(9);
+    for (const b of pendingBlocks) {
+      const title = BLOCK_TITLES[b.block_key] ?? b.block_key;
+      pdf.setTextColor(15, 30, 71);
+      pdf.text(title, margin, y);
+      pdf.setTextColor(161, 163, 157);
+      pdf.text(b.pending_reason || "pending", pageW - margin, y, { align: "right" });
+      y += 14;
+    }
+  }
+
+  // Bottom disclosure
+  pdf.setFontSize(7);
+  pdf.setTextColor(161, 163, 157);
+  pdf.text(
+    "Every line above was produced by a certified deterministic engine. No AI-generated prose has been added.",
+    margin,
+    pageH - 24
+  );
+
+  pdf.save(`ffq-reflection-${assessmentId.slice(0, 12)}.pdf`);
 }
 
 // ---------------------------------------------------------------------------

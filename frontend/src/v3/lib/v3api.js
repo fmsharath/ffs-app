@@ -52,13 +52,17 @@ export async function fetchShareCard(assessmentId) {
 /**
  * Sprint 6 — AINC narrative consumer.
  *
- * Returns the narrative block taxonomy. Until AINC activates, every
- * block.prose is null and block.pending_reason carries the diagnostic.
- * UI MUST treat null prose as "narrative pending" — never substitute.
+ * AINC v0.1.0-scaffold: deterministic renderer over persisted
+ * canonical_outputs. Blocks whose upstream engines are certified render
+ * `prose`; blocks whose engines are still stub return `prose:null` with
+ * `pending_reason: "pending_artifact:*.json"`. Consumers MUST render
+ * pending states as-is — never substitute prose client-side.
  *
  * Response shape:
- *   { ainc_engine_version, executable, reason, blocks: [...] }
- * - executable: false (current) → the entire narrative layer is pending
+ *   { ainc_engine_version, executable, reason,
+ *     blocks: [{ block_key, canonical_output_keys, prose, pending_reason }] }
+ * - executable: true iff at least one block renders prose.
+ * - reason: top-level pending_artifact:narrative_spec when no block renders.
  */
 export async function fetchNarrative(assessmentId) {
   const { data } = await v3api.get(`/assessments/${assessmentId}/narrative`);

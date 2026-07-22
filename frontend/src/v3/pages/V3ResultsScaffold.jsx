@@ -142,48 +142,108 @@ function renderSlotValue(value) {
 // ---------------------------------------------------------------------------
 // Narrative blocks — fail-closed on null prose.
 // ---------------------------------------------------------------------------
+// Human-readable titles per block_key. The block_key vocabulary is a
+// backend governance contract (see backend/v3/services/ainc_renderer.py
+// BLOCK_SPECS). Keep this table in sync with new block_keys as they land.
+const BLOCK_TITLES = {
+  overall_score:         "Overall score",
+  opening_identity:      "Financial identity",
+  financial_age:         "Financial age",
+  age_confidence:        "Age confidence",
+  pillar_strengths:      "Pillar strengths",
+  behavioural_readiness: "Behavioural readiness",
+  primary_fln:           "Primary reflection",
+  growth_edges:          "Growth edges",
+};
+
+function titleForBlock(block_key) {
+  return BLOCK_TITLES[block_key] ?? block_key;
+}
+
 function NarrativeBlocks({ narrative }) {
   if (!narrative) return null;
   const blocks = narrative.blocks ?? [];
+  if (!blocks.length) return null;
+
+  const activeBlocks  = blocks.filter((b) => b.prose !== null && b.prose !== undefined);
+  const pendingBlocks = blocks.filter((b) => b.prose === null || b.prose === undefined);
 
   return (
     <section className="mt-12" data-testid="v3-narrative">
       <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-3">
         Narrative
       </div>
-      <div className="rounded-xl border border-dashed border-[#D8D6D0] bg-white/60 px-5 py-6">
-        {narrative.executable === false ? (
-          <div data-testid="v3-narrative-pending" className="text-sm text-[#606D71]">
-            <div className="font-display font-bold text-[#0F1E47] mb-2">
-              Narrative composing soon.
-            </div>
-            <div className="text-xs uppercase tracking-[0.22em] text-[#A1A39D] mb-3">
-              {narrative.reason ?? "pending"}
-            </div>
-            <ul className="space-y-1.5">
-              {blocks.map((b) => (
-                <li key={b.block_key} data-testid={`v3-narrative-block-${b.block_key}`} className="text-xs text-[#606D71]">
-                  <span className="font-bold text-[#0F1E47]">{b.block_key}</span>
-                  {" — "}
-                  <span className="text-[#A1A39D]">{b.pending_reason}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {blocks.map((b) => (
-              <div key={b.block_key} data-testid={`v3-narrative-block-${b.block_key}`}>
-                {b.prose ? (
-                  <p className="text-[#0F1E47] leading-relaxed">{b.prose}</p>
-                ) : (
-                  <PendingMark reason={b.pending_reason} testidSuffix={b.block_key} />
-                )}
+
+      {/* Active blocks — every prose string comes from the deterministic
+          AINC renderer. Never edited or interpolated client-side. */}
+      {activeBlocks.length > 0 && (
+        <div
+          className="rounded-xl border border-[#D8D6D0] bg-white px-5 py-5 space-y-5"
+          data-testid="v3-narrative-active"
+        >
+          {activeBlocks.map((b) => (
+            <div
+              key={b.block_key}
+              data-testid={`v3-narrative-block-${b.block_key}`}
+              data-pending="false"
+            >
+              <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-1">
+                {titleForBlock(b.block_key)}
               </div>
-            ))}
+              <p
+                className="text-[#0F1E47] leading-relaxed"
+                data-testid={`v3-narrative-prose-${b.block_key}`}
+              >
+                {b.prose}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Pending blocks — surfaced honestly with their pending_artifact:*
+          reason. UI NEVER substitutes prose for these. */}
+      {pendingBlocks.length > 0 && (
+        <div
+          className="mt-4 rounded-xl border border-dashed border-[#D8D6D0] bg-white/60 px-5 py-5"
+          data-testid="v3-narrative-pending"
+        >
+          <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-3">
+            Composing soon
           </div>
-        )}
-      </div>
+          <ul className="space-y-2">
+            {pendingBlocks.map((b) => (
+              <li
+                key={b.block_key}
+                data-testid={`v3-narrative-block-${b.block_key}`}
+                data-pending="true"
+                className="flex items-baseline justify-between gap-4"
+              >
+                <span className="text-sm text-[#0F1E47] font-medium">
+                  {titleForBlock(b.block_key)}
+                </span>
+                <span
+                  className="text-[10px] uppercase tracking-[0.22em] text-[#A1A39D] font-mono normal-case tracking-normal"
+                  data-testid={`v3-narrative-pending-reason-${b.block_key}`}
+                >
+                  {b.pending_reason ?? "pending"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Fully-pending state (no active blocks at all) — surface the
+          top-level executable=false diagnostic for AINC. */}
+      {activeBlocks.length === 0 && narrative.executable === false && (
+        <div
+          className="mt-2 text-xs uppercase tracking-[0.22em] text-[#A1A39D]"
+          data-testid="v3-narrative-fully-pending-reason"
+        >
+          {narrative.reason ?? "pending"}
+        </div>
+      )}
     </section>
   );
 }

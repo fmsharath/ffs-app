@@ -17,6 +17,7 @@
 - 2026-06-16 · **AI-R01-01a selected: Model A (Follow-Up Enrichment Signal)** for confidence. Deterministic spec delivered: `confidence_engine_spec_v1.draft.md`. Discriminator axis locked. Thresholds NOT proposed. Required new fields identified: `followup_catalogue.applicable_when`, `followup_catalogue.completion_predicate`, `followup_enrichment_index`, `followup_evidence_gaps`, `T_HIGH`, `T_MEDIUM`, `T_NULL_RATIO`. GVD extension (R05) required for R01' validation. FROZEN STATE intact.
 - 2026-06-16 · **AI-R01-03a selected: Model A (Continuous Mean of Dim Scores)** for readiness. Deterministic spec delivered: `readiness_engine_spec_v1.draft.md`. Classifier grain locked (arithmetic mean of 5 dim scores; 5-band cascade). Thresholds NOT proposed. Required new fields identified: `readiness_dim_mean`, `readiness_dim_scores`, `T_EXCEPTIONAL`, `T_HIGH`, `T_MEDIUM`. GVD extension NOT required — current 50 CVCs already separate cleanly. FROZEN STATE intact.
 - 2026-06-16 · **Readiness threshold candidates authored + R01' PASSED 50/50.** Deliverable: `readiness_thresholds_v1.draft.md`. Midpoints of empirical gaps: `T_MEDIUM = 26.3810`, `T_HIGH = 55.1834`, `T_EXCEPTIONAL = 74.5342`. All 3 strictly inside gaps with margins ≥ 3.9 points. Full-diagonal confusion matrix. `readiness_composite_rule_v1` has cleared all technical preconditions for Phase 2 activation; awaits explicit AC command. Confidence remains blocked (follow-up catalogue + GVD extension + threshold table). FROZEN STATE intact.
+- 2026-06-16 · **Readiness Phase 2 atomic activation attempted — ABORTED (rolled back to unchanged system).** All 8 steps executed through post-activation certification. Certification tripped on 4 pre-existing synthetic-golden tests in `backend/v3/tests/test_sprint3.py::TestSyntheticGoldens` (`all_high`, `all_low`, `mixed`, `with_nas`). Root cause: the goldens capture the top-level `replay_fingerprint` scalar which is computed over the full pipeline result including `behavioural_readiness`. When the engine flips from fail-closed stub to executable, its canonical output object changes byte-shape, so the pipeline-level `replay_fingerprint` changes for new runs. Per AC directive *"If any certification check fails, abort and leave the system unchanged"*, all changes were reverted; `git status` is clean; baseline `167 passed / 38 xfailed` preserved. See failure/remediation analysis in ledger §R11 for the governance path forward. FROZEN STATE intact.
 
 ---
 
@@ -363,6 +364,18 @@ The following items are **not resolved by this provisional batch** and must be a
 - **Gates:** Preserves G02's Forward Compatible ruling.
 - **Decision required at final review:** All 98 rules confirmed diagnostic → certified. Any mutating rule → re-classify compat class and re-open G02.
 
+### R11 — Synthetic Golden Fingerprint Coupling 🚧 BLOCKS READINESS ACTIVATION
+- **Description:** 2026-06-16 attempted Phase 2 activation of `readiness_composite_rule_v1` tripped 4 synthetic-golden tests in `backend/v3/tests/test_sprint3.py::TestSyntheticGoldens` (`all_high`, `all_low`, `mixed`, `with_nas`). Root cause: the goldens pin `result["replay_fingerprint"]` (a scalar hash over the entire pipeline output), which naturally changes when any Sprint 5 engine flips from fail-closed stub to executable because `behavioural_readiness` now emits populated content instead of the stub envelope.
+- **Rollback attestation (2026-06-16):** all activation-side changes were reverted atomically. Files touched during the attempt (`readiness_composite_rule_v1.json`, `readiness_composite_rule_v1_generate.py`, `readiness_composite_rule_v1.activation_spot_audit.md`, `test_readiness_activation.py`, and reversible edits to `config_manifest.json`, `loader.py`, `sprint5_engines.py`, `test_sprint5.py`) were removed or `git checkout -- <file>`d. Post-rollback `git status` on `backend/`, `scripts/`, `memory/` shows only this ledger modified. Baseline `167 passed / 38 xfailed` verified unchanged.
+- **Governance question (AC ruling required):**
+  - **(A) Mechanics-only test-fixture refresh.** Goldens are pipeline-output snapshots for regression detection, refreshed whenever the engine set changes. Persisted `canonical_outputs` rows, `canonical_outputs_hash`, `assessment_runtime_hash`, `runtime_hash_version` — the actual "historical fixtures" per the compat-class definition — remain byte-identical because nothing has been persisted yet for this engine. **Advisory interpretation: this is Backward Compatible; goldens regeneration is mechanics-only per the reference-template doctrine (§Classification rules for deviations).**
+  - **(B) Reclassify activation as Forward Compatible.** `replay_fingerprint` is a first-class scalar that older runtimes would compute differently for the same historical snapshots. Requires min-runtime-version declaration + legacy-recipe verification test.
+  - **(C) Reclassify activation as Breaking Change.** Treats goldens as historical fixtures whose invalidation constitutes a break. Requires full Breaking-Change evidence.
+- **Effect on activation order:** Readiness activation is BLOCKED on this ruling. All prior technical preconditions (grain locked, thresholds authored, R01' 50/50) remain satisfied — no work regressed. Confidence remains independently blocked.
+- **Path forward if AC rules (A):** re-execute activation with the additional mechanics-only step of refreshing the 4 synthetic golden files (`test_sprint3.py::TestSyntheticGoldens` re-materialises them automatically after `git rm`), documented in the activation acceptance doc.
+- **Path forward if AC rules (B) or (C):** substantially larger PR surface — min-runtime-version dispatch, legacy-recipe fingerprint functions, additional invariants; requires fresh AC approval citing the higher class.
+- **Constitutional refs:** `ffq_v3_engine_activation_workflow.md §§Governance Compatibility Principle, Reference-template doctrine, Independent release + reversibility guardrail`; `backend/v3/tests/test_sprint3.py::TestSyntheticGoldens`.
+
 ---
 
 ## Approval-order recap (unblocked by this ledger)
@@ -380,10 +393,10 @@ With the provisional approvals above, the activation chain gates through the fol
 9. **R06, R10** — non-blocking / continuous audit.
 
 The next AC ruling required to break ground is now:
-- **Explicit Phase 2 activation command for `readiness_composite_rule_v1`** — all technical preconditions cleared (grain locked, thresholds authored, R01' passed 50/50). Awaiting AC command to execute the sealed 8-step atomic activation loop.
+- **Rule on R11 (synthetic golden fingerprint coupling)** — options A / B / C. Blocks Readiness Phase 2 activation.
 - **Confidence remains blocked** pending: follow-up catalogue authorship, GVD extension (R05 couple), confidence threshold table, R01' Confidence.
 
-Readiness is the first Sprint 5 engine cleared for Phase 2 activation. Confidence follows once its three blockers land.
+Readiness activation attempted on 2026-06-16 and safely rolled back per AC directive. All technical preconditions still met; awaiting R11 governance ruling to re-attempt.
 
 ---
 

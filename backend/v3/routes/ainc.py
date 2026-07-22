@@ -25,6 +25,7 @@ from pydantic import BaseModel
 
 from ..services import observability
 from ..services.integrity_verifier import verify_pipeline_run_or_fail
+from ..services import ainc_renderer
 
 _log = logging.getLogger("ffq.v3.ainc")
 
@@ -46,12 +47,15 @@ def _col_pipeline_runs():
     return _get_db()["v3_pipeline_runs"]
 
 
-# AINC engine version — bumped only via governance when narrative spec arrives.
-AINC_ENGINE_VERSION: str = "0.0.0-stub"
+# AINC engine version — bumped when the renderer changes behaviour.
+# 0.1.0-scaffold: deterministic renderer for currently-certified engines
+# (Sprint 3 overall/pillars/financial_age + Sprint 5 behavioural_readiness).
+# Stub engines' blocks return pending_reason. Backward Compatible.
+AINC_ENGINE_VERSION: str = "0.1.0-scaffold"
 
-# Pending-artifact reason — surfaced on every narrative slot until the
-# certified narrative-spec artifact is delivered. This is the AINC equivalent
-# of the Sprint 5 engine stubs' `pending_artifact:*` reason codes.
+# Top-level pending reason surfaced when NO block can render prose.
+# (Once at least one block renders, the top-level executable flips true
+# and this reason is None.)
 AINC_PENDING_REASON: str = "pending_artifact:narrative_spec"
 
 
@@ -84,35 +88,31 @@ class NarrativeResponse(BaseModel):
     reason: str | None
 
 
-# Block taxonomy — locked structure that future narrative spec will fill in.
-# This taxonomy is governance-mandated: blocks define which canonical_outputs
-# each prose chunk verbalises, so the spec author can map 1:1 without renaming.
-_NARRATIVE_BLOCKS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("opening", ("financial_identity", "archetype", "overall_ffq")),
-    ("age_and_readiness", ("financial_age", "financial_age_confidence",
-                          "readiness", "behavioural_readiness")),
-    ("strengths", ("pillar_scores", "score_band")),
-    ("growth_edges", ("contradictions", "reflection_gaps")),
-    ("primary_fln", ("primary_fln",)),
-    ("opportunities", ("opportunities",)),
-    ("closing", ("lead_signals",)),
-)
+# Block taxonomy is now owned by services/ainc_renderer.py (BLOCK_SPECS,
+# BLOCK_ORDER). The route is a thin wrapper: read persisted canonical_outputs,
+# delegate to renderer, wrap in the response envelope. The renderer is
+# purely deterministic; adding new engines simply flips their blocks from
+# pending_reason → prose without any API change.
 
 
 def _build_narrative(row: dict[str, Any]) -> NarrativeResponse:
-    """Stub builder. Every block is fail-closed — prose=None, pending_reason
-    set. The structural taxonomy IS returned (block_key + which canonical
-    outputs feed each block) so downstream consumers can wire layout while
-    AINC remains pending.
+    """Deterministic narrative builder over the persisted canonical_outputs.
+
+    Blocks whose upstream engines are certified emit prose; blocks whose
+    upstream engines are still stubs emit `pending_reason` with `prose=None`.
+    The top-level `executable` flag is True when at least one block renders.
     """
+    canonical_outputs = row.get("canonical_outputs") or {}
+    rendered = ainc_renderer.render_narrative(canonical_outputs)
+    any_executable = any(b["prose"] is not None for b in rendered)
     blocks = [
         NarrativeBlock(
-            block_key=key,
-            canonical_output_keys=list(co_keys),
-            prose=None,
-            pending_reason=AINC_PENDING_REASON,
+            block_key=b["block_key"],
+            canonical_output_keys=b["canonical_output_keys"],
+            prose=b["prose"],
+            pending_reason=b["pending_reason"],
         )
-        for key, co_keys in _NARRATIVE_BLOCKS
+        for b in rendered
     ]
     return NarrativeResponse(
         ainc_engine_version=AINC_ENGINE_VERSION,
@@ -123,8 +123,8 @@ def _build_narrative(row: dict[str, Any]) -> NarrativeResponse:
         runtime_hash=row["runtime_hash"],
         runtime_hash_version=row["runtime_hash_version"],
         blocks=blocks,
-        executable=False,
-        reason=AINC_PENDING_REASON,
+        executable=any_executable,
+        reason=None if any_executable else AINC_PENDING_REASON,
     )
 
 
@@ -164,5 +164,6 @@ async def narrative_latest(assessment_id: str) -> NarrativeResponse:
             raise
         observability.increment("v3.narrative.served")
         obs["outcome"] = "served"
-        obs["executable"] = False  # AINC currently fail-closed
-        return _build_narrative(row)
+        response = _build_narrative(row)
+        obs["executable"] = response.executable
+        return response

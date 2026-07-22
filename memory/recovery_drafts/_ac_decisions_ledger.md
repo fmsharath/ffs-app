@@ -16,6 +16,7 @@
   - AC directive standing: re-author discriminator and classifier before revisiting thresholds. FROZEN STATE intact.
 - 2026-06-16 · **AI-R01-01a selected: Model A (Follow-Up Enrichment Signal)** for confidence. Deterministic spec delivered: `confidence_engine_spec_v1.draft.md`. Discriminator axis locked. Thresholds NOT proposed. Required new fields identified: `followup_catalogue.applicable_when`, `followup_catalogue.completion_predicate`, `followup_enrichment_index`, `followup_evidence_gaps`, `T_HIGH`, `T_MEDIUM`, `T_NULL_RATIO`. GVD extension (R05) required for R01' validation. FROZEN STATE intact.
 - 2026-06-16 · **AI-R01-03a selected: Model A (Continuous Mean of Dim Scores)** for readiness. Deterministic spec delivered: `readiness_engine_spec_v1.draft.md`. Classifier grain locked (arithmetic mean of 5 dim scores; 5-band cascade). Thresholds NOT proposed. Required new fields identified: `readiness_dim_mean`, `readiness_dim_scores`, `T_EXCEPTIONAL`, `T_HIGH`, `T_MEDIUM`. GVD extension NOT required — current 50 CVCs already separate cleanly. FROZEN STATE intact.
+- 2026-06-16 · **Readiness threshold candidates authored + R01' PASSED 50/50.** Deliverable: `readiness_thresholds_v1.draft.md`. Midpoints of empirical gaps: `T_MEDIUM = 26.3810`, `T_HIGH = 55.1834`, `T_EXCEPTIONAL = 74.5342`. All 3 strictly inside gaps with margins ≥ 3.9 points. Full-diagonal confusion matrix. `readiness_composite_rule_v1` has cleared all technical preconditions for Phase 2 activation; awaits explicit AC command. Confidence remains blocked (follow-up catalogue + GVD extension + threshold table). FROZEN STATE intact.
 
 ---
 
@@ -379,11 +380,10 @@ With the provisional approvals above, the activation chain gates through the fol
 9. **R06, R10** — non-blocking / continuous audit.
 
 The next AC ruling required to break ground is now:
-- **Threshold table authoring for Confidence** (`T_HIGH`, `T_MEDIUM`, `T_NULL_RATIO` per `confidence_engine_spec_v1.draft.md §4.1`) — requires GVD extension (R05 couple).
-- **Threshold table authoring for Readiness** (`T_EXCEPTIONAL`, `T_HIGH`, `T_MEDIUM` per `readiness_engine_spec_v1.draft.md §4.1`) — validatable against current GVD directly.
-- **Follow-up catalogue authoring** (`applicable_when` + `completion_predicate` per follow-up question, `confidence_engine_spec_v1.draft.md §4.1`).
+- **Explicit Phase 2 activation command for `readiness_composite_rule_v1`** — all technical preconditions cleared (grain locked, thresholds authored, R01' passed 50/50). Awaiting AC command to execute the sealed 8-step atomic activation loop.
+- **Confidence remains blocked** pending: follow-up catalogue authorship, GVD extension (R05 couple), confidence threshold table, R01' Confidence.
 
-Readiness is the shorter path to R01' pass — only thresholds and predictor stub needed. Confidence requires threshold table + follow-up catalogue + GVD extension before R01' can even execute.
+Readiness is the first Sprint 5 engine cleared for Phase 2 activation. Confidence follows once its three blockers land.
 
 ---
 

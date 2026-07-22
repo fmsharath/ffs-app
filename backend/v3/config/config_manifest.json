@@ -52,6 +52,18 @@
       "source_sha256": "d3d6923967fddae882b0689199961aa4233c2f78322f2205b96ca5b16e575519",
       "status": "CERTIFIED",
       "case_count": 50
+    },
+    "readiness_composite_rule": {
+      "version": "1.0.0",
+      "file": "readiness_composite_rule_v1.json",
+      "sha256": "301f66ace5fd657cd658b8884381582dbed99d4ac8ccbf7c4ee897dfbe1d7ff9",
+      "status": "CERTIFIED",
+      "compatibility_class": "backward_compatible",
+      "engine_key": "behavioural_readiness",
+      "rolled_back": false,
+      "governed_dependencies": [
+        "rules_engine@3.0.0"
+      ]
     }
   },
   "configs_awaiting_delivery": [
@@ -82,6 +94,11 @@
         "ffq_master@3.0.0",
         "rules_engine@3.0.0",
         "cad@1.0.0"
+      ]
+    },
+    "readiness_composite_rule@1.0.0": {
+      "requires": [
+        "rules_engine@3.0.0"
       ]
     }
   }

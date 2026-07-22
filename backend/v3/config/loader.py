@@ -70,6 +70,7 @@ _ffq_master_frozen: Optional[Dict[str, Any]] = None
 _cad_frozen: Optional[Dict[str, Any]] = None
 _rules_engine_frozen: Optional[Dict[str, Any]] = None
 _gvd_frozen: Optional[Dict[str, Any]] = None
+_readiness_artifact_frozen: Optional[Dict[str, Any]] = None
 # Lookup tables built once.
 _questions_by_id: Dict[str, Dict[str, Any]] = {}
 _questions_in_order: List[Dict[str, Any]] = []
@@ -293,6 +294,58 @@ def load_or_die() -> None:
                 f"GVD_Q_ORPHAN: {case.get('cvc_id')} input_responses has unknown qids {bad}"
             )
 
+    # ── 7c. Readiness composite rule artifact (Sprint 5 first activation) ──
+    _readiness_artifact = None
+    readiness_entry = manifest["configs"].get("readiness_composite_rule")
+    if readiness_entry is not None and not readiness_entry.get("rolled_back", False):
+        for required in ("version", "file", "sha256", "status", "engine_key"):
+            if required not in readiness_entry:
+                raise ManifestSchemaError(
+                    f"readiness_composite_rule manifest entry missing required field: {required}"
+                )
+        if readiness_entry["status"] != "CERTIFIED":
+            raise ManifestSchemaError(
+                f"readiness_composite_rule status must be CERTIFIED, got {readiness_entry['status']!r}"
+            )
+        if readiness_entry["engine_key"] != "behavioural_readiness":
+            raise ManifestSchemaError(
+                f"readiness_composite_rule.engine_key must be 'behavioural_readiness', got {readiness_entry['engine_key']!r}"
+            )
+        _readiness_artifact = _load_validated(readiness_entry, "readiness_composite_rule")
+
+        thresholds = _readiness_artifact.get("thresholds", {})
+        t_med = thresholds.get("T_MEDIUM")
+        t_high = thresholds.get("T_HIGH")
+        t_exc = thresholds.get("T_EXCEPTIONAL")
+        if not (isinstance(t_med, (int, float)) and isinstance(t_high, (int, float)) and isinstance(t_exc, (int, float))):
+            raise BootInvariantError(
+                "INVARIANT_FAILED: readiness_composite_rule thresholds must be numeric"
+            )
+        if not (0.0 < t_med < t_high < t_exc < 100.0):
+            raise BootInvariantError(
+                f"INVARIANT_FAILED: readiness thresholds must satisfy 0 < T_MEDIUM < T_HIGH < T_EXCEPTIONAL < 100; "
+                f"got T_MEDIUM={t_med}, T_HIGH={t_high}, T_EXCEPTIONAL={t_exc}"
+            )
+        grain = _readiness_artifact.get("grain", {})
+        if grain.get("arity") != 5 or len(grain.get("dim_rule_ids_in_order", [])) != 5:
+            raise BootInvariantError(
+                "INVARIANT_FAILED: readiness_composite_rule.grain arity must be 5"
+            )
+        re_ready_ids = {r["readiness_rule_id"] for r in rules_engine.get("readiness_rules", [])}
+        missing_rules = [r for r in grain["dim_rule_ids_in_order"] if r not in re_ready_ids]
+        if missing_rules:
+            raise ReferenceOrphanError(
+                f"readiness_composite_rule dim_rule_ids_in_order references unknown rules: {missing_rules}"
+            )
+        cascade = _readiness_artifact.get("cascade", [])
+        cascade_states = [c.get("state_id") for c in cascade]
+        expected_cascade_states = ["READY_004", "READY_003", "READY_002", "READY_001"]
+        if cascade_states != expected_cascade_states:
+            raise BootInvariantError(
+                f"INVARIANT_FAILED: readiness cascade state order must be {expected_cascade_states}, "
+                f"got {cascade_states}"
+            )
+
     # ── 8. Routing posture ───────────────────────────────────────────────
     # Sprint 2 ffq_master has no routing_dependencies column. Per spec, we
     # default to linear flow and log the metadata warning ONCE at boot.
@@ -309,6 +362,8 @@ def load_or_die() -> None:
     _cad_frozen = MappingProxyType(dict(cad))
     _rules_engine_frozen = MappingProxyType(dict(rules_engine))
     _gvd_frozen = MappingProxyType(dict(gvd))
+    global _readiness_artifact_frozen
+    _readiness_artifact_frozen = MappingProxyType(dict(_readiness_artifact)) if _readiness_artifact is not None else None
 
     # SHA bundle composes assessment_runtime_hash per Architecture Council.
     manifest_sha = _sha256_of(manifest_path)
@@ -492,6 +547,18 @@ def get_gvd() -> Dict[str, Any]:
     if _gvd_frozen is None:
         raise FailClosedError("Config not loaded")
     return dict(_gvd_frozen)
+
+
+def get_readiness_artifact() -> Optional[Dict[str, Any]]:
+    """Frozen readiness_composite_rule artifact (Sprint 5 first activation).
+
+    Returns None if the artifact is not registered in the manifest OR is
+    manifest-marked rolled_back. Engines MUST treat None as "engine remains
+    in its fail-closed stub" — do not derive.
+    """
+    if _readiness_artifact_frozen is None:
+        return None
+    return dict(_readiness_artifact_frozen)
 
 
 def get_sha_bundle() -> Dict[str, Optional[str]]:

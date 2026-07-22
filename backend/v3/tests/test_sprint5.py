@@ -31,6 +31,11 @@ EXPECTED_ENGINES = [
     "financial_age_confidence",
 ]
 
+# Sprint 5 activation status — updated as artifacts certify.
+# behavioural_readiness activated 2026-06-16 (backward compatible).
+ACTIVE_SPRINT5_ENGINES = {"behavioural_readiness"}
+STUB_SPRINT5_ENGINES = set(EXPECTED_ENGINES) - ACTIVE_SPRINT5_ENGINES
+
 EXPECTED_ARTIFACTS = {
     "financial_identity":        "fln_identity_mapping_v1.json",
     "primary_fln":               "reflection_gap_fln_mapping_v1.json",
@@ -76,37 +81,33 @@ class TestSprint5EngineStubs:
         ("financial_identity",        sprint5_engines.evaluate_financial_identity),
         ("primary_fln",               sprint5_engines.evaluate_primary_fln),
         ("archetype",                 sprint5_engines.evaluate_archetype),
-        ("behavioural_readiness",     sprint5_engines.evaluate_behavioural_readiness),
         ("financial_age_confidence",  sprint5_engines.evaluate_financial_age_confidence),
     ])
     def test_stub_returns_pending(self, engine_key, fn):
-        # Pass empty pipeline_result so engines with hard_runtime_deps will
-        # cascade-fail. Engines without deps land on their own pending_artifact.
+        # behavioural_readiness is now executable — see test_readiness_activation.py.
         out = fn({})
         assert out["executable"] is False
-        # Reason precedence: dependency_unmet > pending_artifact
         catalogue_deps = sprint5_engines.SPRINT5_ENGINE_CATALOGUE[engine_key]["hard_runtime_deps"]
         if catalogue_deps:
-            # Hard-dep engine + empty pipeline → cascade reason
             assert out["reason"] == f"dependency_unmet:{catalogue_deps[0]}"
         else:
-            # No deps → own artifact reason
             assert out["reason"] == f"pending_artifact:{EXPECTED_ARTIFACTS[engine_key]}"
         assert out["missing_artifact"] == EXPECTED_ARTIFACTS[engine_key]
         assert out["specification"].endswith(".md")
         assert out["output"] is None
 
     def test_no_invention(self):
-        """Stubs MUST NOT carry any derived value fields. Per AC: 'no inferred outputs'."""
+        """Stubs MUST NOT carry any derived value fields. Per AC: 'no inferred outputs'.
+        NOTE: state_id/state_label are now legitimate outputs of ACTIVE behavioural_readiness.
+        """
         forbidden_keys = {
             "identity_id", "identity_label", "fln_id", "fln_label",
-            "archetype", "state_id", "state_label", "age", "confidence",
+            "archetype", "age", "confidence",
         }
         for fn in [
             sprint5_engines.evaluate_financial_identity,
             sprint5_engines.evaluate_primary_fln,
             sprint5_engines.evaluate_archetype,
-            sprint5_engines.evaluate_behavioural_readiness,
             sprint5_engines.evaluate_financial_age_confidence,
         ]:
             out = fn({})
@@ -122,8 +123,13 @@ class TestSprint5StatusBlock:
         block = sprint5_engines.engine_status_block()
         assert set(block.keys()) == set(EXPECTED_ENGINES)
         for key, status in block.items():
-            assert status["executable"] is False
-            assert status["missing_artifact"] == EXPECTED_ARTIFACTS[key]
+            if key in ACTIVE_SPRINT5_ENGINES:
+                assert status["executable"] is True
+                assert "artifact_version" in status
+                assert "compatibility_class" in status
+            else:
+                assert status["executable"] is False
+                assert status["missing_artifact"] == EXPECTED_ARTIFACTS[key]
 
 
 # ---------------------------------------------------------------------------
@@ -137,8 +143,11 @@ class TestSprint5PipelineIntegration:
     def test_pipeline_includes_all_sprint5_outputs(self):
         result = scoring_pipeline.run_pipeline(self._snap())
         for key in EXPECTED_ENGINES:
-            assert key in result, f"pipeline missing Sprint 5 output: {key}"
-            assert result[key]["executable"] is False
+            assert key in result
+            if key in ACTIVE_SPRINT5_ENGINES:
+                assert result[key]["executable"] is True
+            else:
+                assert result[key]["executable"] is False
         assert "sprint5_engine_status" in result
 
     def test_replay_determinism_with_sprint5_stubs(self):
@@ -151,7 +160,10 @@ class TestSprint5PipelineIntegration:
         result = scoring_pipeline.run_pipeline(self._snap())
         block = result["sprint5_engine_status"]
         for key in EXPECTED_ENGINES:
-            assert block[key]["executable"] is False
+            if key in ACTIVE_SPRINT5_ENGINES:
+                assert block[key]["executable"] is True
+            else:
+                assert block[key]["executable"] is False
 
 
 # ---------------------------------------------------------------------------
@@ -209,19 +221,16 @@ class TestDependencyCascade:
 # ---------------------------------------------------------------------------
 class TestForwardCompatibilityTripwire:
     """When an artifact is certified and an engine flips to executable,
-    THIS TEST FAILS LOUDLY. The fix is to update EXPECTED_ENGINES_NOT_YET_EXECUTABLE
-    in the same PR, removing the freshly-executable engine from the set.
-
-    This is the Sprint 5 equivalent of the GVD strict-xfail discipline:
-    progress is acknowledged in the suite, never silently absorbed.
+    THIS TEST FAILS LOUDLY.
     """
-    EXPECTED_ENGINES_NOT_YET_EXECUTABLE = set(EXPECTED_ENGINES)
+    EXPECTED_ENGINES_NOT_YET_EXECUTABLE = STUB_SPRINT5_ENGINES
 
     def test_no_engine_silently_became_executable(self):
         for engine_key in self.EXPECTED_ENGINES_NOT_YET_EXECUTABLE:
             entry = sprint5_engines.SPRINT5_ENGINE_CATALOGUE[engine_key]
-            # If this assertion fails, an engine became executable. UPDATE THIS
-            # TEST: remove the engine from EXPECTED_ENGINES_NOT_YET_EXECUTABLE
-            # in the same PR that wires the engine.
             assert entry["missing_artifact"].endswith(".json"), \
                 f"Sprint 5 engine '{engine_key}' status changed — update tripwire set"
+        block = sprint5_engines.engine_status_block()
+        for engine_key in ACTIVE_SPRINT5_ENGINES:
+            assert block[engine_key]["executable"] is True, \
+                f"Active engine '{engine_key}' unexpectedly non-executable"

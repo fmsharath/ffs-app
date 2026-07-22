@@ -140,8 +140,56 @@ def evaluate_archetype(pipeline_result: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def evaluate_behavioural_readiness(pipeline_result: Dict[str, Any]) -> Dict[str, Any]:
-    """STUB — returns pending until readiness_composite_rule_v1.json is certified."""
-    return _pending("behavioural_readiness", pipeline_result)
+    """Sprint 5 first activation — readiness composite state.
+
+    Compatibility class: BACKWARD COMPATIBLE.
+    Spec:               memory/recovery_drafts/readiness_engine_spec_v1.draft.md
+    Thresholds source:  memory/recovery_drafts/readiness_thresholds_v1.draft.md
+    Activation audit:   memory/readiness_composite_rule_v1.activation_spot_audit.md
+    """
+    from ..config import loader as _cl
+
+    artifact = _cl.get_readiness_artifact()
+    if artifact is None:
+        return _pending("behavioural_readiness", pipeline_result)
+
+    dim_rows = pipeline_result.get("readiness") or []
+    if not dim_rows:
+        return _pending("behavioural_readiness", pipeline_result)
+
+    if any(row.get("status") != "VALID" for row in dim_rows):
+        return {
+            "executable": True,
+            "artifact_version": artifact.get("artifact_version"),
+            "state_id": "insufficient_information",
+            "state_label": artifact.get("fail_closed_semantics", {}).get(
+                "insufficient_information_state_label", "Insufficient Information"
+            ),
+            "readiness_dim_mean": None,
+            "readiness_dim_scores": [row.get("value") for row in dim_rows],
+        }
+
+    dim_scores = [float(row["value"]) for row in dim_rows]
+    dim_mean = sum(dim_scores) / len(dim_scores)
+
+    t = artifact["thresholds"]
+    if dim_mean >= t["T_EXCEPTIONAL"]:
+        state_id, state_label = "READY_004", "Exceptional"
+    elif dim_mean >= t["T_HIGH"]:
+        state_id, state_label = "READY_003", "High"
+    elif dim_mean >= t["T_MEDIUM"]:
+        state_id, state_label = "READY_002", "Medium"
+    else:
+        state_id, state_label = "READY_001", "Low"
+
+    return {
+        "executable": True,
+        "artifact_version": artifact.get("artifact_version"),
+        "state_id": state_id,
+        "state_label": state_label,
+        "readiness_dim_mean": round(dim_mean, 4),
+        "readiness_dim_scores": [round(v, 4) for v in dim_scores],
+    }
 
 
 def evaluate_financial_age_confidence(pipeline_result: Dict[str, Any]) -> Dict[str, Any]:
@@ -153,12 +201,22 @@ def engine_status_block() -> Dict[str, Dict[str, Any]]:
     """Returns the `sprint5_engine_status` dict stamped on every /finalize
     response. As artifacts land, executable flips per-engine.
     """
+    from ..config import loader as _cl
+    readiness_active = _cl.get_readiness_artifact() is not None
+
     out: Dict[str, Dict[str, Any]] = {}
     for key, spec in SPRINT5_ENGINE_CATALOGUE.items():
-        out[key] = {
-            "executable": False,
-            "missing_artifact": spec["missing_artifact"],
+        is_executable = (key == "behavioural_readiness" and readiness_active)
+        entry: Dict[str, Any] = {
+            "executable": is_executable,
             "specification": spec["spec_path"],
             "hard_runtime_deps": list(spec.get("hard_runtime_deps", [])),
         }
+        if is_executable:
+            art = _cl.get_readiness_artifact() or {}
+            entry["artifact_version"] = art.get("artifact_version")
+            entry["compatibility_class"] = art.get("compatibility_class")
+        else:
+            entry["missing_artifact"] = spec["missing_artifact"]
+        out[key] = entry
     return out

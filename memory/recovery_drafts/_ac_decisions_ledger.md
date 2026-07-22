@@ -9,6 +9,7 @@
 **Date recorded:** 2026-06-16 (session under Artifact Recovery Amendment).
 **Amendments recorded on this file:**
 - 2026-06-16 · R02 approved (Q-band grammar spec). Deliverable: `q_band_grammar_spec_v1.draft.md`. All other residuals R01, R03–R10 remain pending. FROZEN STATE intact.
+- 2026-06-16 · R01 executed — **FAIL**. Report: `r01_empirical_validation_report_v1.draft.md`. G03 = 60% precision (HIGH-vs-MEDIUM discriminator wrong axis); G04 = 20% precision (systematic under-prediction). No thresholds altered. 6 new AC review items opened (AI-R01-01..06). Follow-up = R01' after AC re-authors candidates. Baseline preserved. FROZEN STATE intact.
 
 ---
 
@@ -267,12 +268,29 @@
 
 The following items are **not resolved by this provisional batch** and must be addressed before any Phase 2 activation is authorised. They are the gates that convert *provisional* verdicts into *certified* verdicts for the specific engines they touch.
 
-### R01 — Empirical Validation Replay (G03 + G04)
+### R01 — Empirical Validation Replay (G03 + G04) ⚠️ EXECUTED — FAIL (Returned to AC)
 - **Description:** Execute a 50-CVC replay using G03 candidate confidence rule + G04 candidate thresholds; verify the rule reproduces:
   - Readiness distribution: 5 / 35 / 5 / 5 across READY_001..004.
   - Age-confidence distribution: 30 HIGH / 20 MEDIUM / 0 LOW.
 - **Gates:** `financial_age_confidence_rule_v1` and `readiness_composite_rule_v1` activation.
-- **Decision required at final review:** Pass → thresholds certified. Fail → fall back to data-fit thresholds per G04 option B for failing dimensions, then re-verify.
+- **Verdict:** **FAIL — neither candidate rule certified.** Report delivered at `/app/memory/recovery_drafts/r01_empirical_validation_report_v1.draft.md`.
+  - **G03 confidence:** 60.0% precision (30/50). All 50 CVCs have `valid_pillar_ratio = 1.0` → candidate collapses to a single HIGH branch; 20 MEDIUMs mis-predicted as HIGH. Discriminator axis is wrong.
+  - **G04 readiness:** 20.0% precision (10/50). READY_001 and READY_004 recall = 100% each; READY_002 (35 cases) misclassified as READY_001; READY_003 (5 cases) misclassified as READY_002. Systematic under-prediction by one band.
+- **Constraint honoured:** No threshold altered. No axis re-selected. Every mismatch returned to AC as a review item (AI-R01-01..06).
+- **AC review items opened by R01:**
+  - AI-R01-01 (P0) — G03 discriminator axis selection (options: min_pillar_status, contradiction count, ATTR spread, follow-up enrichment, composite).
+  - AI-R01-02 (P0) — G03 MEDIUM under-detection (coupled to AI-R01-01).
+  - AI-R01-03 (P0) — G04 dim-band threshold calibration or state-classifier grain.
+  - AI-R01-04 (P1) — G04 READY_003 misclassification (coupled to AI-R01-03).
+  - AI-R01-05 (advisory) — GVD lacks partial-response CVCs; couples with R05.
+  - AI-R01-06 (informational) — Baseline preservation confirmed post-replay.
+- **Effect on activation order:** `financial_age_confidence_rule_v1` and `readiness_composite_rule_v1` **DO NOT enter Phase 2 readiness** on R01 alone. They require:
+  1. AC rulings on AI-R01-01/02/03/04.
+  2. R01' re-execution against revised candidates.
+  3. Then the sealed 8-step atomic activation loop.
+- **Follow-up gate:** **R01'** — re-run the same validation harness (deterministic; pipeline unchanged) against AC's revised G03/G04 candidates. Predictor functions are the only surface that changes; report structure preserved.
+- **Baseline verification:** Post-replay pytest = `167 passed / 38 strict xfailed`. Unchanged. FROZEN STATE intact.
+- **Constitutional refs:** `r01_empirical_validation_report_v1.draft.md §§1-11`; `_cross_artifact_gaps.md#g03`, `#g04`; `readiness_composite_rule_v1.draft.json §composite_states`; `financial_age_confidence_rule_v1.draft.json`.
 
 ### R02 — Q-Band Grammar Spec Draft (G01) ✅ APPROVED
 - **Description:** Author the `{qid, band, in:[H|M|L]}` atom specification: which numeric window on each Q-question maps to which band label. Includes boot-invariant check that every Q-band atom's `qid` resolves to `rules_engine` and its `band` is a certified label.
@@ -341,16 +359,20 @@ The following items are **not resolved by this provisional batch** and must be a
 With the provisional approvals above, the activation chain gates through the following residual sequence:
 
 1. ~~**R02** (Q-band grammar spec draft)~~ ✅ **APPROVED** — spec delivered at `q_band_grammar_spec_v1.draft.md`. Unblocks G07 grammar target; content of `q_band_thresholds_v1.json` remains outstanding.
-2. **R01** (empirical validation replay) → certifies G03/G04 → **`financial_age_confidence_rule_v1`** becomes the first activation candidate.
+2. ~~**R01** (empirical validation replay)~~ ⚠️ **EXECUTED — FAIL.** Report at `r01_empirical_validation_report_v1.draft.md`. Returned to AC with 6 new review items (AI-R01-01..06). Requires **R01'** re-run after AC re-authors G03/G04 candidates.
 3. **R03** (contradiction Batch 1 bit-parity) → confirms G02.
-4. **R05** (GVD extension) → runs in parallel with R03; unblocks archetype + contradiction empirical certification.
+4. **R05** (GVD extension) → runs in parallel with R03; unblocks archetype + contradiction empirical certification; **also required for R01' `null`/LOW branch validation** (per AI-R01-05).
 5. **R04** (taxonomy crosswalk) → post-G07 → unblocks FLN operational execution.
 6. **R07** (FLN_010 spot-check) → locks FLN default.
 7. **R08** (per-batch activation) → executed atomically per engine and per translation batch.
 8. **R09** (prose deliverables) → spans the timeline.
 9. **R06, R10** — non-blocking / continuous audit.
 
-The next AC ruling required to break ground is now **R01** (empirical validation replay for G03/G04 candidate thresholds). Once R01 is approved, `financial_age_confidence_rule_v1` enters Phase 2 readiness.
+The next AC ruling required to break ground is now:
+- **AI-R01-01/02** — G03 discriminator axis re-selection (unblocks confidence engine).
+- **AI-R01-03/04** — G04 threshold/classifier re-authoring (unblocks readiness engine).
+
+Once those rule, R01' can execute and — if it passes — `financial_age_confidence_rule_v1` becomes the first activation candidate.
 
 ---
 

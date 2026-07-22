@@ -14,6 +14,8 @@
   - `rca_confidence_v1.draft.md` — root cause: discriminator axis absent from response corpus (fixture-position pattern `[H,H,M,M,H]`). 3 alternative deterministic models proposed (Follow-up / Variance / Fixture-proxy). No winner.
   - `rca_readiness_v1.draft.md` — root cause: classifier grain wrong (discrete band-count on a continuous signal). 3 alternative deterministic models proposed (Dim Mean / overall_ffq / Per-Dim Predicates). No winner.
   - AC directive standing: re-author discriminator and classifier before revisiting thresholds. FROZEN STATE intact.
+- 2026-06-16 · **AI-R01-01a selected: Model A (Follow-Up Enrichment Signal)** for confidence. Deterministic spec delivered: `confidence_engine_spec_v1.draft.md`. Discriminator axis locked. Thresholds NOT proposed. Required new fields identified: `followup_catalogue.applicable_when`, `followup_catalogue.completion_predicate`, `followup_enrichment_index`, `followup_evidence_gaps`, `T_HIGH`, `T_MEDIUM`, `T_NULL_RATIO`. GVD extension (R05) required for R01' validation. FROZEN STATE intact.
+- 2026-06-16 · **AI-R01-03a selected: Model A (Continuous Mean of Dim Scores)** for readiness. Deterministic spec delivered: `readiness_engine_spec_v1.draft.md`. Classifier grain locked (arithmetic mean of 5 dim scores; 5-band cascade). Thresholds NOT proposed. Required new fields identified: `readiness_dim_mean`, `readiness_dim_scores`, `T_EXCEPTIONAL`, `T_HIGH`, `T_MEDIUM`. GVD extension NOT required — current 50 CVCs already separate cleanly. FROZEN STATE intact.
 
 ---
 
@@ -377,10 +379,11 @@ With the provisional approvals above, the activation chain gates through the fol
 9. **R06, R10** — non-blocking / continuous audit.
 
 The next AC ruling required to break ground is now:
-- **AI-R01-01/02** — G03 discriminator axis re-selection (unblocks confidence engine).
-- **AI-R01-03/04** — G04 threshold/classifier re-authoring (unblocks readiness engine).
+- **Threshold table authoring for Confidence** (`T_HIGH`, `T_MEDIUM`, `T_NULL_RATIO` per `confidence_engine_spec_v1.draft.md §4.1`) — requires GVD extension (R05 couple).
+- **Threshold table authoring for Readiness** (`T_EXCEPTIONAL`, `T_HIGH`, `T_MEDIUM` per `readiness_engine_spec_v1.draft.md §4.1`) — validatable against current GVD directly.
+- **Follow-up catalogue authoring** (`applicable_when` + `completion_predicate` per follow-up question, `confidence_engine_spec_v1.draft.md §4.1`).
 
-Once those rule, R01' can execute and — if it passes — `financial_age_confidence_rule_v1` becomes the first activation candidate.
+Readiness is the shorter path to R01' pass — only thresholds and predictor stub needed. Confidence requires threshold table + follow-up catalogue + GVD extension before R01' can even execute.
 
 ---
 

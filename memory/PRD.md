@@ -11,9 +11,9 @@ Re-platform the "Financial Fitness Quotient" (FFQ) app to a deterministic, gover
 - **Backward compatibility** — additive canonical outputs; historical rows verify unchanged.
 - **8-step atomic activation loop** per `memory/ffq_v3_engine_activation_workflow.md`.
 
-## Current state (2026-06-16)
+## Current state (2026-07-23 · post-RC-1 first delta)
 
-**Baseline:** 204 passed / 38 strict xfailed. Production polish pass complete (iteration_9).
+**Baseline:** 219 passed / 38 strict xfailed (+15 new share-link unit tests). Production polish pass complete (iteration_9). Post-RC-1 QA pass complete (iteration_10 · 100% backend + 100% frontend).
 
 **Active engines:**
 - Sprint 3: `overall_ffq`, `pillar_scores`, `financial_age`
@@ -25,13 +25,20 @@ Re-platform the "Financial Fitness Quotient" (FFQ) app to a deterministic, gover
 - `/v3/assess` — start session
 - `/v3/assess/q` — 24-Q questionnaire
 - `/v3/done` — completion bridge
-- `/v3/results/:assessmentId` — results (share-card + banner + narrative + PDF)
+- `/v3/results/:assessmentId` — results (share-card + banner + narrative + PDF + **Share-with-advisor modal**)
+- `/v3/share/:shareToken` — Advisor Handoff Mode (token-scoped read-only reflection view, integrity-verified)
+
+**Post-RC-1 additions (2026-07-23):**
+- **RC-1 Deployment prep** — `.gitignore` unblocked for `.env`; deployment_agent status = warn (only V1 legacy WARN, out of scope). Stale endpoint references in `RC1_DEPLOYMENT_CHECKLIST.md`, `RC1_DEPLOYMENT_GUIDE.md`, `RC1_OPERATIONS_RUNBOOK.md` corrected to `/api/v3/health/config`. Deployment log entry added.
+- **Advisor Handoff Mode** — `/api/v3/share/*` endpoints + `/v3/share/:shareToken` page. Governance identical to owner path: `verify_pipeline_run_or_fail` on mint AND consumption; fail-closed on unknown / revoked / expired tokens; token metadata endpoint does not leak `assessment_id`; PDF snapshot re-uses deterministic renderer with mode-aware filename/label.
 
 **Stub engines (governance-blocked):** `financial_identity`, `primary_fln`, `archetype`, `financial_age_confidence`, contradiction 92-rule expansion.
 
 ## Roadmap (see PRODUCTION_READINESS_REPORT.md §4-6)
 
-**RC-1 (ready to ship):** V3 scaffold with governed transparency framing.
+**RC-1 (deployment-ready):** V3 scaffold with governed transparency framing.
+**RC-1.1 (this session):** Advisor Handoff Mode.
+**RC-1.2 (P1 next):** Snapshot Reminder — in-app banner on return + Resend-delivered email nudge.
 **RC-2:** G07 Batch 2 (archetype translation) OR follow-up catalogue authorship (Confidence Model A).
 **RC-3:** GVD extensions + threshold tables → sequential Sprint 5 activations.
 

@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import jsPDF from "jspdf";
-import { fetchShareCard, fetchNarrative } from "../lib/v3api";
+import { fetchShareCard, fetchNarrative, createShareLink } from "../lib/v3api";
+import {
+  ShareCardSlots,
+  OnboardingBanner,
+  NarrativeBlocks,
+  DownloadSnapshotButton,
+  IntegrityFooter,
+} from "../components/V3Reflection";
 
 /**
  * V3 Results Scaffold — frontend consumer of /share-card + /narrative.
@@ -80,10 +86,9 @@ export default function V3ResultsScaffold() {
         <ShareCardSlots slots={shareCard?.slots ?? []} />
         <OnboardingBanner narrative={narrative} />
         <NarrativeBlocks narrative={narrative} />
-        <DownloadSnapshotButton
-          assessmentId={assessmentId}
-          narrative={narrative}
-        />
+
+        <ResultsActionRow assessmentId={assessmentId} narrative={narrative} />
+
         <IntegrityFooter shareCard={shareCard} narrative={narrative} />
       </main>
     </div>
@@ -91,396 +96,252 @@ export default function V3ResultsScaffold() {
 }
 
 // ---------------------------------------------------------------------------
-// First-run onboarding banner — shown whenever any block is pending.
-// Explains that the reflection becomes richer as certified engines activate.
-// NEVER invents copy about what those engines will say.
+// Action row — download snapshot + share with advisor.
 // ---------------------------------------------------------------------------
-function OnboardingBanner({ narrative }) {
-  if (!narrative) return null;
-  const blocks = narrative.blocks ?? [];
-  const pendingCount = blocks.filter((b) => b.prose === null || b.prose === undefined).length;
-  const activeCount  = blocks.length - pendingCount;
-  if (pendingCount === 0) return null;
-
+function ResultsActionRow({ assessmentId, narrative }) {
+  const [shareOpen, setShareOpen] = useState(false);
   return (
-    <section
-      className="mt-6 rounded-xl border border-[#C6A052]/40 bg-[#FDF9EF] px-5 py-4"
-      data-testid="v3-onboarding-banner"
-    >
-      <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#C6A052] mb-1">
-        Reflection preview
+    <>
+      <div className="mt-8 flex flex-wrap justify-end gap-3 items-center" data-testid="v3-results-action-row">
+        <button
+          type="button"
+          onClick={() => setShareOpen(true)}
+          data-testid="v3-share-with-advisor-btn"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#C6A052] text-[#0F1E47] px-4 py-2 text-xs uppercase tracking-[0.22em] font-bold hover:bg-[#C6A052] hover:text-white transition-colors"
+        >
+          Share with advisor
+        </button>
+        <DownloadSnapshotButton
+          identifier={assessmentId}
+          narrative={narrative}
+        />
       </div>
-      <p className="text-sm text-[#0F1E47] leading-relaxed">
-        This is an early view. {activeCount} of {blocks.length} sections are ready today.
-        The remaining {pendingCount} — listed below as <span className="font-mono text-[11px]">Composing soon</span> —
-        will fill in automatically as the underlying deterministic engines are certified.
-        No copy is written until the engine behind it is live, so you&apos;ll only ever see verified output.
-      </p>
-    </section>
+      {shareOpen && (
+        <ShareWithAdvisorModal
+          assessmentId={assessmentId}
+          onClose={() => setShareOpen(false)}
+        />
+      )}
+    </>
   );
 }
 
 // ---------------------------------------------------------------------------
-// Download deterministic snapshot as PDF — uses ONLY currently rendered
-// narrative blocks. No invented copy; no server round-trip; no API change.
+// Share-with-advisor modal — mint a share-link + copy-to-clipboard.
 // ---------------------------------------------------------------------------
-function DownloadSnapshotButton({ assessmentId, narrative }) {
+function ShareWithAdvisorModal({ assessmentId, onClose }) {
+  const [mode, setMode] = useState("advisor");
+  const [expiryDays, setExpiryDays] = useState(30);
   const [busy, setBusy] = useState(false);
-  if (!narrative) return null;
+  const [minted, setMinted] = useState(null); // { share_token, share_path, expires_at, mode }
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState(null);
 
-  const activeBlocks = (narrative.blocks ?? []).filter(
-    (b) => b.prose !== null && b.prose !== undefined
-  );
-  const pendingBlocks = (narrative.blocks ?? []).filter(
-    (b) => b.prose === null || b.prose === undefined
-  );
-
-  async function handleClick() {
+  async function handleMint() {
     if (busy) return;
     setBusy(true);
+    setError(null);
     try {
-      buildSnapshotPdf({ assessmentId, narrative, activeBlocks, pendingBlocks });
+      const out = await createShareLink(assessmentId, { mode, expiry_days: expiryDays });
+      setMinted(out);
+    } catch (e) {
+      const detail = e?.response?.data?.detail;
+      setError(typeof detail === "object" ? detail?.code : (detail ?? "share_link_error"));
     } finally {
       setBusy(false);
     }
   }
 
-  const disabled = busy || activeBlocks.length === 0;
+  async function handleCopy() {
+    if (!minted) return;
+    const url = `${window.location.origin}${minted.share_path}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch (_e) {
+      setCopied(false);
+    }
+  }
+
+  const url = minted ? `${window.location.origin}${minted.share_path}` : "";
 
   return (
-    <div className="mt-8 flex justify-end" data-testid="v3-snapshot-download-wrap">
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={disabled}
-        data-testid="v3-snapshot-download-btn"
-        className={
-          "inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs uppercase tracking-[0.22em] font-bold " +
-          (disabled
-            ? "border-[#D8D6D0] text-[#A1A39D] cursor-not-allowed"
-            : "border-[#0F1E47] text-[#0F1E47] hover:bg-[#0F1E47] hover:text-white transition-colors")
-        }
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-5"
+      data-testid="v3-share-modal"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md rounded-2xl bg-[#F9F8F6] border border-[#D8D6D0] shadow-lg p-6"
+        onClick={(e) => e.stopPropagation()}
       >
-        {busy ? "Preparing…" : "Download snapshot"}
-      </button>
+        <div className="flex items-start justify-between">
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#C6A052]">
+              Advisor handoff
+            </div>
+            <h2 className="font-display font-black text-[#0F1E47] text-xl mt-1">
+              Share this reflection
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close share modal"
+            data-testid="v3-share-modal-close"
+            className="text-[#606D71] hover:text-[#0F1E47] text-xl leading-none"
+          >
+            ×
+          </button>
+        </div>
+
+        {!minted && (
+          <>
+            <p className="text-sm text-[#606D71] leading-relaxed mt-4">
+              Generate a read-only link. It carries only the certified,
+              deterministic reflection — never any raw responses.
+            </p>
+
+            <div className="mt-5">
+              <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-2">
+                Direction
+              </div>
+              <div className="flex gap-2">
+                <ModeChoice value="advisor" active={mode === "advisor"} onClick={() => setMode("advisor")}>
+                  I&apos;m sharing with my advisor
+                </ModeChoice>
+                <ModeChoice value="client" active={mode === "client"} onClick={() => setMode("client")}>
+                  I&apos;m the advisor sharing back
+                </ModeChoice>
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-2">
+                Expires in
+              </div>
+              <div className="flex gap-2">
+                {[7, 30, 90].map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    data-testid={`v3-share-expiry-${d}`}
+                    onClick={() => setExpiryDays(d)}
+                    className={
+                      "rounded-lg px-3 py-1.5 text-xs uppercase tracking-[0.2em] font-bold border transition-colors " +
+                      (expiryDays === d
+                        ? "border-[#0F1E47] bg-[#0F1E47] text-white"
+                        : "border-[#D8D6D0] text-[#606D71] hover:border-[#0F1E47] hover:text-[#0F1E47]")
+                    }
+                  >
+                    {d}d
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {error && (
+              <div
+                data-testid="v3-share-modal-error"
+                className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700"
+              >
+                Could not generate link: {error}
+              </div>
+            )}
+
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg border border-[#D8D6D0] px-4 py-2 text-xs uppercase tracking-[0.22em] text-[#606D71] hover:border-[#0F1E47] hover:text-[#0F1E47]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleMint}
+                disabled={busy}
+                data-testid="v3-share-modal-mint-btn"
+                className={
+                  "rounded-lg px-4 py-2 text-xs uppercase tracking-[0.22em] font-bold border " +
+                  (busy
+                    ? "border-[#D8D6D0] text-[#A1A39D] cursor-not-allowed"
+                    : "border-[#0F1E47] bg-[#0F1E47] text-white hover:bg-[#1a2e5e]")
+                }
+              >
+                {busy ? "Generating…" : "Generate link"}
+              </button>
+            </div>
+          </>
+        )}
+
+        {minted && (
+          <>
+            <p className="text-sm text-[#606D71] leading-relaxed mt-4">
+              Copy the link below and send it however you like.
+              {minted.expires_at && (
+                <> It expires <span className="text-[#0F1E47] font-medium">{formatIsoDate(minted.expires_at)}</span>.</>
+              )}
+            </p>
+            <div className="mt-4 rounded-lg border border-[#D8D6D0] bg-white px-3 py-2 overflow-hidden">
+              <code
+                className="text-xs font-mono text-[#0F1E47] break-all"
+                data-testid="v3-share-modal-url"
+              >
+                {url}
+              </code>
+            </div>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg border border-[#D8D6D0] px-4 py-2 text-xs uppercase tracking-[0.22em] text-[#606D71] hover:border-[#0F1E47] hover:text-[#0F1E47]"
+              >
+                Done
+              </button>
+              <button
+                type="button"
+                onClick={handleCopy}
+                data-testid="v3-share-modal-copy-btn"
+                className="rounded-lg border border-[#0F1E47] bg-[#0F1E47] text-white px-4 py-2 text-xs uppercase tracking-[0.22em] font-bold hover:bg-[#1a2e5e]"
+              >
+                {copied ? "Copied!" : "Copy link"}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }
 
-function buildSnapshotPdf({ assessmentId, narrative, activeBlocks, pendingBlocks }) {
-  const pdf = new jsPDF({ unit: "pt", format: "a4" });
-  const pageW = pdf.internal.pageSize.getWidth();
-  const pageH = pdf.internal.pageSize.getHeight();
-  const margin = 48;
-  const contentW = pageW - margin * 2;
-
-  // Header band
-  pdf.setFillColor(15, 30, 71);
-  pdf.rect(0, 0, pageW, 96, "F");
-  pdf.setTextColor(255, 255, 255);
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(18);
-  pdf.text("Your Reflection", margin, 46);
-  pdf.setFont("helvetica", "normal");
-  pdf.setFontSize(10);
-  pdf.text("Financial Fitness Quotient — deterministic snapshot", margin, 66);
-  pdf.setTextColor(198, 160, 82);
-  pdf.text(new Date().toLocaleDateString(), pageW - margin, 66, { align: "right" });
-
-  // Meta band
-  pdf.setTextColor(96, 109, 113);
-  pdf.setFontSize(8);
-  pdf.setFont("helvetica", "normal");
-  const shaShort = (narrative.canonical_outputs_hash || "").slice(0, 12);
-  const meta = `AINC ${narrative.ainc_engine_version} · Runtime ${narrative.runtime_hash_version} · SHA ${shaShort} · Assessment ${assessmentId.slice(0, 12)}`;
-  pdf.text(meta, margin, 116);
-
-  // Body
-  let y = 148;
-  pdf.setTextColor(15, 30, 71);
-
-  for (const b of activeBlocks) {
-    if (y > pageH - 96) {
-      pdf.addPage();
-      y = margin;
-    }
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(9);
-    pdf.setTextColor(161, 163, 157);
-    pdf.text((BLOCK_TITLES[b.block_key] ?? b.block_key).toUpperCase(), margin, y);
-    y += 14;
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(11);
-    pdf.setTextColor(15, 30, 71);
-    const lines = pdf.splitTextToSize(b.prose, contentW);
-    pdf.text(lines, margin, y);
-    y += lines.length * 14 + 14;
-  }
-
-  // Pending footer — no invented copy, just a truthful list of what's not yet live.
-  if (pendingBlocks.length > 0) {
-    if (y > pageH - 120) {
-      pdf.addPage();
-      y = margin;
-    }
-    y += 8;
-    pdf.setDrawColor(216, 214, 208);
-    pdf.line(margin, y, pageW - margin, y);
-    y += 20;
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(9);
-    pdf.setTextColor(161, 163, 157);
-    pdf.text("COMPOSING SOON", margin, y);
-    y += 16;
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(9);
-    for (const b of pendingBlocks) {
-      const title = BLOCK_TITLES[b.block_key] ?? b.block_key;
-      pdf.setTextColor(15, 30, 71);
-      pdf.text(title, margin, y);
-      pdf.setTextColor(161, 163, 157);
-      pdf.text(b.pending_reason || "pending", pageW - margin, y, { align: "right" });
-      y += 14;
-    }
-  }
-
-  // Bottom disclosure
-  pdf.setFontSize(7);
-  pdf.setTextColor(161, 163, 157);
-  pdf.text(
-    "Every line above was produced by a certified deterministic engine. No AI-generated prose has been added.",
-    margin,
-    pageH - 24
-  );
-
-  pdf.save(`ffq-reflection-${assessmentId.slice(0, 12)}.pdf`);
-}
-
-// ---------------------------------------------------------------------------
-// Share-card slots — identity-first layout, fail-closed on null values.
-// ---------------------------------------------------------------------------
-function ShareCardSlots({ slots }) {
-  if (!slots?.length) return null;
-
+function ModeChoice({ active, onClick, children, value }) {
   return (
-    <section className="mt-6" data-testid="v3-share-card">
-      <div className="grid gap-4">
-        {slots.map((slot, idx) => (
-          <Slot key={slot.key} slot={slot} isHero={idx === 0} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Slot({ slot, isHero }) {
-  const isPending = slot.value === null;
-  return (
-    <div
-      data-testid={`v3-slot-${slot.key}`}
-      data-pending={isPending ? "true" : "false"}
+    <button
+      type="button"
+      onClick={onClick}
+      data-testid={`v3-share-mode-${value}`}
       className={
-        "rounded-xl border bg-white px-5 py-4 overflow-hidden " +
-        (isHero
-          ? "border-[#0F1E47] shadow-sm"
-          : "border-[#D8D6D0]")
+        "flex-1 rounded-lg border px-3 py-2 text-xs text-left leading-snug transition-colors " +
+        (active
+          ? "border-[#0F1E47] bg-[#0F1E47]/5 text-[#0F1E47] font-semibold"
+          : "border-[#D8D6D0] text-[#606D71] hover:border-[#0F1E47]")
       }
     >
-      <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D]">
-        {slot.label}
-      </div>
-      {isPending ? (
-        <PendingMark reason={slot.pending_reason} testidSuffix={slot.key} />
-      ) : (
-        <div
-          className={isHero ? "mt-2 font-display font-black text-[#0F1E47] text-2xl md:text-3xl tracking-tight" : "mt-2 font-display font-bold text-[#0F1E47] text-lg"}
-          data-testid={`v3-slot-value-${slot.key}`}
-        >
-          {renderSlotValue(slot.value)}
-        </div>
-      )}
-    </div>
+      {children}
+    </button>
   );
 }
 
-function renderSlotValue(value) {
-  if (value === null || value === undefined) return null;
-  if (typeof value === "string" || typeof value === "number") return String(value);
-  // For object outputs (e.g. pillar_scores), render a compact JSON until
-  // AINC verbalises them. NEVER invent prose client-side.
-  // Wrap in overflow-x-auto so wide JSON does not break mobile layout.
-  return (
-    <div className="overflow-x-auto max-w-full">
-      <code className="text-xs font-mono text-[#606D71] whitespace-pre-wrap break-all">
-        {JSON.stringify(value)}
-      </code>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Narrative blocks — fail-closed on null prose.
-// ---------------------------------------------------------------------------
-// Human-readable titles per block_key. The block_key vocabulary is a
-// backend governance contract (see backend/v3/services/ainc_renderer.py
-// BLOCK_SPECS). Keep this table in sync with new block_keys as they land.
-const BLOCK_TITLES = {
-  overall_score:         "Overall score",
-  opening_identity:      "Financial identity",
-  financial_age:         "Financial age",
-  age_confidence:        "Age confidence",
-  pillar_strengths:      "Pillar strengths",
-  behavioural_readiness: "Behavioural readiness",
-  primary_fln:           "Primary reflection",
-  growth_edges:          "Growth edges",
-};
-
-function titleForBlock(block_key) {
-  return BLOCK_TITLES[block_key] ?? block_key;
-}
-
-function NarrativeBlocks({ narrative }) {
-  if (!narrative) return null;
-  const blocks = narrative.blocks ?? [];
-  if (!blocks.length) return null;
-
-  const activeBlocks  = blocks.filter((b) => b.prose !== null && b.prose !== undefined);
-  const pendingBlocks = blocks.filter((b) => b.prose === null || b.prose === undefined);
-
-  return (
-    <section className="mt-12" data-testid="v3-narrative">
-      <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-3">
-        Narrative
-      </div>
-
-      {/* Active blocks — every prose string comes from the deterministic
-          AINC renderer. Never edited or interpolated client-side. */}
-      {activeBlocks.length > 0 && (
-        <div
-          className="rounded-xl border border-[#D8D6D0] bg-white px-5 py-5 space-y-5"
-          data-testid="v3-narrative-active"
-        >
-          {activeBlocks.map((b) => (
-            <div
-              key={b.block_key}
-              data-testid={`v3-narrative-block-${b.block_key}`}
-              data-pending="false"
-            >
-              <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-1">
-                {titleForBlock(b.block_key)}
-              </div>
-              <p
-                className="text-[#0F1E47] leading-relaxed"
-                data-testid={`v3-narrative-prose-${b.block_key}`}
-              >
-                {b.prose}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Pending blocks — surfaced honestly with their pending_artifact:*
-          reason. UI NEVER substitutes prose for these. */}
-      {pendingBlocks.length > 0 && (
-        <div
-          className="mt-4 rounded-xl border border-dashed border-[#D8D6D0] bg-white/60 px-5 py-5"
-          data-testid="v3-narrative-pending"
-        >
-          <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-3">
-            Composing soon
-          </div>
-          <ul className="space-y-2">
-            {pendingBlocks.map((b) => (
-              <li
-                key={b.block_key}
-                data-testid={`v3-narrative-block-${b.block_key}`}
-                data-pending="true"
-                className="flex items-baseline justify-between gap-4"
-              >
-                <span className="text-sm text-[#0F1E47] font-medium">
-                  {titleForBlock(b.block_key)}
-                </span>
-                <span
-                  className="text-[10px] uppercase tracking-[0.22em] text-[#A1A39D] font-mono normal-case tracking-normal min-w-0 break-all text-right"
-                  data-testid={`v3-narrative-pending-reason-${b.block_key}`}
-                  aria-label={`This section is composing soon; awaiting the ${b.pending_reason?.replace(/^pending_artifact:/, "").replace(/\.json$/, "").replace(/_/g, " ")} engine`}
-                >
-                  {b.pending_reason ?? "pending"}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Fully-pending state (no active blocks at all) — surface the
-          top-level executable=false diagnostic for AINC. */}
-      {activeBlocks.length === 0 && narrative.executable === false && (
-        <div
-          className="mt-2 text-xs uppercase tracking-[0.22em] text-[#A1A39D]"
-          data-testid="v3-narrative-fully-pending-reason"
-        >
-          {narrative.reason ?? "pending"}
-        </div>
-      )}
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// PendingMark — the ONLY way to surface a null canonical_output. Never
-// substitutes content, only labels the absence.
-// ---------------------------------------------------------------------------
-function PendingMark({ reason, testidSuffix }) {
-  return (
-    <div
-      data-testid={`v3-pending-${testidSuffix}`}
-      className="mt-2 flex items-center gap-2"
-    >
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C6A052]" aria-hidden />
-      <span className="text-xs uppercase tracking-[0.22em] text-[#A1A39D]">
-        {labelForReason(reason)}
-      </span>
-    </div>
-  );
-}
-
-function labelForReason(reason) {
-  if (!reason) return "Pending";
-  if (reason === "not_yet_persisted") return "Pending";
-  if (reason.startsWith("pending_artifact:")) return "Composing soon";
-  if (reason.startsWith("dependency_unmet:")) return "Awaiting upstream";
-  return "Pending";
-}
-
-// ---------------------------------------------------------------------------
-// Integrity footer — surfaces the trust envelope. Small, non-decorative.
-// ---------------------------------------------------------------------------
-function IntegrityFooter({ shareCard, narrative }) {
-  const coh = shareCard?.canonical_outputs_hash;
-  const rhv = shareCard?.runtime_hash_version;
-  const aincV = narrative?.ainc_engine_version;
-  if (!coh) return null;
-
-  return (
-    <footer className="mt-16 pt-6 border-t border-[#D8D6D0] text-[10px] uppercase tracking-[0.22em] text-[#A1A39D] flex flex-wrap gap-x-6 gap-y-1" data-testid="v3-integrity-footer">
-      <div>
-        <span className="font-bold text-[#606D71]">SHA</span>{" "}
-        <code className="font-mono normal-case tracking-normal" data-testid="v3-integrity-coh">
-          {coh.slice(0, 12)}…
-        </code>
-      </div>
-      <div>
-        <span className="font-bold text-[#606D71]">Runtime</span>{" "}
-        <span data-testid="v3-integrity-rhv">v{rhv}</span>
-      </div>
-      <div>
-        <span className="font-bold text-[#606D71]">AINC</span>{" "}
-        <span data-testid="v3-integrity-ainc">{aincV ?? "unknown"}</span>
-      </div>
-    </footer>
-  );
+function formatIsoDate(iso) {
+  try {
+    return new Date(iso).toLocaleDateString();
+  } catch (_e) {
+    return iso;
+  }
 }
 
 // ---------------------------------------------------------------------------

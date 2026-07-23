@@ -1,0 +1,24 @@
+{
+  "summary": "Post-RC-1 Advisor Handoff (share-link) feature: 20 new E2E backend tests + full frontend UI/integration tests. All 20 backend tests pass against the public preview URL (mint default+client+7d, mode/expiry validation 422, no-run 404, meta-does-not-leak-assessment_id, share-card/narrative by token, revoke idempotent, revoked 410, bad-token 404, list newest-first). Frontend: /v3/results/{id} 'Share with advisor' modal opens, mode selector + expiry chips + Generate + Copy work end-to-end (minted URL contains /v3/share/{token}). /v3/share/{token} renders advisor ribbon (data-mode='advisor', expiry '8/22/2026'), eyebrow 'Client reflection', 9 share-card slots + 8 narrative blocks (all pending on this seed assessment — expected per problem statement). Fail-closed UI verified: bad token → v3-share-error with 'This share link doesn't exist.' + code share_link_not_found; revoked token → 'This share link has been revoked.' + code share_link_revoked. RC-1 baseline endpoints still respond 200 (health/config, admin/integrity-audit, share-card, narrative).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_share_link_e2e.py",
+    "/app/test_reports/pytest/share_link_e2e.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "share.py cleanly reuses _build_share_card + _build_narrative — no duplicated renderer logic, governance path preserved.",
+    "verify_pipeline_run_or_fail is called on BOTH mint and consumption paths — correct fail-closed posture.",
+    "meta endpoint correctly omits assessment_id from response (verified by test_meta_no_assessment_id_leak).",
+    "_load_link handles 404 (unknown), 410 (revoked/expired) with machine-readable {code: ...} — matches frontend switch statement.",
+    "Revoke is idempotent by short-circuiting when row.revoked is already True (returns 200, does not overwrite revoked_at)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (20/20)", "frontend": "100%"},
+  "test_credentials": "None required (unauth endpoints, no auth on V3).",
+  "seed_data_creation": "Minted 3 tokens on assessment ff6ec92c-6403-4d72-9cd5-79594d139ef5 during E2E: 2 active (advisor+client), 1 revoked. These persist in v3_share_links collection.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend E2E covers 20 flows in /app/backend/tests/test_share_link_e2e.py (importable via pytest module scope; use PUBLIC URL). Frontend advisor share page at /v3/share/:shareToken uses shared V3Reflection primitives, so any regression on /v3/results also affects share view. Known state: seed assessment ff6ec92c has ALL 8 narrative blocks pending — this is the correct fail-closed rendering state, not a bug. To exercise 'active blocks' path, finalize a fresh 24-question assessment first. 15 baseline share_link unit tests (in /app/backend/v3/tests/test_share_link.py) were NOT re-run per instructions."
+}

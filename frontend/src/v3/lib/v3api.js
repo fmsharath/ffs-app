@@ -68,3 +68,53 @@ export async function fetchNarrative(assessmentId) {
   const { data } = await v3api.get(`/assessments/${assessmentId}/narrative`);
   return data;
 }
+
+// ---------------------------------------------------------------------------
+// Post-RC-1 — Advisor Handoff Mode (shareable link).
+//
+// A share-link is a per-assessment opaque token that grants token-scoped,
+// read-only access to the assessment's reflection. Same governance rules
+// as the assessment-based endpoints — every response goes through
+// `verify_pipeline_run_or_fail` server-side.
+// ---------------------------------------------------------------------------
+
+/**
+ * Mint a new share-link for an assessment. Fails closed if the assessment
+ * has no persisted pipeline_run OR its integrity envelope is invalid.
+ *
+ * @param {string} assessmentId
+ * @param {{mode: "advisor"|"client", expiry_days?: number|null}} opts
+ * @returns {{share_token, assessment_id, mode, created_at, expires_at, share_path}}
+ */
+export async function createShareLink(assessmentId, opts = {}) {
+  const body = {
+    mode: opts.mode ?? "advisor",
+    expiry_days: opts.expiry_days === undefined ? 30 : opts.expiry_days,
+  };
+  const { data } = await v3api.post(`/assessments/${assessmentId}/share-links`, body);
+  return data;
+}
+
+/** Non-sensitive metadata (mode, expiry). Never returns assessment_id. */
+export async function fetchShareLinkMeta(shareToken) {
+  const { data } = await v3api.get(`/share/${shareToken}/meta`);
+  return data;
+}
+
+/** Token-scoped share-card payload. Same shape as fetchShareCard. */
+export async function fetchShareCardByToken(shareToken) {
+  const { data } = await v3api.get(`/share/${shareToken}/share-card`);
+  return data;
+}
+
+/** Token-scoped narrative payload. Same shape as fetchNarrative. */
+export async function fetchNarrativeByToken(shareToken) {
+  const { data } = await v3api.get(`/share/${shareToken}/narrative`);
+  return data;
+}
+
+/** Revoke a share-link. Idempotent. */
+export async function revokeShareLink(shareToken) {
+  const { data } = await v3api.post(`/share/${shareToken}/revoke`);
+  return data;
+}

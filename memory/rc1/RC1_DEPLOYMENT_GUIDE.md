@@ -29,16 +29,16 @@ Any failure = fail-closed boot; the backend refuses to start.
 ## 4. Post-deploy verification (must all PASS)
 
 ```bash
-# 1. Backend health
-curl -sf "$REACT_APP_BACKEND_URL/api/v3/health"
+# 1. Backend health (deployment gate) — MUST return 200 with status: "ok"
+curl -sf "$REACT_APP_BACKEND_URL/api/v3/health/config"
 
-# 2. Manifest reachable
-curl -sf "$REACT_APP_BACKEND_URL/api/v3/config-manifest" | jq '.configs.readiness_composite_rule.sha256'
-# → "301f66ace5fd657cd658b8884381582dbed99d4ac8ccbf7c4ee897dfbe1d7ff9"
+# 2. Certified configs listed
+curl -sf "$REACT_APP_BACKEND_URL/api/v3/health/config" | jq '.configs.readiness_composite_rule'
+# → { "version": "1.0.0", "status": "CERTIFIED" }
 
-# 3. Integrity audit clean
-curl -sf "$REACT_APP_BACKEND_URL/api/v3/admin/integrity-audit" | jq '.tamper_count'
-# → 0
+# 3. Integrity audit — MUST show zero integrity_violation rows for a fresh deploy
+curl -sf "$REACT_APP_BACKEND_URL/api/v3/admin/integrity-audit" | jq '.counts'
+# → verified may increase over time; canonical_outputs_integrity_violation MUST be 0 on fresh envs
 
 # 4. Observability responds
 curl -sf "$REACT_APP_BACKEND_URL/api/v3/admin/observability" | jq '.counters | keys'
@@ -56,7 +56,7 @@ Load `<PROD_URL>/v3` → click **Begin the assessment** → answer all 24 questi
 
 - Backend refuses to start → check `/var/log/supervisor/backend.err.log` for `INVARIANT_FAILED:` — the loader message tells you which invariant tripped.
 - Frontend blank → confirm `REACT_APP_BACKEND_URL` is set at build time; SPA route matching requires it.
-- Narrative always pending (executable=false) → confirm the readiness artifact was included in the deploy; check `GET /api/v3/config-manifest`.
+- Narrative always pending (executable=false) → confirm the readiness artifact was included in the deploy; check `GET /api/v3/health/config` for the `readiness_composite_rule` entry (must show `status: "CERTIFIED"`).
 
 ## 7. Rollback
 

@@ -25,9 +25,9 @@ Run this checklist top-to-bottom on every RC-1 (or RC-1.x hotfix) deployment. If
 - [ ] Backend supervisor status = RUNNING.
 - [ ] `/var/log/supervisor/backend.err.log` contains `[ffq.v3] config boot OK` on the latest start.
 - [ ] `/var/log/supervisor/backend.err.log` contains NO `INVARIANT_FAILED:` on the latest start.
-- [ ] `curl -sf $REACT_APP_BACKEND_URL/api/v3/health` returns 200.
-- [ ] `curl -sf $REACT_APP_BACKEND_URL/api/v3/config-manifest | jq '.configs.readiness_composite_rule.sha256'` matches the frozen SHA above.
-- [ ] `curl -sf $REACT_APP_BACKEND_URL/api/v3/admin/integrity-audit | jq '.tamper_count'` returns `0`.
+- [ ] `curl -sf $REACT_APP_BACKEND_URL/api/v3/health/config` returns 200 with `status: "ok"`.
+- [ ] `curl -sf $REACT_APP_BACKEND_URL/api/v3/health/config | jq '.configs.readiness_composite_rule.status'` returns `"CERTIFIED"`.
+- [ ] `curl -sf $REACT_APP_BACKEND_URL/api/v3/admin/integrity-audit | jq '.counts.canonical_outputs_integrity_violation'` returns `0` (new deployments only; existing preview data may have historical rows).
 
 ## Functional smoke (post-deploy)
 

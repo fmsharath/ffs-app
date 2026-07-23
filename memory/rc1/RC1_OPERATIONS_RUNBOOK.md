@@ -6,21 +6,21 @@ Day-to-day operational reference for RC-1 in production.
 
 ### Liveness
 ```bash
-curl -sf "$REACT_APP_BACKEND_URL/api/v3/health"
+curl -sf "$REACT_APP_BACKEND_URL/api/v3/health/config"
 ```
-Expected: 200 with `{"status": "ok"}` shape.
+Expected: 200 with `{"status": "ok", ...}` shape.
 
 ### Boot invariants (deeper)
 ```bash
-curl -sf "$REACT_APP_BACKEND_URL/api/v3/config-manifest" | jq '.configs | keys'
+curl -sf "$REACT_APP_BACKEND_URL/api/v3/health/config" | jq '.configs | keys'
 ```
 Expected keys include `ffq_master`, `cad`, `rules_engine`, `gvd`, `readiness_composite_rule`.
 
 ### Integrity audit
 ```bash
-curl -sf "$REACT_APP_BACKEND_URL/api/v3/admin/integrity-audit" | jq
+curl -sf "$REACT_APP_BACKEND_URL/api/v3/admin/integrity-audit" | jq '.counts'
 ```
-Expected: `tamper_count: 0`, `verified_count > 0` once traffic is flowing.
+Expected on a fresh deploy: `canonical_outputs_integrity_violation: 0`. `verified` will grow as traffic flows; `pre_hash_infrastructure` may appear only for legacy pre-RC-1 rows.
 
 ## 2. Logs
 

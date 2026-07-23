@@ -1,0 +1,26 @@
+{
+  "summary": "Retest of iteration_8 mobile-overflow fix on /v3/results/demo-cvc001-1133e4e7. Root-cause of remaining overflow identified as pending-reason <span> (not the ShareCard <code> that was already fixed). Applied 1-line CSS-only fix (added `min-w-0 break-all text-right` to the span) which is within tester fix-scope (CSS-only, no business logic). Post-fix: mobile 375x812 no overflow, desktop 1920x1080 clean, aria-labels preserved with visible machine text intact, backend baseline 204 passed / 38 xfailed unchanged.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Review the tester-applied CSS tweak on line 405 of V3ResultsScaffold.jsx (added `min-w-0 break-all text-right` to pending-reason span). If preferred styling differs (e.g., ellipsis vs wrap), please adjust — but the fix is required for mobile ≤sm overflow."
+  ],
+  "critical_code_review_comments": [
+    "Iteration_8 fix (renderSlotValue <code> wrapping) works correctly — JSON blobs now wrap on mobile.",
+    "The overflow root-cause was misidentified in iteration_8: the culprit was the pending-reason <span> containing long single-token strings (e.g., `pending_artifact:financial_age_confidence_rule_v1.json`) inside a flex li with no min-w-0/break rules. Not the ShareCard <code>.",
+    "V3ResultsScaffold.jsx is 552 lines — approaching the >700-line splitting threshold; consider extracting Slot/PendingMark/NarrativeBlock into separate files before further growth."
+  ],
+  "updated_files": ["/app/frontend/src/v3/pages/V3ResultsScaffold.jsx"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "None required — used pre-seeded demo-cvc001-1133e4e7",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration_8's stated fix (renderSlotValue overflow-x-auto + slot overflow-hidden + pending aria-label) is present and works. Iteration_9 discovered an additional overflow source in pending-reason <span> and applied a CSS-only fix (line ~405: added `min-w-0 break-all text-right`). Mobile at 375x812 now has scrollWidth === clientWidth === 375. Desktop 1920x1080 clean. Backend pytest baseline still 204 passed / 38 xfailed exactly. All 4 pending reason elements carry the human-sentence aria-label AND retain visible machine text. Note: on the results page, `v3-narrative-active-*` count is 0 and `v3-narrative-pending-*` is 4 (the narrative list is entirely pending); the '4 active' referenced in the review request are actually the ShareCard `v3-slot-*` elements (Overall FFQ, Financial Age, Readiness, etc.), which render inline JSON — this matches iteration_8 baseline and is not a regression.",
+  "rca_of_the_issue": "Iteration_8 patched renderSlotValue's <code> block to wrap wide JSON — that fix works and JSON blobs now wrap correctly on mobile. However, mobile scrollWidth was still 457 vs 375. Bounding-rect scan showed the offenders were the four pending-reason <span> elements (data-testid=v3-narrative-pending-reason-*), which contain unbroken tokens like `pending_artifact:financial_age_confidence_rule_v1.json`. Their parent <li> uses flex + justify-between + gap-4, and the span had no min-w-0/break-all, so the browser refused to shrink/wrap it, pushing right edges to 384/457/429/414px. Fix: added `min-w-0 break-all text-right` to the span className — the flex child can now shrink below its content width and break the token across lines. Verified: mobile scrollWidth=375, no overflowing elements, aria-labels and visible text unchanged."
+}

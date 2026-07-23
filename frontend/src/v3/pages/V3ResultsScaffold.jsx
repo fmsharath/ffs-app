@@ -280,7 +280,7 @@ function Slot({ slot, isHero }) {
       data-testid={`v3-slot-${slot.key}`}
       data-pending={isPending ? "true" : "false"}
       className={
-        "rounded-xl border bg-white px-5 py-4 " +
+        "rounded-xl border bg-white px-5 py-4 overflow-hidden " +
         (isHero
           ? "border-[#0F1E47] shadow-sm"
           : "border-[#D8D6D0]")
@@ -308,7 +308,14 @@ function renderSlotValue(value) {
   if (typeof value === "string" || typeof value === "number") return String(value);
   // For object outputs (e.g. pillar_scores), render a compact JSON until
   // AINC verbalises them. NEVER invent prose client-side.
-  return <code className="text-xs font-mono text-[#606D71] break-all">{JSON.stringify(value)}</code>;
+  // Wrap in overflow-x-auto so wide JSON does not break mobile layout.
+  return (
+    <div className="overflow-x-auto max-w-full">
+      <code className="text-xs font-mono text-[#606D71] whitespace-pre-wrap break-all">
+        {JSON.stringify(value)}
+      </code>
+    </div>
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -395,8 +402,9 @@ function NarrativeBlocks({ narrative }) {
                   {titleForBlock(b.block_key)}
                 </span>
                 <span
-                  className="text-[10px] uppercase tracking-[0.22em] text-[#A1A39D] font-mono normal-case tracking-normal"
+                  className="text-[10px] uppercase tracking-[0.22em] text-[#A1A39D] font-mono normal-case tracking-normal min-w-0 break-all text-right"
                   data-testid={`v3-narrative-pending-reason-${b.block_key}`}
+                  aria-label={`This section is composing soon; awaiting the ${b.pending_reason?.replace(/^pending_artifact:/, "").replace(/\.json$/, "").replace(/_/g, " ")} engine`}
                 >
                   {b.pending_reason ?? "pending"}
                 </span>

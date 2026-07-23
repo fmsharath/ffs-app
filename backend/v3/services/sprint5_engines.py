@@ -193,8 +193,74 @@ def evaluate_behavioural_readiness(pipeline_result: Dict[str, Any]) -> Dict[str,
 
 
 def evaluate_financial_age_confidence(pipeline_result: Dict[str, Any]) -> Dict[str, Any]:
-    """STUB — returns pending until financial_age_confidence_rule_v1.json is certified."""
-    return _pending("financial_age_confidence", pipeline_result)
+    """Fail-closed confidence engine (RC-2 Path A · Model A · SCAFFOLD).
+
+    Activation gate — engine returns `_pending(...)` fail-closed unless ALL
+    are true:
+      (a) `followup_catalogue_v1.json` loaded with status == "CERTIFIED"
+      (b) catalogue has ≥1 authored follow-up entry
+      (c) confidence threshold table (T_HIGH / T_MEDIUM / T_NULL_RATIO) is
+          present in the constitutional threshold surface
+          (`financial_age_confidence_rule_v1.json` — NOT authored yet)
+
+    Under SCAFFOLD-tier catalogue OR missing thresholds, the engine returns
+    the standard `_pending("financial_age_confidence", ...)` envelope
+    UNCHANGED — byte-identical to the pre-scaffold stub. This preserves
+    `canonical_outputs_hash` across the scaffold wiring (backward-
+    compatible with historical pipeline_runs and synthetic goldens).
+
+    See:
+      /app/memory/ffq_v3_financial_age_confidence_rule_spec.md
+      /app/memory/recovery_drafts/confidence_engine_spec_v1.draft.md
+      /app/backend/v3/services/confidence_evidence.py (pure FEI helpers)
+    """
+    from ..config import loader as _cl
+    from . import confidence_evidence as _fei
+
+    # ── Gate (a) + (b): follow-up catalogue must be CERTIFIED + non-empty ──
+    catalogue = _cl.get_followup_catalogue_artifact()
+    catalogue_status = _cl.get_followup_catalogue_status()
+
+    if catalogue is None or catalogue_status != "CERTIFIED" or not catalogue.get("followups"):
+        # SCAFFOLD path — return the standard pending envelope unchanged so
+        # canonical_outputs_hash stays stable. The specific gap (SCAFFOLD vs
+        # thresholds missing vs catalogue empty) is diagnosable via
+        # `get_followup_catalogue_status()` and the xfail certification tests
+        # in test_confidence_activation.py — not via the engine envelope.
+        return _pending("financial_age_confidence", pipeline_result)
+
+    # ── Gate (c): threshold table exists ──
+    # Thresholds live in `financial_age_confidence_rule_v1.json` (mapping
+    # spec §Schema). That artifact is NOT wired here (scope: scaffold only).
+    # Loader currently has no getter for it → thresholds are missing.
+    thresholds = None  # future: _cl.get_confidence_thresholds()
+    if thresholds is None:
+        return _pending("financial_age_confidence", pipeline_result)
+
+    # ── Activation path (unreachable under scaffold). Kept in-source so
+    # the wiring is complete once thresholds land. ──
+    primary_responses = pipeline_result.get("responses") or []
+    followup_responses = pipeline_result.get("followup_responses") or []
+    fei = _fei.compute_followup_enrichment_index(
+        catalogue=catalogue,
+        catalogue_status=catalogue_status,
+        primary_responses=primary_responses,
+        followup_responses=followup_responses,
+    )
+    if not fei["executable"]:
+        return _pending("financial_age_confidence", pipeline_result)
+
+    return {
+        "executable": True,
+        "confidence": None,          # filled by threshold application
+        "confidence_evidence": {
+            "followup_enrichment_index": fei["followup_enrichment_index"],
+            "eligible_available":        fei["eligible_available"],
+            "eligible_completed":        fei["eligible_completed"],
+            "followup_evidence_gaps":    fei["followup_evidence_gaps"],
+        },
+        "reason": "thresholds_unwired",  # sentinel; never reached under scaffold
+    }
 
 
 def engine_status_block() -> Dict[str, Dict[str, Any]]:

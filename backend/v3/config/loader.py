@@ -71,6 +71,8 @@ _cad_frozen: Optional[Dict[str, Any]] = None
 _rules_engine_frozen: Optional[Dict[str, Any]] = None
 _gvd_frozen: Optional[Dict[str, Any]] = None
 _readiness_artifact_frozen: Optional[Dict[str, Any]] = None
+_followup_catalogue_frozen: Optional[Dict[str, Any]] = None
+_followup_catalogue_status: Optional[str] = None
 # Lookup tables built once.
 _questions_by_id: Dict[str, Dict[str, Any]] = {}
 _questions_in_order: List[Dict[str, Any]] = []
@@ -365,6 +367,76 @@ def load_or_die() -> None:
     global _readiness_artifact_frozen
     _readiness_artifact_frozen = MappingProxyType(dict(_readiness_artifact)) if _readiness_artifact is not None else None
 
+    # ── 7d. Follow-up catalogue (Financial Age Confidence — SCAFFOLD tier) ─
+    # Loaded and SHA-verified like any other governed artifact, but the
+    # engine remains fail-closed until status == "CERTIFIED" AND the
+    # catalogue actually contains authored rules AND downstream thresholds
+    # exist. The engine wiring (services/sprint5_engines.evaluate_financial_
+    # age_confidence) is the single gate — this loader block only makes the
+    # artifact readable at runtime.
+    global _followup_catalogue_frozen, _followup_catalogue_status
+    _followup_catalogue_frozen = None
+    _followup_catalogue_status = None
+    fu_entry = manifest["configs"].get("followup_catalogue")
+    if fu_entry is not None and not fu_entry.get("rolled_back", False):
+        for required in ("version", "file", "sha256", "status", "engine_key"):
+            if required not in fu_entry:
+                raise ManifestSchemaError(
+                    f"followup_catalogue manifest entry missing required field: {required}"
+                )
+        if fu_entry["engine_key"] != "financial_age_confidence":
+            raise ManifestSchemaError(
+                f"followup_catalogue.engine_key must be 'financial_age_confidence', got {fu_entry['engine_key']!r}"
+            )
+        if fu_entry["status"] not in ("SCAFFOLD", "CERTIFIED"):
+            raise ManifestSchemaError(
+                f"followup_catalogue.status must be SCAFFOLD or CERTIFIED, got {fu_entry['status']!r}"
+            )
+        _fu = _load_validated(fu_entry, "followup_catalogue")
+
+        # Schema-shape invariants (apply to both SCAFFOLD and CERTIFIED tiers).
+        for required in ("schema_version", "version", "status", "engine_key", "followups"):
+            if required not in _fu:
+                raise BootInvariantError(
+                    f"INVARIANT_FAILED: followup_catalogue missing required field {required!r}"
+                )
+        if _fu["engine_key"] != "financial_age_confidence":
+            raise BootInvariantError(
+                "INVARIANT_FAILED: followup_catalogue.engine_key must be 'financial_age_confidence'"
+            )
+        if _fu["status"] != fu_entry["status"]:
+            raise BootInvariantError(
+                f"INVARIANT_FAILED: followup_catalogue in-file status ({_fu['status']!r}) "
+                f"disagrees with manifest ({fu_entry['status']!r})"
+            )
+        if not isinstance(_fu["followups"], list):
+            raise BootInvariantError(
+                "INVARIANT_FAILED: followup_catalogue.followups must be a list"
+            )
+
+        # CERTIFIED-tier invariants — enforced only when authorship lands.
+        if _fu["status"] == "CERTIFIED":
+            if not _fu["followups"]:
+                raise BootInvariantError(
+                    "INVARIANT_FAILED: followup_catalogue is CERTIFIED but has zero entries"
+                )
+            for fu_row in _fu["followups"]:
+                for required in ("followup_id", "question_id",
+                                 "applicable_when", "completion_predicate"):
+                    if required not in fu_row:
+                        raise BootInvariantError(
+                            f"INVARIANT_FAILED: followup_catalogue entry "
+                            f"{fu_row.get('followup_id', '?')} missing {required!r}"
+                        )
+            fu_ids = [row["followup_id"] for row in _fu["followups"]]
+            if len(set(fu_ids)) != len(fu_ids):
+                raise BootInvariantError(
+                    "INVARIANT_FAILED: followup_catalogue followup_id must be unique"
+                )
+
+        _followup_catalogue_frozen = MappingProxyType(dict(_fu))
+        _followup_catalogue_status = _fu["status"]
+
     # SHA bundle composes assessment_runtime_hash per Architecture Council.
     manifest_sha = _sha256_of(manifest_path)
     _sha_bundle.clear()
@@ -559,6 +631,33 @@ def get_readiness_artifact() -> Optional[Dict[str, Any]]:
     if _readiness_artifact_frozen is None:
         return None
     return dict(_readiness_artifact_frozen)
+
+
+def get_followup_catalogue_artifact() -> Optional[Dict[str, Any]]:
+    """Frozen followup_catalogue artifact (RC-2 Path A scaffold).
+
+    Returns the full artifact dict (including `followups` list, which may be
+    empty when the catalogue is SCAFFOLD-tier) or None when the manifest has
+    no entry (or the entry is rolled_back).
+
+    Engines MUST check `get_followup_catalogue_status() == "CERTIFIED"`
+    before deriving anything from this artifact — a SCAFFOLD-tier catalogue
+    is loaded ONLY so downstream engines can name it in fail-closed
+    diagnostics; its content is not authoritative.
+    """
+    if _followup_catalogue_frozen is None:
+        return None
+    return dict(_followup_catalogue_frozen)
+
+
+def get_followup_catalogue_status() -> Optional[str]:
+    """Returns "SCAFFOLD", "CERTIFIED", or None (artifact not loaded).
+
+    This is the single source of truth for confidence-engine activation
+    gating. Any code that derives from the follow-up catalogue MUST short-
+    circuit unless this returns "CERTIFIED".
+    """
+    return _followup_catalogue_status
 
 
 def get_sha_bundle() -> Dict[str, Optional[str]]:

@@ -64,6 +64,20 @@
       "governed_dependencies": [
         "rules_engine@3.0.0"
       ]
+    },
+    "followup_catalogue": {
+      "version": "0.1.0-scaffold",
+      "file": "followup_catalogue_v1.json",
+      "sha256": "3027ea693fc7c8fa73de8872592d0cb2fdd9cc3c59e9428de88d35ca75b38da9",
+      "status": "SCAFFOLD",
+      "compatibility_class": "backward_compatible",
+      "engine_key": "financial_age_confidence",
+      "rolled_back": false,
+      "activation_notes": "Empty scaffold. Engine remains fail-closed until AC ratifies catalogue rules + thresholds authored.",
+      "governed_dependencies": [
+        "rules_engine@3.0.0",
+        "ffq_master@3.0.0"
+      ]
     }
   },
   "configs_awaiting_delivery": [

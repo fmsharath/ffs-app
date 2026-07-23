@@ -1,0 +1,97 @@
+{
+  "summary": "V3 production-readiness E2E QA pass. Backend baseline HELD at exactly 204 passed / 38 xfailed. All governance-critical rendering verified: pre-seeded assessment demo-cvc001-1133e4e7 renders 4 ACTIVE deterministic narrative blocks (overall_score / financial_age / pillar_strengths / behavioural_readiness) and 4 PENDING blocks (opening_identity / age_confidence / primary_fln / growth_edges) with truthful pending_artifact:* reasons — NO invented prose. Share-card, onboarding-banner, integrity-footer, download-snapshot-btn all present with correct data-testids. PDF snapshot downloads successfully (6207 bytes, filename ffq-reflection-demo-cvc001-.pdf). Bad-ID 404 handling produces fail-closed error UI (v3-results-error) with code=no_pipeline_run_for_assessment. V3 landing CTA v3-cta-start navigates cleanly to /v3/assess. Questionnaire /v3/assess/q renders one question at a time with pillar label, explanation, 7 options, progress bar (0%), and nav-back — all with data-testids. Cookie banner ('We respect your privacy' / Accept / Essentials only) present globally. Zero console errors across landing / assess-intro / questionnaire / results. ONE UX blocker on mobile 375x812: results page has horizontal overflow (sw=457 > cw=375) caused by share-card slots dumping raw JSON (financial_age.components object) into a <code> element that does not wrap on narrow viewports.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "V3ResultsScaffold › ShareCardSlots › renderSlotValue",
+        "issue": "Object-valued slots (e.g. financial_age components array, overall_ffq status object) are stringified with JSON.stringify() and rendered inside <code className='text-xs font-mono ... break-all'>. On 375px mobile the surrounding rounded card has px-5 padding but the JSON string extends beyond the viewport — measured document.scrollWidth=457 vs clientWidth=375 (82px overflow). Governance-appropriate fix: keep the JSON dump (per 'never invent prose client-side' rule) but wrap the card in overflow-hidden and the <code> in whitespace-pre-wrap word-break: break-all with an inner overflow-x-auto scroll region, OR hide raw-JSON slots on <sm breakpoints behind a 'View raw output' disclosure.",
+        "selector": "[data-testid='v3-slot-financial_age'] code, [data-testid='v3-slot-overall_ffq'] code",
+        "priority": "MEDIUM (mobile UX blocker, not governance)"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "/v3/results/:id (all viewports)",
+        "issues": [
+          "Share-card slots that carry object values render raw JSON blobs verbatim ({\"components\":[{\"financial_age_rule_id\":\"AGE_RULE_001\", ...}]}). This is CORRECT per the frozen-governance rule (no invented prose), but visually the raw JSON is dissonant with the 'luxury reflection' aesthetic used elsewhere on the page. Consider a small 'Raw canonical output' eyebrow + monospace styling to frame the intent, so users understand it is deliberate diagnostic surfacing rather than a rendering bug.",
+          "The 'Composing soon' pending list surfaces raw contract strings (pending_artifact:fln_identity_mapping_v1.json, dependency_unmet:*) in the far-right column. Screen readers will read them literally as URLs/paths. Consider adding an aria-label on each <span data-testid='v3-narrative-pending-reason-*'> that translates to a human sentence ('awaiting the FLN identity mapping engine') while keeping the machine-readable string visible."
+        ]
+      }
+    ]
+  },
+  "verified_observations": {
+    "backend_pytest_baseline": "204 passed, 38 xfailed, 1 warning in 2.04s (unchanged)",
+    "seeded_narrative_api": {
+      "endpoint": "GET /api/v3/assessments/demo-cvc001-1133e4e7/narrative",
+      "status": 200,
+      "executable": true,
+      "ainc_engine_version": "0.1.0-scaffold",
+      "runtime_hash_version": "1.0.0",
+      "canonical_outputs_hash_first16": "31add5c8f5fce510",
+      "active_blocks": ["overall_score", "financial_age", "pillar_strengths", "behavioural_readiness"],
+      "pending_blocks_with_reasons": {
+        "opening_identity": "pending_artifact:fln_identity_mapping_v1.json",
+        "age_confidence": "pending_artifact:financial_age_confidence_rule_v1.json",
+        "primary_fln": "pending_artifact:reflection_gap_fln_mapping_v1.json",
+        "growth_edges": "pending_artifact:reflection_gap_fln_mapping_v1.json"
+      }
+    },
+    "seeded_sharecard_api": {"endpoint": "GET /api/v3/assessments/demo-cvc001-1133e4e7/share-card", "status": 200},
+    "bad_id_narrative": {"endpoint": "GET /api/v3/assessments/bogus-id-nope/narrative", "status": 404, "detail": "no_pipeline_run_for_assessment"},
+    "create_session": {"endpoint": "POST /api/v3/assessments", "status": 200, "returns": "assessment_id / session_id / trace_id / progress_pct"},
+    "landing_desktop_1440": {"v3-landing": true, "v3-cta-start": true, "v3-footer": true, "cookie_banner": true, "console_errors": 0},
+    "landing_mobile_375": {"scrollWidth": 375, "clientWidth": 375, "horizontal_overflow": false},
+    "cta_navigation": "v3-cta-start → /v3/assess (V3AssessStart intro: 'This is a reflection, not a test' + Begin CTA) → click Begin → /v3/assess/q",
+    "questionnaire_render": {
+      "url": "/v3/assess/q",
+      "data_testids_found": ["v3-assess-shell", "v3-progress-label", "v3-progress-pct", "v3-progress-bar", "v3-pillar-label", "v3-question-text", "v3-explanation", "v3-options", "v3-option-opt_1..opt_7", "v3-nav-back", "v3-nav-na-open"],
+      "first_question_pillar": "FINANCIAL RESILIENCE",
+      "first_question_text": "If your primary source of income stopped unexpectedly, how long could you comfortably maintain your current lifestyle without borrowing money or relying on financial help from others?",
+      "option_count": 7,
+      "console_errors": 0
+    },
+    "results_desktop_1440": {
+      "v3-results": true,
+      "v3-share-card": true,
+      "v3-narrative": true,
+      "v3-onboarding-banner": true,
+      "v3-snapshot-download-btn": true,
+      "v3-integrity-footer": true,
+      "active_prose_ids_rendered": ["v3-narrative-prose-overall_score", "v3-narrative-prose-financial_age", "v3-narrative-prose-pillar_strengths", "v3-narrative-prose-behavioural_readiness"],
+      "pending_reason_ids_rendered": ["v3-narrative-pending-reason-opening_identity", "v3-narrative-pending-reason-age_confidence", "v3-narrative-pending-reason-primary_fln", "v3-narrative-pending-reason-growth_edges"],
+      "console_errors": 0
+    },
+    "results_mobile_375": {"scrollWidth": 457, "clientWidth": 375, "horizontal_overflow_px": 82, "cause": "share-card slot code-blocks dump long single-line JSON that does not wrap despite break-all class"},
+    "pdf_snapshot_download": {"ok": true, "filename": "ffq-reflection-demo-cvc001-.pdf", "size_bytes": 6207, "generated_via": "jsPDF client-side, contains only 4 active blocks + pending list, no server round-trip"},
+    "bad_id_error_ui": {"path": "/v3/results/bogus-id-nope", "v3-results-error": true, "code_shown": "no_pipeline_run_for_assessment", "back_home_link": true}
+  },
+  "test_report_links": ["/app/backend/v3/tests/ (204 passed / 38 xfailed)"],
+  "action_items": [
+    "MEDIUM UX: Fix mobile horizontal overflow on /v3/results at ≤sm breakpoint. Root cause is in V3ResultsScaffold.jsx renderSlotValue() at line ~311 — the <code className='... break-all'> containing stringified object values escapes the card on 375px. Suggested: wrap the code element in a div with overflow-x-auto max-w-full, and add a wrapper 'overflow-hidden' on the outer Slot card.",
+    "LOW A11Y: Add aria-label to <span data-testid='v3-narrative-pending-reason-*'> that translates the pending_artifact:xxx.json / dependency_unmet:xxx string to a human sentence for screen-reader users. Machine-readable string stays visible.",
+    "LOW UX: Consider a subtle 'Raw canonical output' eyebrow above JSON-blob slots so users can read the aesthetic dissonance as deliberate governance-mandated diagnostic surfacing rather than a bug.",
+    "NONE on the frozen 4 pending engines — pending_artifact:* reasons are TRUTHFUL DIAGNOSTICS per governance and MUST NOT be hidden. Do not 'fix' the 4 pending blocks."
+  ],
+  "critical_code_review_comments": [
+    "V3ResultsScaffold.jsx (544 lines) is well under the 700-line ceiling; single-file scaffold is acceptable at this stage. If the pending-engines list grows past 8 blocks, consider splitting NarrativeBlocks + ShareCardSlots + Download into /components/v3/results/.",
+    "renderSlotValue() falls through to JSON.stringify(value) for any non-string/number — this is the correct governance stance (never invent prose client-side) but the current CSS treatment (single-line <code> with break-all) breaks mobile layout. See action_items #1.",
+    "OnboardingBanner counts pending blocks by prose === null/undefined — matches backend contract. Good.",
+    "PDF builder in buildSnapshotPdf uses assessmentId.slice(0,12) for both filename and meta band; filename ends up 'ffq-reflection-demo-cvc001-.pdf' with a trailing dash before .pdf which is ugly. Micro-nit: strip trailing '-' before appending extension.",
+    "Error UI (V3ResultsError) properly branches on canonical error codes (pre_hash_infrastructure_row, canonical_outputs_integrity_violation, runtime_hash_version_unsupported, no_pipeline_run_for_assessment). Fail-closed principle honoured.",
+    "Cookie banner is NOT declared in V3Landing.jsx source — it is rendered by a global wrapper (App.js or a layout component). This is fine but note the review request specified 'cookie banner works' as a V3-landing check; verified rendered on all V3 pages including landing.",
+    "Integrity footer shows SHA (first 12 chars), Runtime version, AINC version — good trust signals. All three testids (v3-integrity-coh / rhv / ainc) present."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (204/204 passed + 38 governance-locked xfails held)", "frontend": "95% (all functional checks pass; one mobile-overflow UX issue on results)"},
+  "test_credentials": "None required — V3 is unauthenticated. Seeded assessment_id used: demo-cvc001-1133e4e7",
+  "seed_data_creation": "None. Used pre-seeded pipeline_run for demo-cvc001-1133e4e7 as directed.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "V3 route tree is stable and production-ready modulo one mobile-overflow bug (see action_items #1). Baseline is 204 passed / 38 xfailed for `pytest backend/v3/tests/ -q` — this MUST hold. 4 ACTIVE engines (overall_ffq, pillar_scores/pillar_strengths, financial_age, behavioural_readiness) and 4 PENDING (financial_identity/opening_identity, financial_age_confidence, primary_fln, archetype/growth_edges) — DO NOT attempt to render prose for the 4 pending blocks; the pending_artifact:*.json reasons are the correct governance-mandated output. Pre-seeded assessment_id for regression: demo-cvc001-1133e4e7 (canonical_outputs_hash starts 31add5c8f5fce510). PDF download uses jsPDF client-side, no server hop. Key data-testids verified: v3-landing, v3-cta-start, v3-footer, v3-assess-shell, v3-question-text, v3-options, v3-option-opt_1..opt_7, v3-nav-back, v3-nav-na-open, v3-progress-bar, v3-results, v3-share-card, v3-slot-<key>, v3-narrative, v3-narrative-prose-<block_key>, v3-narrative-pending-reason-<block_key>, v3-onboarding-banner, v3-snapshot-download-btn, v3-integrity-footer, v3-integrity-coh, v3-integrity-rhv, v3-integrity-ainc, v3-results-error, v3-results-error-code, v3-results-error-home.",
+  "rca of the issue": "MOBILE OVERFLOW ROOT CAUSE — In V3ResultsScaffold.jsx `renderSlotValue()` (approx line 311), object-valued canonical outputs (e.g. financial_age.components with 6-item rule array, overall_ffq status object) are rendered as `<code className='text-xs font-mono text-[#606D71] break-all'>{JSON.stringify(value)}</code>`. Tailwind `break-all` should wrap at arbitrary character boundaries; however, the enclosing card structure (Slot › rounded-xl border bg-white px-5 py-4 inside a grid gap-4 with no overflow control) does not clip. Result on 375px viewport: scrollWidth = 457px (82px overflow). MITIGATION (governance-safe): (a) wrap the <code> in `<div className='overflow-x-auto max-w-full'>` OR (b) add `overflow-hidden` to the outer Slot card AND ensure the code element uses `whitespace-pre-wrap` + `word-break: break-all`. Do NOT strip the JSON dump — that would violate the 'never invent prose client-side' governance rule. Reproduction: goto /v3/results/demo-cvc001-1133e4e7 at 375x812, observe horizontal scrollbar; document.documentElement.scrollWidth returns 457."
+}

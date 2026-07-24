@@ -52,13 +52,47 @@ Either path preserves the FROZEN STATE contract; the AC picks the priority.
 
 ## Post-RC-3 features (deferred earlier)
 
-- **Copy Link Share** — private link per assessment for revisits/forwarding.
+- **Copy Link Share** — private link per assessment for revisits/forwarding. _(Landed in RC-1.1 as Advisor Handoff Mode.)_
 - **Score History Timeline** — user's finalised reflections over time.
-- **Advisor Handoff Mode** — advisor-oriented rendering of the same deterministic content.
-- **Snapshot Reminder** — prompt returning users when a fresher snapshot is available.
+- **Advisor Handoff Mode** — advisor-oriented rendering of the same deterministic content. _(Landed in RC-1.1.)_
+- **Snapshot Reminder** — prompt returning users when a fresher snapshot is available. _(Backend infrastructure landed in RC-1.1; deliverability wiring depends on production Resend verification.)_
 - **CRM integration** — advisory practice lead capture and routing.
 - **CVS Runner** — Certified Verification Sweep infrastructure.
 - **Runtime Trace Console** — per-run trace UI.
+
+## Post-freeze backlog (added during RC-1 Validation Mode)
+
+_Approved by user during the freeze; DO NOT begin until the 48-hour window closes cleanly and `RC1_FEEDBACK_LOG.md` has been reviewed._
+
+### Production Observability Dashboard v2
+Expand the existing internal validation dashboard (`GET /api/v3/dashboard`) with historical / trend views once RC-1 has real production data to feed them.
+
+**Scope:**
+- 7-day funnel trends (assessments started + completed + completion-rate over time)
+- Advisor share trends (links created / opened / open-rate over time)
+- Reminder delivery success trend (sent / failed / bounce over time)
+- Deployment history (list of tag → deployed-at from `RC1_DEPLOYMENT_LOG.md`)
+- System uptime history (rolling window of `/api/v3/health/probe` results)
+
+**Constraints (carry forward from RC-1):**
+- Admin-bearer gated (reuse `V3_ADMIN_TOKEN`)
+- Internal-only, no user-facing surface
+- No charts imported from external libraries unless approved (sparklines OK in inline SVG)
+- No predictions, no AI summaries, no behavioural profiling
+- All trends must be deterministic aggregates of the events we already collect — no new instrumentation without an explicit decision
+- Uptime history must be time-bucketed from an on-disk log of probe results (a small append-only collection or a rolling file) — do NOT proxy an external service
+- No governance-artifact changes; certified engines untouched
+
+**Explicit non-goals:**
+- Public status page — rejected during RC-1 freeze (2026-07-24). Do not revisit unless production users or advisors request it.
+
+**Sequencing:** takes RC-1.2 slot IF real usage data indicates that ops-side pattern-spotting is the top pain. Otherwise deprioritise behind whatever the feedback log surfaces.
+
+### Rejected during RC-1 freeze (record so we don't re-propose)
+
+| Idea | Rejected on | Reason |
+|---|---|---|
+| Public `/api/v3/status` page (green/red dot) | 2026-07-24 | Authenticated dashboard + external uptime monitor are sufficient. Defer until production users or advisors ask. |
 
 ## Governance invariants across all future RCs
 

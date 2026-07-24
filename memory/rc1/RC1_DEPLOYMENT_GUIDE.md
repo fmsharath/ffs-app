@@ -141,3 +141,44 @@ sentry-cli releases finalize "ffq-v3-rc1"
 ```
 Do NOT deploy `.map` files to the CDN in production.
 
+## 12. External uptime monitoring (Uptime Robot / BetterStack / etc.)
+
+A dedicated lightweight probe endpoint is available for external status pages:
+
+```
+GET /api/v3/health/probe
+```
+
+**Response contract:**
+- `200 OK`  body: `{"status": "ok"}` — application booted, config valid, database reachable, ≥1 CERTIFIED artifact loaded
+- `503`     body: `{"status": "unavailable"}` — any of the above failing
+- `401`     body: `{"status": "unauthorized"}` — probe token required but not supplied
+
+The response body is intentionally minimal — it never leaks which subsystem is degraded. Operators use `/api/v3/admin/system-health` (admin-bearer-gated) for that.
+
+**Auth (optional):**
+- If `V3_HEALTHPROBE_TOKEN` is **unset**, the probe is publicly reachable — the standard posture for uptime monitors.
+- If `V3_HEALTHPROBE_TOKEN` is **set**, the probe requires either `?token=<value>` OR `Authorization: Bearer <value>`. The token is INDEPENDENT of `V3_ADMIN_TOKEN`, so rotating one does not disturb the other.
+
+**Recommended uptime-monitor config:**
+- Method: `GET`
+- Interval: 1 or 5 minutes
+- Alert if: status code ≠ 200 for 2 consecutive probes
+- Optional keyword check: response body contains `"ok"`
+- Timeout: 10 seconds (typical p50 is ~150 ms + your network latency)
+
+**Performance:** the probe uses a dedicated Motor client with a 1.5-second server-selection timeout, so it cannot hold up the request-handling pool during a Mongo blip. Never proxied through the CAD/AINC pipeline.
+
+
+**Backend:** set `SENTRY_DSN` in `backend/.env`. Optional: `SENTRY_TRACES_SAMPLE_RATE=0.05`, `SENTRY_RELEASE=ffq-v3-rc1`, `APP_ENV=production`. Backend init is `send_default_pii=False` — no request bodies, no headers with PII.
+
+**Frontend:** set `REACT_APP_SENTRY_DSN` (and optionally `REACT_APP_ENV`, `REACT_APP_SENTRY_RELEASE`, `REACT_APP_SENTRY_TRACES_SAMPLE_RATE`) at build time. The frontend init strips `event.request.data`, `event.request.query_string`, and cookies before send — assessment responses never leave the pod.
+
+**Source maps (frontend):** `yarn build` emits `.map` files alongside the JS bundles. Upload them to Sentry using `@sentry/cli`:
+```bash
+sentry-cli releases new "ffq-v3-rc1"
+sentry-cli releases files "ffq-v3-rc1" upload-sourcemaps frontend/build/static/js --url-prefix "~/static/js"
+sentry-cli releases finalize "ffq-v3-rc1"
+```
+Do NOT deploy `.map` files to the CDN in production.
+

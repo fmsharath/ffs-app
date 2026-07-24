@@ -38,6 +38,7 @@ All URLs, credentials, and ports come from `.env` files ONLY. Missing values MUS
 |---|---|---|
 | `V3_STRICT_ENV` | Force strict env validation even outside production | Set to `1` in staging to mirror production validation |
 | `V3_RATELIMIT_BYPASS` | Secret that disables rate limits when sent in `X-Rate-Limit-Bypass` header | For ops load tests. Never expose to users. |
+| `V3_HEALTHPROBE_TOKEN` | Optional shared secret for `GET /api/v3/health/probe` | If unset, probe is publicly reachable (default posture for uptime monitors). If set, requires `?token=<value>` or `Authorization: Bearer <value>`. Independent of `V3_ADMIN_TOKEN`. |
 
 ### Untouched by V3 (leave existing V1 values as-is)
 

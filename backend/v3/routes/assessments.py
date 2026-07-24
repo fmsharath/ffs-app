@@ -10,13 +10,14 @@ import os
 import uuid
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
 
 from ..config import loader as config_loader
 from ..models import AssessmentSession, QuestionResponse, RuntimeTrace, ConfigVersion
 from ..models.base import utcnow_iso
+from ..security import rate_limit
 from ..services import question_engine, attr_store, scoring_pipeline
 from ..services import canonical_hash, runtime_hash
 from ..services.attr_store import AttrAggregation
@@ -118,7 +119,11 @@ class AssessmentSnapshot(BaseModel):
 # ---------------------------------------------------------------------------
 # POST /api/v3/assessments — create
 # ---------------------------------------------------------------------------
-@router.post("/assessments", response_model=CreateAssessmentResponse)
+@router.post(
+    "/assessments",
+    response_model=CreateAssessmentResponse,
+    dependencies=[Depends(rate_limit(key="assessments_create", limit=5, window_s=60))],
+)
 async def create_assessment(body: CreateAssessmentRequest):
     _require_booted_config()
     assessment_id = str(uuid.uuid4())
@@ -240,7 +245,11 @@ async def _latest_responses_by_qid(assessment_id: str) -> Dict[str, Dict[str, An
 # ---------------------------------------------------------------------------
 # POST /api/v3/assessments/{id}/responses — Sprint 2: option_id-driven save.
 # ---------------------------------------------------------------------------
-@router.post("/assessments/{assessment_id}/responses", response_model=SaveResponseResponse)
+@router.post(
+    "/assessments/{assessment_id}/responses",
+    response_model=SaveResponseResponse,
+    dependencies=[Depends(rate_limit(key="responses_save", limit=60, window_s=60))],
+)
 async def save_response(assessment_id: str, body: SaveResponseRequest):
     session_doc = await COL_SESSIONS.find_one({"assessment_id": assessment_id})
     if not session_doc:
@@ -490,7 +499,11 @@ class CaptureFollowupResponse(BaseModel):
     captured_at: str
 
 
-@router.post("/assessments/{assessment_id}/finalize", response_model=FinalizeResponse)
+@router.post(
+    "/assessments/{assessment_id}/finalize",
+    response_model=FinalizeResponse,
+    dependencies=[Depends(rate_limit(key="assessments_finalize", limit=3, window_s=60))],
+)
 async def finalize_assessment(assessment_id: str, body: FinalizeRequest):
     _require_booted_config()
     session_doc = await COL_SESSIONS.find_one({"assessment_id": assessment_id})

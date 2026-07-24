@@ -15,10 +15,11 @@ import logging
 import os
 from typing import Any, List, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, EmailStr, Field
 
+from ..security import rate_limit, require_admin
 from ..services import observability, reminders as reminder_svc
 from ..services import ainc_renderer
 from ..services.integrity_verifier import verify_pipeline_run_or_fail
@@ -131,6 +132,7 @@ def _reflection_url_for(assessment_id: str) -> str:
 @router.post(
     "/assessments/{assessment_id}/reminders",
     response_model=OptInResponse,
+    dependencies=[Depends(rate_limit(key="reminders_optin", limit=5, window_s=3600))],
     summary="Opt-in and schedule 7-day + 30-day reminders",
 )
 async def opt_in_reminders(assessment_id: str, payload: OptInRequest) -> OptInResponse:
@@ -202,6 +204,7 @@ async def list_reminders(assessment_id: str) -> ListRemindersResponse:
 # ---------------------------------------------------------------------------
 @router.get(
     "/admin/reminders/pending",
+    dependencies=[Depends(require_admin)],
     summary="Inspect the reminder queue (counts + up to 100 due rows)",
 )
 async def admin_reminders_pending():
@@ -233,6 +236,7 @@ async def admin_reminders_pending():
 @router.post(
     "/admin/reminders/dispatch",
     response_model=DispatchResponse,
+    dependencies=[Depends(require_admin)],
     summary="Process due reminders (7d/30d). Idempotent per message_sha.",
 )
 async def admin_reminders_dispatch(limit: int = 100, dry_run: bool = False) -> DispatchResponse:

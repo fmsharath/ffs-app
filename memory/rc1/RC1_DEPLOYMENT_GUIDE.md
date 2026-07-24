@@ -61,3 +61,83 @@ Load `<PROD_URL>/v3` → click **Begin the assessment** → answer all 24 questi
 ## 7. Rollback
 
 Never patch RC-1. If verification fails, roll back to previous production tag using Emergent's rollback UI (see `RC1_ROLLBACK_GUIDE.md`).
+
+## 8. Resend (reminder email) domain verification
+
+The snapshot reminder feature dispatches email via Resend. Sandbox sender `onboarding@resend.dev` MUST NOT be used in production — messages will land in spam or bounce.
+
+**Before enabling reminder dispatch in production:**
+
+1. **Verify a sender domain in Resend.** Log in at https://resend.com/domains → **Add Domain** → enter the FFQ production domain (e.g. `fynfit.com` or a dedicated subdomain such as `notifications.fynfit.com`).
+
+2. **Publish the DNS records shown by Resend on the FFQ zone.** Typical records:
+
+   **SPF (TXT on `@` or the sender subdomain):**
+   ```
+   v=spf1 include:_spf.resend.com ~all
+   ```
+   If you already have an SPF record, MERGE the include — do NOT publish two SPF records (breaks alignment).
+
+   **DKIM (CNAME).** Resend generates one or two selectors, e.g.:
+   ```
+   resend._domainkey.<subdomain>   CNAME   <hash>.dkim.resend.com
+   ```
+   Copy the selector name + target verbatim from the Resend UI.
+
+   **DMARC (TXT on `_dmarc.<domain>`):**
+   ```
+   v=DMARC1; p=none; rua=mailto:dmarc-reports@<domain>; adkim=s; aspf=s
+   ```
+   Start with `p=none` for two weeks, monitor aggregate reports, then move to `p=quarantine` and eventually `p=reject` once you have zero misalignments.
+
+3. **Wait for propagation** (5-60 minutes) then click **Verify** in the Resend UI. All three records MUST show verified before enabling reminder dispatch.
+
+4. **Set `SENDER_EMAIL`** in the production `backend/.env` to the verified address (e.g. `reminders@notifications.fynfit.com`). Never use `onboarding@resend.dev` in production.
+
+5. **Set `RESEND_API_KEY`** in the production `backend/.env` — a production key from https://resend.com/api-keys (scoped to `Full access` or `Sending access`).
+
+6. **Test deliverability** immediately after: opt-in a monitored inbox with `POST /api/v3/assessments/{id}/reminders` and force-dispatch with `POST /api/v3/admin/reminders/dispatch`. Confirm inbox delivery (Gmail + Apple Mail + Outlook) and check the Gmail "Show original" header for `SPF=pass`, `DKIM=pass`, `DMARC=pass`.
+
+7. **Monitor** the Resend dashboard weekly for bounces/complaints. RC-1.2+ will add an automated bounce feedback loop.
+
+## 9. Admin surface authentication
+
+`/api/v3/admin/*` endpoints are gated by a bearer token. Without configuration they return `503 admin_sealed`.
+
+**Set `V3_ADMIN_TOKEN` in production `backend/.env`** with a strong random string:
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Callers must send `Authorization: Bearer <token>`. Tests: `backend/v3/tests/test_rc1_stabilization.py::TestAdminAuth`.
+
+## 10. Rate limiting
+
+Public POST endpoints are rate-limited per client IP (X-Forwarded-For aware). Defaults:
+
+| Endpoint | Limit |
+|---|---|
+| `POST /api/v3/assessments` | 5 / minute |
+| `POST /api/v3/assessments/{id}/responses` | 60 / minute |
+| `POST /api/v3/assessments/{id}/finalize` | 3 / minute |
+| `POST /api/v3/assessments/{id}/share-links` | 10 / hour |
+| `POST /api/v3/share/{token}/revoke` | 20 / hour |
+| `POST /api/v3/assessments/{id}/reminders` | 5 / hour |
+| `POST /api/v3/analytics/event` | 120 / minute |
+
+If a burst is legitimately expected during a launch event, set `V3_RATELIMIT_BYPASS=<secret>` in the environment and send the value in the `X-Rate-Limit-Bypass` header. Not exposed to end users.
+
+## 11. Sentry (optional but recommended for production)
+
+**Backend:** set `SENTRY_DSN` in `backend/.env`. Optional: `SENTRY_TRACES_SAMPLE_RATE=0.05`, `SENTRY_RELEASE=ffq-v3-rc1`, `APP_ENV=production`. Backend init is `send_default_pii=False` — no request bodies, no headers with PII.
+
+**Frontend:** set `REACT_APP_SENTRY_DSN` (and optionally `REACT_APP_ENV`, `REACT_APP_SENTRY_RELEASE`, `REACT_APP_SENTRY_TRACES_SAMPLE_RATE`) at build time. The frontend init strips `event.request.data`, `event.request.query_string`, and cookies before send — assessment responses never leave the pod.
+
+**Source maps (frontend):** `yarn build` emits `.map` files alongside the JS bundles. Upload them to Sentry using `@sentry/cli`:
+```bash
+sentry-cli releases new "ffq-v3-rc1"
+sentry-cli releases files "ffq-v3-rc1" upload-sourcemaps frontend/build/static/js --url-prefix "~/static/js"
+sentry-cli releases finalize "ffq-v3-rc1"
+```
+Do NOT deploy `.map` files to the CDN in production.
+

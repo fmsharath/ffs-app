@@ -33,12 +33,13 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, Response
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, field_validator
 
 from ..models.base import utcnow_iso
+from ..security import rate_limit
 from ..services import observability
 from ..services import og_image
 from ..services.integrity_verifier import verify_pipeline_run_or_fail
@@ -186,6 +187,7 @@ async def _load_latest_run_or_fail(assessment_id: str) -> dict[str, Any]:
 @router.post(
     "/assessments/{assessment_id}/share-links",
     response_model=CreateShareLinkResponse,
+    dependencies=[Depends(rate_limit(key="share_links_create", limit=10, window_s=3600))],
     summary="Mint a new share-link for this assessment",
 )
 async def create_share_link(
@@ -309,6 +311,7 @@ async def share_link_meta(share_token: str) -> ShareLinkMeta:
 @router.post(
     "/share/{share_token}/revoke",
     response_model=RevokeShareLinkResponse,
+    dependencies=[Depends(rate_limit(key="share_revoke", limit=20, window_s=3600))],
     summary="Revoke a share-link (idempotent)",
 )
 async def revoke_share_link(share_token: str) -> RevokeShareLinkResponse:

@@ -2504,6 +2504,39 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_event():
+    # FFQ-DESIGN-V3 · RC-1 Stabilization · fail-fast env validation.
+    # Runs BEFORE the config loader so misconfigured production pods refuse
+    # to serve V3 traffic outright.
+    try:
+        from v3.env_validator import validate_or_die as _v3_env_validate
+        _v3_env_validate()
+    except Exception as e:  # noqa: BLE001
+        logger.error("[ffq.v3] ENV_VALIDATION_FAILED — refusing to boot V3: %s", e)
+        # Re-raise ONLY in production (APP_ENV=production or V3_STRICT_ENV=1)
+        # so preview/dev pods can keep serving the legacy V1 surface.
+        if (os.environ.get("APP_ENV") or "").lower() == "production" \
+                or (os.environ.get("V3_STRICT_ENV") or "") == "1":
+            raise
+
+    # FFQ-DESIGN-V3 · optional Sentry backend init (env-gated).
+    try:
+        _dsn = (os.environ.get("SENTRY_DSN") or "").strip()
+        if _dsn:
+            import sentry_sdk  # type: ignore
+            from sentry_sdk.integrations.fastapi import FastApiIntegration  # type: ignore
+            sentry_sdk.init(
+                dsn=_dsn,
+                environment=(os.environ.get("APP_ENV") or "preview").lower(),
+                release=(os.environ.get("SENTRY_RELEASE") or "ffq-v3-rc1"),
+                traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE") or "0.0"),
+                send_default_pii=False,   # never send request bodies / headers with PII
+                integrations=[FastApiIntegration()],
+            )
+            logger.info("[ffq.v3] Sentry backend initialised env=%s",
+                        os.environ.get("APP_ENV", "preview"))
+    except Exception as e:  # noqa: BLE001
+        logger.warning("[ffq.v3] Sentry backend init skipped: %s", e)
+
     # FFQ-DESIGN-V3 fail-closed config boot (DCP-042 + DCP-046).
     # Any failure here MUST propagate — the app refuses to serve assessments
     # if the manifest/config validation fails.

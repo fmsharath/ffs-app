@@ -7,8 +7,9 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 
+from ..security import rate_limit, require_admin
 from ..services import analytics as analytics_svc
 from ..services import observability
 
@@ -17,6 +18,7 @@ router = APIRouter(tags=["v3-analytics"])
 
 @router.post(
     "/analytics/event",
+    dependencies=[Depends(rate_limit(key="analytics_event", limit=120, window_s=60))],
     summary="Record one product-analytics event (allow-listed names only)",
 )
 async def emit_event(request: Request) -> Dict[str, Any]:
@@ -43,6 +45,7 @@ async def emit_event(request: Request) -> Dict[str, Any]:
 
 @router.get(
     "/admin/analytics/summary",
+    dependencies=[Depends(require_admin)],
     summary="Aggregate product analytics for the last N days (default 30)",
 )
 async def admin_analytics_summary(since_days: int = 30) -> Dict[str, Any]:

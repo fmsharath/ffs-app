@@ -19,15 +19,16 @@ import logging
 import os
 from typing import Any, Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
 
+from ..security import require_admin
 from ..services import canonical_hash, runtime_hash, observability
 
 _log = logging.getLogger("ffq.v3.admin")
 
-router = APIRouter(tags=["v3-admin"])
+router = APIRouter(tags=["v3-admin"], dependencies=[Depends(require_admin)])
 
 # Lazy Mongo binding (same rationale as routes/replay.py).
 _db = None

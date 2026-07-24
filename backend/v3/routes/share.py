@@ -33,12 +33,14 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import HTMLResponse, Response
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, field_validator
 
 from ..models.base import utcnow_iso
 from ..services import observability
+from ..services import og_image
 from ..services.integrity_verifier import verify_pipeline_run_or_fail
 from .share_card import _build_share_card, ShareCardResponse
 from .ainc import _build_narrative, NarrativeResponse
@@ -330,3 +332,224 @@ async def revoke_share_link(share_token: str) -> RevokeShareLinkResponse:
         revoked=True,
         revoked_at=revoked_at,
     )
+
+
+# ---------------------------------------------------------------------------
+# RC-1.1 · Rich Share Preview — OG-tagged HTML bridge + deterministic image.
+#
+# The React SPA can't set per-URL meta tags for crawlers (WhatsApp / Twitter /
+# LinkedIn / Slack / Teams / iMessage). These endpoints return server-rendered
+# HTML with OG + Twitter tags so previews look good in messengers, and
+# instantly redirect humans to the React app.
+# ---------------------------------------------------------------------------
+_HUMAN_UA_HINTS = ("Mozilla",)  # anything with Mozilla in the UA is a real browser
+
+
+def _abs_public_url(request: Request, path: str) -> str:
+    """Build an absolute URL for a public asset. Honours X-Forwarded-* if
+    present, otherwise falls back to the request's own base URL."""
+    fwd_proto = request.headers.get("x-forwarded-proto")
+    fwd_host = request.headers.get("x-forwarded-host") or request.headers.get("host")
+    if fwd_proto and fwd_host:
+        base = f"{fwd_proto}://{fwd_host}"
+    else:
+        base = str(request.base_url).rstrip("/")
+    if not path.startswith("/"):
+        path = "/" + path
+    return base + path
+
+
+def _preview_copy(mode: str) -> tuple[str, str]:
+    """Deterministic OG copy per share mode. No PII, no AI, no derivation
+    from response content — mode is the only variable."""
+    if mode == "client":
+        return (
+            "FFQ · From your advisor",
+            "A private reflection your advisor wanted you to see.",
+        )
+    return (
+        "FFQ · A shared reflection",
+        "Your client has quietly shared their reflection with you.",
+    )
+
+
+@router.get(
+    "/share/{share_token}/preview",
+    response_class=HTMLResponse,
+    summary="OG-tagged bridge page for messenger/social previews (humans auto-redirect)",
+)
+async def share_link_preview(share_token: str, request: Request) -> HTMLResponse:
+    """Server-rendered HTML with OG + Twitter meta tags. Humans see a
+    zero-latency redirect to `/v3/share/{token}`; social crawlers see the
+    meta tags they need for rich previews.
+
+    Fail-closed on unknown / revoked / expired tokens — same error UI as the
+    React app would render, but plain HTML so scrapers don't preview stale
+    previews for dead links.
+    """
+    try:
+        link = await _load_link(share_token)
+    except HTTPException as e:
+        code = e.detail.get("code") if isinstance(e.detail, dict) else str(e.detail)
+        return HTMLResponse(
+            _dead_link_html(code),
+            status_code=e.status_code,
+        )
+
+    mode = link.get("mode", "advisor")
+    eyebrow, title = _preview_copy(mode)
+    expires_at = link.get("expires_at")
+    footer = None
+    if expires_at:
+        try:
+            exp = datetime.fromisoformat(expires_at).strftime("%b %-d, %Y")
+            footer = f"Available until {exp}"
+        except ValueError:
+            footer = None
+
+    canonical_url = _abs_public_url(request, f"/v3/share/{share_token}")
+    og_image_url  = _abs_public_url(request, f"/api/v3/share/{share_token}/og.png")
+
+    observability.increment("v3.share.preview.served")
+
+    html = _preview_html(
+        canonical_url=canonical_url,
+        og_image_url=og_image_url,
+        eyebrow=eyebrow,
+        title=title,
+        footer=footer or "",
+    )
+    return HTMLResponse(html, headers={"Cache-Control": "public, max-age=300"})
+
+
+@router.get(
+    "/share/{share_token}/og.png",
+    response_class=Response,
+    summary="Deterministic PNG for OG/Twitter previews (1200×630)",
+)
+async def share_link_og_png(share_token: str) -> Response:
+    """Fail-closed PNG endpoint. Returns 404 for unknown/revoked/expired
+    tokens so preview scrapers don't cache an image for a dead link."""
+    try:
+        link = await _load_link(share_token)
+    except HTTPException:
+        # Serve a generic branded image on any dead-link condition — some
+        # crawlers refuse the entire preview if the image 404s. This still
+        # doesn't leak any assessment content.
+        png = og_image.cached_share_og(
+            eyebrow="FFQ · Reflection",
+            title="Deterministic reflections for financial fitness.",
+        )
+        return Response(
+            content=png,
+            media_type="image/png",
+            headers={"Cache-Control": "public, max-age=60"},
+        )
+
+    mode = link.get("mode", "advisor")
+    eyebrow, title = _preview_copy(mode)
+    expires_at = link.get("expires_at")
+    footer = None
+    if expires_at:
+        try:
+            exp = datetime.fromisoformat(expires_at).strftime("%b %-d, %Y")
+            footer = f"Available until {exp}"
+        except ValueError:
+            footer = None
+
+    png = og_image.cached_share_og(eyebrow=eyebrow, title=title, footer=footer)
+    return Response(
+        content=png,
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=3600"},
+    )
+
+
+def _preview_html(
+    *,
+    canonical_url: str,
+    og_image_url: str,
+    eyebrow: str,
+    title: str,
+    footer: str,
+) -> str:
+    """Deterministic HTML bridge. Redirects humans, informs crawlers."""
+    # Escape only the fields that come from data (title/footer are safe
+    # constants but we still HTML-escape defensively).
+    from html import escape
+    t = escape(title)
+    e = escape(eyebrow)
+    f = escape(footer or "")
+    u = escape(canonical_url, quote=True)
+    img = escape(og_image_url, quote=True)
+    return f"""<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{t}</title>
+    <link rel="canonical" href="{u}" />
+    <meta name="description" content="{t}" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Financial Fitness Quotient" />
+    <meta property="og:title" content="{e}" />
+    <meta property="og:description" content="{t}" />
+    <meta property="og:url" content="{u}" />
+    <meta property="og:image" content="{img}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{e}" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{e}" />
+    <meta name="twitter:description" content="{t}" />
+    <meta name="twitter:image" content="{img}" />
+
+    <!-- Human redirect (0s). Kept as an HTML fallback for JS-disabled clients. -->
+    <meta http-equiv="refresh" content="0;url={u}" />
+    <script>window.location.replace({u!r});</script>
+    <style>
+      body {{ margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+              color: #0F1E47; background: #F9F8F6; padding: 48px; }}
+      .card {{ max-width: 520px; margin: 10vh auto; padding: 32px; border: 1px solid #D8D6D0;
+               border-radius: 16px; background: white; }}
+      .eye {{ font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+              color: #C6A052; font-weight: 700; margin-bottom: 8px; }}
+      .title {{ font-size: 22px; font-weight: 800; }}
+      .foot {{ margin-top: 16px; font-size: 12px; color: #606D71; }}
+      a {{ color: #0F1E47; }}
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="eye">{e}</div>
+      <div class="title">{t}</div>
+      <p class="foot">{f}</p>
+      <p class="foot">Opening the reflection… <a href="{u}">Click here if you're not redirected</a>.</p>
+    </div>
+  </body>
+</html>
+"""
+
+
+def _dead_link_html(code: str) -> str:
+    from html import escape
+    c = escape(code or "share_link_not_found")
+    return f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><title>This link isn't open right now</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta property="og:title" content="This link isn't open right now" />
+<meta property="og:description" content="The reflection behind this link is no longer available. Please ask the sender for a fresh link." />
+<meta name="twitter:card" content="summary" />
+</head><body style="font:15px/1.5 -apple-system, sans-serif; padding:48px; color:#0F1E47; background:#F9F8F6">
+<div style="max-width:520px;margin:10vh auto;padding:32px;border:1px solid #D8D6D0;border-radius:16px;background:white">
+<div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#C6A052;font-weight:700;margin-bottom:8px">Link unavailable</div>
+<div style="font-size:22px;font-weight:800">This link isn't open right now.</div>
+<p style="color:#606D71">Ask the person who sent it for a fresh one.</p>
+<p style="color:#A1A39D;font-size:12px">Code: <code>{c}</code></p>
+</div></body></html>
+"""

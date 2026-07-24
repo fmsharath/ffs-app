@@ -48,28 +48,27 @@ export function OnboardingBanner({ narrative, mode = "owner" }) {
     mode === "advisor"
       ? (
         <>
-          <span className="font-semibold">Advisor view.</span>{" "}
-          {activeCount} of {blocks.length} sections are certified today.
-          The remaining {pendingCount} — listed below — will unlock as each
-          upstream engine is signed off. Nothing on this page is
-          AI-generated prose; every line comes from a deterministic engine.
+          Your client wanted you to see this. {activeCount} of {blocks.length} sections
+          are ready to read today; the remaining {pendingCount} arrive as each
+          underlying engine is signed off. Every line here comes from a
+          deterministic model — nothing is written by AI.
         </>
       )
       : mode === "client"
       ? (
         <>
-          <span className="font-semibold">Advisor-shared snapshot.</span>{" "}
-          Your advisor has shared this reflection view with you.
-          {activeCount} of {blocks.length} sections are ready today; the rest
-          fill in as their underlying engines are certified.
+          Your advisor sent this over for you to look through. {activeCount} of {blocks.length} sections
+          are ready today; the rest fill in quietly as their engines are certified.
+          Everything you read here comes from a deterministic model — no AI-written prose.
         </>
       )
       : (
         <>
-          This is an early view. {activeCount} of {blocks.length} sections are ready today.
-          The remaining {pendingCount} — listed below as <span className="font-mono text-[11px]">Composing soon</span> —
-          will fill in automatically as the underlying deterministic engines are certified.
-          No copy is written until the engine behind it is live, so you&apos;ll only ever see verified output.
+          This is a first look. {activeCount} of {blocks.length} sections are ready today;
+          the remaining {pendingCount} will fill in on their own as each underlying
+          engine is certified. Nothing on this page is written by AI —
+          every line comes from a deterministic model, so you&apos;ll only ever
+          see something we can stand behind.
         </>
       );
 
@@ -79,7 +78,7 @@ export function OnboardingBanner({ narrative, mode = "owner" }) {
       data-testid="v3-onboarding-banner"
     >
       <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#C6A052] mb-1">
-        {mode === "advisor" ? "Advisor preview" : mode === "client" ? "Advisor-shared" : "Reflection preview"}
+        {mode === "advisor" ? "Shared with you" : mode === "client" ? "From your advisor" : "Early view"}
       </div>
       <p className="text-sm text-[#0F1E47] leading-relaxed">{body}</p>
     </section>
@@ -106,6 +105,11 @@ export function DownloadSnapshotButton({ identifier, narrative, filenamePrefix =
     setBusy(true);
     try {
       buildSnapshotPdf({ identifier, narrative, activeBlocks, pendingBlocks, filenamePrefix });
+      // Fire-and-forget analytics; safe to no-op if fetch fails.
+      try {
+        const { trackEvent } = await import("../lib/v3analytics");
+        trackEvent("pdf_downloaded", { meta: { blocks_active: activeBlocks.length } });
+      } catch (_e) { /* ignore */ }
     } finally {
       setBusy(false);
     }

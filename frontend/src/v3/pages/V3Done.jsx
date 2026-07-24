@@ -1,4 +1,7 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { trackEvent } from "../lib/v3analytics";
+import { getRememberedAssessmentId } from "../lib/v3session";
 
 /**
  * V3 Done — placeholder completion screen.
@@ -10,6 +13,10 @@ import { Link } from "react-router-dom";
  * The single job here: acknowledge the reflection without inventing truth.
  */
 export default function V3Done() {
+  useEffect(() => {
+    const aid = getRememberedAssessmentId();
+    trackEvent("questionnaire_completed", { assessmentId: aid });
+  }, []);
   return (
     <div className="min-h-screen bg-[#F9F8F6] flex flex-col" data-testid="v3-done">
       <header className="px-5 sm:px-6 md:px-12 py-5">

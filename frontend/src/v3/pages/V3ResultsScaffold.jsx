@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { fetchShareCard, fetchNarrative, createShareLink } from "../lib/v3api";
+import { trackEvent, markVisitAndDetectReturn } from "../lib/v3analytics";
 import {
   ShareCardSlots,
   OnboardingBanner,
@@ -41,6 +42,8 @@ export default function V3ResultsScaffold() {
         if (!cancelled) {
           setShareCard(sc);
           setNarrative(nr);
+          trackEvent("results_viewed", { assessmentId });
+          markVisitAndDetectReturn(assessmentId);
         }
       } catch (e) {
         if (!cancelled) {
@@ -109,7 +112,7 @@ function ResultsActionRow({ assessmentId, narrative }) {
           data-testid="v3-share-with-advisor-btn"
           className="inline-flex items-center gap-2 rounded-lg border border-[#C6A052] text-[#0F1E47] px-4 py-2 text-xs uppercase tracking-[0.22em] font-bold hover:bg-[#C6A052] hover:text-white transition-colors"
         >
-          Share with advisor
+          Send to my advisor
         </button>
         <DownloadSnapshotButton
           identifier={assessmentId}
@@ -144,6 +147,10 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
     try {
       const out = await createShareLink(assessmentId, { mode, expiry_days: expiryDays });
       setMinted(out);
+      trackEvent("advisor_link_created", {
+        assessmentId,
+        meta: { mode, expiry_days: expiryDays },
+      });
     } catch (e) {
       const detail = e?.response?.data?.detail;
       setError(typeof detail === "object" ? detail?.code : (detail ?? "share_link_error"));
@@ -152,11 +159,15 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
     }
   }
 
+  // The shareable URL points at the backend preview bridge so social/messenger
+  // scrapers (WhatsApp, Slack, LinkedIn, Twitter, iMessage, Teams) get proper
+  // OG tags — humans get an instant client-side redirect to the React app.
+  const shareUrl = (m) => `${process.env.REACT_APP_BACKEND_URL}/api/v3/share/${m.share_token}/preview`;
+
   async function handleCopy() {
     if (!minted) return;
-    const url = `${window.location.origin}${minted.share_path}`;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(shareUrl(minted));
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch (_e) {
@@ -164,7 +175,7 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
     }
   }
 
-  const url = minted ? `${window.location.origin}${minted.share_path}` : "";
+  const url = minted ? shareUrl(minted) : "";
 
   return (
     <div
@@ -181,16 +192,16 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
         <div className="flex items-start justify-between">
           <div>
             <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#C6A052]">
-              Advisor handoff
+              A quiet handoff
             </div>
             <h2 className="font-display font-black text-[#0F1E47] text-xl mt-1">
-              Share this reflection
+              Send this to your advisor
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close share modal"
+            aria-label="Close share dialog"
             data-testid="v3-share-modal-close"
             className="text-[#606D71] hover:text-[#0F1E47] text-xl leading-none"
           >
@@ -201,27 +212,27 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
         {!minted && (
           <>
             <p className="text-sm text-[#606D71] leading-relaxed mt-4">
-              Generate a read-only link. It carries only the certified,
-              deterministic reflection — never any raw responses.
+              We&apos;ll make a private, read-only link. Your advisor sees the same
+              reflection you&apos;re looking at now — nothing raw, nothing generic.
             </p>
 
             <div className="mt-5">
               <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-2">
-                Direction
+                Who&apos;s this for?
               </div>
               <div className="flex gap-2">
                 <ModeChoice value="advisor" active={mode === "advisor"} onClick={() => setMode("advisor")}>
-                  I&apos;m sharing with my advisor
+                  I want my advisor to see this
                 </ModeChoice>
                 <ModeChoice value="client" active={mode === "client"} onClick={() => setMode("client")}>
-                  I&apos;m the advisor sharing back
+                  I&apos;m sending this to my client
                 </ModeChoice>
               </div>
             </div>
 
             <div className="mt-5">
               <div className="text-[10px] uppercase tracking-[0.24em] font-bold text-[#A1A39D] mb-2">
-                Expires in
+                Link stays open for
               </div>
               <div className="flex gap-2">
                 {[7, 30, 90].map((d) => (
@@ -237,7 +248,7 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
                         : "border-[#D8D6D0] text-[#606D71] hover:border-[#0F1E47] hover:text-[#0F1E47]")
                     }
                   >
-                    {d}d
+                    {d === 7 ? "A week" : d === 30 ? "A month" : "Three months"}
                   </button>
                 ))}
               </div>
@@ -248,7 +259,7 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
                 data-testid="v3-share-modal-error"
                 className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700"
               >
-                Could not generate link: {error}
+                We couldn&apos;t create the link just now: {error}
               </div>
             )}
 
@@ -258,7 +269,7 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
                 onClick={onClose}
                 className="rounded-lg border border-[#D8D6D0] px-4 py-2 text-xs uppercase tracking-[0.22em] text-[#606D71] hover:border-[#0F1E47] hover:text-[#0F1E47]"
               >
-                Cancel
+                Not now
               </button>
               <button
                 type="button"
@@ -272,7 +283,7 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
                     : "border-[#0F1E47] bg-[#0F1E47] text-white hover:bg-[#1a2e5e]")
                 }
               >
-                {busy ? "Generating…" : "Generate link"}
+                {busy ? "Preparing your link…" : "Create the link"}
               </button>
             </div>
           </>
@@ -281,9 +292,9 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
         {minted && (
           <>
             <p className="text-sm text-[#606D71] leading-relaxed mt-4">
-              Copy the link below and send it however you like.
+              Copy the link and send it however you like — WhatsApp, email, iMessage, wherever feels right.
               {minted.expires_at && (
-                <> It expires <span className="text-[#0F1E47] font-medium">{formatIsoDate(minted.expires_at)}</span>.</>
+                <> It quietly expires <span className="text-[#0F1E47] font-medium">{formatIsoDate(minted.expires_at)}</span>.</>
               )}
             </p>
             <div className="mt-4 rounded-lg border border-[#D8D6D0] bg-white px-3 py-2 overflow-hidden">
@@ -300,7 +311,7 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
                 onClick={onClose}
                 className="rounded-lg border border-[#D8D6D0] px-4 py-2 text-xs uppercase tracking-[0.22em] text-[#606D71] hover:border-[#0F1E47] hover:text-[#0F1E47]"
               >
-                Done
+                All done
               </button>
               <button
                 type="button"
@@ -308,7 +319,7 @@ function ShareWithAdvisorModal({ assessmentId, onClose }) {
                 data-testid="v3-share-modal-copy-btn"
                 className="rounded-lg border border-[#0F1E47] bg-[#0F1E47] text-white px-4 py-2 text-xs uppercase tracking-[0.22em] font-bold hover:bg-[#1a2e5e]"
               >
-                {copied ? "Copied!" : "Copy link"}
+                {copied ? "Copied — good to go" : "Copy the link"}
               </button>
             </div>
           </>

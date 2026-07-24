@@ -11,44 +11,64 @@ Re-platform the "Financial Fitness Quotient" (FFQ) app to a deterministic, gover
 - **Backward compatibility** — additive canonical outputs; historical rows verify unchanged.
 - **8-step atomic activation loop** per `memory/ffq_v3_engine_activation_workflow.md`.
 
-## Current state (2026-07-23 · post-RC-1 second delta — RC-2 Path A scaffold)
+## Current state (2026-07-24 · RC-1.1 Product Hardening complete)
 
-**Baseline:** 229 passed / 45 strict xfailed (+10 new scaffold-invariant tests, +7 new xfail tripwires vs 219/38). Production polish pass complete (iteration_9). Post-RC-1 QA pass complete (iteration_10 · 100% backend + 100% frontend).
+**Baseline:** 251 passed / 45 strict xfailed (+22 new RC-1.1 tests).
 
 **Active engines:**
 - Sprint 3: `overall_ffq`, `pillar_scores`, `financial_age`
-- Sprint 5: `readiness_composite_rule_v1` (activated 2026-06-16; GVD 50/50)
+- Sprint 5: `readiness_composite_rule_v1` (CERTIFIED)
 - AINC v0.1.0-scaffold: 4 active blocks, 4 truthful pending diagnostics
 
 **Governance artifacts registered:**
-- `readiness_composite_rule_v1.json` — status **CERTIFIED** (behavioural_readiness active)
-- `followup_catalogue_v1.json` — status **SCAFFOLD** (financial_age_confidence remains fail-closed; empty catalogue, awaiting AC ratification)
+- `readiness_composite_rule_v1.json` — **CERTIFIED** (behavioural_readiness active)
+- `followup_catalogue_v1.json` — **SCAFFOLD** (Financial Age Confidence remains fail-closed)
 
 **V3 route tree:**
 - `/v3` — landing
-- `/v3/assess` — start session
-- `/v3/assess/q` — 24-Q questionnaire
-- `/v3/done` — completion bridge
-- `/v3/results/:assessmentId` — results (share-card + banner + narrative + PDF + Share-with-advisor modal)
-- `/v3/share/:shareToken` — Advisor Handoff Mode (token-scoped read-only reflection view, integrity-verified)
+- `/v3/assess`, `/v3/assess/q`, `/v3/done`
+- `/v3/results/:assessmentId` — reflection + Share-with-advisor modal + PDF
+- `/v3/share/:shareToken` — Advisor handoff (warm copy)
 
-**Post-RC-1 additions:**
-- **RC-1 Deployment prep** (2026-07-23) — `.gitignore` unblocked for `.env`; deployment_agent = warn (V1 legacy only); stale endpoint refs corrected in RC-1 docs.
-- **Advisor Handoff Mode** (2026-07-23) — `/api/v3/share/*` endpoints + `/v3/share/:shareToken` page. Governance identical to owner path; testing subagent 100% pass.
-- **RC-2 Path A scaffold** (2026-07-23) — `followup_catalogue_v1.json` scaffold artifact, loader wiring with `get_followup_catalogue_artifact()` + `get_followup_catalogue_status()`, pure `services/confidence_evidence.py` FEI helper, engine `evaluate_financial_age_confidence` upgraded to consume catalogue+thresholds while remaining fail-closed (envelope byte-identical to pre-scaffold stub). 17 new tests (10 scaffold-invariant passing + 7 xfail-strict certification tripwires). NO activation — awaiting AC-authored catalogue rules + threshold table.
+**RC-1.1 additions (this session):**
+- **Advisor Copy Polish** — warm, human tone across ribbon, modal, error copy, onboarding banner
+- **Rich Share Preview** — `/api/v3/share/{token}/preview` OG-tagged HTML bridge + `/api/v3/share/{token}/og.png` deterministic PIL PNG (1200×630, cached). Default OG tags added to `public/index.html`.
+- **Snapshot Reminder Infrastructure** — `services/reminders.py` with deterministic email templates, `POST /api/v3/assessments/{id}/reminders`, `POST /api/v3/admin/reminders/dispatch`, Resend integration reused from V1. Emails reference only certified block titles; idempotent via `message_sha`.
+- **Early Product Analytics** — `services/analytics.py` + `POST /api/v3/analytics/event` + `GET /api/v3/admin/analytics/summary`. PII-minimal, allow-listed event vocabulary, no behavioural profiling. Frontend event emitters wired into V3AssessStart, V3Done, V3ResultsScaffold, V3AdvisorShare, PDF download.
+- **RC1.1_PRODUCTION_AUDIT.md** — full accessibility / mobile / performance / security / broken-link / error-handling / empty-state / loading-state audit.
+- **RC1.1_LAUNCH_READINESS.md** — env vars, backups, monitoring, error reporting, rate limiting, email deliverability, SSL, robots/sitemap, privacy, admin recovery, rollback, smoke tests.
 
-**Stub engines (governance-blocked):** `financial_identity`, `primary_fln`, `archetype`, contradiction 92-rule expansion. `financial_age_confidence` now has scaffold plumbing but remains fail-closed.
+**Endpoints (RC-1.1 new):**
+- `GET  /api/v3/share/{token}/preview` — OG-tagged HTML for social/messenger crawlers
+- `GET  /api/v3/share/{token}/og.png` — deterministic 1200×630 PNG (cached)
+- `POST /api/v3/assessments/{id}/reminders` — opt-in for 7d + 30d
+- `GET  /api/v3/assessments/{id}/reminders` — list rows
+- `GET  /api/v3/admin/reminders/pending` — queue inspection
+- `POST /api/v3/admin/reminders/dispatch` — send due reminders (dry_run supported)
+- `POST /api/v3/analytics/event` — event ingest (allow-listed)
+- `GET  /api/v3/admin/analytics/summary` — aggregated funnel + device split
 
-## Roadmap (see PRODUCTION_READINESS_REPORT.md §4-6)
+**Pre-launch P0 blockers** (see `RC1.1_LAUNCH_READINESS.md §13`):
+1. Rate limiting on public POST endpoints
+2. Admin bearer-token guard on `/api/v3/admin/*`
+3. `PUBLIC_APP_URL` + `SENDER_EMAIL` env in prod
+4. `CORS_ORIGINS` tightened to production hostname
+5. Resend sender domain verified (SPF+DKIM+DMARC)
+6. Sentry (frontend + backend)
+7. Retention policy published
+8. Confirm Mongo backup retention window
 
-**RC-1 (deployment-ready):** V3 scaffold with governed transparency framing.
-**RC-1.1:** Advisor Handoff Mode.
-**RC-1.2 (P1 next):** Advisor Copy Polish → Rich Share Preview (OG metadata) → Snapshot Reminder.
-**RC-2 Path A activation gates (AC-authored):**
-  1. Follow-up catalogue rules — per-Q `applicable_when` + `completion_predicate`
-  2. Threshold table — `T_HIGH`, `T_MEDIUM`, `T_NULL_RATIO` (in `financial_age_confidence_rule_v1.json` or `rules_engine.json §confidence_rules`)
-  3. GVD extension (R05) — `followup_snapshot` per CVC
-**RC-3:** G07 Batch 2 (archetype translation) OR sequential Sprint 5 activations (FLN → Identity → Archetype → Contradictions).
+**Stub engines (governance-blocked):** `financial_identity`, `primary_fln`, `archetype`, contradiction 92-rule expansion. `financial_age_confidence` scaffolded but fail-closed.
+
+## Roadmap
+
+**RC-1.1 (complete):** Advisor Copy Polish + Rich Share Preview + Snapshot Reminder + Analytics + audits.
+**RC-1.2 (pending user direction):** Address the 8 P0 launch blockers above (all platform/operational, no engine changes).
+**RC-2 Path A activation gates (AC-authored, still governance-blocked):**
+  1. Follow-up catalogue rules
+  2. Threshold table
+  3. GVD extension (R05)
+**RC-3:** G07 Batch 2 or sequential Sprint 5 activations.
 
 ## Documents
 

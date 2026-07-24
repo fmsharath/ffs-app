@@ -7,6 +7,7 @@ import {
   getRememberedAssessmentId,
   rememberAssessment,
 } from "../lib/v3session";
+import { trackEvent } from "../lib/v3analytics";
 
 /**
  * V3 Assess Start — consent + begin.
@@ -46,6 +47,7 @@ export default function V3AssessStart() {
       const session_id = getOrCreateSessionId();
       const r = await v3api.post("/assessments", { session_id, identity_tier: "cookie" });
       rememberAssessment(r.data.assessment_id, r.data.trace_id);
+      trackEvent("questionnaire_started", { assessmentId: r.data.assessment_id });
       navigate("/v3/assess/q", { replace: true });
     } catch (e) {
       setErr("Could not start the assessment. Please try again.");

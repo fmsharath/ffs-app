@@ -5,6 +5,7 @@ import {
   fetchNarrativeByToken,
   fetchShareLinkMeta,
 } from "../lib/v3api";
+import { trackEvent } from "../lib/v3analytics";
 import {
   ShareCardSlots,
   OnboardingBanner,
@@ -44,6 +45,7 @@ export default function V3AdvisorShare() {
         const m = await fetchShareLinkMeta(shareToken);
         if (cancelled) return;
         setMeta(m);
+        trackEvent("advisor_link_opened", { meta: { mode: m?.mode ?? "unknown" } });
         const [sc, nr] = await Promise.all([
           fetchShareCardByToken(shareToken),
           fetchNarrativeByToken(shareToken),
@@ -111,7 +113,7 @@ export default function V3AdvisorShare() {
           className="text-[11px] uppercase tracking-[0.28em] font-bold text-[#C6A052] mb-4 mt-6"
           data-testid="v3-share-eyebrow"
         >
-          {bannerMode === "advisor" ? "Client reflection" : "Advisor-shared reflection"}
+          {bannerMode === "advisor" ? "Your client's reflection" : "Your reflection"}
         </div>
 
         <ShareCardSlots slots={shareCard?.slots ?? []} />
@@ -137,10 +139,10 @@ export default function V3AdvisorShare() {
 function AdvisorRibbon({ meta }) {
   if (!meta) return null;
   const mode = meta.mode === "client" ? "client" : "advisor";
-  const label = mode === "advisor" ? "Advisor handoff" : "Advisor-shared with client";
+  const label = mode === "advisor" ? "Shared with you by your client" : "Sent to you by your advisor";
   const expiryLabel = meta.expires_at
-    ? `Expires ${new Date(meta.expires_at).toLocaleDateString()}`
-    : "Never expires";
+    ? `Available until ${new Date(meta.expires_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`
+    : "Available anytime";
   return (
     <section
       data-testid="v3-advisor-ribbon"
@@ -172,7 +174,7 @@ function V3ShareError({ error }) {
     >
       <div className="max-w-md text-center">
         <div className="text-[11px] uppercase tracking-[0.28em] font-bold text-[#C6A052] mb-3">
-          Shared reflection unavailable
+          This link isn&apos;t open right now
         </div>
         <h1
           className="font-display font-black text-[#0F1E47] text-2xl md:text-3xl mb-4"
@@ -197,7 +199,7 @@ function V3ShareError({ error }) {
             className="inline-flex items-center justify-center rounded-full border-2 border-[#0F1E47] text-[#0F1E47] px-8 py-3 font-bold tracking-wide hover:bg-[#0F1E47] hover:text-[#F9F8F6] transition-colors"
             data-testid="v3-share-error-home"
           >
-            Back home
+            Take me home
           </Link>
         </div>
       </div>
@@ -209,33 +211,33 @@ function shareErrorMessage(error) {
   switch (error.code) {
     case "share_link_not_found":
       return {
-        title: "This share link doesn't exist.",
-        body: "The link may have been mistyped or was never generated. Please ask the person who sent it to check.",
+        title: "We couldn't find this link.",
+        body: "The link may have been mistyped, or it was never generated. Ask the person who sent it to double-check and share it again.",
       };
     case "share_link_revoked":
       return {
-        title: "This share link has been revoked.",
-        body: "The owner has withdrawn access. Please request a fresh link if you still need to view the reflection.",
+        title: "This link has been closed.",
+        body: "The owner has pulled it back. Please ask them for a fresh link if you still need to view the reflection.",
       };
     case "share_link_expired":
       return {
-        title: "This share link has expired.",
-        body: "For your security, share links have a lifetime. Please ask the owner to generate a new one.",
+        title: "This link has quietly expired.",
+        body: "Share links have a lifetime for privacy. A quick note to the person who sent it will get you a new one.",
       };
     case "canonical_outputs_integrity_violation":
       return {
-        title: "Integrity check failed.",
-        body: "The stored reflection has been altered since it was committed. We won't display partial or untrusted content.",
+        title: "We can't verify this reflection right now.",
+        body: "Something about the stored reflection doesn't match its signature. We won't show partial or untrusted content — please try again later or get in touch.",
       };
     case "no_pipeline_run_for_assessment":
       return {
-        title: "No reflection found for this link.",
-        body: "The underlying assessment hasn't been finalised. Please try again later.",
+        title: "The reflection behind this link isn't ready yet.",
+        body: "The underlying assessment hasn't been finalised. Please try again in a moment.",
       };
     default:
       return {
         title: "Something went wrong.",
-        body: error?.raw?.detail ?? "We couldn't load the shared reflection. Please try again.",
+        body: error?.raw?.detail ?? "We couldn't load this reflection. Please try again in a moment.",
       };
   }
 }

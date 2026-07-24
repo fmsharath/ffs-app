@@ -285,3 +285,94 @@ def _bucket_display_order(n: int) -> str:
     if n <= 18: return "Q13-18"
     if n <= 23: return "Q19-23"
     return "Q24 (finished)"
+
+
+# ---------------------------------------------------------------------------
+# Recent activity feed — event_name + ts_utc ONLY. No session_id, no
+# assessment_id, no device, no meta. Freeze-scope privacy discipline.
+# ---------------------------------------------------------------------------
+async def recent_events(limit: int = 20) -> List[Dict[str, str]]:
+    if limit < 1:
+        limit = 1
+    if limit > 100:
+        limit = 100
+    cursor = col_events().find(
+        {},
+        projection={"event_name": 1, "ts_utc": 1, "_id": 0},
+        sort=[("ts_utc", -1)],
+        limit=limit,
+    )
+    out: List[Dict[str, str]] = []
+    async for row in cursor:
+        if "event_name" in row and "ts_utc" in row:
+            out.append({"event_name": row["event_name"], "ts_utc": row["ts_utc"]})
+    return out
+
+
+# ---------------------------------------------------------------------------
+# System health composite. Fail-closed on unreachable subsystems. Never
+# exposes secrets — only "configured / not configured" booleans.
+# ---------------------------------------------------------------------------
+async def system_health() -> Dict[str, Any]:
+    import os as _os
+    import time as _t
+
+    # Backend — implicit; if this executes we're up.
+    backend = {"ok": True, "message": "serving"}
+
+    # Database — ping + light count.
+    db = _get_db()
+    t0 = _t.perf_counter()
+    try:
+        await db.command("ping")
+        ping_ms = round((_t.perf_counter() - t0) * 1000, 1)
+        database = {"ok": True, "message": f"ping {ping_ms} ms"}
+    except Exception as e:  # noqa: BLE001
+        database = {"ok": False, "message": f"ping failed: {e!s}"[:200]}
+
+    # Config integrity — manifest present, at least one CERTIFIED artifact.
+    from ..config import loader as _cl
+    try:
+        manifest = _cl.get_manifest()
+        certified: List[Dict[str, str]] = []
+        for name, entry in (manifest.get("configs") or {}).items():
+            if entry.get("status") == "CERTIFIED":
+                certified.append({
+                    "name": name,
+                    "version": entry.get("version", ""),
+                    "status": "CERTIFIED",
+                })
+        config_integrity = {
+            "ok": True,
+            "message": f"{len(certified)} certified artifact(s)",
+        }
+    except Exception as e:  # noqa: BLE001
+        certified = []
+        config_integrity = {"ok": False, "message": f"loader unreachable: {e!s}"[:200]}
+
+    # Sentry / Resend — configuration presence only. Never expose values.
+    sentry = {"configured": bool((_os.environ.get("SENTRY_DSN") or "").strip())}
+    resend_cfg = {
+        "configured": bool((_os.environ.get("RESEND_API_KEY") or "").strip()),
+        "sender": (_os.environ.get("SENDER_EMAIL") or "").strip() or None,
+    }
+
+    # Reminder queue snapshot (counts only; never rows).
+    from . import reminders as _r
+    queue_counts: Dict[str, int] = {}
+    try:
+        for status in (_r.STATUS_SCHEDULED, _r.STATUS_SENT, _r.STATUS_SKIPPED, _r.STATUS_FAILED):
+            queue_counts[status] = await _r.col_reminders().count_documents({"status": status})
+        reminder_queue = {"ok": True, "counts": queue_counts}
+    except Exception as e:  # noqa: BLE001
+        reminder_queue = {"ok": False, "message": f"queue unreachable: {e!s}"[:200], "counts": {}}
+
+    return {
+        "backend":            backend,
+        "database":           database,
+        "config_integrity":   config_integrity,
+        "certified_artifacts": certified,
+        "sentry":             sentry,
+        "resend":             resend_cfg,
+        "reminder_queue":     reminder_queue,
+    }

@@ -66,6 +66,27 @@ async def admin_analytics_dashboard(since_days: int = 30) -> Dict[str, Any]:
     return await analytics_svc.compute_dashboard(since_days=since_days)
 
 
+@router.get(
+    "/admin/analytics/recent",
+    dependencies=[Depends(require_admin)],
+    summary="Recent activity feed — event_name + ts_utc only, no PII",
+)
+async def admin_analytics_recent(limit: int = 20) -> Dict[str, Any]:
+    if limit < 1 or limit > 100:
+        raise HTTPException(status_code=422, detail={"code": "invalid_limit"})
+    events = await analytics_svc.recent_events(limit=limit)
+    return {"limit": limit, "events": events}
+
+
+@router.get(
+    "/admin/system-health",
+    dependencies=[Depends(require_admin)],
+    summary="Composite system-health snapshot for the internal dashboard",
+)
+async def admin_system_health() -> Dict[str, Any]:
+    return await analytics_svc.system_health()
+
+
 # ---------------------------------------------------------------------------
 # Internal analytics dashboard — server-rendered HTML.
 # Loaded WITHOUT auth (so the operator can reach the page), but all data
@@ -145,6 +166,10 @@ _DASHBOARD_HTML = r"""<!doctype html>
       <span class="sub" id="loaded-at" style="margin-left:auto"></span>
     </div>
 
+    <div class="section-title">System health</div>
+    <div class="grid" id="health"></div>
+    <div class="card" style="margin-top:8px" id="health-artifacts"></div>
+
     <div class="section-title">Funnel</div>
     <div class="grid" id="funnel"></div>
 
@@ -165,6 +190,9 @@ _DASHBOARD_HTML = r"""<!doctype html>
 
     <div class="section-title">Pending instrumentation</div>
     <div class="grid" id="pending"></div>
+
+    <div class="section-title">Recent activity (last 20 · event name + timestamp only)</div>
+    <div class="card"><table id="recent"><tbody></tbody></table></div>
 
     <div class="section-title">Errors &amp; feedback (external sources)</div>
     <div class="grid" id="ext"></div>
@@ -231,11 +259,14 @@ _DASHBOARD_HTML = r"""<!doctype html>
     const since = $("since").value;
     $("loaded-at").textContent = "Loading…";
     try {
-      const [dash, remind, integ] = await Promise.all([
+      const [dash, remind, integ, health, recent] = await Promise.all([
         api("/api/v3/admin/analytics/dashboard?since_days=" + since),
         api("/api/v3/admin/reminders/pending"),
         api("/api/v3/admin/integrity-audit"),
+        api("/api/v3/admin/system-health"),
+        api("/api/v3/admin/analytics/recent?limit=20"),
       ]);
+      renderHealth(health);
       renderFunnel(dash);
       renderAdvisor(dash);
       renderDownloads(dash);
@@ -243,6 +274,7 @@ _DASHBOARD_HTML = r"""<!doctype html>
       renderReminders(remind);
       renderIntegrity(integ);
       renderPending(dash);
+      renderRecent(recent);
       renderExt();
       $("loaded-at").textContent = "Loaded at " + new Date().toLocaleString();
     } catch (e) {
@@ -337,6 +369,90 @@ _DASHBOARD_HTML = r"""<!doctype html>
                    "<div class='u'>Captured verbatim in <code class='mono'>/app/memory/rc1/RC1_FEEDBACK_LOG.md</code>. Themes emerge post-freeze from real entries — do not auto-categorise during Validation Mode.</div>";
     c.appendChild(t3);
   }
+
+  // ── System health ────────────────────────────────────────────────────
+  function statusTile(container, k, subsystem) {
+    const c = el("div", "card" + (subsystem.ok === false ? " pending" : ""));
+    const kk = el("div", "k"); kk.textContent = k;
+    const vv = el("div", "v"); vv.style.fontSize = "16px"; vv.style.fontWeight = "700";
+    vv.textContent = subsystem.ok === false ? "DEGRADED" : "OK";
+    vv.style.color = subsystem.ok === false ? "#a01c1c" : "var(--ink)";
+    const uu = el("div", "u"); uu.textContent = subsystem.message || "";
+    c.appendChild(kk); c.appendChild(vv); c.appendChild(uu);
+    container.appendChild(c);
+  }
+
+  function configuredTile(container, k, cfg, extra) {
+    const c = el("div", "card" + (cfg.configured ? "" : " pending"));
+    const kk = el("div", "k"); kk.textContent = k;
+    const vv = el("div", "v"); vv.style.fontSize = "16px"; vv.style.fontWeight = "700";
+    vv.textContent = cfg.configured ? "CONFIGURED" : "NOT CONFIGURED";
+    vv.style.color = cfg.configured ? "var(--ink)" : "#a01c1c";
+    const uu = el("div", "u"); uu.textContent = extra || "";
+    c.appendChild(kk); c.appendChild(vv); c.appendChild(uu);
+    container.appendChild(c);
+  }
+
+  function renderHealth(h) {
+    const c = $("health"); c.innerHTML = "";
+    statusTile(c, "Backend",           h.backend           || { ok: false });
+    statusTile(c, "Database",          h.database          || { ok: false });
+    statusTile(c, "Config integrity",  h.config_integrity  || { ok: false });
+    configuredTile(c, "Sentry",  h.sentry  || { configured: false });
+    configuredTile(c, "Resend",  h.resend  || { configured: false },
+                   (h.resend && h.resend.sender) ? ("sender: " + h.resend.sender) : "SENDER_EMAIL unset");
+    const rq = (h.reminder_queue && h.reminder_queue.ok !== false)
+      ? { ok: true, message: "queue reachable · " + JSON.stringify(h.reminder_queue.counts) }
+      : { ok: false, message: (h.reminder_queue && h.reminder_queue.message) || "queue unreachable" };
+    statusTile(c, "Reminder queue", rq);
+
+    const a = $("health-artifacts"); a.innerHTML = "";
+    const kk = el("div", "k"); kk.textContent = "Certified artifacts";
+    a.appendChild(kk);
+    const list = h.certified_artifacts || [];
+    if (!list.length) {
+      const p = el("div", "u"); p.textContent = "None — this pod would refuse to serve real assessments.";
+      a.appendChild(p);
+    } else {
+      const tbl = el("table");
+      const body = el("tbody");
+      for (const art of list) {
+        const tr = el("tr");
+        const t1 = el("td"); t1.textContent = art.name;
+        const t2 = el("td"); t2.textContent = art.version;
+        const t3 = el("td"); t3.textContent = art.status;
+        tr.appendChild(t1); tr.appendChild(t2); tr.appendChild(t3);
+        body.appendChild(tr);
+      }
+      tbl.appendChild(body);
+      a.appendChild(tbl);
+    }
+  }
+
+  // ── Recent activity feed ─────────────────────────────────────────────
+  function renderRecent(r) {
+    const t = $("recent").querySelector("tbody"); t.innerHTML = "";
+    const events = (r && r.events) || [];
+    if (!events.length) {
+      const tr = el("tr");
+      const td = el("td"); td.colSpan = 2; td.className = "sub";
+      td.textContent = "No analytics events recorded in this deployment yet.";
+      tr.appendChild(td); t.appendChild(tr);
+      return;
+    }
+    for (const ev of events) {
+      const tr = el("tr");
+      const td1 = el("td"); td1.textContent = ev.ts_utc;
+      td1.style.fontFamily = "ui-monospace,SFMono-Regular,Menlo,monospace";
+      td1.style.fontSize = "12px"; td1.style.color = "var(--muted)";
+      td1.style.width = "220px";
+      const td2 = el("td"); td2.textContent = ev.event_name;
+      td2.style.fontWeight = "600";
+      tr.appendChild(td1); tr.appendChild(td2);
+      t.appendChild(tr);
+    }
+  }
+
 
   $("refresh").onclick = load;
   $("since").onchange = load;

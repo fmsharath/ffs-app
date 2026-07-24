@@ -1,5 +1,14 @@
 # FFQ V3 — Product Requirements Document
 
+> ## 🧊 RC-1 FEATURE FREEZE · ACTIVE
+> **Effective 2026-07-24 · lifts on the exit criteria in `memory/rc1/RC1_48HR_MONITORING.md §6`.**
+>
+> **Scope during freeze:** production deployment, env configuration, Resend SPF/DKIM/DMARC verification, 48-hour production monitoring, feedback capture in `RC1_FEEDBACK_LOG.md`.
+>
+> **NOT permitted during freeze:** RC-2, Financial Age Confidence activation, FLN, Archetypes, Timeline, CRM integrations, UX enhancements. All requests get logged in `RC1_FEEDBACK_LOG.md §5-6` and deferred.
+>
+> **Emergency-patch triggers (integrity, data loss, security, deliverability collapse, boot failure, non-determinism) — see `RC1_48HR_MONITORING.md §5`.**
+
 ## Original problem statement
 
 Re-platform the "Financial Fitness Quotient" (FFQ) app to a deterministic, governed system (FFQ-DESIGN-V3). App functions as a viral acquisition engine for an advisory practice. V3 requires strict separation of concerns: Truth Layer (CAD), Compute Layer (Rules Engine), and Narrative Layer (AINC). AI is ONLY allowed to verbalize pre-calculated deterministic outputs, never to derive behavioural truth. V3 builds alongside live V1 under `/v3/*` namespaces (zero disruption).

@@ -1,11 +1,11 @@
 # FFQ V3 — Product Requirements Document
 
-> ## 🧊 RC-1 FEATURE FREEZE · ACTIVE
+> ## 🧊 RC-1 FEATURE FREEZE · ACTIVE (Product Validation Mode)
 > **Effective 2026-07-24 · lifts on the exit criteria in `memory/rc1/RC1_48HR_MONITORING.md §6`.**
 >
-> **Scope during freeze:** production deployment, env configuration, Resend SPF/DKIM/DMARC verification, 48-hour production monitoring, feedback capture in `RC1_FEEDBACK_LOG.md`.
+> **Scope during freeze:** production deployment, env configuration, Resend SPF/DKIM/DMARC verification, 48-hour production monitoring, feedback capture in `RC1_FEEDBACK_LOG.md`, **internal validation dashboard at `GET /api/v3/dashboard`** (operational instrumentation only).
 >
-> **NOT permitted during freeze:** RC-2, Financial Age Confidence activation, FLN, Archetypes, Timeline, CRM integrations, UX enhancements. All requests get logged in `RC1_FEEDBACK_LOG.md §5-6` and deferred.
+> **NOT permitted during freeze:** RC-2, Financial Age Confidence activation, FLN, Archetypes, Timeline, CRM integrations, user-facing UX enhancements. All requests get logged in `RC1_FEEDBACK_LOG.md §5-6` and deferred.
 >
 > **Emergency-patch triggers (integrity, data loss, security, deliverability collapse, boot failure, non-determinism) — see `RC1_48HR_MONITORING.md §5`.**
 

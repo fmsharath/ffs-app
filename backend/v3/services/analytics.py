@@ -197,3 +197,91 @@ async def compute_summary(*, since_days: int = 30) -> Dict[str, Any]:
         "completions": len(durations_s),
         "abandonment_events": abandoned,
     }
+
+
+async def compute_dashboard(*, since_days: int = 30) -> Dict[str, Any]:
+    """Enriched summary for the internal analytics dashboard.
+
+    Adds derived rates + question-level abandonment histogram computed from
+    the existing `v3_question_responses` collection (no new emitters).
+    Never invents data; every rate has a numerator + denominator surfaced.
+    """
+    from datetime import timedelta as _td
+    base = await compute_summary(since_days=since_days)
+    c = base["counts"]
+
+    def _rate(num: int, den: int) -> Optional[float]:
+        if den <= 0:
+            return None
+        return round(100.0 * num / den, 1)
+
+    # Completion, PDF, advisor rates.
+    rates = {
+        "completion_pct":         _rate(c.get("questionnaire_completed", 0), c.get("questionnaire_started", 0)),
+        "pdf_download_pct":       _rate(c.get("pdf_downloaded", 0),          c.get("questionnaire_completed", 0)),
+        "advisor_link_open_pct":  _rate(c.get("advisor_link_opened", 0),     c.get("advisor_link_created", 0)),
+    }
+
+    # 7-day return: session_ids with a `return_visit` event whose meta.gap_minutes
+    # exceeds 7*24*60. Cheap upper bound; no PII, no cross-device linkage.
+    seven_day_threshold_min = 7 * 24 * 60
+    return_7d = await col_events().count_documents({
+        "event_name": "return_visit",
+        "meta.gap_minutes": {"$gte": seven_day_threshold_min},
+    })
+
+    # Question abandonment histogram: for each started-but-not-completed session,
+    # the max display_order reached. We piggy-back on v3_question_responses
+    # (already written by the assessments route) — no new emitters.
+    started_sids = set()
+    completed_sids = set()
+    async for row in col_events().find({
+        "event_name": {"$in": ["questionnaire_started", "questionnaire_completed"]}
+    }):
+        if row["event_name"] == "questionnaire_started":
+            started_sids.add(row["session_id"])
+        else:
+            completed_sids.add(row["session_id"])
+    abandoned_sids = list(started_sids - completed_sids)[:500]  # cap for perf
+
+    # Map session_id → assessment_id via `v3_assessment_sessions` (session_id
+    # is the natural key we accept at start). Then look up the highest
+    # display_order in v3_question_responses per assessment_id.
+    from motor.motor_asyncio import AsyncIOMotorClient
+    import os as _os
+    _client = AsyncIOMotorClient(_os.environ["MONGO_URL"])
+    _db = _client[_os.environ["DB_NAME"]]
+    abandonment_hist: Dict[str, int] = {}
+    session_docs = _db["v3_assessment_sessions"].find({"session_id": {"$in": abandoned_sids}})
+    async for sess in session_docs:
+        aid = sess.get("assessment_id")
+        if not aid:
+            continue
+        max_row = await _db["v3_question_responses"].find_one(
+            {"assessment_id": aid},
+            sort=[("display_order", -1)],
+        )
+        max_order = (max_row or {}).get("display_order", 0)
+        bucket = _bucket_display_order(max_order)
+        abandonment_hist[bucket] = abandonment_hist.get(bucket, 0) + 1
+
+    return {
+        **base,
+        "rates": rates,
+        "return_after_7d_count": return_7d,
+        "abandonment_histogram": abandonment_hist,
+        "pending_instrumentation": {
+            "reminder_open_rate":  "Requires Resend webhook wiring (not yet in scope).",
+            "reminder_click_rate": "Requires per-URL click-tracker or Resend webhook.",
+        },
+    }
+
+
+def _bucket_display_order(n: int) -> str:
+    """Bucket the last-answered question index for the abandonment histogram."""
+    if n <= 0:  return "Q0 (never answered)"
+    if n <= 6:  return "Q1-6"
+    if n <= 12: return "Q7-12"
+    if n <= 18: return "Q13-18"
+    if n <= 23: return "Q19-23"
+    return "Q24 (finished)"

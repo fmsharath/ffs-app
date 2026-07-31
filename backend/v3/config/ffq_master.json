@@ -1,0 +1,2581 @@
+{
+  "schema_version": "1.0.0",
+  "ffq_master_version": "3.0.0",
+  "source_file": "FFQ_Master_v3_0_Certified_Frozen.xlsx",
+  "source_sha256": "14c794b922ebca619bed039999b06f0299ae19275f8fea0b76ae09864ee5c5bf",
+  "generated_at": "2026-06-15T06:00:15+00:00",
+  "generator": "emergent.ffq.xlsx2json.v1",
+  "frozen_principles_acknowledged": [
+    "DCP-042 (manifest-led, version-locked, validation-gated, fail-closed)",
+    "DCP-046 (no silent fallback)",
+    "Constitution v2 §11 (Build First, but STOP on ambiguity)"
+  ],
+  "pillars": [
+    {
+      "id": "FINANCIAL_RESILIENCE",
+      "display": "FINANCIAL RESILIENCE",
+      "question_count": 4,
+      "question_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ]
+    },
+    {
+      "id": "FINANCIAL_CONTROL",
+      "display": "FINANCIAL CONTROL",
+      "question_count": 4,
+      "question_ids": [
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ]
+    },
+    {
+      "id": "INTENTIONAL_WEALTH_CREATION",
+      "display": "Intentional Wealth Creation",
+      "question_count": 4,
+      "question_ids": [
+        "Q9",
+        "Q10",
+        "Q11",
+        "Q12"
+      ]
+    },
+    {
+      "id": "FUTURE_READINESS",
+      "display": "FUTURE READINESS",
+      "question_count": 4,
+      "question_ids": [
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16"
+      ]
+    },
+    {
+      "id": "FINANCIAL_CONFIDENCE",
+      "display": "Financial Confidence",
+      "question_count": 4,
+      "question_ids": [
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20"
+      ]
+    },
+    {
+      "id": "FINANCIAL_STEWARDSHIP",
+      "display": "FINANCIAL STEWARDSHIP",
+      "question_count": 4,
+      "question_ids": [
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q1",
+      "question_no": 1,
+      "display_order": 1,
+      "pillar": "FINANCIAL_RESILIENCE",
+      "pillar_display": "FINANCIAL RESILIENCE",
+      "sub_segment": "Income Replacement",
+      "construct": "Financial Runway",
+      "question_text": "If your primary source of income stopped unexpectedly, how long could you comfortably maintain your current lifestyle without borrowing money or relying on financial help from others?",
+      "human_purpose": "Many people overestimate how long they could survive financially if income stopped. This question measures actual resilience, not income.",
+      "explanation": "Measures how long you could sustain your current lifestyle if your primary income stopped unexpectedly.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. Applicable to all respondents including salaried employees, business owners, retirees, homemakers and individuals financially supported by others. Answer based on the household's realistic financial situation.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "If my income stopped today, I'd struggle almost immediately and would have little choice but to borrow or rely on others."
+        },
+        {
+          "score": 2,
+          "label": "Within a few weeks I'd likely depend on savings, selling assets, family support or borrowing to keep up with expenses."
+        },
+        {
+          "score": 3,
+          "label": "I could get through one to three months, after which I'd need significant expense cuts or other financial support."
+        },
+        {
+          "score": 4,
+          "label": "I could probably manage for three to six months, but I'd need to make noticeable lifestyle adjustments if income didn't resume."
+        },
+        {
+          "score": 5,
+          "label": "I could maintain my lifestyle for around six to twelve months without borrowing, although I'd become more careful with spending."
+        },
+        {
+          "score": 6,
+          "label": "If my income stopped today, I could comfortably manage for one to two years without major stress because I've consciously created a healthy financial cushion."
+        },
+        {
+          "score": 7,
+          "label": "Even if my primary income stopped today, I could comfortably maintain my lifestyle for more than two years because I have intentionally built sufficient reserves and backup resources."
+        }
+      ],
+      "coach": {
+        "high": "You've built meaningful financial resilience. Continue reviewing it periodically so it keeps pace with your lifestyle and responsibilities.",
+        "medium": "You have some breathing room, but extending your financial runway could improve long-term confidence and flexibility.",
+        "low": "Building even a modest financial buffer can significantly reduce stress and improve your ability to handle unexpected disruptions."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Single Select",
+          "question_text": "If your primary income stopped today, what would you rely on first to support your lifestyle?",
+          "options_raw": "1. My emergency fund\n 2. My investments or savings\n 3. Rental or passive income\n 4. My spouse or partner's income\n 5. Business reserves\n 6. Support from family or friends\n 7. Borrowing or credit\n 8. Selling assets\n 9. I'm not sure",
+          "category": "Cause Discovery"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 4 or below",
+          "type": "Single Select",
+          "question_text": "What has been the biggest reason you haven't built a larger financial cushion yet?",
+          "options_raw": "1. My current income isn't enough\n 2. Most of my money goes towards EMIs or debt repayments\n 3. My lifestyle expenses leave very little to save\n 4. I prefer investing rather than keeping money aside as cash\n 5. I know it's important but haven't got around to doing it yet\n 6. I keep postponing it because other priorities come first\n 7. I expect my family or support system would help if needed\n 8. I'm honestly not sure",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Emergency fund → Strong liquidity planning\n • Investments or savings → Asset-backed resilience\n • Rental/passive income → Income diversification\n • Spouse income → Household resilience\n • Business reserves → Entrepreneur resilience\n • Family support → External dependency\n • Borrowing/credit → Financial vulnerability\n • Selling assets → Liquidity dependency\n • Not sure → Awareness gap",
+      "advisory_signals_text": "• Income interruption would create immediate stress\n • Relies primarily on borrowing, family support or asset sales\n • No identifiable emergency funding strategy\n • Unclear understanding of actual financial runway",
+      "secondary_tags_text": "Preparedness\n Financial Confidence",
+      "behavioural_attributes_text": "Financial Resilience\n Liquidity Planning\n Preparedness",
+      "behaviour_engine_mapping_text": "Financially Resilient\n Safety Conscious\n Liquidity Aware\n Resilience Gap",
+      "contradiction_opportunities_text": "High score + Borrowing or credit as first fallback\n High score + I'm not sure as first fallback\n High confidence elsewhere + weak runway here",
+      "opportunity_engine_mapping_text": "Resilience Friction\n Liquidity Friction\n Planning Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Borrowing Dependency\n Family Dependency\n Liquidity Risk\n Planning Gap",
+      "edge_cases_text": "Retired: use pension, investments and accessible resources.\n Business owners: include only genuinely accessible business reserves.\n Couples: answer at household level, not individual income alone.\n Asset-rich/cash-poor: assess practical liquidity, not theoretical net worth.",
+      "principles_applied_text": "Behaviour Over Labels\n Confidence ≠ Preparedness\n Cause ≠ Symptom\n Observation ≠ Recommendation\n Financial Behaviour Over Financial Status\n Reflection Before Selection",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Measure financial runway, not wealth. Follow-ups are diagnostic only and do not materially alter score.",
+      "sample_narrative": "Your responses suggest that your current financial runway provides some protection against income disruption. Strengthening this cushion could create greater flexibility and peace of mind.",
+      "pfa_extension_text": "Track months of runway, primary fallback source, emergency reserve adequacy and annual resilience trend.",
+      "canonical_attribute_ids": [
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_LIQUIDITY_PLANNING",
+        "ATTR_PREPAREDNESS",
+        "ATTR_AWARENESS",
+        "ATTR_FINANCIAL_MATURITY"
+      ],
+      "primary_attr_id": "ATTR_FIN_RESILIENCE",
+      "secondary_attr_ids": [
+        "ATTR_LIQUIDITY_PLANNING",
+        "ATTR_PREPAREDNESS",
+        "ATTR_AWARENESS",
+        "ATTR_FINANCIAL_MATURITY"
+      ],
+      "primary_di_id": "DI_010",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_FIN_RESILIENCE feeds DI_010 (Cashflow Governance). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q2",
+      "question_no": 2,
+      "display_order": 2,
+      "pillar": "FINANCIAL_RESILIENCE",
+      "pillar_display": "FINANCIAL RESILIENCE",
+      "sub_segment": "Unexpected Expense Preparedness",
+      "construct": "Shock Absorption",
+      "question_text": "If you had to deal with a major unexpected expense equal to 3–6 months of your household expenses today, how prepared are you to handle it without disrupting your long-term financial plans?",
+      "human_purpose": "This question exists because many people feel stable until one large expense forces borrowing, liquidation or disruption of long-term goals.",
+      "explanation": "Measures your ability to absorb a major unexpected expense without derailing long-term plans.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. Every respondent can answer based on current household resources, even if expenses are shared or supported by family.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "A major unexpected expense today would seriously disrupt my finances and force difficult decisions almost immediately."
+        },
+        {
+          "score": 2,
+          "label": "I would probably need to borrow, use credit, ask for help or liquidate assets in a way that could hurt my financial plans."
+        },
+        {
+          "score": 3,
+          "label": "I would find it difficult and may need to break investments, delay important goals or depend on support to manage it."
+        },
+        {
+          "score": 4,
+          "label": "I could manage it, but I would likely have to pause some savings, delay investments or adjust other priorities temporarily."
+        },
+        {
+          "score": 5,
+          "label": "I could handle the expense, but it would reduce my financial cushion and make me more cautious for a while."
+        },
+        {
+          "score": 6,
+          "label": "I could manage a major unexpected expense without much stress, although I may need to use part of my emergency fund or short-term reserves."
+        },
+        {
+          "score": 7,
+          "label": "If a major unexpected expense came up today, I could handle it comfortably using planned reserves or accessible resources without disturbing my long-term investments or goals."
+        }
+      ],
+      "coach": {
+        "high": "You appear to have the ability to absorb major financial shocks without derailing your future plans. Continue reviewing whether your reserves remain adequate as expenses and responsibilities change.",
+        "medium": "You have some ability to handle unexpected expenses, but strengthening your shock-absorption capacity could protect your long-term plans better.",
+        "low": "An unexpected expense could place meaningful pressure on your finances. Building a dedicated buffer can prevent short-term events from damaging long-term goals."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Single Select",
+          "question_text": "If a major unexpected expense came up today, what would you most likely use first?",
+          "options_raw": "1. Emergency fund\n 2. Short-term savings\n 3. Liquid mutual funds or investments\n 4. Spouse or partner's income\n 5. Family support\n 6. Credit card or personal loan\n 7. Selling an asset\n 8. I'm not sure",
+          "category": "Cause Discovery"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 4 or below",
+          "type": "Multi Select",
+          "question_text": "What makes it difficult to stay prepared for large unexpected expenses?",
+          "options_raw": "1. Irregular income\n 2. High monthly expenses\n 3. Existing EMIs or debt\n 4. Family responsibilities\n 5. I prioritize investments over cash\n 6. I haven't planned for this separately\n 7. Unexpected expenses keep coming up\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Emergency fund/short-term savings → Strong liquidity design\n • Investments → May indicate asset-backed resilience but possible goal disruption\n • Spouse income → Household support structure\n • Family support → External dependency\n • Credit/loan → Borrowing dependency\n • Selling assets → Forced liquidity risk\n • Not sure → Awareness gap",
+      "advisory_signals_text": "• Would need debt for a large emergency\n • Would disrupt long-term investments or goals\n • No dedicated emergency planning\n • Existing debt/EMIs reduce shock absorption\n • Irregular income without separate buffer",
+      "secondary_tags_text": "Liquidity\n Preparedness",
+      "behavioural_attributes_text": "Shock Absorption\n Liquidity Planning\n Goal Protection",
+      "behaviour_engine_mapping_text": "Financially Prepared\n Liquidity Aware\n Shock Vulnerable\n Goal Exposed",
+      "contradiction_opportunities_text": "High preparedness + credit/loan first\n High goal confidence + major expense would disrupt goals\n Strong savings elsewhere + no emergency reserve here",
+      "opportunity_engine_mapping_text": "Liquidity Friction\n Resilience Friction\n Goal Protection Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Debt Dependency\n Emergency Gap\n Goal Disruption Risk\n Liquidity Risk",
+      "edge_cases_text": "Asset-rich/cash-poor: assess how quickly assets can be accessed without loss.\n Business owners: separate business cash from household emergency reserves.\n Couples: consider household response, not only individual access.\n Family-supported users: identify whether support is reliable or assumed.",
+      "principles_applied_text": "Confidence ≠ Preparedness\n Cause ≠ Symptom\n Observation ≠ Recommendation\n Behaviour Over Labels\n Financial Behaviour Over Financial Status\n Reflection Before Selection",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Do not treat investments as automatically equal to emergency readiness. Assess accessibility and impact on long-term goals.",
+      "sample_narrative": "Your responses suggest that unexpected expenses may affect not just your cash flow but also your long-term plans. Creating a clearer emergency buffer can reduce the chance of forced financial decisions.",
+      "pfa_extension_text": "Track emergency reserve level, emergency funding source, large-expense recovery time and impact on long-term investments.",
+      "canonical_attribute_ids": [
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_LIQUIDITY_PLANNING",
+        "ATTR_PREPAREDNESS",
+        "ATTR_AWARENESS",
+        "ATTR_GOAL_ALIGNMENT"
+      ],
+      "primary_attr_id": "ATTR_FIN_RESILIENCE",
+      "secondary_attr_ids": [
+        "ATTR_LIQUIDITY_PLANNING",
+        "ATTR_PREPAREDNESS",
+        "ATTR_AWARENESS",
+        "ATTR_GOAL_ALIGNMENT"
+      ],
+      "primary_di_id": "DI_010",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_FIN_RESILIENCE feeds DI_010 (Cashflow Governance). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q3",
+      "question_no": 3,
+      "display_order": 3,
+      "pillar": "FINANCIAL_RESILIENCE",
+      "pillar_display": "FINANCIAL RESILIENCE",
+      "sub_segment": "Protection Against Major Financial Shock",
+      "construct": "Protection Confidence",
+      "question_text": "How confident are you that a serious illness, accident, or loss of earning ability would not significantly destabilize your finances?",
+      "human_purpose": "This question exists because major health or earning shocks can destabilize even high-income households if protection is unclear or incomplete.",
+      "explanation": "Measures confidence in your ability to withstand serious illness, accident or loss of earning capacity without major financial disruption.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent has no personal or household financial dependency, no earning role, and no financial responsibilities. Otherwise answer based on household impact.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I have not meaningfully planned for this kind of situation and would likely have to figure out the financial impact only if something happened."
+        },
+        {
+          "score": 2,
+          "label": "I worry that a serious illness, accident or loss of earning ability could significantly affect our finances because our protection may be incomplete or uncertain."
+        },
+        {
+          "score": 3,
+          "label": "I have limited clarity on whether my family could manage such an event without making major financial compromises."
+        },
+        {
+          "score": 4,
+          "label": "I am not fully sure whether our current protection would be enough if a serious illness, accident or earning disruption happened."
+        },
+        {
+          "score": 5,
+          "label": "I have some important protections in place and feel moderately confident, but I know there may still be areas that need review or strengthening."
+        },
+        {
+          "score": 6,
+          "label": "I feel confident that we have most major risks reasonably covered, although I still review whether the arrangements remain sufficient as life changes."
+        },
+        {
+          "score": 7,
+          "label": "I am highly confident that my family and I would remain financially stable because we have thoughtfully planned for serious illness, accidents and loss of earning ability through appropriate protection and backup resources."
+        }
+      ],
+      "coach": {
+        "high": "Your answer suggests that major financial shocks have been considered thoughtfully. Continue reviewing protection as income, dependents and responsibilities evolve.",
+        "medium": "You have some protection awareness, but a focused review could help clarify whether your current arrangements are truly sufficient.",
+        "low": "Your answer suggests that a serious health or earning shock could create financial stress. Clarifying protection gaps may be an important next step."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Which resources would your household realistically rely on if a serious illness, accident or loss of earning ability occurred?",
+          "options_raw": "1. Health insurance\n 2. Life insurance\n 3. Critical illness cover\n 4. Personal accident cover\n 5. Emergency fund\n 6. Investments or assets\n 7. Spouse or family income\n 8. Employer benefits\n 9. Advisor-reviewed plan\n 10. I'm not sure",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 4 or below",
+          "type": "Multi Select",
+          "question_text": "What makes you feel uncertain about this area?",
+          "options_raw": "1. I don't know what cover I have\n 2. I don't know if coverage is enough\n 3. Employer benefits may not be enough\n 4. I have not reviewed this recently\n 5. I don't understand these products well\n 6. Current finances feel stretched\n 7. I keep postponing the review\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Insurance options → Protection layer exists; adequacy still depends on coverage quality\n • Emergency fund/assets → Financial backup but may involve liquidity or market risk\n • Employer benefits → Potential dependency risk\n • Advisor-reviewed plan → Advisor involvement flag; do not ask repetitive advisor follow-up\n • Not sure → Protection awareness gap",
+      "advisory_signals_text": "• Not sure what cover exists\n • Employer-only dependency\n • No recent review\n • Low understanding of protection products\n • Serious illness/accident could disrupt household finances",
+      "secondary_tags_text": "Protection\n Preparedness\n Financial Confidence",
+      "behavioural_attributes_text": "Protection Confidence\n Risk Preparedness\n Awareness",
+      "behaviour_engine_mapping_text": "Protection Aware\n Risk Prepared\n Protection Gap\n Coverage Unclear",
+      "contradiction_opportunities_text": "High confidence + Not sure resources\n High confidence + employer benefits only\n High confidence + no recent review\n Low protection confidence + high wealth elsewhere",
+      "opportunity_engine_mapping_text": "Protection Friction\n Awareness Friction\n Preparedness Friction",
+      "readiness_engine_contribution_text": "Awareness\n Openness",
+      "financial_age_contribution_text": "Medium",
+      "lead_signals_text": "Protection Gap\n Employer Dependency\n Coverage Uncertainty\n Review Gap",
+      "edge_cases_text": "Homemakers: assess financial disruption to household, not only personal income.\n Retirees: earning loss may be less relevant, but illness/accident costs still matter.\n Employer-covered users: distinguish active-job benefits from portable personal cover.\n Advisor-managed users: set Advisor_Involved = TRUE if advisor-reviewed plan selected.",
+      "principles_applied_text": "Confidence ≠ Preparedness\n Inventory ≠ Adequacy\n Guidance ≠ Dependence\n Behaviour Over Labels\n Reflection Before Selection",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Inventory does not prove adequacy. This question measures perceived protection confidence; follow-ups reveal likely support layers and uncertainty causes.",
+      "sample_narrative": "Your responses suggest that your protection confidence may depend on how clearly you understand your available safety nets. Reviewing the layers can help separate genuine preparedness from assumptions.",
+      "pfa_extension_text": "Track annual protection review status, coverage awareness, employer dependency and family shock-readiness.",
+      "canonical_attribute_ids": [
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_PREPAREDNESS",
+        "ATTR_PROTECTION_MINDSET",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_AWARENESS"
+      ],
+      "primary_attr_id": "ATTR_FIN_RESILIENCE",
+      "secondary_attr_ids": [
+        "ATTR_PREPAREDNESS",
+        "ATTR_PROTECTION_MINDSET",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_AWARENESS"
+      ],
+      "primary_di_id": "DI_005",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_FIN_RESILIENCE feeds DI_005 (Protection Governance). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q4",
+      "question_no": 4,
+      "display_order": 4,
+      "pillar": "FINANCIAL_RESILIENCE",
+      "pillar_display": "FINANCIAL RESILIENCE",
+      "sub_segment": "Financial Safety Net",
+      "construct": "Protection Preparedness",
+      "question_text": "Which statement best describes your current financial safety net if you or your family were faced with a major unexpected event?",
+      "human_purpose": "This question exists because owning financial products does not necessarily mean a household is genuinely protected during a crisis.",
+      "explanation": "Measures how well your financial safety net combines insurance, emergency reserves, accessible assets and continuity arrangements.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. Every respondent has some level of financial safety net or lack thereof, regardless of age, income, marital status or employment status.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I have never really thought through whether my family would be financially protected during a major unexpected event and would likely have to figure things out as they happen."
+        },
+        {
+          "score": 2,
+          "label": "Most of my protection depends on my employer, existing assets or circumstances rather than a deliberate financial safety-net plan."
+        },
+        {
+          "score": 3,
+          "label": "I rely on a limited number of financial safeguards and would probably need to make difficult financial adjustments if faced with a major setback."
+        },
+        {
+          "score": 4,
+          "label": "I have some protection in place, but I am not entirely sure whether it would be enough if something significant happened."
+        },
+        {
+          "score": 5,
+          "label": "I have several forms of financial protection, although I know there are still a few areas I should strengthen over time."
+        },
+        {
+          "score": 6,
+          "label": "I have most important protection measures in place and I review them periodically to make sure they still meet my family's needs."
+        },
+        {
+          "score": 7,
+          "label": "I have consciously built multiple layers of financial protection, including insurance, emergency savings and backup resources, and I am confident my family could handle a major setback without severe financial disruption."
+        }
+      ],
+      "coach": {
+        "high": "Your answer suggests that you have built meaningful financial protection through multiple layers. Continue reviewing the quality and suitability of each layer as your responsibilities evolve.",
+        "medium": "You have some useful safety-net elements, but there may still be gaps in adequacy, ownership or continuity that deserve review.",
+        "low": "Your financial safety net may be underdeveloped or unclear. Strengthening even one or two key layers can improve household resilience significantly."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Which of the following financial safety nets do you currently have?",
+          "options_raw": "1. Health Insurance purchased by Myself and/or My Spouse\n 2. Health Insurance from My Employer and/or My Spouse's Employer\n 3. Life Insurance purchased by Myself and/or My Spouse\n 4. Life Insurance from My Employer\n 5. Critical Illness Cover purchased by Myself\n 6. Critical Illness Cover from My Employer\n 7. Personal Accident Cover purchased by Myself\n 8. Personal Accident Cover from My Employer\n 9. Emergency Fund (6–9 Months)\n 10. Investments or Assets that can act as backup\n 11. Will / Estate Plan\n 12. Not Sure\n 13. None of These",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Looking at your current arrangements, which areas do you feel may still need attention?",
+          "options_raw": "1. Health insurance\n 2. Life insurance\n 3. Critical illness protection\n 4. Personal accident protection\n 5. Emergency fund\n 6. Backup investments/assets\n 7. Estate planning\n 8. I'm not sure\n 9. I feel adequately protected",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Personally owned protection → More portable and intentional protection layer\n • Employer protection → Useful but may create job-change dependency\n • Emergency Fund (6–9 Months) → Strong liquidity layer\n • Investments/assets → Backup layer but subject to liquidity/market conditions\n • Will/Estate Plan → Continuity and legacy readiness\n • Not sure/None → Protection awareness or protection vacuum",
+      "advisory_signals_text": "• Employer-only protection\n • No emergency fund\n • No personally owned cover\n • No estate plan despite family responsibilities\n • Not sure what protection exists\n • Claims adequacy despite thin inventory",
+      "secondary_tags_text": "Protection\n Preparedness\n Stewardship",
+      "behavioural_attributes_text": "Protection Preparedness\n Safety Net Strength\n Continuity Awareness",
+      "behaviour_engine_mapping_text": "Layered Protection\n Safety Conscious\n Employer Dependent\n Protection Gap\n Continuity Gap",
+      "contradiction_opportunities_text": "High score + employer-only cover\n High score + no emergency fund\n High score + Not Sure inventory\n Feels adequately protected + missing major safety-net layers",
+      "opportunity_engine_mapping_text": "Protection Friction\n Liquidity Friction\n Legacy Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability\n Openness",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Employer Dependency\n Protection Gap\n Emergency Fund Gap\n Estate Planning Gap\n Coverage Uncertainty",
+      "edge_cases_text": "Employer health can cover family, but usually ends or changes with employment.\n Business owners may need personally owned cover independent of business cash flow.\n Retirees still require health, emergency and continuity planning.\n Singles should consider trusted nominee/executor or support person.\n Advisor involvement should be captured through Advisor_Involved flag, not repeated advisor follow-up.",
+      "principles_applied_text": "Inventory ≠ Adequacy\n Simplicity ≠ Adequacy\n Confidence ≠ Preparedness\n Guidance ≠ Dependence\n Behaviour Over Labels\n Reflection Before Selection\n Modular Follow-Up",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Do not reward product count. Evaluate preparedness, ownership, portability, liquidity and continuity. Advisor-specific exploration should be handled through the consolidated Advisor Context Module.",
+      "sample_narrative": "Your responses suggest that your safety net may need to be evaluated across layers rather than products alone. The key question is whether your protections would actually hold up when needed.",
+      "pfa_extension_text": "Track annual protection inventory, employer dependency, personal cover ownership, emergency fund adequacy and estate-plan completion.",
+      "canonical_attribute_ids": [
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_PREPAREDNESS",
+        "ATTR_PROTECTION_MINDSET",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_FINANCIAL_CONTINUITY"
+      ],
+      "primary_attr_id": "ATTR_FIN_RESILIENCE",
+      "secondary_attr_ids": [
+        "ATTR_PREPAREDNESS",
+        "ATTR_PROTECTION_MINDSET",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_FINANCIAL_CONTINUITY"
+      ],
+      "primary_di_id": "DI_005",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_FIN_RESILIENCE feeds DI_005 (Protection Governance). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q5",
+      "question_no": 5,
+      "display_order": 5,
+      "pillar": "FINANCIAL_CONTROL",
+      "pillar_display": "FINANCIAL CONTROL",
+      "sub_segment": "Spending Intentionality",
+      "construct": "Intentional Spending Behaviour",
+      "question_text": "Which statement best describes how intentionally you manage your spending decisions?",
+      "human_purpose": "Many people do not overspend because they are careless; they overspend because spending decisions are not connected to priorities, limits or awareness.",
+      "explanation": "This question measures whether your spending decisions are intentional, priority-led and controlled, rather than reactive or driven by convenience, pressure or habit.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. All respondents make spending decisions, either personally or at household level.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I rarely feel in control of my spending decisions, and my expenses often create stress, debt or difficulty saving consistently."
+        },
+        {
+          "score": 2,
+          "label": "I frequently spend more than I intend, including through credit cards, EMIs or pay-later options, and only realise the impact later."
+        },
+        {
+          "score": 3,
+          "label": "My spending often depends on what feels necessary, convenient or emotionally rewarding at the time rather than a clear plan."
+        },
+        {
+          "score": 4,
+          "label": "I try to be mindful about spending, but I do not always have a clear system or boundary guiding my decisions."
+        },
+        {
+          "score": 5,
+          "label": "I manage my spending reasonably well, although certain categories or situations occasionally stretch beyond what I intended."
+        },
+        {
+          "score": 6,
+          "label": "I am generally intentional with my spending and usually know when to spend, when to pause and when to say no."
+        },
+        {
+          "score": 7,
+          "label": "I make spending decisions consciously, understand where my money goes, and usually spend in ways that align with my priorities without feeling restricted."
+        }
+      ],
+      "coach": {
+        "high": "Your spending appears to be guided by awareness and intention. This gives your money a clearer role and helps protect long-term priorities.",
+        "medium": "You show some control over spending, but a clearer system could help reduce drift and improve consistency.",
+        "low": "Your spending pattern may be creating pressure on your savings, debt or future goals. Building visibility and boundaries can create meaningful improvement."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "What areas do you feel contribute to higher-than-desired spending?",
+          "options_raw": "1. Food and dining out\n 2. Shopping and lifestyle\n 3. Travel and experiences\n 4. Family commitments\n 5. Children-related expenses\n 6. Social obligations\n 7. Online subscriptions\n 8. Credit card spending\n 9. Outstanding loans\n 10. Multiple factors",
+          "category": "Cause Discovery"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What usually makes it difficult to control spending?",
+          "options_raw": "1. I do not track it closely\n 2. I spend emotionally\n 3. I find it hard to say no\n 4. Family needs come first\n 5. Lifestyle expectations are high\n 6. Credit makes it easier\n 7. I do not have a clear budget\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Lifestyle categories → Spending pressure areas\n • Credit/loans → Debt-linked spending risk\n • Family commitments → Obligation-driven spending\n • Emotional spending → Behavioural control gap\n • No tracking → Awareness gap",
+      "advisory_signals_text": "• Frequent credit-card or EMI-led spending\n • Expenses regularly prevent saving\n • Spending driven by emotion or social pressure\n • Outstanding loans affecting cash flow\n • No visibility on where money goes",
+      "secondary_tags_text": "Financial Control\n Cashflow Awareness",
+      "behavioural_attributes_text": "Spending Control\n Intentionality\n Lifestyle Awareness\n Cashflow Discipline",
+      "behaviour_engine_mapping_text": "Intentional Spender\n Lifestyle Aware\n Reactive Spender\n Spending Drift",
+      "contradiction_opportunities_text": "High savings confidence + credit-led overspending\n Claims control + no tracking\n High income + low surplus because of lifestyle spending",
+      "opportunity_engine_mapping_text": "Control Friction\n Lifestyle Friction\n Cashflow Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability",
+      "financial_age_contribution_text": "Medium",
+      "lead_signals_text": "Lifestyle Drift\n Credit Dependency\n Cashflow Pressure\n Spending Visibility Gap",
+      "edge_cases_text": "Business owners may mix personal and business spending.\n Couples should answer based on household behaviour.\n High-income users may still have poor control.\n Debt-heavy users may be constrained, not careless.",
+      "principles_applied_text": "Behaviour Over Labels\n Cause ≠ Symptom\n Observation ≠ Recommendation\n Reflection Before Selection\n Financial Behaviour Over Financial Status",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Do not judge spending level by income. Score intentionality and control, not frugality.",
+      "sample_narrative": "Your responses suggest that improving spending visibility and decision boundaries could strengthen your overall financial control without requiring extreme restriction.",
+      "pfa_extension_text": "Track monthly category-wise spending, debt-linked spending and lifestyle inflation trends.",
+      "canonical_attribute_ids": [
+        "ATTR_SPENDING_CONTROL",
+        "ATTR_CASHFLOW_AWARENESS",
+        "ATTR_INTENTIONALITY",
+        "ATTR_BEHAVIOUR_CONSISTENCY"
+      ],
+      "primary_attr_id": "ATTR_SPENDING_CONTROL",
+      "secondary_attr_ids": [
+        "ATTR_CASHFLOW_AWARENESS",
+        "ATTR_INTENTIONALITY",
+        "ATTR_BEHAVIOUR_CONSISTENCY"
+      ],
+      "primary_di_id": "DI_010",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_SPENDING_CONTROL feeds DI_010 (Cashflow Governance). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q6",
+      "question_no": 6,
+      "display_order": 6,
+      "pillar": "FINANCIAL_CONTROL",
+      "pillar_display": "FINANCIAL CONTROL",
+      "sub_segment": "Unplanned Spending Response",
+      "construct": "Impulse Control",
+      "question_text": "Which statement best describes what usually happens when you come across something you had not originally planned to buy?",
+      "human_purpose": "Unplanned spending often reveals whether money decisions are governed by intention, emotion, convenience or impulse.",
+      "explanation": "This question measures how you respond to unplanned purchase triggers and whether you pause, evaluate and decide intentionally before spending.",
+      "weight_classification": "Supporting",
+      "na_logic_text": "Not Applicable. All respondents encounter unplanned spending opportunities.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "Unplanned purchases regularly affect my cash flow, savings or debt, and I often feel I should have paused before spending."
+        },
+        {
+          "score": 2,
+          "label": "I frequently make unplanned purchases because of offers, convenience, emotions or social influence, even when I know they may affect my finances."
+        },
+        {
+          "score": 3,
+          "label": "I often give in to unplanned purchases and later realise they were not as necessary or valuable as they felt in the moment."
+        },
+        {
+          "score": 4,
+          "label": "I sometimes buy things I had not planned for, especially when they feel useful, enjoyable or well-priced, but I try to keep it within limits."
+        },
+        {
+          "score": 5,
+          "label": "I occasionally make unplanned purchases, but they rarely disturb my budget, savings or financial priorities."
+        },
+        {
+          "score": 6,
+          "label": "I may feel tempted by unplanned purchases, but I usually give myself time before deciding and often avoid buying things I do not truly need."
+        },
+        {
+          "score": 7,
+          "label": "When I come across something unplanned, I usually pause, evaluate whether it fits my priorities and only buy it if it genuinely makes sense."
+        }
+      ],
+      "coach": {
+        "high": "You appear to have a healthy pause between desire and decision. This helps protect your financial priorities without removing enjoyment.",
+        "medium": "You generally manage unplanned spending, though a stronger pause system could reduce occasional drift.",
+        "low": "Unplanned spending may be quietly affecting your financial control. Creating friction before purchase decisions can help reduce regret."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "What usually triggers unplanned purchases for you?",
+          "options_raw": "1. Discounts or offers\n 2. Online shopping\n 3. Social media influence\n 4. Stress or mood\n 5. Convenience\n 6. Family requests\n 7. Peer or social pressure\n 8. Travel or outings\n 9. Multiple triggers",
+          "category": "Cause Discovery"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What would help you reduce unplanned spending?",
+          "options_raw": "1. Waiting before buying\n 2. Spending limits\n 3. Better tracking\n 4. Fewer app notifications\n 5. Discussing big purchases\n 6. Clearer financial goals\n 7. Using cash/debit more\n 8. More self-discipline",
+          "category": "Future Preference"
+        }
+      ],
+      "follow_up_interpretation": "• Offers/social media → External trigger sensitivity\n • Stress/mood → Emotional spending pattern\n • Family/peer pressure → Social obligation spending\n • Waiting before buying → Useful intervention lever",
+      "advisory_signals_text": "• Frequent impulse purchases\n • Spending regret\n • Unplanned purchases affect savings\n • Emotional or social spending triggers\n • Credit-funded impulse purchases",
+      "secondary_tags_text": "Financial Control\n Behavioural Discipline",
+      "behavioural_attributes_text": "Impulse Control\n Emotional Spending\n Consumption Behaviour\n Self-Regulation",
+      "behaviour_engine_mapping_text": "Disciplined Buyer\n Pause Builder\n Impulse Prone\n Reactive Spender",
+      "contradiction_opportunities_text": "Claims spending control + frequent impulse triggers\n High savings intent + unplanned spending affects cashflow",
+      "opportunity_engine_mapping_text": "Behaviour Friction\n Control Friction\n Lifestyle Friction",
+      "readiness_engine_contribution_text": "Awareness\n Capacity for change",
+      "financial_age_contribution_text": "Medium",
+      "lead_signals_text": "Impulse Spending\n Emotional Spending\n Social Spending Pressure\n Purchase Regret",
+      "edge_cases_text": "Low-income users may face necessity purchases rather than impulse.\n High-income users may understate small repeated purchases.\n Family-driven spending may be obligation-based, not impulsive.",
+      "principles_applied_text": "Behaviour Over Labels\n Cause ≠ Symptom\n Observation ≠ Recommendation\n Reflection Before Selection\n Stability Over Perfection",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Score the response pattern, not the purchase category. Needs and impulses must be interpreted carefully.",
+      "sample_narrative": "Your responses suggest that unplanned spending may be influenced by specific triggers. Adding a simple pause before buying could improve financial control without removing enjoyment.",
+      "pfa_extension_text": "Track unplanned purchases, trigger category and purchase regret frequency over time.",
+      "canonical_attribute_ids": [
+        "ATTR_SPENDING_CONTROL",
+        "ATTR_SELF_REGULATION"
+      ],
+      "primary_attr_id": "ATTR_SPENDING_CONTROL",
+      "secondary_attr_ids": [
+        "ATTR_SELF_REGULATION"
+      ],
+      "primary_di_id": "DI_014",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_SPENDING_CONTROL feeds DI_014 (Behavioural Consistency). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q7",
+      "question_no": 7,
+      "display_order": 7,
+      "pillar": "FINANCIAL_CONTROL",
+      "pillar_display": "FINANCIAL CONTROL",
+      "sub_segment": "Debt & EMI Management",
+      "construct": "Debt Impact and Leverage Quality",
+      "question_text": "Which statement best describes how your current loans and EMIs affect your overall financial life?",
+      "human_purpose": "Debt is not automatically bad. The question distinguishes strategic leverage from stressful or lifestyle-driven debt.",
+      "explanation": "This question measures whether your loans and EMIs are manageable, intentional and aligned with your financial goals or whether they create pressure and reduce flexibility.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent has never had any loans or EMIs and debt has no relevance to their financial life. Otherwise answer based on current or recent debt behaviour.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "My debt feels difficult to manage, and repayments often create stress, delay other priorities or force me to depend on further borrowing."
+        },
+        {
+          "score": 2,
+          "label": "A large part of my income goes toward EMIs or debt repayments, and this regularly affects my savings, investments or peace of mind."
+        },
+        {
+          "score": 3,
+          "label": "My loans or EMIs create noticeable pressure, and I sometimes feel they limit my ability to make better financial choices."
+        },
+        {
+          "score": 4,
+          "label": "I can manage my EMIs, but they do reduce my flexibility and sometimes influence how much I can save, invest or spend."
+        },
+        {
+          "score": 5,
+          "label": "My loans and EMIs are manageable, purposeful and do not interfere meaningfully with my savings, investments or lifestyle."
+        },
+        {
+          "score": 6,
+          "label": "I currently have no debt or EMIs, and this gives me strong comfort, flexibility and peace of mind."
+        },
+        {
+          "score": 7,
+          "label": "I use debt only after careful evaluation, either to build assets, optimise taxes or improve long-term outcomes, and my repayments fit comfortably within my overall financial plan."
+        }
+      ],
+      "coach": {
+        "high": "You appear to use debt thoughtfully or have intentionally kept yourself debt-free. Either approach can support financial strength when it is deliberate and sustainable.",
+        "medium": "Your debt appears manageable, but reviewing whether it limits flexibility could help improve financial control.",
+        "low": "Your loans or EMIs may be placing pressure on your financial life. Understanding whether the debt is strategic, unavoidable or lifestyle-driven is important."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Which types of loans or debt do you currently have?",
+          "options_raw": "1. Home loan - self occupied\n 2. Home loan - investment property\n 3. Business loan\n 4. Education loan\n 5. Vehicle loan\n 6. Personal loan\n 7. Credit card outstanding\n 8. Buy-now-pay-later / EMI purchases\n 9. Loan against assets\n 10. No current loans",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What makes your current debt or EMI situation difficult?",
+          "options_raw": "1. EMI amount is too high\n 2. Interest cost feels heavy\n 3. Too many loans\n 4. Income is irregular\n 5. Unexpected expenses\n 6. Lifestyle commitments\n 7. Credit card rollovers\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Home/business/investment loans → May be strategic leverage\n • Credit card/personal debt → Higher stress signal\n • No loans → Debt-free comfort, not N/A\n • Irregular income + EMI → Cash-flow risk",
+      "advisory_signals_text": "• High EMI burden\n • Credit card rollovers\n • Personal loans for lifestyle expenses\n • Debt affecting savings/investments\n • Debt stress or repeated borrowing",
+      "secondary_tags_text": "Financial Control\n Cashflow Flexibility",
+      "behavioural_attributes_text": "Debt Comfort\n Leverage Quality\n Cashflow Flexibility\n Financial Pressure",
+      "behaviour_engine_mapping_text": "Strategic Borrower\n Debt Free\n Debt Pressured\n Leverage Aware",
+      "contradiction_opportunities_text": "High financial confidence + high EMI pressure\n Claims debt is manageable + credit card rollover\n Strategic debt claim + no clear purpose",
+      "opportunity_engine_mapping_text": "Debt Friction\n Cashflow Friction\n Flexibility Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability",
+      "financial_age_contribution_text": "Medium",
+      "lead_signals_text": "High EMI Burden\n Credit Dependency\n Debt Stress\n Strategic Leverage",
+      "edge_cases_text": "Business owners may use debt productively.\n Home loans may be strategic or emotional.\n No debt should be scored positively, not treated as missing.\n Tax-optimised or portfolio-leveraged debt can be healthy if intentional.",
+      "principles_applied_text": "Behaviour Over Labels\n Debt Context Matters\n Cause ≠ Symptom\n Reflection Before Selection\n Financial Behaviour Over Financial Status",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Do not penalize debt automatically. Evaluate purpose, affordability, stress and impact on future flexibility.",
+      "sample_narrative": "Your responses suggest that debt either supports your financial strategy or constrains your flexibility. The key is whether each loan serves a clear purpose and remains comfortably manageable.",
+      "pfa_extension_text": "Track EMI-to-income ratio, debt type, interest cost and debt reduction progress.",
+      "canonical_attribute_ids": [
+        "ATTR_CASHFLOW_AWARENESS",
+        "ATTR_DEBT_COMFORT"
+      ],
+      "primary_attr_id": "ATTR_CASHFLOW_AWARENESS",
+      "secondary_attr_ids": [
+        "ATTR_DEBT_COMFORT"
+      ],
+      "primary_di_id": "DI_010",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_CASHFLOW_AWARENESS feeds DI_010 (Cashflow Governance). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q8",
+      "question_no": 8,
+      "display_order": 8,
+      "pillar": "FINANCIAL_CONTROL",
+      "pillar_display": "FINANCIAL CONTROL",
+      "sub_segment": "Savings Capacity",
+      "construct": "Income-to-Surplus Conversion",
+      "question_text": "Over a typical year, what percentage of your monthly income or annual income do you save or invest?",
+      "human_purpose": "Saving capacity is one of the clearest signals of financial control, especially for users with irregular or annual income patterns.",
+      "explanation": "This question measures the portion of income that is consistently converted into savings or investments over a typical year.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent genuinely has no income or household inflow to assess. Otherwise answer based on personal or household income.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I am currently unable to save or invest meaningfully because my financial commitments, debts or responsibilities consume almost all available income."
+        },
+        {
+          "score": 2,
+          "label": "I rarely save or invest because my current income, debt, family responsibilities or lifestyle expenses leave very little surplus."
+        },
+        {
+          "score": 3,
+          "label": "I save or invest less than 10% of my income, and most of my earnings are used for expenses, commitments or debt."
+        },
+        {
+          "score": 4,
+          "label": "I save or invest around 10% to 15% of my income, but it requires effort and may not happen consistently every month."
+        },
+        {
+          "score": 5,
+          "label": "I generally save or invest around 15% to 25% of my income, although the exact amount may vary by month or season."
+        },
+        {
+          "score": 6,
+          "label": "I usually save or invest around 25% to 35% of my income over a typical year."
+        },
+        {
+          "score": 7,
+          "label": "I consistently save or invest more than 35% of my income over a typical year without compromising essential commitments."
+        }
+      ],
+      "coach": {
+        "high": "You are converting a meaningful portion of income into future financial strength. Maintaining consistency will help this surplus compound over time.",
+        "medium": "You are saving or investing, but increasing consistency or percentage could materially strengthen your future position.",
+        "low": "Your current ability to save or invest appears limited. Understanding whether this is due to income, debt or spending pressure is the first step."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Single Select",
+          "question_text": "What best describes the main reason behind your current saving or investing percentage?",
+          "options_raw": "1. I intentionally prioritise saving/investing\n 2. My income comfortably supports it\n 3. My income is irregular\n 4. Expenses are high\n 5. EMIs or debt reduce surplus\n 6. Family responsibilities come first\n 7. I have not built the habit yet\n 8. I'm not sure",
+          "category": "Cause Discovery"
+        },
+        {
+          "slot": 2,
+          "trigger": "Not Applicable",
+          "type": "Not Applicable",
+          "question_text": "Not Applicable",
+          "options_raw": "Not Applicable",
+          "category": "Not Applicable"
+        }
+      ],
+      "follow_up_interpretation": "• High percentage → Strong savings capacity\n • Low percentage + debt → Debt pressure\n • Low percentage + expenses → Lifestyle/cashflow pressure\n • Irregular income → Annual averaging required",
+      "advisory_signals_text": "• Unable to save or invest\n • Debt or EMIs blocking surplus\n • No savings habit\n • High income but low saving rate\n • Family responsibilities fully consuming income",
+      "secondary_tags_text": "Financial Control\n Future Readiness",
+      "behavioural_attributes_text": "Savings Capacity\n Cashflow Strength\n Financial Discipline\n Surplus Creation",
+      "behaviour_engine_mapping_text": "Steady Saver\n Surplus Builder\n Cashflow Pressured\n Savings Gap",
+      "contradiction_opportunities_text": "High income + low savings rate\n Strong goal confidence + low savings capacity\n High investment confidence + no surplus",
+      "opportunity_engine_mapping_text": "Savings Friction\n Cashflow Friction\n Debt Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Savings Gap\n Debt Pressure\n Cashflow Constraint\n Low Surplus",
+      "edge_cases_text": "Business owners should use annual income.\n Bonus-heavy users should average annually.\n Retirees should answer based on inflows.\n Debt-heavy users may be constrained, not undisciplined.",
+      "principles_applied_text": "Behaviour Over Labels\n Cause ≠ Symptom\n Reflection Before Selection\n Financial Behaviour Over Financial Status\n Progress ≠ Position",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Use annualized income where monthly income is irregular. Do not interpret low savings rate without cause context.",
+      "sample_narrative": "Your responses suggest that the amount you convert from income into savings or investments is a key driver of your future financial flexibility.",
+      "pfa_extension_text": "Track annual saving/investing percentage, surplus trend and reasons for variation.",
+      "canonical_attribute_ids": [
+        "ATTR_CASHFLOW_AWARENESS",
+        "ATTR_SAVINGS_CAPACITY",
+        "ATTR_AWARENESS",
+        "ATTR_CAPACITY_FOR_CHANGE"
+      ],
+      "primary_attr_id": "ATTR_CASHFLOW_AWARENESS",
+      "secondary_attr_ids": [
+        "ATTR_SAVINGS_CAPACITY",
+        "ATTR_AWARENESS",
+        "ATTR_CAPACITY_FOR_CHANGE"
+      ],
+      "primary_di_id": "DI_010",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_CASHFLOW_AWARENESS feeds DI_010 (Cashflow Governance). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q9",
+      "question_no": 9,
+      "display_order": 9,
+      "pillar": "INTENTIONAL_WEALTH_CREATION",
+      "pillar_display": "Intentional Wealth Creation",
+      "sub_segment": "Savings Conversion",
+      "construct": "Capital Allocation After Saving",
+      "question_text": "Which statement best describes what typically happens after you save money?",
+      "human_purpose": "Many people believe that saving money automatically leads to wealth. In reality, long-term financial progress depends on what happens after the money is saved.",
+      "explanation": "This question measures whether your savings are deliberately allocated towards wealth creation or whether they remain idle, get consumed or lose direction over time.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent is genuinely unable to save any money at present. Otherwise, answer based on what usually happens after savings accumulate.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I rarely reach a stage where my savings actually build wealth because they usually disappear into expenses, obligations or unplanned needs before I can put them to meaningful use."
+        },
+        {
+          "score": 2,
+          "label": "I often intend to invest or allocate my savings, but uncertainty, procrastination or other priorities usually result in the money sitting idle or getting spent elsewhere."
+        },
+        {
+          "score": 3,
+          "label": "Although I manage to save money, a large part of it gradually gets used for day-to-day expenses, lifestyle upgrades or unexpected commitments before it reaches any long-term purpose."
+        },
+        {
+          "score": 4,
+          "label": "I save money regularly, but I do not always have a clear plan afterwards. Some of it gets invested, while some simply remains in my bank account until I eventually decide."
+        },
+        {
+          "score": 5,
+          "label": "I generally save consistently and invest a good portion of it, although some money stays in my account longer than I would ideally like before I decide what to do with it."
+        },
+        {
+          "score": 6,
+          "label": "Most of the money I save eventually gets invested or allocated towards a clear purpose. While there may be a short delay occasionally, I usually have a plan for it."
+        },
+        {
+          "score": 7,
+          "label": "Whenever I save money, I intentionally give every rupee a job. Whether it is investing, building my emergency fund or funding future goals, my savings rarely sit idle because I know exactly why I saved them in the first place."
+        }
+      ],
+      "coach": {
+        "high": "You appear to have developed the habit of converting savings into intentional financial progress. Continue reviewing whether those allocations remain aligned with your evolving goals and priorities.",
+        "medium": "You are already creating surplus, but introducing a clearer allocation process could ensure more of your savings consistently contributes towards long-term wealth creation.",
+        "low": "Your challenge may not be saving alone. It may be giving those savings a clear destination before other priorities consume them."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Where does most of your saved money typically end up?",
+          "options_raw": "1. Long-term investments\n2. Emergency fund\n3. Retirement corpus\n4. Children's education or family goals\n5. Business reinvestment\n6. Debt repayment\n7. It stays in my bank account\n8. It gradually gets spent on expenses\n9. I'm not sure",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 5",
+          "type": "Multi Select",
+          "question_text": "What usually prevents you from allocating your savings more intentionally?",
+          "options_raw": "1. I keep postponing the decision\n2. I'm unsure where to invest\n3. I worry about making mistakes\n4. Family responsibilities take priority\n5. Unexpected expenses arise\n6. I prefer keeping money easily accessible\n7. I become too busy to act\n8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Long-term investments → Strong wealth conversion\n• Emergency fund → Resilience-oriented allocation\n• Business reinvestment → Productive capital deployment\n• Debt repayment → Strategic financial improvement\n• Bank account → Allocation delay\n• Gradually spent → Savings leakage\n• Not sure → Awareness gap",
+      "advisory_signals_text": "• Consistent idle cash despite healthy savings\n• Savings repeatedly diverted towards lifestyle spending\n• No allocation system\n• Fear or uncertainty preventing investment\n• High savings but low wealth conversion",
+      "secondary_tags_text": "Wealth Building\nExecution\nFinancial Control",
+      "behavioural_attributes_text": "Savings Conversion\nAllocation Discipline\nLong-Term Orientation\nExecution Quality\nIntentionality",
+      "behaviour_engine_mapping_text": "Purposeful Allocator\nStructured Wealth Builder\nDelayed Executor\nIdle Saver\nSavings Drifter",
+      "contradiction_opportunities_text": "High savings rate + money remains idle\nStrong retirement confidence + savings never invested\nClaims to be disciplined + no allocation process\nHigh financial ownership + repeated procrastination\nGoal clarity + savings leakage",
+      "opportunity_engine_mapping_text": "Allocation Friction\nExecution Friction\nPlanning Friction\nWealth Conversion Friction",
+      "readiness_engine_contribution_text": "Awareness\nAccountability\nCapacity for Change",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Portfolio Review Opportunity\nIdle Cash Optimisation\nGoal Allocation Opportunity\nInvestment Implementation Support\nBehavioural Coaching Opportunity",
+      "edge_cases_text": "Business reinvestment should not be penalised if intentional.\nDebt repayment may be the best allocation depending on context.\nEmergency fund allocation should be treated as productive.\nUsers with irregular income should answer based on annual behaviour.\nTemporary cash parking before planned deployment should not be mistaken for inaction.",
+      "principles_applied_text": "Behaviour Over Labels\nReflection Before Selection\nCause ≠ Symptom\nObservation ≠ Recommendation\nProgress ≠ Position\nFinancial Behaviour Over Financial Status\nStability Over Perfection",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Measures conversion of surplus into long-term value, not the ability to save. Follow-up responses enrich interpretation but should not materially alter the core score.",
+      "sample_narrative": "Your responses suggest that the real opportunity may lie in how consistently your savings are converted into purposeful financial assets. A clearer allocation habit can strengthen your long-term wealth creation journey.",
+      "pfa_extension_text": "Track savings allocation ratio\nTrack idle cash duration\nTrack allocation categories\nTrack savings leakage frequency\nTrack average time between saving and investing\nTrack goal-linked allocation percentage",
+      "canonical_attribute_ids": [
+        "ATTR_LIQUIDITY_PLANNING",
+        "ATTR_RESOURCE_ALLOCATION",
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_INTENTIONALITY",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_SAVINGS_CAPACITY"
+      ],
+      "primary_attr_id": "ATTR_LIQUIDITY_PLANNING",
+      "secondary_attr_ids": [
+        "ATTR_RESOURCE_ALLOCATION",
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_INTENTIONALITY",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_SAVINGS_CAPACITY"
+      ],
+      "primary_di_id": "DI_015",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_LIQUIDITY_PLANNING feeds DI_015 (Financial Intentionality). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q10",
+      "question_no": 10,
+      "display_order": 10,
+      "pillar": "INTENTIONAL_WEALTH_CREATION",
+      "pillar_display": "Intentional Wealth Creation",
+      "sub_segment": "Market Behaviour",
+      "construct": "Volatility Response & Investment Discipline",
+      "question_text": "When investment markets become volatile, how do you usually respond?",
+      "human_purpose": "Market volatility reveals whether investment behaviour is guided by discipline, experience, advice, structure or emotion.",
+      "explanation": "This question measures how you typically respond when investments fall sharply or markets become uncertain.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable if the respondent has never invested or currently has no meaningful exposure to market-linked investments. If exposure is very small, response may be treated as hypothetical and flagged for interpretation.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I usually react strongly to market volatility and may exit, stop investing or make sudden decisions because the fear of further losses feels difficult to tolerate."
+        },
+        {
+          "score": 2,
+          "label": "I find market declines difficult to handle and may pause investments, switch products, redeem partially or wait for things to feel safer before continuing."
+        },
+        {
+          "score": 3,
+          "label": "When markets fall, I often feel anxious and tend to look for opinions, news, videos or advice to decide what I should do next."
+        },
+        {
+          "score": 4,
+          "label": "I understand that market ups and downs are normal, but a sharp fall still makes me uncomfortable and sometimes leads me to question whether I should change something."
+        },
+        {
+          "score": 5,
+          "label": "I generally remain calm during volatility, although I may review my portfolio, speak to someone I trust, or reassure myself before deciding not to make unnecessary changes."
+        },
+        {
+          "score": 6,
+          "label": "I may feel concerned during market falls, but I usually stay invested because I have either lived through similar phases before or have a clear process that helps me avoid reacting impulsively."
+        },
+        {
+          "score": 7,
+          "label": "When my portfolio falls meaningfully, I stay grounded because my investments are linked to long-term goals, I understand volatility, and I avoid making emotional decisions in the moment."
+        }
+      ],
+      "coach": {
+        "high": "Your responses suggest that your investment behaviour is supported by discipline, experience or a clear long-term process. This is a valuable strength during uncertain markets.",
+        "medium": "You appear to understand market volatility, but stronger emotional or process support may help you remain more consistent during sharp declines.",
+        "low": "Market volatility may trigger anxiety or reactive decisions for you. Building a clearer investment process can reduce the chance of decisions driven by fear."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "What usually helps you stay calm during market volatility?",
+          "options_raw": "1. I have seen similar phases recover before\n2. I understand why I invested\n3. I focus on long-term goals\n4. My investments are diversified\n5. Automated investing keeps me disciplined\n6. I avoid checking too often\n7. I discuss concerns with a trusted professional\n8. My family or support system reassures me\n9. I do not stay calm easily",
+          "category": "Confidence Source"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What usually makes market volatility difficult for you?",
+          "options_raw": "1. Seeing losses feels stressful\n2. I fear losing more money\n3. News and social media increase anxiety\n4. I do not fully understand market cycles\n5. I am unsure whether my portfolio is right\n6. I do not have anyone reliable to discuss it with\n7. My goals feel too important to risk\n8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Past recovery experience → Experience-based confidence\n• Goal focus → Long-term discipline\n• Diversification/automation → System-supported discipline\n• Trusted professional → Advisor involvement flag only; detailed advisor module handles role\n• News/social media anxiety → External influence risk\n• Portfolio uncertainty → Review opportunity",
+      "advisory_signals_text": "• Panic selling or sudden switching\n• Stopping SIPs/investments during volatility\n• Anxiety driven by news or social media\n• No market-linked experience but high confidence\n• No trusted process during market decline",
+      "secondary_tags_text": "Financial Confidence\nInvestment Behaviour",
+      "behavioural_attributes_text": "Market Discipline\nEmotional Resilience\nLong-Term Orientation\nDecision Stability\nConfidence Source",
+      "behaviour_engine_mapping_text": "Calm Investor\nLong-Term Thinker\nEmotionally Reactive\nVolatility Sensitive\nProcess Supported",
+      "contradiction_opportunities_text": "Claims calm behaviour + exits during declines\nHigh investment confidence + no market experience\nLong-term goals + panic redemptions\nDiversified portfolio claim + volatility anxiety due to uncertainty",
+      "opportunity_engine_mapping_text": "Decision Friction\nEmotional Friction\nInvestment Behaviour Friction\nPortfolio Confidence Friction",
+      "readiness_engine_contribution_text": "Awareness\nOpenness\nCapacity for Change",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Volatility Anxiety\nPanic Exit Risk\nMarket Behaviour Coaching\nPortfolio Review Opportunity\nAdvisor Context Trigger",
+      "edge_cases_text": "No market-linked investments should be handled through N/A or hypothetical interpretation.\nSmall exposure may understate emotional risk at higher exposure.\nAdvisor involvement should trigger consolidated advisor context, not a repeated advisor follow-up.\nRetirees may be more sensitive to volatility due to withdrawal needs.\nBusiness owners may have concentrated risk outside investments.",
+      "principles_applied_text": "Behaviour Over Labels\nReflection Before Selection\nDecision Filter\nConfidence Source\nObservation ≠ Recommendation\nGuidance ≠ Dependence\nConfidence ≠ Preparedness",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Do not reward calmness if it comes from ignorance or lack of exposure. Do not penalise users who rely on trusted professional guidance while remaining engaged.",
+      "sample_narrative": "Your responses suggest that volatility is not only an investment event but also a behavioural test. A clear process can help ensure temporary market declines do not disrupt long-term wealth creation.",
+      "pfa_extension_text": "Track response during major market declines\nTrack SIP continuation or pause behaviour\nTrack portfolio review behaviour after drawdowns\nTrack emotional volatility score over time",
+      "canonical_attribute_ids": [
+        "ATTR_INVESTMENT_DISCIPLINE",
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_SELF_REGULATION",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_ADAPTABILITY",
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_attr_id": "ATTR_INVESTMENT_DISCIPLINE",
+      "secondary_attr_ids": [
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_SELF_REGULATION",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_ADAPTABILITY",
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_di_id": "DI_014",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_INVESTMENT_DISCIPLINE feeds DI_014 (Behavioural Consistency). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q11",
+      "question_no": 11,
+      "display_order": 11,
+      "pillar": "INTENTIONAL_WEALTH_CREATION",
+      "pillar_display": "Intentional Wealth Creation",
+      "sub_segment": "Investment Decision Process",
+      "construct": "Investment Evaluation Quality",
+      "question_text": "When evaluating a new investment opportunity, how do you typically decide whether to proceed?",
+      "human_purpose": "Many poor investment outcomes come not from bad products alone, but from weak filters used before saying yes.",
+      "explanation": "This question measures whether investment decisions are made through structured evaluation, suitability and risk understanding, or through attraction, influence and convenience.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent has never evaluated or made any investment decision and has no role in investment choices. If decisions are delegated, answer based on the process used before approval.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I usually decide based on excitement, fear of missing out, recent performance or whoever presents the opportunity most convincingly, without properly checking whether it fits my situation."
+        },
+        {
+          "score": 2,
+          "label": "I sometimes get influenced by returns, trends, tax benefits, recommendations or urgency, and only later realise I may not have evaluated whether it truly suited me."
+        },
+        {
+          "score": 3,
+          "label": "I often proceed when an opportunity sounds sensible, comes from someone I trust or appears to have worked well for others, even if I do not fully understand all the details."
+        },
+        {
+          "score": 4,
+          "label": "I do consider new investment opportunities carefully, but I sometimes find it difficult to know whether I have evaluated them deeply enough."
+        },
+        {
+          "score": 5,
+          "label": "I try to understand most investment opportunities before proceeding, although I sometimes rely on trusted people, past experience or professional guidance to simplify the decision."
+        },
+        {
+          "score": 6,
+          "label": "I usually ask enough questions, compare alternatives and proceed only when I am reasonably clear about the risks, purpose and suitability of the investment."
+        },
+        {
+          "score": 7,
+          "label": "Before proceeding with a new investment, I evaluate whether it fits my goals, risk comfort, time horizon and overall portfolio, and I usually understand why it deserves a place in my financial life."
+        }
+      ],
+      "coach": {
+        "high": "Your investment decisions appear to be guided by suitability and process rather than excitement alone. This improves the quality of long-term wealth creation.",
+        "medium": "You make an effort to evaluate opportunities, but strengthening your decision filter could reduce the risk of unsuitable investments entering your portfolio.",
+        "low": "Your investment decisions may be influenced by returns, urgency, recommendations or social proof. Building a clearer decision filter can help protect long-term outcomes."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "What do you usually check before proceeding with a new investment?",
+          "options_raw": "1. Whether it fits my goals\n2. Risk involved\n3. Time horizon required\n4. Expected return and downside\n5. Tax implications\n6. Liquidity or lock-in\n7. How it fits my existing portfolio\n8. Who is recommending it\n9. I do not check much",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What most often influences you to proceed with an investment quickly?",
+          "options_raw": "1. Strong past returns\n2. Recommendation from someone I trust\n3. Fear of missing out\n4. Tax-saving deadline\n5. Social media or market buzz\n6. Limited-time opportunity\n7. Confidence of the person explaining it\n8. I do not usually rush",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Goal/risk/time horizon checks → Strong suitability filter\n• Portfolio fit → Mature evaluation process\n• Recommender influence → Trust-based decision pattern\n• Past returns/FOMO/urgency → Weak decision filter\n• Does not check much → High suitability risk",
+      "advisory_signals_text": "• Decisions driven by returns or trends\n• Investments chosen without portfolio fit\n• FOMO or urgency-driven investing\n• Blind trust in recommendations\n• Lack of investment decision framework",
+      "secondary_tags_text": "Decision Quality\nTrust & Validation",
+      "behavioural_attributes_text": "Decision Filter\nInvestment Suitability\nDue Diligence\nRisk Awareness\nJudgement Quality",
+      "behaviour_engine_mapping_text": "Thoughtful Evaluator\nSuitability Seeker\nOpportunity Chaser\nCrowd Influenced\nReturn Chaser",
+      "contradiction_opportunities_text": "High decision confidence + no suitability checks\nGoal clarity + investments chosen for returns only\nPortfolio complexity + weak investment filter\nAdvisor-managed + no understanding before approval",
+      "opportunity_engine_mapping_text": "Decision Friction\nSuitability Friction\nKnowledge Friction\nPortfolio Fit Friction",
+      "readiness_engine_contribution_text": "Awareness\nOpenness\nAccountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Investment Review Opportunity\nDecision Support Opportunity\nProduct Suitability Risk\nFOMO Investing\nAdvisor Context Trigger",
+      "edge_cases_text": "Delegated decisions should not be penalised if the respondent understands and approves consciously.\nTax-saving investments should still pass suitability checks.\nBusiness owners may evaluate investments differently due to liquidity needs.\nNRIs may need jurisdiction/tax suitability checks.",
+      "principles_applied_text": "Behaviour Over Labels\nReflection Before Selection\nDecision Filter\nGuidance ≠ Dependence\nDelegation ≠ Disengagement\nObservation ≠ Recommendation",
+      "confidence_source_required": "Yes",
+      "developer_notes": "If advisor/professional appears in user context, set Advisor_Involved = TRUE and defer advisor-specific exploration to the consolidated module. Do not duplicate advisor questions here.",
+      "sample_narrative": "Your responses suggest that the quality of your investment decisions depends heavily on the filters you use before saying yes. A stronger evaluation process can prevent attractive opportunities from becoming unsuitable commitments.",
+      "pfa_extension_text": "Track investment decision checklist usage\nTrack investments made due to urgency/FOMO\nTrack portfolio fit before new investments\nTrack rejected opportunities and decision reasons",
+      "canonical_attribute_ids": [
+        "ATTR_DECISION_FILTER",
+        "ATTR_TRUST_FILTER",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_LEARNING_ORIENTATION",
+        "ATTR_INVESTMENT_DISCIPLINE"
+      ],
+      "primary_attr_id": "ATTR_DECISION_FILTER",
+      "secondary_attr_ids": [
+        "ATTR_TRUST_FILTER",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_LEARNING_ORIENTATION",
+        "ATTR_INVESTMENT_DISCIPLINE"
+      ],
+      "primary_di_id": "DI_008",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_DECISION_FILTER feeds DI_008 (Decision Quality). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q12",
+      "question_no": 12,
+      "display_order": 12,
+      "pillar": "INTENTIONAL_WEALTH_CREATION",
+      "pillar_display": "Intentional Wealth Creation",
+      "sub_segment": "Portfolio Structure",
+      "construct": "Portfolio Structure & Adequacy",
+      "question_text": "Which statement best describes your current investment portfolio and overall investment structure?",
+      "human_purpose": "An investment portfolio can be simple, scattered, overcomplicated or underdeveloped. The real question is whether it is intentionally structured for the respondent's goals.",
+      "explanation": "This question measures whether your investment portfolio is adequate, organized, diversified and aligned with your goals, rather than merely measuring how many products you own.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent has no investments at all. If investments are very limited, answer using the lower-score options that reflect underdevelopment rather than treating it as complexity-free.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "My current portfolio is either highly scattered, poorly understood or too limited to give me confidence that it can support meaningful long-term wealth creation."
+        },
+        {
+          "score": 2,
+          "label": "I have very few investments or an underdeveloped portfolio, so while it may look simple, I am not sure it is adequate for my long-term goals."
+        },
+        {
+          "score": 3,
+          "label": "My portfolio has grown over time through different decisions, recommendations or opportunities, and I sometimes find it difficult to understand how everything fits together."
+        },
+        {
+          "score": 4,
+          "label": "I have investments across a few products or asset classes, but the overall structure is not yet clearly linked to specific goals, timelines or risk needs."
+        },
+        {
+          "score": 5,
+          "label": "I have a reasonably diversified portfolio that supports my future goals, but I am not fully sure whether every investment still has a clear role."
+        },
+        {
+          "score": 6,
+          "label": "My portfolio is mostly well organised and aligned with my long-term goals, although there may be a few areas I continue to review or refine."
+        },
+        {
+          "score": 7,
+          "label": "My portfolio is intentionally structured around my goals, time horizons and risk comfort, with appropriate diversification and periodic review to keep it relevant."
+        }
+      ],
+      "coach": {
+        "high": "Your portfolio appears to be structured with intention rather than accumulated randomly. Periodic review can help ensure it continues to serve your changing goals.",
+        "medium": "You have a foundation in place, but greater clarity on the role of each investment could strengthen portfolio quality and confidence.",
+        "low": "Your portfolio may need more structure, adequacy or consolidation. The goal is not more products, but a clearer connection between investments and future outcomes."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Which statement best describes the current state of your portfolio?",
+          "options_raw": "1. Goal-linked and well organised\n2. Mostly organised but needs review\n3. Diversified but not fully goal-linked\n4. Too many scattered investments\n5. Too few investments for my goals\n6. Heavily dependent on one asset class\n7. Advisor-managed but I am not fully aware\n8. I am not sure",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Which areas of your portfolio may need attention?",
+          "options_raw": "1. Diversification\n2. Goal alignment\n3. Review frequency\n4. Product consolidation\n5. Risk level\n6. Liquidity\n7. Tax efficiency\n8. Adequacy for future goals\n9. I feel it is broadly fine",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Goal-linked and organised → Strong portfolio structure\n• Scattered investments → Consolidation opportunity\n• Too few investments → Adequacy gap\n• One asset class dependency → Concentration risk\n• Advisor-managed but unaware → Delegation/disengagement distinction\n• Not sure → Awareness gap",
+      "advisory_signals_text": "• Portfolio scattered across too many products\n• Too few investments for long-term goals\n• Heavy concentration in one asset class\n• Advisor-managed but low awareness\n• No clear link between portfolio and goals",
+      "secondary_tags_text": "Wealth Building\nFuture Readiness",
+      "behavioural_attributes_text": "Portfolio Structure\nAdequacy\nDiversification\nGoal Alignment\nInvestment Awareness",
+      "behaviour_engine_mapping_text": "Structured Builder\nGoal Linked Investor\nProduct Collector\nUnderdeveloped Investor\nPortfolio Drifter",
+      "contradiction_opportunities_text": "Claims portfolio is strong + too few investments\nSimple portfolio + inadequate diversification\nAdvisor-managed + respondent unaware\nHigh goal confidence + portfolio not goal-linked\nHigh investment confidence + scattered portfolio",
+      "opportunity_engine_mapping_text": "Portfolio Friction\nStructure Friction\nAdequacy Friction\nConsolidation Friction",
+      "readiness_engine_contribution_text": "Awareness\nOpenness\nAccountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Portfolio Review Opportunity\nPortfolio Consolidation Opportunity\nAdequacy Gap\nConcentration Risk\nAdvisor Context Trigger",
+      "edge_cases_text": "Simple does not automatically mean adequate.\nComplex does not automatically mean sophisticated.\nReal estate-heavy households need concentration review.\nAdvisor-managed portfolios should still be understood at a high level.\nLow number of investments may be appropriate only if adequate and intentional.",
+      "principles_applied_text": "Behaviour Over Labels\nReflection Before Selection\nSimplicity ≠ Adequacy\nInventory ≠ Adequacy\nGuidance ≠ Dependence\nDelegation ≠ Disengagement",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Do not reward product count. Do not penalise simplicity when appropriate. Evaluate structure, adequacy and awareness.",
+      "sample_narrative": "Your responses suggest that portfolio quality depends less on how many investments you own and more on whether each one has a clear role in supporting your future goals.",
+      "pfa_extension_text": "Track portfolio review dates\nTrack goal-linked percentage\nTrack asset allocation drift\nTrack concentration risk\nTrack product consolidation progress",
+      "canonical_attribute_ids": [
+        "ATTR_PORTFOLIO_STRUCTURE",
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_INVESTMENT_DISCIPLINE"
+      ],
+      "primary_attr_id": "ATTR_PORTFOLIO_STRUCTURE",
+      "secondary_attr_ids": [
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_RISK_AWARENESS",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_INVESTMENT_DISCIPLINE"
+      ],
+      "primary_di_id": "DI_006",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_PORTFOLIO_STRUCTURE feeds DI_006 (Portfolio Integration). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q13",
+      "question_no": 13,
+      "display_order": 13,
+      "pillar": "FUTURE_READINESS",
+      "pillar_display": "FUTURE READINESS",
+      "sub_segment": "Retirement & Financial Independence",
+      "construct": "Retirement Readiness Confidence",
+      "question_text": "Which statement best describes your current confidence that you are on track for retirement or financial independence?",
+      "human_purpose": "Many people continue working without knowing whether they are doing it by choice, necessity or uncertainty. This question measures preparedness for future financial independence.",
+      "explanation": "This question measures whether your current financial progress supports retirement or financial independence with clarity, confidence and realistic planning.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent has already achieved financial independence and no longer has future retirement/FI planning needs. Otherwise, answer based on current preparedness.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I have not seriously planned for retirement or financial independence and would not know whether I am on track today."
+        },
+        {
+          "score": 2,
+          "label": "I often worry that I may have to work longer than expected because I am unsure whether my current financial position will support the future I want."
+        },
+        {
+          "score": 3,
+          "label": "I know retirement or financial independence is important, but I have not clearly worked out how much I need or whether I am on track."
+        },
+        {
+          "score": 4,
+          "label": "I have started thinking about retirement or financial independence, but my planning is still broad and not yet backed by enough numbers or regular review."
+        },
+        {
+          "score": 5,
+          "label": "I believe I am making progress towards retirement or financial independence, but I am not completely sure whether my current savings and investments will be sufficient."
+        },
+        {
+          "score": 6,
+          "label": "I feel reasonably confident that I am moving in the right direction, although I still monitor assumptions like lifestyle, inflation, returns and future responsibilities."
+        },
+        {
+          "score": 7,
+          "label": "I am highly confident that I am on track because I have a clear retirement or financial independence target, know the approximate corpus required, and regularly review my progress."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that retirement or financial independence is being approached with clarity and review. This gives your future choices a stronger foundation.",
+        "medium": "You appear to be thinking about the future, but deeper clarity on numbers, assumptions and timelines could strengthen your confidence.",
+        "low": "Your future readiness may currently depend more on hope or continued income than structured planning. Creating clarity can reduce uncertainty and improve decision-making."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Single Select",
+          "question_text": "Which statement best describes your current relationship with work and financial independence?",
+          "options_raw": "1. I could stop working today and maintain my lifestyle comfortably\n 2. I continue working mainly because I enjoy what I do\n 3. I could reduce my workload but choose not to\n 4. I would like more flexibility but still depend on my income\n 5. I would like to make changes but feel financially constrained\n 6. I expect to work longer than I originally planned\n 7. I have not thought about this seriously yet",
+          "category": "Cause Discovery"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What makes your retirement or financial independence planning feel uncertain?",
+          "options_raw": "1. I do not know how much I need\n 2. I started planning late\n 3. Current savings may not be enough\n 4. Family responsibilities are high\n 5. Lifestyle costs may rise\n 6. Market returns feel uncertain\n 7. I have not reviewed this properly\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Can stop working today → Financial independence achieved or close\n • Works by choice → Strong work optionality\n • Wants flexibility but depends on income → Transition planning need\n • Expects to work longer → Future readiness gap\n • Has not thought seriously → Awareness gap",
+      "advisory_signals_text": "• No retirement/FI corpus clarity\n • Expects to work longer than planned\n • Wants flexibility but feels financially constrained\n • No review of retirement assumptions\n • High confidence but no quantified plan",
+      "secondary_tags_text": "Financial Confidence\n Planning",
+      "behavioural_attributes_text": "Future Readiness\n Retirement Confidence\n Work Optionality\n Planning Clarity\n Long-Term Security",
+      "behaviour_engine_mapping_text": "Future Ready\n Work Optional\n Hopeful Planner\n Delayed Retiree\n Unclear Future",
+      "contradiction_opportunities_text": "High retirement confidence + no corpus estimate\n Financial independence confidence + no review habit\n Wants career flexibility + low goal funding confidence\n High savings rate + no retirement clarity",
+      "opportunity_engine_mapping_text": "Retirement Friction\n Planning Friction\n Flexibility Friction\n Future Readiness Friction",
+      "readiness_engine_contribution_text": "Awareness\n Willingness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Retirement Planning Opportunity\n Financial Independence Gap\n Career Flexibility Need\n Corpus Clarity Gap\n Assumption Review Need",
+      "edge_cases_text": "Already retired respondents should answer based on sustainability of current lifestyle.\n Business owners may not think in retirement terms; use financial independence/work optionality framing.\n People working by choice should not be penalised.\n Late planners should be treated as planning opportunity, not failure.",
+      "principles_applied_text": "Behaviour Over Labels\n Confidence ≠ Preparedness\n Progress ≠ Position\n Observation ≠ Recommendation\n Reflection Before Selection\n Financial Behaviour Over Financial Status",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Confidence must be interpreted against planning clarity. Do not treat work continuation as negative if it is by choice.",
+      "sample_narrative": "Your responses suggest that future readiness is closely tied to whether work remains a choice or a necessity. Clarifying your retirement or financial independence roadmap can make future decisions more intentional.",
+      "pfa_extension_text": "Track retirement corpus estimate\n Track work optionality status\n Track annual FI progress\n Track review frequency\n Track gap to target corpus",
+      "canonical_attribute_ids": [
+        "ATTR_PREPAREDNESS",
+        "ATTR_RETIREMENT_READINESS",
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_WILLINGNESS",
+        "ATTR_ADAPTABILITY"
+      ],
+      "primary_attr_id": "ATTR_PREPAREDNESS",
+      "secondary_attr_ids": [
+        "ATTR_RETIREMENT_READINESS",
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_WILLINGNESS",
+        "ATTR_ADAPTABILITY"
+      ],
+      "primary_di_id": "DI_012",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_PREPAREDNESS feeds DI_012 (Long-term Orientation). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q14",
+      "question_no": 14,
+      "display_order": 14,
+      "pillar": "FUTURE_READINESS",
+      "pillar_display": "FUTURE READINESS",
+      "sub_segment": "Goal Clarity",
+      "construct": "Goal Definition & Specificity",
+      "question_text": "Which statement best describes the clarity and specificity of your financial goals?",
+      "human_purpose": "Many people invest without first defining what the money is meant to achieve. This question checks whether financial activity is connected to clear goals.",
+      "explanation": "This question measures whether your financial goals are clearly identified, quantified and time-bound, rather than based only on returns, products or vague intentions.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent has no personal or household financial goals to plan for. In most cases, this should be answered because goals may include security, family, retirement, lifestyle or legacy.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I have never really thought about my financial life in terms of specific goals, costs and timelines, so my money decisions do not currently follow a clear direction."
+        },
+        {
+          "score": 2,
+          "label": "I mostly make financial decisions based on returns, tax-saving, recommendations or available surplus rather than clearly mapped personal goals."
+        },
+        {
+          "score": 3,
+          "label": "I invest or save with general intentions like wealth creation, security or returns, but I have not clearly defined specific financial goals."
+        },
+        {
+          "score": 4,
+          "label": "I know some of the things I want my money to support, but my goals are still broad and not consistently translated into numbers or timelines."
+        },
+        {
+          "score": 5,
+          "label": "I have a good sense of my major financial goals, but not all of them are fully quantified or linked to a clear timeline yet."
+        },
+        {
+          "score": 6,
+          "label": "Most of my important goals are clearly identified with reasonable cost and timelines, although a few details may still need refinement."
+        },
+        {
+          "score": 7,
+          "label": "I have clearly defined financial goals, know the approximate amount and timeline required for each, and use them to guide my saving and investment decisions."
+        }
+      ],
+      "coach": {
+        "high": "Your goals appear to provide structure and direction to your financial decisions. Regular review will help keep them relevant as life changes.",
+        "medium": "You have some direction, but converting broad intentions into specific numbers and timelines could make planning more actionable.",
+        "low": "Your financial decisions may currently lack a clear destination. Defining goals can turn saving and investing from activity into intentional progress."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Which areas of your financial life have you defined as clear goals?",
+          "options_raw": "1. Retirement or financial independence\n 2. Children's education\n 3. Home purchase or upgrade\n 4. Emergency fund\n 5. Debt repayment\n 6. Travel or lifestyle goals\n 7. Business or career goals\n 8. Legacy or estate planning\n 9. I have not clearly defined goals yet",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What has prevented you from defining your financial goals more clearly?",
+          "options_raw": "1. I do not know where to start\n 2. I have not thought deeply enough\n 3. My income or expenses keep changing\n 4. Family priorities keep shifting\n 5. I focus more on investments than goals\n 6. It feels overwhelming\n 7. I keep postponing it\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Goal categories selected → Areas available for planning\n • No clear goals → Direction gap\n • Focus on investments over goals → Product-first behaviour\n • Shifting priorities → Need for flexible planning\n • Overwhelm/postponement → Planning friction",
+      "advisory_signals_text": "• No specific financial goals\n • Investments made without goal mapping\n • Goal costs and timelines unknown\n • Product/return-first decision-making\n • Planning postponed due to overwhelm",
+      "secondary_tags_text": "Planning\n Financial Confidence",
+      "behavioural_attributes_text": "Goal Clarity\n Planning Direction\n Purpose Orientation\n Future Structure\n Financial Awareness",
+      "behaviour_engine_mapping_text": "Clear Planner\n Goal Directed\n Broad Intender\n Return Chaser\n Direction Gap",
+      "contradiction_opportunities_text": "High goal funding confidence + no defined goals\n Strong investment activity + no goal mapping\n High future readiness + no timelines\n Purposeful money use + no stated goals",
+      "opportunity_engine_mapping_text": "Planning Friction\n Direction Friction\n Goal Mapping Friction",
+      "readiness_engine_contribution_text": "Awareness\n Willingness\n Capacity for Change",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Goal Planning Opportunity\n Financial Roadmap Need\n Investment Alignment Opportunity\n Retirement Corpus Clarity\n Family Goal Mapping",
+      "edge_cases_text": "Some users may not understand goal-based planning; options must allow general return-led investing.\n Business owners may mix business and personal goals.\n Singles may have goals around freedom, lifestyle or security rather than family.\n Retirees may still have income, healthcare, legacy and lifestyle goals.",
+      "principles_applied_text": "Behaviour Over Labels\n Reflection Before Selection\n Observation ≠ Recommendation\n Cause ≠ Symptom\n Financial Behaviour Over Financial Status\n Development Over Diagnosis",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "Do not assume users already understand financial goals. The ladder must allow unaware, return-led and product-led investors without judgement.",
+      "sample_narrative": "Your responses suggest that the next level of clarity may come from translating broad intentions into specific financial goals with approximate costs and timelines.",
+      "pfa_extension_text": "Track number of defined goals\n Track goals with cost and timeline\n Track goal review frequency\n Track investments mapped to goals",
+      "canonical_attribute_ids": [
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_GOAL_CLARITY",
+        "ATTR_PURPOSE_ORIENTATION",
+        "ATTR_INTENTIONALITY",
+        "ATTR_AWARENESS"
+      ],
+      "primary_attr_id": "ATTR_GOAL_ALIGNMENT",
+      "secondary_attr_ids": [
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_GOAL_CLARITY",
+        "ATTR_PURPOSE_ORIENTATION",
+        "ATTR_INTENTIONALITY",
+        "ATTR_AWARENESS"
+      ],
+      "primary_di_id": "DI_002",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_GOAL_ALIGNMENT feeds DI_002 (Goal Clarity). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q15",
+      "question_no": 15,
+      "display_order": 15,
+      "pillar": "FUTURE_READINESS",
+      "pillar_display": "FUTURE READINESS",
+      "sub_segment": "Goal Funding Confidence",
+      "construct": "Confidence in Goal Achievement",
+      "question_text": "Which statement best describes your current confidence that your savings and investments will help you achieve your future financial goals?",
+      "human_purpose": "Confidence about future goals can come from planning, evidence, assumptions or external expectations. This question separates confidence from actual preparedness.",
+      "explanation": "This question measures how confident you are that your current savings, investments and financial actions are sufficient to support your future goals.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. All respondents can answer this based on their current level of confidence, even if their goals are not yet fully defined.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I have little confidence that my current savings and investments will be enough to support my future goals."
+        },
+        {
+          "score": 2,
+          "label": "I often wonder whether I am doing enough, but I do not currently have a clear way of knowing."
+        },
+        {
+          "score": 3,
+          "label": "I am saving and investing, but I have never really evaluated whether my current efforts are enough to support my goals."
+        },
+        {
+          "score": 4,
+          "label": "I have savings and investments in place, but I am unsure whether they will be sufficient to achieve all of my future goals."
+        },
+        {
+          "score": 5,
+          "label": "I believe my current savings and investments are helping me move toward my goals, although I am not entirely certain whether I am fully on track."
+        },
+        {
+          "score": 6,
+          "label": "I feel confident that I am moving in the right direction, although there are still a few assumptions or variables I need to monitor."
+        },
+        {
+          "score": 7,
+          "label": "I am highly confident because I have clear goals, a structured plan, and regularly review whether my savings and investments are progressing as expected."
+        }
+      ],
+      "coach": {
+        "high": "Your confidence appears to be supported by some combination of planning, saving, investing, monitoring progress or structured guidance.",
+        "medium": "You have made progress, but there may still be uncertainty around whether your current efforts will ultimately be sufficient.",
+        "low": "Your response suggests uncertainty around whether current financial actions are enough. Greater clarity can help identify the gap between where you are and where you want to be."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Score 5 to 7",
+          "type": "Multi Select",
+          "question_text": "What gives you the most confidence about achieving your future financial goals?",
+          "options_raw": "1. I save consistently\n 2. I invest regularly\n 3. I know how much I need\n 4. I review my progress\n 5. My advisor helps me stay on track\n 6. I have multiple income sources\n 7. My goals are realistic\n 8. I expect future inheritance or family wealth\n 9. Not sure",
+          "category": "Confidence Source"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What creates the most uncertainty about achieving your future financial goals?",
+          "options_raw": "1. Not sure how much I need\n 2. Not saving enough\n 3. Not investing enough\n 4. Rising expenses\n 5. Income uncertainty\n 6. Market uncertainty\n 7. Too many competing goals\n 8. I do not have a plan\n 9. I do not understand money well enough\n 10. I am not confident making financial decisions\n 11. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Consistent saving/investing → Behaviour-supported confidence\n • Knows amount needed → Evidence-based confidence\n • Advisor support → Advisor context trigger only\n • Inheritance/family wealth → External confidence driver\n • Financial literacy gaps → Education and guidance need",
+      "advisory_signals_text": "• High confidence but unclear goals\n • Confidence based mainly on inheritance\n • Does not know how much is needed\n • Not confident making financial decisions\n • No plan despite future-goal confidence",
+      "secondary_tags_text": "Planning\n Financial Confidence",
+      "behavioural_attributes_text": "Goal Funding Confidence\n Preparedness\n Financial Literacy\n Confidence Source\n Future Security",
+      "behaviour_engine_mapping_text": "Confident Builder\n Prepared Achiever\n Hopeful Progressor\n Uncertain Builder\n Direction Seeker",
+      "contradiction_opportunities_text": "High confidence + no goal clarity\n High confidence + inheritance dependency\n High confidence + no review habit\n Low confidence + high savings capacity",
+      "opportunity_engine_mapping_text": "Funding Friction\n Clarity Friction\n Confidence Friction\n Planning Friction",
+      "readiness_engine_contribution_text": "Awareness\n Openness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Goal Funding Gap\n Financial Literacy Need\n Planning Opportunity\n Inheritance Dependency\n Decision Confidence Gap",
+      "edge_cases_text": "Inheritance confidence should be captured without automatically penalising the respondent.\n Advisor support should trigger consolidated advisor module, not repeated advisor follow-up.\n Users without clear goals can still answer based on confidence level.\n High income users may still have low confidence due to complexity.",
+      "principles_applied_text": "Confidence ≠ Preparedness\n Confidence Source\n Guidance ≠ Dependence\n Observation ≠ Recommendation\n Reflection Before Selection\n Financial Behaviour Over Financial Status",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Follow-ups identify the source of confidence or uncertainty. Do not let inheritance or advisor support directly alter the score; use them for interpretation.",
+      "sample_narrative": "Your responses suggest that confidence in future goals depends not only on how much you save or invest, but on whether you can see the path clearly enough to trust it.",
+      "pfa_extension_text": "Track goal funding progress\n Track confidence changes over time\n Track review frequency\n Track plan updates after life changes",
+      "canonical_attribute_ids": [
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_RETIREMENT_READINESS",
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_GOAL_CLARITY",
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_OPENNESS",
+        "ATTR_LEARNING_ORIENTATION",
+        "ATTR_PREPAREDNESS"
+      ],
+      "primary_attr_id": "ATTR_GOAL_ALIGNMENT",
+      "secondary_attr_ids": [
+        "ATTR_RETIREMENT_READINESS",
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_GOAL_CLARITY",
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_OPENNESS",
+        "ATTR_LEARNING_ORIENTATION",
+        "ATTR_PREPAREDNESS"
+      ],
+      "primary_di_id": "DI_012",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_GOAL_ALIGNMENT feeds DI_012 (Long-term Orientation). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q16",
+      "question_no": 16,
+      "display_order": 16,
+      "pillar": "FUTURE_READINESS",
+      "pillar_display": "FUTURE READINESS",
+      "sub_segment": "Financial Continuity",
+      "construct": "Information Continuity & Family Preparedness",
+      "question_text": "If something unexpected happened to you tomorrow, how easily would your family or loved ones be able to locate and manage your important financial information?",
+      "human_purpose": "Financial planning is incomplete if important information is known only to one person. This question measures continuity and preparedness for others to step in.",
+      "explanation": "This question measures how prepared your family or trusted loved ones would be to locate, understand and manage your financial affairs if you were suddenly unavailable.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. This applies to everyone. For respondents without immediate family, loved ones may include trusted friends, siblings, executors or professionals.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "If something happened to me tomorrow, my family or loved ones would have very little idea where to find my financial information or what actions to take."
+        },
+        {
+          "score": 2,
+          "label": "Most of my financial information exists in different places, and I doubt someone else could easily locate or manage it if something happened to me."
+        },
+        {
+          "score": 3,
+          "label": "My family or loved ones know about some of my finances, but they would likely struggle to piece everything together without my help."
+        },
+        {
+          "score": 4,
+          "label": "Some important financial information is documented, but much of it still depends on me personally to explain or locate."
+        },
+        {
+          "score": 5,
+          "label": "I have organized many of my financial documents, but I am not completely sure my family or loved ones could find or understand everything if needed."
+        },
+        {
+          "score": 6,
+          "label": "Most of my important financial information is organized and known to the people who would need it, although a few details may still require effort to locate."
+        },
+        {
+          "score": 7,
+          "label": "My family or trusted loved ones know where everything is, understand what I own, and would be able to manage things with minimal difficulty."
+        }
+      ],
+      "coach": {
+        "high": "You have taken meaningful steps to ensure your financial life is not entirely dependent on you. This creates valuable continuity for the people who matter.",
+        "medium": "Some elements are organized, but there may still be gaps that could make things harder for your family or loved ones if they needed to step in.",
+        "low": "Much of your financial knowledge may currently reside with you. Creating a simple continuity system could make a significant difference during difficult times."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "How do you currently keep your financial information organized?",
+          "options_raw": "1. I maintain a master document\n 2. My spouse or family knows everything\n 3. My advisor has most records\n 4. Everything is stored digitally\n 5. Everything is stored physically\n 6. Information is scattered\n 7. I have not organized it yet\n 8. Multiple methods",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "If something happened to you tomorrow, who would your family or loved ones most likely turn to first for financial guidance or support?",
+          "options_raw": "1. My spouse or partner\n 2. My children\n 3. Another family member\n 4. My financial advisor\n 5. My CA or lawyer\n 6. A trusted friend\n 7. No one in particular\n 8. I am not sure",
+          "category": "Confidence Source"
+        }
+      ],
+      "follow_up_interpretation": "• Master document → Strong continuity system\n • Family knows everything → Household awareness\n • Advisor has records → Advisor context trigger only\n • Information scattered → Documentation gap\n • No one/not sure → Trusted person gap",
+      "advisory_signals_text": "• Information scattered\n • No master document\n • Family unaware of finances\n • No trusted point of contact\n • Assumes family will manage\n • Has not thought about continuity",
+      "secondary_tags_text": "Stewardship\n Preparedness",
+      "behavioural_attributes_text": "Financial Continuity\n Documentation\n Family Preparedness\n Information Access\n Stewardship",
+      "behaviour_engine_mapping_text": "Continuity Planner\n Prepared Steward\n Family Protector\n Sole Knowledge Holder\n Vulnerable Organizer",
+      "contradiction_opportunities_text": "Strong stewardship + no master document\n Family alignment + no information access\n Advisor has records + family does not know advisor\n High preparedness + no trusted person",
+      "opportunity_engine_mapping_text": "Continuity Friction\n Documentation Friction\n Legacy Friction\n Family Preparedness Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability\n Capacity for Change",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Documentation Gap\n Single Point Dependency\n Trusted Person Gap\n Advisor Introduction Opportunity\n Continuity Planning Need",
+      "edge_cases_text": "Singles may rely on trusted friends, siblings, executors or professionals.\n Advisor-held records are useful only if family knows who to contact.\n Digital records must be accessible, not merely stored.\n Retirees may have more complex documentation needs.",
+      "principles_applied_text": "Independence ≠ Isolation\n Observation ≠ Recommendation\n Behaviour Over Labels\n Reflection Before Selection\n Confidence Source\n Financial Behaviour Over Financial Status",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Advisor-related selection should trigger the consolidated Advisor Context Module. Do not add a separate advisor follow-up inside this question.",
+      "sample_narrative": "Your responses suggest that financial continuity depends not only on having documents, but on whether the right people can find and understand them when needed.",
+      "pfa_extension_text": "Track master document completion\n Track emergency contact list\n Track family/advisor introduction status\n Track annual continuity review",
+      "canonical_attribute_ids": [
+        "ATTR_PREPAREDNESS",
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_FINANCIAL_CONTINUITY",
+        "ATTR_FAMILY_TRANSPARENCY",
+        "ATTR_LEGACY_AWARENESS"
+      ],
+      "primary_attr_id": "ATTR_PREPAREDNESS",
+      "secondary_attr_ids": [
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_FINANCIAL_CONTINUITY",
+        "ATTR_FAMILY_TRANSPARENCY",
+        "ATTR_LEGACY_AWARENESS"
+      ],
+      "primary_di_id": "DI_011",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_PREPAREDNESS feeds DI_011 (Ownership Mindset). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q17",
+      "question_no": 17,
+      "display_order": 17,
+      "pillar": "FINANCIAL_CONFIDENCE",
+      "pillar_display": "Financial Confidence",
+      "sub_segment": "Financial Decision-Making Process",
+      "construct": "Decision Governance",
+      "question_text": "Which statement best describes how you typically make important financial decisions?",
+      "human_purpose": "Important financial outcomes are often shaped less by intelligence and more by the process used before making decisions.",
+      "explanation": "This question measures whether important financial decisions are made independently, collaboratively or through intentional delegation while remaining engaged and accountable.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. Everyone makes financial decisions directly or through a chosen decision structure. Answer based on how decisions are usually made.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I rarely understand or participate in important financial decisions and usually leave them to others or make them impulsively without considering the long-term consequences."
+        },
+        {
+          "score": 2,
+          "label": "I often postpone important financial decisions or leave them entirely to someone else because I do not feel confident evaluating them myself."
+        },
+        {
+          "score": 3,
+          "label": "I usually rely on recommendations from others or whatever feels most sensible at the time rather than following a consistent decision-making process."
+        },
+        {
+          "score": 4,
+          "label": "I often spend considerable time thinking about important financial decisions, but still find myself uncertain about whether I am making the right choice."
+        },
+        {
+          "score": 5,
+          "label": "I prefer discussing important financial decisions with my spouse, advisor or family before proceeding, and I generally understand the reasons behind the final decision."
+        },
+        {
+          "score": 6,
+          "label": "I usually understand the options, seek advice where needed, and make or approve decisions after thinking through their long-term impact."
+        },
+        {
+          "score": 7,
+          "label": "I either evaluate important financial decisions using a structured process myself or consciously rely on a trusted advisor or knowledgeable family member while ensuring the final decision aligns with my goals and interests."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that you approach financial decisions with structure, involvement and accountability, whether you decide independently or with support.",
+        "medium": "You appear to make an effort to think through important financial decisions, though a clearer process could reduce uncertainty and hesitation.",
+        "low": "Important financial decisions may currently be delayed, delegated without enough involvement, or made without a reliable process. Strengthening decision governance can improve confidence."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Who usually has the final say on your important financial decisions?",
+          "options_raw": "1. I decide independently\n 2. I decide after consulting my advisor\n 3. My advisor recommends and I usually follow\n 4. My spouse and I decide together\n 5. My spouse usually decides\n 6. Another family member decides\n 7. I tend to avoid making the decision",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What usually makes important financial decisions difficult for you?",
+          "options_raw": "1. I do not understand money well enough\n 2. I worry about making mistakes\n 3. There is too much information\n 4. I keep postponing decisions\n 5. Different people give different advice\n 6. I do not trust advisors\n 7. I overthink everything\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Independent decision → Self-led governance\n • Advisor involved → Advisor context trigger only\n • Spouse/family decision → Household governance pattern\n • Avoids decision → Passive disengagement risk\n • Too much information → Decision overload\n • Advisor distrust → Trust barrier",
+      "advisory_signals_text": "• Avoids making important financial decisions\n • Leaves decisions to others without involvement\n • Does not understand money well enough\n • Repeatedly postpones decisions\n • Conflicting advice creates paralysis\n • Advisor distrust or low decision confidence",
+      "secondary_tags_text": "Decision Quality\n Financial Agency",
+      "behavioural_attributes_text": "Decision Governance\n Accountability\n Delegation Quality\n Financial Confidence\n Decision Clarity",
+      "behaviour_engine_mapping_text": "Deliberate Decision Maker\n Strategic Collaborator\n Informed Delegator\n Hesitant Decision Maker\n Passive Delegator",
+      "contradiction_opportunities_text": "High financial agency + avoids final decisions\n Advisor/family final say + low understanding\n High execution confidence + decision postponement\n Decision confidence + no decision process",
+      "opportunity_engine_mapping_text": "Decision Friction\n Confidence Friction\n Delegation Friction\n Governance Friction",
+      "readiness_engine_contribution_text": "Awareness\n Openness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Decision Support Opportunity\n Passive Delegation Risk\n Financial Literacy Need\n Trust Barrier\n Advisor Context Trigger",
+      "edge_cases_text": "Delegation is healthy when informed and accountable.\n Spouse-led decisions should not be penalised if the household is aligned.\n Advisor-guided decisions should trigger consolidated advisor context, not repeated advisor questions.\n Low confidence may reflect lack of process rather than lack of ability.",
+      "principles_applied_text": "Delegation ≠ Disengagement\n Guidance ≠ Dependence\n Behaviour Over Labels\n Reflection Before Selection\n Observation ≠ Recommendation\n Decision Filter",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Do not reward self-management over healthy delegation. Score decision governance quality, not who performs the technical work.",
+      "sample_narrative": "Your responses suggest that the quality of your financial decisions depends on how clearly responsibility, advice and final judgement come together before action is taken.",
+      "pfa_extension_text": "Track decision ownership pattern\n Track decision turnaround time\n Track source of decision support\n Track unresolved decision backlog",
+      "canonical_attribute_ids": [
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_DECISION_GOVERNANCE",
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_OPENNESS",
+        "ATTR_LEARNING_ORIENTATION",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_attr_id": "ATTR_FINANCIAL_CONFIDENCE",
+      "secondary_attr_ids": [
+        "ATTR_DECISION_GOVERNANCE",
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_OPENNESS",
+        "ATTR_LEARNING_ORIENTATION",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_di_id": "DI_008",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_FINANCIAL_CONFIDENCE feeds DI_008 (Decision Quality). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q18",
+      "question_no": 18,
+      "display_order": 18,
+      "pillar": "FINANCIAL_CONFIDENCE",
+      "pillar_display": "Financial Confidence",
+      "sub_segment": "Financial Action & Execution",
+      "construct": "Action vs Avoidance",
+      "question_text": "Which statement best describes how you usually respond when you know an important financial decision or action cannot be postponed forever?",
+      "human_purpose": "Many financial gaps persist not because people do not know what to do, but because necessary action is repeatedly delayed.",
+      "explanation": "This question measures whether you take timely action on important financial decisions or delay because of fear, uncertainty, overwhelm or competing priorities.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. All respondents encounter financial decisions or actions that eventually require attention.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I tend to avoid important financial decisions altogether and usually take action only when circumstances force me to."
+        },
+        {
+          "score": 2,
+          "label": "I regularly delay important financial decisions, even when I know the delay could negatively affect my finances or future goals."
+        },
+        {
+          "score": 3,
+          "label": "I know certain financial decisions need attention, but I frequently postpone them because I feel uncertain or overwhelmed."
+        },
+        {
+          "score": 4,
+          "label": "I often spend a long time gathering information or waiting for the perfect moment before making important financial decisions."
+        },
+        {
+          "score": 5,
+          "label": "I occasionally delay important financial decisions, but I usually return to them and take action before they become significant problems."
+        },
+        {
+          "score": 6,
+          "label": "I may take some time to think things through, but I generally avoid letting important financial decisions remain pending for too long."
+        },
+        {
+          "score": 7,
+          "label": "Once I understand that action is needed, I usually make the decision or take the next step without unnecessary delay, even if it feels uncomfortable."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that you are able to convert financial awareness into timely action. This ability protects you from the hidden cost of delay.",
+        "medium": "You generally intend to act, but certain decisions may still take longer than necessary. A clearer execution process can reduce delay.",
+        "low": "Important financial actions may often remain pending until pressure builds. Addressing the cause of delay can create meaningful progress."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "What most commonly causes you to delay important financial decisions?",
+          "options_raw": "1. I worry about making the wrong choice\n 2. I do not understand the options\n 3. I keep waiting for the right time\n 4. I have too many other priorities\n 5. I prefer someone else to decide\n 6. Money matters feel overwhelming\n 7. I do not think it is urgent\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 5 to 7",
+          "type": "Multi Select",
+          "question_text": "What helps you take action instead of delaying?",
+          "options_raw": "1. I set deadlines for myself\n 2. I understand the consequences\n 3. My family encourages me\n 4. I break decisions into smaller steps\n 5. I have a clear financial plan\n 6. I trust my decision process\n 7. My advisor keeps me accountable\n 8. It has become a habit",
+          "category": "Confidence Source"
+        }
+      ],
+      "follow_up_interpretation": "• Waiting for right time → Timing-based delay\n • Fear of wrong choice → Decision confidence gap\n • Overwhelm → Emotional barrier\n • Someone else decides → Delegation/avoidance distinction\n • Advisor accountability → Advisor context trigger only\n • Clear plan/deadlines → Execution support system",
+      "advisory_signals_text": "• Repeatedly postpones important action\n • Waits for perfect timing\n • Fear-driven decision delay\n • Overwhelmed by financial tasks\n • Prefers others to decide due to discomfort",
+      "secondary_tags_text": "Execution\n Decision Quality",
+      "behavioural_attributes_text": "Action Bias\n Procrastination\n Execution Readiness\n Decision Confidence\n Accountability",
+      "behaviour_engine_mapping_text": "Action Taker\n Consistent Executor\n Thoughtful Deliberator\n Delay Prone\n Reactive Responder",
+      "contradiction_opportunities_text": "High decision confidence + frequent delays\n Goal clarity + no action\n Strong agency + waits for perfect timing\n High preparedness claim + delayed protection/estate actions",
+      "opportunity_engine_mapping_text": "Execution Friction\n Decision Friction\n Confidence Friction\n Planning Friction",
+      "readiness_engine_contribution_text": "Awareness\n Willingness\n Capacity for Change",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Execution Coaching Opportunity\n Decision Delay Risk\n Accountability Need\n Overwhelm Barrier\n Advisor Context Trigger",
+      "edge_cases_text": "Thoughtful evaluation should not be penalised.\n Business owners may delay due to competing operational priorities.\n Caregivers may delay due to family obligations.\n Advisor accountability should trigger consolidated advisor context only.",
+      "principles_applied_text": "Delay ≠ Inaction\n Observation ≠ Recommendation\n Cause ≠ Symptom\n Reflection Before Selection\n Progress ≠ Position\n Guidance ≠ Dependence",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Distinguish deliberate evaluation from avoidance. Follow-up responses refine the cause of delay but do not materially alter the score.",
+      "sample_narrative": "Your responses suggest that knowing what matters is only one part of financial progress. The bigger opportunity may be creating a reliable bridge between intention and action.",
+      "pfa_extension_text": "Track pending financial tasks\n Track decision completion time\n Track repeated delays by category\n Track action completion rate",
+      "canonical_attribute_ids": [
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_ACTION_BIAS",
+        "ATTR_DELAY_TENDENCY",
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_AWARENESS",
+        "ATTR_WILLINGNESS",
+        "ATTR_CAPACITY_FOR_CHANGE",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_GROWTH_ORIENTATION",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_attr_id": "ATTR_CONFIDENCE_SOURCE",
+      "secondary_attr_ids": [
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_ACTION_BIAS",
+        "ATTR_DELAY_TENDENCY",
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_AWARENESS",
+        "ATTR_WILLINGNESS",
+        "ATTR_CAPACITY_FOR_CHANGE",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_GROWTH_ORIENTATION",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_di_id": "DI_004",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_CONFIDENCE_SOURCE feeds DI_004 (Execution Consistency). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q19",
+      "question_no": 19,
+      "display_order": 19,
+      "pillar": "FINANCIAL_CONFIDENCE",
+      "pillar_display": "Financial Confidence",
+      "sub_segment": "Trust & Validation Process",
+      "construct": "Decision Filter Quality",
+      "question_text": "Which statement best describes how you decide whether to trust financial advice or a new investment opportunity?",
+      "human_purpose": "In a world full of opinions, the quality of a person's decision filter often matters more than the amount of financial information they consume.",
+      "explanation": "This question measures whether financial advice and opportunities are validated through fit, risk and relevance, or accepted based on popularity, familiarity, authority or emotion.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. Everyone receives financial suggestions, information or opportunities from some source, even if they ultimately choose not to act.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I usually make financial decisions based on instinct, excitement, recent success stories or whoever sounds most convincing, without taking the time to verify whether the advice or opportunity is actually suitable for me."
+        },
+        {
+          "score": 2,
+          "label": "I often rely on what friends, family, social media or the broader market seem to be doing and assume it must be a good decision, rather than independently evaluating whether it suits my own situation."
+        },
+        {
+          "score": 3,
+          "label": "I usually rely on recommendations from people I trust or have used before, even if I do not fully understand the reasoning behind them."
+        },
+        {
+          "score": 4,
+          "label": "I make an effort to evaluate financial advice, but I often find it difficult to separate genuinely good advice from convincing opinions."
+        },
+        {
+          "score": 5,
+          "label": "I generally try to understand financial advice before acting, although I sometimes rely on trusted people or past experience to simplify my decision."
+        },
+        {
+          "score": 6,
+          "label": "I usually ask questions, compare different viewpoints, and only proceed when I am satisfied the advice genuinely fits my situation."
+        },
+        {
+          "score": 7,
+          "label": "I validate important advice or opportunities against my goals, understand the key risks, and seek trusted professional input or independent verification before making a decision."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that you have a thoughtful decision filter and do not accept financial advice at face value. This helps protect long-term decision quality.",
+        "medium": "You generally try to evaluate advice, but strengthening your validation process could reduce reliance on familiarity or convenience.",
+        "low": "Your financial decisions may sometimes be influenced by emotion, popularity or confidence cues rather than suitability. A stronger filter can reduce avoidable mistakes."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Who or what influences your financial decisions the most?",
+          "options_raw": "1. My own research\n 2. My financial advisor\n 3. My spouse or family\n 4. My CA or lawyer\n 5. Friends or colleagues\n 6. Social media or influencers\n 7. News or market commentary\n 8. My past experiences",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What makes it difficult to decide what to trust?",
+          "options_raw": "1. Too much conflicting information\n 2. I do not understand the details\n 3. Everyone sounds convincing\n 4. I do not know who is unbiased\n 5. I fear making the wrong decision\n 6. I trust people more than processes\n 7. I do not have time to verify\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Own research → Self-led validation\n • Advisor/CA/lawyer → Professional context trigger\n • Friends/social/news → External influence source\n • Conflicting information → Decision overload\n • Trust people over process → Weak validation system",
+      "advisory_signals_text": "• Follows market/social proof\n • Relies heavily on influencers or friends\n • Cannot identify unbiased advice\n • Trusts confidence over suitability\n • No repeatable validation process",
+      "secondary_tags_text": "Decision Quality\n Investment Behaviour",
+      "behavioural_attributes_text": "Trust Filter\n Validation Quality\n Crowd Influence\n Critical Thinking\n Information Processing",
+      "behaviour_engine_mapping_text": "Critical Thinker\n Disciplined Validator\n Thoughtful Seeker\n Crowd Follower\n Authority Seeker",
+      "contradiction_opportunities_text": "Claims independent decision-making + social proof influence\n High investment confidence + weak validation\n Advisor influence + low understanding\n High portfolio confidence + follows trends",
+      "opportunity_engine_mapping_text": "Decision Friction\n Trust Friction\n Information Friction\n Suitability Friction",
+      "readiness_engine_contribution_text": "Awareness\n Openness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Decision Filter Gap\n Crowd Influence Risk\n Advisor Context Trigger\n Information Overload\n Trust Barrier",
+      "edge_cases_text": "Professional guidance is not dependence if respondent remains engaged.\n Skepticism alone should not be rewarded; constructive validation matters.\n Users with low literacy may rely on confidence cues unless options are humanized.\n Social proof may be stronger during bull markets.",
+      "principles_applied_text": "Decision Filter\n Guidance ≠ Dependence\n Behaviour Over Labels\n Reflection Before Selection\n Observation ≠ Recommendation\n Confidence Source",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Do not ask a separate advisor trust follow-up here. Set Advisor_Involved = TRUE if advisor is selected and defer details to consolidated advisor module.",
+      "sample_narrative": "Your responses suggest that the real issue is not whether advice is available, but whether your filter is strong enough to identify what genuinely fits your life.",
+      "pfa_extension_text": "Track primary influence sources\n Track decisions made from social proof\n Track use of decision checklist\n Track trusted source changes over time",
+      "canonical_attribute_ids": [
+        "ATTR_DECISION_FILTER",
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_SELF_REGULATION",
+        "ATTR_TRUST_FILTER",
+        "ATTR_OPENNESS",
+        "ATTR_LEARNING_ORIENTATION"
+      ],
+      "primary_attr_id": "ATTR_DECISION_FILTER",
+      "secondary_attr_ids": [
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_SELF_REGULATION",
+        "ATTR_TRUST_FILTER",
+        "ATTR_OPENNESS",
+        "ATTR_LEARNING_ORIENTATION"
+      ],
+      "primary_di_id": "DI_008",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_DECISION_FILTER feeds DI_008 (Decision Quality). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q20",
+      "question_no": 20,
+      "display_order": 20,
+      "pillar": "FINANCIAL_CONFIDENCE",
+      "pillar_display": "Financial Confidence",
+      "sub_segment": "Financial Execution Consistency",
+      "construct": "Follow-Through & Consistency",
+      "question_text": "Which statement best describes how consistently you follow through on important financial decisions once you have made them?",
+      "human_purpose": "Financial progress depends not only on deciding well, but on sustaining the decision long enough for it to matter.",
+      "explanation": "This question measures whether important financial decisions are implemented and sustained consistently after they are made.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. All respondents make financial decisions or commitments that require follow-through.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I regularly make financial plans or commitments but rarely follow through, usually because I lose interest, feel overwhelmed or keep postponing action."
+        },
+        {
+          "score": 2,
+          "label": "I frequently lose momentum after making financial decisions and often fail to act unless someone reminds or encourages me."
+        },
+        {
+          "score": 3,
+          "label": "I often make financial plans or decisions but end up postponing, abandoning or changing them before they are fully implemented."
+        },
+        {
+          "score": 4,
+          "label": "I start with good intentions, but I sometimes struggle to stay consistent or complete what I originally planned."
+        },
+        {
+          "score": 5,
+          "label": "I usually follow through on my financial decisions, although life or changing priorities occasionally delay or alter my plans."
+        },
+        {
+          "score": 6,
+          "label": "I generally implement the financial decisions I make and only make changes after careful consideration."
+        },
+        {
+          "score": 7,
+          "label": "Once I decide on an important financial action, I usually follow through consistently and stay committed unless there is a genuine reason to change course."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that you are able to convert decisions into sustained action. This consistency is one of the strongest drivers of long-term progress.",
+        "medium": "You generally follow through, but building stronger systems could help reduce interruptions and maintain momentum.",
+        "low": "Your decisions may often lose momentum before they create results. Strengthening accountability and systems can improve follow-through."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Score 5 to 7",
+          "type": "Multi Select",
+          "question_text": "What usually helps you stay consistent with your financial decisions?",
+          "options_raw": "1. I automate wherever possible\n 2. I track my progress regularly\n 3. I have a written financial plan\n 4. I remind myself of my goals\n 5. It has become a habit\n 6. My spouse or family supports me\n 7. My advisor keeps me accountable\n 8. I review progress periodically",
+          "category": "Confidence Source"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What usually prevents you from following through?",
+          "options_raw": "1. I lose motivation\n 2. I keep postponing it\n 3. Other priorities take over\n 4. I start doubting my decision\n 5. I do not have enough money\n 6. I do not have enough time\n 7. I feel overwhelmed\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Automation/habit → System-supported consistency\n • Tracking/written plan → Structured execution\n • Family support → Household accountability\n • Advisor accountability → Advisor context trigger only\n • Doubting decisions → Confidence gap\n • Overwhelm/time → Execution barrier",
+      "advisory_signals_text": "• Repeatedly abandons plans\n • Needs external reminders to act\n • Loses momentum after deciding\n • Doubts decisions after making them\n • Overwhelm prevents execution",
+      "secondary_tags_text": "Execution\n Financial Discipline",
+      "behavioural_attributes_text": "Execution Consistency\n Accountability\n Discipline\n Habit Formation\n Follow-Through",
+      "behaviour_engine_mapping_text": "Consistent Executor\n Habit Builder\n Adaptive Executor\n Momentum Loser\n Chronic Starter",
+      "contradiction_opportunities_text": "Strong decision-making + poor follow-through\n High agency + repeatedly loses momentum\n Clear goals + no sustained action\n Advisor accountability selected + no execution improvement",
+      "opportunity_engine_mapping_text": "Execution Friction\n Accountability Friction\n Habit Friction\n Consistency Friction",
+      "readiness_engine_contribution_text": "Accountability\n Capacity for Change\n Willingness",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Execution Coaching Opportunity\n Accountability Need\n Habit Formation Opportunity\n Decision Completion Gap\n Advisor Context Trigger",
+      "edge_cases_text": "Changing course for valid reasons should not be treated as inconsistency.\n Automation can be a strong system, not laziness.\n Advisor accountability should trigger consolidated advisor module only.\n Income constraints may block follow-through despite willingness.",
+      "principles_applied_text": "Stability Over Perfection\n Progress ≠ Position\n Delay ≠ Inaction\n Cause ≠ Symptom\n Reflection Before Selection\n Guidance ≠ Dependence",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Score sustained implementation, not initial intention. Adaptive change should not be penalised when based on genuine new information or circumstances.",
+      "sample_narrative": "Your responses suggest that the next level of financial progress may come from strengthening the systems that help decisions survive beyond the moment they are made.",
+      "pfa_extension_text": "Track completion of financial tasks\n Track automated actions\n Track habit consistency\n Track decision-to-execution lag\n Track abandoned commitments",
+      "canonical_attribute_ids": [
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_ACTION_BIAS",
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_SELF_REGULATION",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_CAPACITY_FOR_CHANGE",
+        "ATTR_ADAPTABILITY",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_GROWTH_ORIENTATION"
+      ],
+      "primary_attr_id": "ATTR_CONFIDENCE_SOURCE",
+      "secondary_attr_ids": [
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_ACTION_BIAS",
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_SELF_REGULATION",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_CAPACITY_FOR_CHANGE",
+        "ATTR_ADAPTABILITY",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_GROWTH_ORIENTATION"
+      ],
+      "primary_di_id": "DI_004",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_CONFIDENCE_SOURCE feeds DI_004 (Execution Consistency). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q21",
+      "question_no": 21,
+      "display_order": 21,
+      "pillar": "FINANCIAL_STEWARDSHIP",
+      "pillar_display": "FINANCIAL STEWARDSHIP",
+      "sub_segment": "Financial Alignment",
+      "construct": "Financial Alignment & Decision Harmony",
+      "question_text": "Which statement best describes how aligned you and the people who are financially important in your life are when it comes to money decisions and long-term goals?",
+      "human_purpose": "Financial decisions rarely exist in isolation. Alignment among people who influence or depend on those decisions can determine whether plans are executed smoothly or delayed by friction.",
+      "explanation": "This question measures whether the people who materially influence your financial life share clarity, communication and alignment around money decisions and long-term goals.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if the respondent genuinely has no financially relevant stakeholders. If managing independently, answer based on whether independence is intentional rather than isolating.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "There is little alignment on financial priorities, or important money decisions are made without involving the people who should reasonably be part of them."
+        },
+        {
+          "score": 2,
+          "label": "Money conversations frequently lead to disagreements, avoidance or confusion, making it difficult to make important financial decisions together."
+        },
+        {
+          "score": 3,
+          "label": "We often have different views about spending, saving, investing or financial priorities, which sometimes delays or complicates decisions."
+        },
+        {
+          "score": 4,
+          "label": "We rarely have major conflicts, but our financial priorities or expectations are not always clearly communicated or fully aligned."
+        },
+        {
+          "score": 5,
+          "label": "We generally agree on our long-term financial direction, although some discussions require extra time before reaching a decision."
+        },
+        {
+          "score": 6,
+          "label": "We are aligned on most major financial priorities and usually work through differences constructively before making important decisions."
+        },
+        {
+          "score": 7,
+          "label": "I either manage my finances independently with complete clarity or openly discuss money with the people who matter, ensuring important financial decisions are aligned with our long-term goals."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that financial decisions are supported by alignment, clarity or intentional independent management. This reduces friction and improves long-term execution.",
+        "medium": "You appear to have reasonable alignment, but more structured communication could make important financial decisions easier.",
+        "low": "Important financial decisions may be affected by misalignment, limited communication or lack of involvement from the people who should be part of them."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "Who do you regularly make important financial decisions with?",
+          "options_raw": "1. My spouse or partner\n 2. My parents\n 3. My children\n 4. Another family member\n 5. My business partner\n 6. My financial advisor\n 7. I make them independently\n 8. No one in particular",
+          "category": "Inventory"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What usually creates differences in your financial priorities or decisions?",
+          "options_raw": "1. Different spending habits\n 2. Different investment preferences\n 3. Different comfort with risk\n 4. Different lifestyle expectations\n 5. Family responsibilities\n 6. Different financial knowledge\n 7. We do not communicate enough\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Spouse/family/business partner → Shared decision ecosystem\n • Advisor selected → Advisor context trigger only\n • Independently → Independence audit through interpretation\n • No one → Possible isolation risk\n • Different risk/lifestyle/knowledge → Alignment friction drivers",
+      "advisory_signals_text": "• Frequent money disagreements\n • Important stakeholders excluded\n • No shared financial goals\n • Different risk appetites causing delay\n • Independent management driven by convenience rather than clarity",
+      "secondary_tags_text": "Financial Confidence\n Stewardship",
+      "behavioural_attributes_text": "Alignment\n Financial Communication\n Governance\n Household Decision Quality\n Stakeholder Awareness",
+      "behaviour_engine_mapping_text": "Collaborative Planner\n Independent Steward\n Financial Harmoniser\n Misaligned Decision Maker\n Financial Isolate",
+      "contradiction_opportunities_text": "Strong family preparedness + low alignment\n Independent management + no trusted continuity plan\n High stewardship + stakeholders excluded\n Decision continuity confidence + no shared understanding",
+      "opportunity_engine_mapping_text": "Alignment Friction\n Governance Friction\n Family Friction\n Decision Friction",
+      "readiness_engine_contribution_text": "Awareness\n Openness\n Accountability",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Family Governance Opportunity\n Alignment Gap\n Stakeholder Exclusion Risk\n Advisor Context Trigger\n Communication Gap",
+      "edge_cases_text": "Singles may manage independently in a healthy way.\n Independent management should not be penalised if intentional and appropriate.\n Joint families/business partners may create additional stakeholder complexity.\n Advisor involvement must be handled through consolidated advisor module only.",
+      "principles_applied_text": "Independence ≠ Isolation\n Delegation ≠ Disengagement\n Guidance ≠ Dependence\n Behaviour Over Labels\n Reflection Before Selection\n Observation ≠ Recommendation",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Score alignment and governance quality, not marital status or family structure. Do not convert advisor selection into a repeated advisor follow-up.",
+      "sample_narrative": "Your responses suggest that financial progress depends not only on your individual choices but also on whether the right people are aligned around those choices.",
+      "pfa_extension_text": "Track family money conversations\n Track shared-goal reviews\n Track decision bottlenecks\n Track stakeholder involvement\n Track advisor/family meeting participation",
+      "canonical_attribute_ids": [
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_FAMILY_TRANSPARENCY",
+        "ATTR_STAKEHOLDER_ALIGNMENT",
+        "ATTR_FINANCIAL_COMMUNICATION",
+        "ATTR_ADAPTABILITY",
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_attr_id": "ATTR_DELEGATION_QUALITY",
+      "secondary_attr_ids": [
+        "ATTR_FAMILY_TRANSPARENCY",
+        "ATTR_STAKEHOLDER_ALIGNMENT",
+        "ATTR_FINANCIAL_COMMUNICATION",
+        "ATTR_ADAPTABILITY",
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_DECISION_FILTER"
+      ],
+      "primary_di_id": "DI_007",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_DELEGATION_QUALITY feeds DI_007 (Delegation Quality). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q22",
+      "question_no": 22,
+      "display_order": 22,
+      "pillar": "FINANCIAL_STEWARDSHIP",
+      "pillar_display": "FINANCIAL STEWARDSHIP",
+      "sub_segment": "Decision Continuity",
+      "construct": "Decision Continuity & Financial Leadership Transfer",
+      "question_text": "Which statement best describes how prepared your family or loved ones would be to confidently manage important financial decisions if you were suddenly unavailable?",
+      "human_purpose": "A financial life can become fragile when decision-making knowledge sits with only one person. This question measures whether financial leadership can continue if that person is unavailable.",
+      "explanation": "This question measures whether your family or loved ones could confidently continue making important financial decisions without depending entirely on you.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable only if there are genuinely no loved ones, dependents, stakeholders or trusted persons who may ever need to manage financial decisions. Otherwise, answer based on preparedness of the people who may need to step in.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "If I were suddenly unavailable, my family would have little idea how to manage important financial decisions or where to begin."
+        },
+        {
+          "score": 2,
+          "label": "My family would struggle to make important financial decisions because they have limited understanding of our finances and would depend almost entirely on outside help."
+        },
+        {
+          "score": 3,
+          "label": "If I were unavailable, my family would know where to seek help but would feel uncertain about many important financial decisions."
+        },
+        {
+          "score": 4,
+          "label": "My family knows some aspects of our finances but would probably struggle to make confident decisions without relying heavily on others."
+        },
+        {
+          "score": 5,
+          "label": "My family has a reasonable understanding of our finances, although they may need some guidance before making important decisions independently."
+        },
+        {
+          "score": 6,
+          "label": "Most of the people who would need to step in understand our financial situation and would be able to make sensible decisions with only minimal support."
+        },
+        {
+          "score": 7,
+          "label": "My family or loved ones know my financial priorities, understand how major decisions should be made, know who to approach for guidance, and would feel confident managing things without me."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that you have created some level of financial continuity beyond yourself. This can reduce stress and protect your family during difficult transitions.",
+        "medium": "Your family may have some awareness, but improving their decision confidence and access to trusted guidance could strengthen continuity.",
+        "low": "Your financial life may currently depend heavily on you. Helping your family understand priorities, contacts and decision principles can reduce future vulnerability."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Score 5 to 7",
+          "type": "Multi Select",
+          "question_text": "What gives you the most confidence that your family could manage important financial decisions without you?",
+          "options_raw": "1. They understand our finances\n 2. We discuss important decisions regularly\n 3. They know where everything is\n 4. They know who to contact for help\n 5. Our advisor knows our situation\n 6. We have written instructions\n 7. They have managed things before",
+          "category": "Confidence Source"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What do you think would make it hardest for your family to manage without you?",
+          "options_raw": "1. They do not understand our finances\n 2. They do not know where information is kept\n 3. They do not know who to trust\n 4. They have never handled money matters\n 5. I handle everything myself\n 6. We rarely discuss finances\n 7. There is no clear plan\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Understand finances → Decision continuity strength\n • Know where everything is → Information continuity support\n • Advisor knows situation → Advisor context trigger only\n • Written instructions → Leadership transfer system\n • Do not know who to trust → Trusted guidance gap\n • I handle everything → Single-point dependency",
+      "advisory_signals_text": "• Family has never handled money matters\n • No trusted guidance relationship\n • No written instructions\n • Finances managed entirely by one person\n • Family does not know who to trust\n • No continuity plan despite significant assets",
+      "secondary_tags_text": "Future Readiness\n Stewardship",
+      "behavioural_attributes_text": "Decision Continuity\n Family Preparedness\n Financial Leadership Transfer\n Succession Readiness\n Trusted Guidance",
+      "behaviour_engine_mapping_text": "Legacy Steward\n Prepared Guardian\n Financial Mentor\n Single Point of Failure\n Knowledge Gatekeeper",
+      "contradiction_opportunities_text": "Documents organized + family cannot decide\n High stewardship + family has no guidance\n Advisor known to respondent + family not introduced\n Family alignment + no decision continuity",
+      "opportunity_engine_mapping_text": "Legacy Friction\n Continuity Friction\n Family Preparedness Friction\n Guidance Friction",
+      "readiness_engine_contribution_text": "Awareness\n Accountability\n Capacity for Change",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Single Point Failure\n Decision Continuity Gap\n Family Preparedness Need\n Advisor Introduction Opportunity\n Legacy Planning Need",
+      "edge_cases_text": "A family may access documents but still be unable to decide.\n Advisor support is valuable only if family knows the advisor and can access them.\n Singles may nominate trusted persons/professionals.\n Adult children may need gradual involvement, not full control.",
+      "principles_applied_text": "Independence ≠ Isolation\n Confidence Source\n Guidance ≠ Dependence\n Observation ≠ Recommendation\n Behaviour Over Labels\n Reflection Before Selection",
+      "confidence_source_required": "Yes",
+      "developer_notes": "Do not treat document access as decision readiness. If advisor is selected, trigger consolidated advisor context; do not add advisor-specific follow-up here.",
+      "sample_narrative": "Your responses suggest that financial stewardship is strongest when your judgement, priorities and trusted support systems can continue even if you are not available.",
+      "pfa_extension_text": "Track family preparedness score\n Track written instructions completion\n Track advisor/family introduction status\n Track continuity conversation frequency",
+      "canonical_attribute_ids": [
+        "ATTR_PREPAREDNESS",
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_FINANCIAL_CONTINUITY",
+        "ATTR_FAMILY_TRANSPARENCY",
+        "ATTR_FINANCIAL_COMMUNICATION",
+        "ATTR_LEGACY_AWARENESS",
+        "ATTR_DECISION_FILTER",
+        "ATTR_TRUST_FILTER"
+      ],
+      "primary_attr_id": "ATTR_PREPAREDNESS",
+      "secondary_attr_ids": [
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_FINANCIAL_CONTINUITY",
+        "ATTR_FAMILY_TRANSPARENCY",
+        "ATTR_FINANCIAL_COMMUNICATION",
+        "ATTR_LEGACY_AWARENESS",
+        "ATTR_DECISION_FILTER",
+        "ATTR_TRUST_FILTER"
+      ],
+      "primary_di_id": "DI_011",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_PREPAREDNESS feeds DI_011 (Ownership Mindset). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q23",
+      "question_no": 23,
+      "display_order": 23,
+      "pillar": "FINANCIAL_STEWARDSHIP",
+      "pillar_display": "FINANCIAL STEWARDSHIP",
+      "sub_segment": "Purposeful Use of Money",
+      "construct": "Financial Intentionality",
+      "question_text": "Which statement best describes how intentionally you use your money to build the life you want?",
+      "human_purpose": "Money becomes more meaningful when it serves a consciously chosen life, not merely expenses, investments or obligations.",
+      "explanation": "This question measures whether financial decisions are intentionally connected to the life the respondent wants to build, rather than driven mainly by habit, pressure or reaction.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. Everyone uses money to shape life either consciously or unconsciously, so this question should be answered by all respondents.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I have never really thought about whether my money decisions reflect what matters most to me, and I mostly deal with finances as they come without a clear sense of direction."
+        },
+        {
+          "score": 2,
+          "label": "I usually focus on earning, spending or investing without really thinking about how those decisions fit into a bigger picture or long-term vision for my life."
+        },
+        {
+          "score": 3,
+          "label": "Most of my financial decisions are driven by whatever seems necessary or urgent at the time, and I rarely step back to ask whether they support the life I actually want."
+        },
+        {
+          "score": 4,
+          "label": "I know there are things that matter deeply to me, but I have not consistently connected my financial decisions to those priorities yet."
+        },
+        {
+          "score": 5,
+          "label": "I often think about the future I want for myself and my family, and while I do not always get it right, I make a conscious effort to let that guide my financial decisions."
+        },
+        {
+          "score": 6,
+          "label": "I have a good idea of what matters most to me, and I usually make financial decisions that support those priorities rather than getting distracted by short-term temptations."
+        },
+        {
+          "score": 7,
+          "label": "Almost every important financial decision I make is guided by a clear understanding of the kind of life I want to build, even when it requires making difficult choices today."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that money is being used as a tool to support the life you want. This creates clarity and reduces regret.",
+        "medium": "You appear to have a sense of what matters, but connecting financial decisions more consistently to those priorities could strengthen direction.",
+        "low": "Your financial decisions may currently be driven more by immediate demands than a consciously chosen future. Clarifying what money is meant to support can be powerful."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "When you think about your ideal future, what do you most want your money to help you achieve?",
+          "options_raw": "1. Financial freedom\n 2. Peace of mind\n 3. Looking after my family\n 4. Freedom to choose my work\n 5. More time for myself\n 6. Travel and experiences\n 7. Building long-term wealth\n 8. Leaving something meaningful behind",
+          "category": "Future Preference"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What most often causes your financial decisions to drift away from what truly matters to you?",
+          "options_raw": "1. Day-to-day expenses\n 2. Lifestyle inflation\n 3. Family expectations\n 4. Social pressure\n 5. Lack of planning\n 6. Short-term temptations\n 7. Unexpected life events\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Financial freedom/peace → Autonomy and security goals\n • Family/legacy → Stewardship orientation\n • Work choice/time → Life design orientation\n • Lifestyle/social pressure → Purpose drift\n • Lack of planning → Intentionality gap",
+      "advisory_signals_text": "• No clear vision for what wealth should achieve\n • Lifestyle inflation overriding priorities\n • Financial decisions mostly reactive\n • Social pressure drives money choices\n • Peace/freedom desired but no roadmap",
+      "secondary_tags_text": "Purpose\n Future Readiness",
+      "behavioural_attributes_text": "Purpose\n Intentionality\n Values Alignment\n Life Design\n Priority Clarity",
+      "behaviour_engine_mapping_text": "Purpose Driven\n Intentional Builder\n Values-Led Steward\n Reactive Navigator\n Direction Seeker",
+      "contradiction_opportunities_text": "Clear goals + money not aligned to life vision\n High income + low purpose clarity\n Strong agency + reactive money decisions\n Lifestyle pressure + low savings/future confidence",
+      "opportunity_engine_mapping_text": "Purpose Friction\n Lifestyle Friction\n Direction Friction\n Planning Friction",
+      "readiness_engine_contribution_text": "Awareness\n Willingness\n Openness",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Purpose Gap\n Life Planning Opportunity\n Lifestyle Drift\n Freedom Roadmap Need\n Family Vision Alignment",
+      "edge_cases_text": "Users may not understand values-based planning; language must remain practical.\n High earners may still be reactive.\n Family obligations may be genuine, not merely pressure.\n This question should not become philosophical or moralistic.",
+      "principles_applied_text": "Behaviour Over Labels\n Reflection Before Selection\n Observation ≠ Recommendation\n Cause ≠ Symptom\n Financial Behaviour Over Financial Status\n Development Over Diagnosis",
+      "confidence_source_required": "Not Applicable",
+      "developer_notes": "This measures purposeful use of money, not moral values. Avoid judging lifestyle choices; evaluate intentionality and alignment.",
+      "sample_narrative": "Your responses suggest that the deeper opportunity may be connecting financial decisions to the kind of life you want money to help create.",
+      "pfa_extension_text": "Track life-priority selections\n Track money-purpose alignment\n Track drift factors\n Track progress on freedom/peace/family goals",
+      "canonical_attribute_ids": [
+        "ATTR_LEGACY_AWARENESS",
+        "ATTR_PURPOSE_ORIENTATION",
+        "ATTR_INTENTIONALITY",
+        "ATTR_WILLINGNESS",
+        "ATTR_OPENNESS",
+        "ATTR_GROWTH_ORIENTATION",
+        "ATTR_GOAL_ALIGNMENT"
+      ],
+      "primary_attr_id": "ATTR_LEGACY_AWARENESS",
+      "secondary_attr_ids": [
+        "ATTR_PURPOSE_ORIENTATION",
+        "ATTR_INTENTIONALITY",
+        "ATTR_WILLINGNESS",
+        "ATTR_OPENNESS",
+        "ATTR_GROWTH_ORIENTATION",
+        "ATTR_GOAL_ALIGNMENT"
+      ],
+      "primary_di_id": "DI_015",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_LEGACY_AWARENESS feeds DI_015 (Financial Intentionality). Existing question logic preserved."
+    },
+    {
+      "question_id": "Q24",
+      "question_no": 24,
+      "display_order": 24,
+      "pillar": "FINANCIAL_STEWARDSHIP",
+      "pillar_display": "FINANCIAL STEWARDSHIP",
+      "sub_segment": "Financial Agency",
+      "construct": "Financial Agency & Personal Accountability",
+      "question_text": "Which statement best describes how you view your responsibility for your financial outcomes and future?",
+      "human_purpose": "Financial progress often begins when a person believes their choices can still influence the future, even when circumstances are difficult.",
+      "explanation": "This question measures financial agency: the extent to which the respondent feels responsible, engaged and capable of influencing their financial future.",
+      "weight_classification": "Core",
+      "na_logic_text": "Not Applicable. Every respondent has a relationship with financial responsibility, regardless of income, age or current financial position.",
+      "response_options": [
+        {
+          "score": 1,
+          "label": "I rarely feel that I can meaningfully influence my financial future and generally believe that luck, circumstances or others will determine how things turn out."
+        },
+        {
+          "score": 2,
+          "label": "I usually feel that my financial situation is driven more by circumstances, other people or events outside my control than by my own actions."
+        },
+        {
+          "score": 3,
+          "label": "I often feel that debt, financial pressures or past mistakes have made it difficult for me to take control, even though I know I should."
+        },
+        {
+          "score": 4,
+          "label": "I want to take greater ownership of my finances, but competing priorities or current circumstances sometimes make it difficult to follow through consistently."
+        },
+        {
+          "score": 5,
+          "label": "I know my financial future largely depends on my decisions, although I sometimes need support or accountability to stay on track."
+        },
+        {
+          "score": 6,
+          "label": "I take responsibility for my financial life and stay actively involved, even when I seek guidance or delegate parts of the process."
+        },
+        {
+          "score": 7,
+          "label": "Regardless of who helps me or what challenges arise, I believe I am ultimately responsible for my financial future and actively take ownership of improving it."
+        }
+      ],
+      "coach": {
+        "high": "Your response suggests that you see yourself as an active participant in shaping your financial future. This mindset supports long-term improvement.",
+        "medium": "You recognise your role in shaping outcomes, though external support, systems or accountability may help you act more consistently.",
+        "low": "Your current situation may feel larger than your ability to influence it. Rebuilding financial agency often starts with small, controllable actions."
+      },
+      "follow_ups": [
+        {
+          "slot": 1,
+          "trigger": "Always",
+          "type": "Multi Select",
+          "question_text": "What do you believe has the biggest influence on your financial future today?",
+          "options_raw": "1. My own decisions\n 2. My daily habits\n 3. My advisor's guidance\n 4. My spouse or family\n 5. My career or business\n 6. The economy or government\n 7. Luck or circumstances\n 8. Multiple factors",
+          "category": "Confidence Source"
+        },
+        {
+          "slot": 2,
+          "trigger": "Score 1 to 4",
+          "type": "Multi Select",
+          "question_text": "What makes it hardest for you to take greater ownership of your finances?",
+          "options_raw": "1. I do not understand money well enough\n 2. My debts feel overwhelming\n 3. I do not have enough time\n 4. I rely on someone else\n 5. I do not know where to start\n 6. Life keeps getting in the way\n 7. I assume things will eventually work out\n 8. Multiple factors",
+          "category": "Cause Discovery"
+        }
+      ],
+      "follow_up_interpretation": "• Own decisions/habits → Internal agency\n • Advisor guidance → Advisor context trigger only\n • Spouse/family → Shared accountability\n • Economy/luck → External locus signal\n • Debt overwhelm → Constrained agency\n • Does not know where to start → Guidance readiness",
+      "advisory_signals_text": "• Low financial agency\n • Debt-driven helplessness\n • External locus of control\n • Relies completely on others\n • Does not know where to start\n • Low confidence despite willingness",
+      "secondary_tags_text": "Financial Confidence\n Behavioural Readiness",
+      "behavioural_attributes_text": "Agency\n Accountability\n Ownership\n Self-Efficacy\n Change Readiness",
+      "behaviour_engine_mapping_text": "Financial Owner\n Empowered Builder\n Accountable Leader\n Overwhelmed Survivor\n Financial Bystander",
+      "contradiction_opportunities_text": "High ownership claim + repeated avoidance\n High confidence + external blame\n Low agency + high willingness\n Delegation + disengagement\n Debt pressure + no action plan",
+      "opportunity_engine_mapping_text": "Agency Friction\n Accountability Friction\n Debt Friction\n Confidence Friction",
+      "readiness_engine_contribution_text": "Awareness\n Willingness\n Accountability\n Capacity for Change",
+      "financial_age_contribution_text": "High",
+      "lead_signals_text": "Agency Gap\n Debt Overwhelm\n Accountability Coaching\n Financial Literacy Need\n Advisor Context Trigger",
+      "edge_cases_text": "Debt and past mistakes should be treated with empathy, not judgement.\n Advisor guidance should not reduce score if respondent remains engaged.\n Low agency may reflect temporary hardship, not character weakness.\n This should remain the final reflective question.",
+      "principles_applied_text": "Development Over Diagnosis\n Behaviour Over Labels\n Guidance ≠ Dependence\n Delegation ≠ Disengagement\n Cause ≠ Symptom\n Reflection Before Selection\n Progress ≠ Position",
+      "confidence_source_required": "Yes",
+      "developer_notes": "This is the capstone question. It measures mindset and agency, not financial status. Advisor involvement should trigger consolidated advisor context only.",
+      "sample_narrative": "Your responses suggest that the most important question may not be whether your financial situation is perfect, but whether you still see yourself as capable of shaping what happens next.",
+      "pfa_extension_text": "Track agency score over time\n Track controllable action completion\n Track accountability systems\n Track debt-overwhelm reduction\n Track improvement momentum",
+      "canonical_attribute_ids": [
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_AWARENESS",
+        "ATTR_WILLINGNESS",
+        "ATTR_CAPACITY_FOR_CHANGE",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_FINANCIAL_MATURITY",
+        "ATTR_GROWTH_ORIENTATION",
+        "ATTR_SELF_REGULATION"
+      ],
+      "primary_attr_id": "ATTR_CONFIDENCE_SOURCE",
+      "secondary_attr_ids": [
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_AWARENESS",
+        "ATTR_WILLINGNESS",
+        "ATTR_CAPACITY_FOR_CHANGE",
+        "ATTR_BEHAVIOUR_CONSISTENCY",
+        "ATTR_FINANCIAL_MATURITY",
+        "ATTR_GROWTH_ORIENTATION",
+        "ATTR_SELF_REGULATION"
+      ],
+      "primary_di_id": "DI_011",
+      "pfa_classification": "FFQ_PFA_SEED",
+      "mapping_status": "CERTIFIED",
+      "certification_notes": "DCP-029 enrichment. ATTR_CONFIDENCE_SOURCE feeds DI_011 (Ownership Mindset). Existing question logic preserved."
+    }
+  ]
+}

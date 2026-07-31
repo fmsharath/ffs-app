@@ -47,7 +47,10 @@ export function logEvent(eventType, { resultId = null, payload = {} } = {}) {
         session_id: getSessionId(),
         payload,
       })
-      .catch(() => {});
+      .catch(() => {
+        // Intentional: analytics is fire-and-forget. Failures (network, blocked
+        // by ad-blocker, whitelist miss) must never bubble or alarm the user.
+      });
   } catch {
     // never throw from analytics
   }

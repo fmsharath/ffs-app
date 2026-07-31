@@ -1,0 +1,2487 @@
+{
+  "schema_version": "1.0.0",
+  "cad_version": "1.0.0",
+  "source_file": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+  "source_sha256": "e38e9e269a336ee3279bc149fa207eab1119c6f738841f656cbc6b2a001099e4",
+  "generated_at": "2026-06-15T07:59:29Z",
+  "generator": "emergent.ffq.xlsx2json.v1",
+  "attributes": [
+    {
+      "attribute_id": "ATTR_FIN_RESILIENCE",
+      "display_name": "Financial Resilience",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Ability to withstand income disruption, emergencies, or financial shocks without immediate external dependence or major lifestyle disruption.",
+      "why_it_matters": "Foundational to financial stability and confidence; weak resilience makes all other planning fragile.",
+      "derived_from_questions": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "derived_from_followups": [
+        "Emergency fund source",
+        "Protection ownership",
+        "Safety-net follow-ups"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Scoring Engine",
+        "Financial Age",
+        "Opportunity Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_LIQUIDITY_PLANNING",
+        "ATTR_PROTECTION_MINDSET",
+        "ATTR_PREPAREDNESS"
+      ],
+      "contradiction_links_text": "High confidence + weak safety net",
+      "opportunity_links": [
+        "Resilience Friction",
+        "Liquidity Friction",
+        "Protection Friction"
+      ],
+      "narrative_keywords": [
+        "financial cushion",
+        "shock absorption",
+        "stability",
+        "breathing room"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not infer resilience from income or net worth alone; evaluate usable preparedness.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 2
+      }
+    },
+    {
+      "attribute_id": "ATTR_LIQUIDITY_PLANNING",
+      "display_name": "Liquidity Planning",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Ability to keep accessible funds available for near-term needs, emergencies, and disruptions without forced borrowing or asset sales.",
+      "why_it_matters": "Liquidity determines whether a person can respond calmly to urgent needs without damaging long-term goals.",
+      "derived_from_questions": [
+        "Q1",
+        "Q2",
+        "Q9"
+      ],
+      "derived_from_followups": [
+        "Emergency fund",
+        "Short-term savings",
+        "Idle cash interpretation"
+      ],
+      "primary_engine": "Opportunity Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "Financial Age",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_RESOURCE_ALLOCATION"
+      ],
+      "contradiction_links_text": "High runway claim + borrowing first",
+      "opportunity_links": [
+        "Liquidity Friction",
+        "Allocation Friction"
+      ],
+      "narrative_keywords": [
+        "accessible money",
+        "emergency liquidity",
+        "cash buffer"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Distinguish intentional liquidity from idle, unallocated cash.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 3
+      }
+    },
+    {
+      "attribute_id": "ATTR_PREPAREDNESS",
+      "display_name": "Preparedness",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Degree to which important financial risks, goals, and responsibilities have been anticipated before they create urgency.",
+      "why_it_matters": "Preparedness reduces reactive decisions and improves confidence during uncertainty.",
+      "derived_from_questions": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q13",
+        "Q16",
+        "Q22"
+      ],
+      "derived_from_followups": [
+        "N/A logic",
+        "Confidence source modules"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "Contradiction Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_CONTINUITY_PLANNING"
+      ],
+      "contradiction_links_text": "Confidence without preparation",
+      "opportunity_links": [
+        "Planning Friction",
+        "Continuity Friction"
+      ],
+      "narrative_keywords": [
+        "prepared",
+        "anticipated",
+        "ready",
+        "not caught off guard"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Preparedness is behaviour-based, not confidence-based.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 4
+      }
+    },
+    {
+      "attribute_id": "ATTR_PROTECTION_MINDSET",
+      "display_name": "Protection Mindset",
+      "category": "Wealth Behaviour",
+      "canonical_definition": "Orientation toward protecting income, family, health, assets, and long-term plans from major avoidable financial shocks.",
+      "why_it_matters": "Protection is a prerequisite for preserving wealth and family stability.",
+      "derived_from_questions": [
+        "Q3",
+        "Q4"
+      ],
+      "derived_from_followups": [
+        "Insurance coverage",
+        "Advisor/protection review inputs"
+      ],
+      "primary_engine": "Opportunity Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "Lead Qualification",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_RISK_AWARENESS"
+      ],
+      "contradiction_links_text": "Owns products + inadequate protection",
+      "opportunity_links": [
+        "Protection Friction"
+      ],
+      "narrative_keywords": [
+        "protection",
+        "safety net",
+        "risk shield",
+        "family security"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not reward product ownership alone; apply Inventory ≠ Adequacy.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 5
+      }
+    },
+    {
+      "attribute_id": "ATTR_SPENDING_CONTROL",
+      "display_name": "Spending Control",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Ability to make spending decisions consciously instead of being driven mainly by impulse, pressure, credit, or emotional triggers.",
+      "why_it_matters": "Spending control determines whether income can be converted into savings and freedom.",
+      "derived_from_questions": [
+        "Q5",
+        "Q6"
+      ],
+      "derived_from_followups": [
+        "Unplanned spending triggers",
+        "Spending difficulty follow-ups"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Opportunity Engine",
+        "Financial Age",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_CASHFLOW_AWARENESS",
+        "ATTR_SELF_REGULATION"
+      ],
+      "contradiction_links_text": "Claims control + frequent impulse triggers",
+      "opportunity_links": [
+        "Control Friction",
+        "Lifestyle Friction"
+      ],
+      "narrative_keywords": [
+        "intentional spending",
+        "spending boundaries",
+        "controlled choices"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Do not equate low spending with good behaviour; score intentionality.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 6
+      }
+    },
+    {
+      "attribute_id": "ATTR_CASHFLOW_AWARENESS",
+      "display_name": "Cashflow Awareness",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Awareness of how income, expenses, EMIs, savings, and surplus interact over time.",
+      "why_it_matters": "Cashflow awareness is necessary for sustainable planning and realistic commitments.",
+      "derived_from_questions": [
+        "Q5",
+        "Q7",
+        "Q8"
+      ],
+      "derived_from_followups": [
+        "Spending categories",
+        "Debt pressure reasons"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Scoring Engine",
+        "Opportunity Engine",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_SPENDING_CONTROL",
+        "ATTR_SAVINGS_CAPACITY"
+      ],
+      "contradiction_links_text": "High income + low surplus",
+      "opportunity_links": [
+        "Cashflow Friction"
+      ],
+      "narrative_keywords": [
+        "cashflow clarity",
+        "surplus",
+        "monthly pressure"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Useful for future PFA monthly tracking.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 7
+      }
+    },
+    {
+      "attribute_id": "ATTR_DEBT_COMFORT",
+      "display_name": "Debt Comfort",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Degree to which debt is purposeful, manageable, understood, and not creating emotional or cashflow stress.",
+      "why_it_matters": "Debt can be strategic or harmful; the attribute distinguishes leverage quality from debt presence.",
+      "derived_from_questions": [
+        "Q7"
+      ],
+      "derived_from_followups": [
+        "Debt type",
+        "Debt difficulty follow-ups"
+      ],
+      "primary_engine": "Opportunity Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "Lead Qualification",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_CASHFLOW_AWARENESS",
+        "ATTR_RISK_AWARENESS"
+      ],
+      "contradiction_links_text": "Debt is manageable + credit rollover",
+      "opportunity_links": [
+        "Debt Friction",
+        "Cashflow Friction"
+      ],
+      "narrative_keywords": [
+        "debt comfort",
+        "EMI pressure",
+        "leverage quality"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not penalize debt automatically; evaluate purpose, affordability and stress.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 8
+      }
+    },
+    {
+      "attribute_id": "ATTR_SAVINGS_CAPACITY",
+      "display_name": "Savings Capacity",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Ability to convert income into savings or investments consistently over a typical year.",
+      "why_it_matters": "Savings capacity creates the raw material for resilience, wealth creation, and future choices.",
+      "derived_from_questions": [
+        "Q8"
+      ],
+      "derived_from_followups": [
+        "Reason behind saving percentage"
+      ],
+      "primary_engine": "Scoring Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "Financial Age",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_CASHFLOW_AWARENESS",
+        "ATTR_RESOURCE_ALLOCATION"
+      ],
+      "contradiction_links_text": "Goal confidence + low saving capacity",
+      "opportunity_links": [
+        "Savings Friction",
+        "Cashflow Friction"
+      ],
+      "narrative_keywords": [
+        "saving rate",
+        "surplus creation",
+        "income conversion"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Use annualized view for business owners and irregular income.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 9
+      }
+    },
+    {
+      "attribute_id": "ATTR_RESOURCE_ALLOCATION",
+      "display_name": "Resource Allocation",
+      "category": "Wealth Behaviour",
+      "canonical_definition": "Ability to assign saved money toward useful purposes such as investments, goals, emergency reserves, debt reduction, or business reinvestment.",
+      "why_it_matters": "Wealth creation depends on whether surplus is given a job rather than remaining idle or leaking into consumption.",
+      "derived_from_questions": [
+        "Q9"
+      ],
+      "derived_from_followups": [
+        "Saved money destination",
+        "Allocation barriers"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Opportunity Engine",
+        "Financial Age",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_SAVINGS_CAPACITY",
+        "ATTR_EXECUTION_DISCIPLINE"
+      ],
+      "contradiction_links_text": "High savings + idle cash",
+      "opportunity_links": [
+        "Allocation Friction",
+        "Wealth Conversion Friction"
+      ],
+      "narrative_keywords": [
+        "give money a job",
+        "allocation",
+        "purposeful surplus"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Emergency fund, debt repayment and intentional business reinvestment are valid allocations.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 10
+      }
+    },
+    {
+      "attribute_id": "ATTR_INVESTMENT_DISCIPLINE",
+      "display_name": "Investment Discipline",
+      "category": "Wealth Behaviour",
+      "canonical_definition": "Ability to stay consistent with long-term investment decisions during market uncertainty, without emotional overreaction.",
+      "why_it_matters": "Investment discipline protects long-term compounding from short-term fear and excitement.",
+      "derived_from_questions": [
+        "Q10"
+      ],
+      "derived_from_followups": [
+        "Volatility confidence source",
+        "Market anxiety triggers"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Financial Identity",
+        "Financial Age",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_SELF_REGULATION",
+        "ATTR_RISK_AWARENESS"
+      ],
+      "contradiction_links_text": "Claims calm + exits during declines",
+      "opportunity_links": [
+        "Investment Behaviour Friction",
+        "Decision Friction"
+      ],
+      "narrative_keywords": [
+        "calm investor",
+        "market discipline",
+        "long-term mindset"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not reward calmness if caused by lack of exposure or ignorance.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 11
+      }
+    },
+    {
+      "attribute_id": "ATTR_DECISION_FILTER",
+      "display_name": "Decision Filter",
+      "category": "Decision & Execution",
+      "canonical_definition": "Ability to evaluate advice, opportunities, and financial decisions through fit, risk, evidence, and relevance rather than confidence cues, popularity, or urgency.",
+      "why_it_matters": "Weak filters allow unsuitable products and poor decisions to enter a financial life.",
+      "derived_from_questions": [
+        "Q11",
+        "Q19"
+      ],
+      "derived_from_followups": [
+        "Influence sources",
+        "Investment checks",
+        "Trust difficulty"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Contradiction Engine",
+        "Opportunity Engine",
+        "Financial Identity"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_DECISION_GOVERNANCE",
+        "ATTR_TRUST_FILTER"
+      ],
+      "contradiction_links_text": "High confidence + weak validation",
+      "opportunity_links": [
+        "Decision Friction",
+        "Suitability Friction",
+        "Trust Friction"
+      ],
+      "narrative_keywords": [
+        "decision filter",
+        "validation",
+        "suitability",
+        "independent evaluation"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Reward active validation, not cynicism.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 12
+      }
+    },
+    {
+      "attribute_id": "ATTR_PORTFOLIO_STRUCTURE",
+      "display_name": "Portfolio Structure",
+      "category": "Wealth Behaviour",
+      "canonical_definition": "Degree to which investments are organized, diversified, adequate, and connected to goals rather than scattered, excessive, or underdeveloped.",
+      "why_it_matters": "Portfolio quality depends on role, adequacy, and alignment—not number of products.",
+      "derived_from_questions": [
+        "Q12"
+      ],
+      "derived_from_followups": [
+        "Portfolio state",
+        "Areas needing attention"
+      ],
+      "primary_engine": "Opportunity Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "Financial Age",
+        "Lead Qualification"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_RISK_AWARENESS"
+      ],
+      "contradiction_links_text": "Simple portfolio + inadequate diversification",
+      "opportunity_links": [
+        "Portfolio Friction",
+        "Structure Friction",
+        "Adequacy Friction"
+      ],
+      "narrative_keywords": [
+        "portfolio structure",
+        "organized investments",
+        "adequacy"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Apply Simplicity ≠ Adequacy and Inventory ≠ Adequacy.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 13
+      }
+    },
+    {
+      "attribute_id": "ATTR_GOAL_ALIGNMENT",
+      "display_name": "Goal Alignment",
+      "category": "Wealth Behaviour",
+      "canonical_definition": "Degree to which financial decisions, investments, and savings are linked to defined goals, timelines, and desired outcomes.",
+      "why_it_matters": "Without goal alignment, financial activity may look productive but lack direction.",
+      "derived_from_questions": [
+        "Q12",
+        "Q14",
+        "Q15"
+      ],
+      "derived_from_followups": [
+        "Goal categories",
+        "Funding confidence reasons"
+      ],
+      "primary_engine": "Narrative Engine",
+      "secondary_engines": [
+        "Scoring Engine",
+        "Opportunity Engine",
+        "Financial Age"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_PURPOSE_ORIENTATION"
+      ],
+      "contradiction_links_text": "Portfolio confidence + no goal clarity",
+      "opportunity_links": [
+        "Goal Mapping Friction",
+        "Planning Friction"
+      ],
+      "narrative_keywords": [
+        "goal-linked",
+        "aligned",
+        "clear destination"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not assume users understand goal-based planning; interpret broad goals carefully.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 14
+      }
+    },
+    {
+      "attribute_id": "ATTR_RETIREMENT_READINESS",
+      "display_name": "Retirement Readiness",
+      "category": "Financial Behaviour",
+      "canonical_definition": "Clarity and confidence that current resources, savings, and plans can support retirement or financial independence.",
+      "why_it_matters": "Retirement readiness affects work optionality, future security, and major life choices.",
+      "derived_from_questions": [
+        "Q13",
+        "Q15"
+      ],
+      "derived_from_followups": [
+        "Work/FI relationship",
+        "Retirement uncertainty"
+      ],
+      "primary_engine": "Scoring Engine",
+      "secondary_engines": [
+        "Contradiction Engine",
+        "Opportunity Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_GOAL_ALIGNMENT"
+      ],
+      "contradiction_links_text": "High retirement confidence + no plan",
+      "opportunity_links": [
+        "Retirement Friction",
+        "Future Readiness Friction"
+      ],
+      "narrative_keywords": [
+        "financial independence",
+        "work optionality",
+        "retirement clarity"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not treat continued work as negative when it is by choice.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 15
+      }
+    },
+    {
+      "attribute_id": "ATTR_PLANNING_ORIENTATION",
+      "display_name": "Planning Orientation",
+      "category": "Decision & Execution",
+      "canonical_definition": "Tendency to translate intentions into clear plans with timelines, numbers, responsibilities, and review points.",
+      "why_it_matters": "Planning turns financial intent into actionable direction.",
+      "derived_from_questions": [
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16"
+      ],
+      "derived_from_followups": [
+        "Goal definition",
+        "Uncertainty reasons"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Readiness Engine",
+        "Financial Age",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_PREPAREDNESS"
+      ],
+      "contradiction_links_text": "High confidence + no quantified plan",
+      "opportunity_links": [
+        "Planning Friction",
+        "Direction Friction"
+      ],
+      "narrative_keywords": [
+        "planning clarity",
+        "roadmap",
+        "structure"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Planning can be simple; do not require complex financial models.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 16
+      }
+    },
+    {
+      "attribute_id": "ATTR_GOAL_CLARITY",
+      "display_name": "Goal Clarity",
+      "category": "Decision & Execution",
+      "canonical_definition": "Clarity of what money is meant to achieve, including approximate cost, time horizon, and priority.",
+      "why_it_matters": "Goal clarity creates direction for saving, investing, and trade-offs.",
+      "derived_from_questions": [
+        "Q14",
+        "Q15"
+      ],
+      "derived_from_followups": [
+        "Defined goal categories",
+        "Goal barriers"
+      ],
+      "primary_engine": "Scoring Engine",
+      "secondary_engines": [
+        "Narrative Engine",
+        "Opportunity Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_GOAL_ALIGNMENT",
+        "ATTR_PURPOSE_ORIENTATION"
+      ],
+      "contradiction_links_text": "Confidence in goals + no goals defined",
+      "opportunity_links": [
+        "Direction Friction",
+        "Goal Mapping Friction"
+      ],
+      "narrative_keywords": [
+        "specific goals",
+        "cost",
+        "timeline",
+        "priority"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Users may initially invest based on returns; this should be captured without judgement.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 17
+      }
+    },
+    {
+      "attribute_id": "ATTR_CONFIDENCE_SOURCE",
+      "display_name": "Confidence Source",
+      "category": "Financial Psychology",
+      "canonical_definition": "The underlying basis of a respondent’s confidence, such as knowledge, experience, planning, family wealth, advisor guidance, or assumptions.",
+      "why_it_matters": "Confidence is only useful when its source is reliable and proportionate to preparedness.",
+      "derived_from_questions": [
+        "Q10",
+        "Q13",
+        "Q15",
+        "Q18",
+        "Q20",
+        "Q22",
+        "Q24"
+      ],
+      "derived_from_followups": [
+        "Confidence Source Module",
+        "Advisor Context Module"
+      ],
+      "primary_engine": "Contradiction Engine",
+      "secondary_engines": [
+        "Narrative Engine",
+        "Readiness Engine",
+        "Lead Qualification"
+      ],
+      "user_visible": false,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FINANCIAL_CONFIDENCE",
+        "ATTR_TRUST_FILTER"
+      ],
+      "contradiction_links_text": "Confidence based on weak assumptions",
+      "opportunity_links": [
+        "Confidence Friction",
+        "Clarity Friction"
+      ],
+      "narrative_keywords": [
+        "source of confidence",
+        "evidence",
+        "assumption",
+        "belief"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not score confidence source directly unless configured; use for interpretation.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 18
+      }
+    },
+    {
+      "attribute_id": "ATTR_FINANCIAL_CONFIDENCE",
+      "display_name": "Financial Confidence",
+      "category": "Financial Psychology",
+      "canonical_definition": "Practical confidence in making, sustaining, and reviewing financial decisions based on clarity, process, or trusted support.",
+      "why_it_matters": "Confidence affects action, but must be distinguished from preparedness.",
+      "derived_from_questions": [
+        "Q15",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20"
+      ],
+      "derived_from_followups": [
+        "Confidence source module",
+        "Decision difficulty follow-ups"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Readiness Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_CONFIDENCE_SOURCE",
+        "ATTR_DECISION_GOVERNANCE"
+      ],
+      "contradiction_links_text": "High confidence + weak process",
+      "opportunity_links": [
+        "Confidence Friction",
+        "Decision Friction"
+      ],
+      "narrative_keywords": [
+        "confidence",
+        "clarity",
+        "trust in process"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Apply Confidence ≠ Preparedness.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 19
+      }
+    },
+    {
+      "attribute_id": "ATTR_DECISION_GOVERNANCE",
+      "display_name": "Decision Governance",
+      "category": "Decision & Execution",
+      "canonical_definition": "Quality of the process by which important financial decisions are made, including responsibility, advice, involvement, and final approval.",
+      "why_it_matters": "Good governance reduces impulsive, delayed, or poorly delegated decisions.",
+      "derived_from_questions": [
+        "Q17"
+      ],
+      "derived_from_followups": [
+        "Final say question",
+        "Decision difficulty follow-up"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Financial Identity",
+        "Contradiction Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_DELEGATION_QUALITY",
+        "ATTR_DECISION_FILTER"
+      ],
+      "contradiction_links_text": "High agency + avoids decisions",
+      "opportunity_links": [
+        "Decision Friction",
+        "Governance Friction"
+      ],
+      "narrative_keywords": [
+        "decision process",
+        "final say",
+        "governance",
+        "responsibility"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not reward self-management over healthy delegation.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 20
+      }
+    },
+    {
+      "attribute_id": "ATTR_DELEGATION_QUALITY",
+      "display_name": "Delegation Quality",
+      "category": "Stewardship",
+      "canonical_definition": "Degree to which financial responsibilities are delegated maturely while the respondent remains informed, accountable, and aligned.",
+      "why_it_matters": "Healthy delegation improves decisions; disengaged delegation creates hidden risk.",
+      "derived_from_questions": [
+        "Q17",
+        "Q19",
+        "Q21",
+        "Q22",
+        "Q24"
+      ],
+      "derived_from_followups": [
+        "Advisor Context Module",
+        "Support System Module"
+      ],
+      "primary_engine": "Contradiction Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "Lead Qualification",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_DECISION_GOVERNANCE",
+        "ATTR_FINANCIAL_AGENCY"
+      ],
+      "contradiction_links_text": "Advisor/family involved + respondent disengaged",
+      "opportunity_links": [
+        "Delegation Friction",
+        "Guidance Friction"
+      ],
+      "narrative_keywords": [
+        "healthy delegation",
+        "informed support",
+        "engaged oversight"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Apply Delegation ≠ Disengagement and Guidance ≠ Dependence.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 21
+      }
+    },
+    {
+      "attribute_id": "ATTR_ACTION_BIAS",
+      "display_name": "Action Bias",
+      "category": "Decision & Execution",
+      "canonical_definition": "Tendency to take timely action once a financial decision or need becomes clear.",
+      "why_it_matters": "Action bias helps convert awareness into progress.",
+      "derived_from_questions": [
+        "Q18",
+        "Q20"
+      ],
+      "derived_from_followups": [
+        "Delay causes",
+        "Action support follow-ups"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Readiness Engine",
+        "Financial Age"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_DELAY_TENDENCY"
+      ],
+      "contradiction_links_text": "Clear goals + no action",
+      "opportunity_links": [
+        "Execution Friction",
+        "Decision Friction"
+      ],
+      "narrative_keywords": [
+        "takes action",
+        "moves forward",
+        "timely decisions"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Distinguish action from impulsiveness; thoughtful evaluation is healthy.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 22
+      }
+    },
+    {
+      "attribute_id": "ATTR_DELAY_TENDENCY",
+      "display_name": "Delay Tendency",
+      "category": "Financial Psychology",
+      "canonical_definition": "Pattern of postponing important financial actions due to fear, uncertainty, overwhelm, low urgency, or competing priorities.",
+      "why_it_matters": "Delay can quietly damage outcomes even when awareness is high.",
+      "derived_from_questions": [
+        "Q18"
+      ],
+      "derived_from_followups": [
+        "Delay causes"
+      ],
+      "primary_engine": "Opportunity Engine",
+      "secondary_engines": [
+        "Contradiction Engine",
+        "Narrative Engine",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_ACTION_BIAS",
+        "ATTR_EXECUTION_DISCIPLINE"
+      ],
+      "contradiction_links_text": "High ownership + chronic delay",
+      "opportunity_links": [
+        "Execution Friction",
+        "Delay Friction"
+      ],
+      "narrative_keywords": [
+        "delay",
+        "postponement",
+        "avoidance",
+        "stuck decisions"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Apply Delay ≠ Inaction; separate deliberate evaluation from avoidance.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 23
+      }
+    },
+    {
+      "attribute_id": "ATTR_EXECUTION_DISCIPLINE",
+      "display_name": "Execution Discipline",
+      "category": "Decision & Execution",
+      "canonical_definition": "Ability to follow through on important financial decisions and sustain them long enough to create results.",
+      "why_it_matters": "Execution is what turns plans into outcomes.",
+      "derived_from_questions": [
+        "Q18",
+        "Q20",
+        "Q9"
+      ],
+      "derived_from_followups": [
+        "Follow-through blockers",
+        "Accountability sources"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Financial Age",
+        "Readiness Engine",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_ACTION_BIAS",
+        "ATTR_ACCOUNTABILITY"
+      ],
+      "contradiction_links_text": "Strong decisions + weak follow-through",
+      "opportunity_links": [
+        "Execution Friction",
+        "Consistency Friction"
+      ],
+      "narrative_keywords": [
+        "follow-through",
+        "completion",
+        "consistency",
+        "implementation"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Adaptive change is not inconsistency when based on genuine new information.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 24
+      }
+    },
+    {
+      "attribute_id": "ATTR_SELF_REGULATION",
+      "display_name": "Self-Regulation",
+      "category": "Financial Psychology",
+      "canonical_definition": "Ability to manage emotional, impulsive, or socially influenced financial behaviour before it harms long-term priorities.",
+      "why_it_matters": "Self-regulation protects goals from short-term triggers.",
+      "derived_from_questions": [
+        "Q6",
+        "Q10",
+        "Q19",
+        "Q20"
+      ],
+      "derived_from_followups": [
+        "Impulse triggers",
+        "Market anxiety",
+        "Influence sources"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Financial Identity",
+        "Opportunity Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_SPENDING_CONTROL",
+        "ATTR_INVESTMENT_DISCIPLINE"
+      ],
+      "contradiction_links_text": "Claims control + emotional triggers",
+      "opportunity_links": [
+        "Behaviour Friction",
+        "Lifestyle Friction"
+      ],
+      "narrative_keywords": [
+        "self-control",
+        "emotional regulation",
+        "pause before action"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Do not make this moralistic; focus on behavioural patterns.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 25
+      }
+    },
+    {
+      "attribute_id": "ATTR_TRUST_FILTER",
+      "display_name": "Trust Filter",
+      "category": "Financial Psychology",
+      "canonical_definition": "Ability to decide whom or what to trust using validation, relevance, and suitability rather than charisma, familiarity, popularity, or social proof.",
+      "why_it_matters": "Trust quality determines whether external advice helps or harms decision-making.",
+      "derived_from_questions": [
+        "Q19",
+        "Q11"
+      ],
+      "derived_from_followups": [
+        "Influence sources",
+        "Trust barriers"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Contradiction Engine",
+        "Lead Qualification"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_DECISION_FILTER",
+        "ATTR_CONFIDENCE_SOURCE"
+      ],
+      "contradiction_links_text": "Trusts people over process",
+      "opportunity_links": [
+        "Trust Friction",
+        "Information Friction"
+      ],
+      "narrative_keywords": [
+        "trust filter",
+        "validation",
+        "credibility",
+        "suitability"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Professional advice is not a weakness if validated and understood.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 26
+      }
+    },
+    {
+      "attribute_id": "ATTR_RISK_AWARENESS",
+      "display_name": "Risk Awareness",
+      "category": "Wealth Behaviour",
+      "canonical_definition": "Ability to understand downside, concentration, liquidity, protection, volatility, and suitability risks before acting.",
+      "why_it_matters": "Risk awareness helps prevent overconfidence and unsuitable commitments.",
+      "derived_from_questions": [
+        "Q3",
+        "Q4",
+        "Q10",
+        "Q11",
+        "Q12"
+      ],
+      "derived_from_followups": [
+        "Risk checks",
+        "Portfolio attention areas"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Opportunity Engine",
+        "Contradiction Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_PROTECTION_MINDSET",
+        "ATTR_PORTFOLIO_STRUCTURE"
+      ],
+      "contradiction_links_text": "High confidence + unknown risks",
+      "opportunity_links": [
+        "Risk Friction",
+        "Suitability Friction"
+      ],
+      "narrative_keywords": [
+        "risk awareness",
+        "downside",
+        "suitability",
+        "exposure"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Risk awareness is not fear; it is informed judgement.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 27
+      }
+    },
+    {
+      "attribute_id": "ATTR_REVIEW_DISCIPLINE",
+      "display_name": "Review Discipline",
+      "category": "Decision & Execution",
+      "canonical_definition": "Habit of periodically reviewing financial plans, protections, investments, goals, and assumptions as life changes.",
+      "why_it_matters": "Review prevents drift and keeps financial decisions relevant over time.",
+      "derived_from_questions": [
+        "Q4",
+        "Q12",
+        "Q13",
+        "Q15",
+        "Q16"
+      ],
+      "derived_from_followups": [
+        "Review frequency",
+        "Advisor review role"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "PFA Tracking",
+        "Contradiction Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_PLANNING_ORIENTATION",
+        "ATTR_PREPAREDNESS"
+      ],
+      "contradiction_links_text": "High confidence + no review habit",
+      "opportunity_links": [
+        "Review Friction",
+        "Planning Friction"
+      ],
+      "narrative_keywords": [
+        "review",
+        "periodic check",
+        "course correction"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "PFA can convert this into recurring review nudges.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 28
+      }
+    },
+    {
+      "attribute_id": "ATTR_FINANCIAL_CONTINUITY",
+      "display_name": "Financial Continuity",
+      "category": "Stewardship",
+      "canonical_definition": "Ability of loved ones or trusted people to locate information and continue important financial decisions if the respondent is unavailable.",
+      "why_it_matters": "Continuity protects households from chaos during already difficult moments.",
+      "derived_from_questions": [
+        "Q16",
+        "Q22"
+      ],
+      "derived_from_followups": [
+        "Information organisation",
+        "Trusted person support"
+      ],
+      "primary_engine": "Opportunity Engine",
+      "secondary_engines": [
+        "Financial Age",
+        "Lead Qualification",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FAMILY_TRANSPARENCY",
+        "ATTR_LEGACY_AWARENESS"
+      ],
+      "contradiction_links_text": "Documents exist + family cannot decide",
+      "opportunity_links": [
+        "Continuity Friction",
+        "Legacy Friction"
+      ],
+      "narrative_keywords": [
+        "continuity",
+        "trusted person",
+        "family preparedness"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Document access is not the same as decision readiness.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 29
+      }
+    },
+    {
+      "attribute_id": "ATTR_FAMILY_TRANSPARENCY",
+      "display_name": "Family Transparency",
+      "category": "Stewardship",
+      "canonical_definition": "Degree to which relevant family members or loved ones understand essential financial information, priorities, and decision pathways.",
+      "why_it_matters": "Transparency reduces dependence on one person and improves resilience.",
+      "derived_from_questions": [
+        "Q16",
+        "Q21",
+        "Q22"
+      ],
+      "derived_from_followups": [
+        "Support System Module",
+        "Trusted contact follow-up"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Lead Qualification",
+        "Narrative Engine",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FINANCIAL_CONTINUITY",
+        "ATTR_STAKEHOLDER_ALIGNMENT"
+      ],
+      "contradiction_links_text": "Family aligned + uninformed",
+      "opportunity_links": [
+        "Family Preparedness Friction",
+        "Continuity Friction"
+      ],
+      "narrative_keywords": [
+        "family awareness",
+        "transparency",
+        "shared understanding"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Use loved ones/trusted persons for single respondents.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 30
+      }
+    },
+    {
+      "attribute_id": "ATTR_STAKEHOLDER_ALIGNMENT",
+      "display_name": "Stakeholder Alignment",
+      "category": "Stewardship",
+      "canonical_definition": "Alignment among people who materially influence or depend on financial decisions regarding priorities, goals, and trade-offs.",
+      "why_it_matters": "Misalignment can delay decisions and create hidden friction.",
+      "derived_from_questions": [
+        "Q21"
+      ],
+      "derived_from_followups": [
+        "Decision partners",
+        "Alignment friction drivers"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Opportunity Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FINANCIAL_COMMUNICATION",
+        "ATTR_FAMILY_TRANSPARENCY"
+      ],
+      "contradiction_links_text": "Alignment claimed + no communication",
+      "opportunity_links": [
+        "Alignment Friction",
+        "Family Friction"
+      ],
+      "narrative_keywords": [
+        "alignment",
+        "shared priorities",
+        "decision harmony"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Independence should not be penalised when intentional.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 31
+      }
+    },
+    {
+      "attribute_id": "ATTR_FINANCIAL_COMMUNICATION",
+      "display_name": "Financial Communication",
+      "category": "Stewardship",
+      "canonical_definition": "Quality and frequency of conversations around money, priorities, responsibilities, risks, and future decisions.",
+      "why_it_matters": "Communication converts private financial intent into shared clarity.",
+      "derived_from_questions": [
+        "Q21",
+        "Q22"
+      ],
+      "derived_from_followups": [
+        "Support system module",
+        "Decision partner follow-ups"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "PFA Tracking",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_STAKEHOLDER_ALIGNMENT",
+        "ATTR_FAMILY_TRANSPARENCY"
+      ],
+      "contradiction_links_text": "High alignment + low communication",
+      "opportunity_links": [
+        "Communication Friction",
+        "Alignment Friction"
+      ],
+      "narrative_keywords": [
+        "money conversations",
+        "shared clarity",
+        "open discussion"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Do not assume couples/families communicate just because they are involved.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 32
+      }
+    },
+    {
+      "attribute_id": "ATTR_LEGACY_AWARENESS",
+      "display_name": "Legacy Awareness",
+      "category": "Stewardship",
+      "canonical_definition": "Awareness that financial decisions may affect loved ones, continuity, inheritance, dependents, or future responsibilities beyond the individual.",
+      "why_it_matters": "Legacy awareness broadens financial planning from self to stewardship.",
+      "derived_from_questions": [
+        "Q16",
+        "Q22",
+        "Q23"
+      ],
+      "derived_from_followups": [
+        "Continuity and family preparedness inputs"
+      ],
+      "primary_engine": "Narrative Engine",
+      "secondary_engines": [
+        "Financial Age",
+        "Opportunity Engine",
+        "Lead Qualification"
+      ],
+      "user_visible": true,
+      "stability": "Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FINANCIAL_CONTINUITY",
+        "ATTR_PURPOSE_ORIENTATION"
+      ],
+      "contradiction_links_text": "High wealth + no continuity",
+      "opportunity_links": [
+        "Legacy Friction",
+        "Continuity Friction"
+      ],
+      "narrative_keywords": [
+        "legacy",
+        "continuity",
+        "loved ones",
+        "stewardship"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Legacy does not require high wealth; it includes responsibility and clarity.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 33
+      }
+    },
+    {
+      "attribute_id": "ATTR_PURPOSE_ORIENTATION",
+      "display_name": "Purpose Orientation",
+      "category": "Wealth Behaviour",
+      "canonical_definition": "Degree to which financial decisions are connected to what matters most in life, such as freedom, family, peace, contribution, or legacy.",
+      "why_it_matters": "Purpose helps money become a tool instead of an end in itself.",
+      "derived_from_questions": [
+        "Q23",
+        "Q14"
+      ],
+      "derived_from_followups": [
+        "Ideal future preferences",
+        "Purpose drift factors"
+      ],
+      "primary_engine": "Narrative Engine",
+      "secondary_engines": [
+        "Financial Identity",
+        "Financial Age",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_GOAL_CLARITY",
+        "ATTR_INTENTIONALITY"
+      ],
+      "contradiction_links_text": "High activity + low purpose clarity",
+      "opportunity_links": [
+        "Purpose Friction",
+        "Direction Friction"
+      ],
+      "narrative_keywords": [
+        "purpose",
+        "values",
+        "life design",
+        "meaningful money"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Keep practical; avoid sounding philosophical or moralistic.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 34
+      }
+    },
+    {
+      "attribute_id": "ATTR_INTENTIONALITY",
+      "display_name": "Intentionality",
+      "category": "Decision & Execution",
+      "canonical_definition": "Degree to which financial choices are made deliberately and in alignment with priorities rather than by habit, pressure, or drift.",
+      "why_it_matters": "Intentionality is central to the FFQ philosophy of behaviour over status.",
+      "derived_from_questions": [
+        "Q5",
+        "Q9",
+        "Q14",
+        "Q23"
+      ],
+      "derived_from_followups": [
+        "Spending, allocation and purpose follow-ups"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Financial Identity",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_PURPOSE_ORIENTATION",
+        "ATTR_RESOURCE_ALLOCATION"
+      ],
+      "contradiction_links_text": "Says priorities matter + money drifts",
+      "opportunity_links": [
+        "Purpose Friction",
+        "Lifestyle Friction"
+      ],
+      "narrative_keywords": [
+        "intentional",
+        "deliberate",
+        "aligned",
+        "not random"
+      ],
+      "crm_value": "High",
+      "developer_notes": "A key cross-pillar construct; avoid duplicate synonyms in code.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 35
+      }
+    },
+    {
+      "attribute_id": "ATTR_FINANCIAL_AGENCY",
+      "display_name": "Financial Agency",
+      "category": "Financial Psychology",
+      "canonical_definition": "Belief and behaviour that the respondent can influence financial outcomes through choices, ownership, and action, even when circumstances are difficult.",
+      "why_it_matters": "Agency is one of the strongest predictors of change readiness and long-term improvement.",
+      "derived_from_questions": [
+        "Q24",
+        "Q17",
+        "Q18"
+      ],
+      "derived_from_followups": [
+        "Ownership barriers",
+        "Influence source follow-up"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "Financial Identity",
+        "Behaviour Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_EXECUTION_DISCIPLINE"
+      ],
+      "contradiction_links_text": "High ownership + avoidance",
+      "opportunity_links": [
+        "Agency Friction",
+        "Accountability Friction"
+      ],
+      "narrative_keywords": [
+        "ownership",
+        "control",
+        "can shape future",
+        "responsibility"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Do not shame low agency; it may reflect hardship, debt or overwhelm.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 36
+      }
+    },
+    {
+      "attribute_id": "ATTR_ACCOUNTABILITY",
+      "display_name": "Accountability",
+      "category": "Readiness",
+      "canonical_definition": "Willingness to accept appropriate responsibility for financial decisions, progress, follow-through, and improvement.",
+      "why_it_matters": "Accountability determines whether insight becomes action.",
+      "derived_from_questions": [
+        "Q18",
+        "Q20",
+        "Q24"
+      ],
+      "derived_from_followups": [
+        "Action support",
+        "Ownership barriers"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "Behaviour Engine",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_EXECUTION_DISCIPLINE"
+      ],
+      "contradiction_links_text": "High agency + low follow-through",
+      "opportunity_links": [
+        "Accountability Friction",
+        "Execution Friction"
+      ],
+      "narrative_keywords": [
+        "accountability",
+        "responsibility",
+        "ownership in action"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Used heavily in readiness and PFA habit loops.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 37
+      }
+    },
+    {
+      "attribute_id": "ATTR_AWARENESS",
+      "display_name": "Awareness",
+      "category": "Readiness",
+      "canonical_definition": "Ability to recognise current financial patterns, gaps, strengths, and areas requiring attention.",
+      "why_it_matters": "Awareness is the first stage of behaviour change.",
+      "derived_from_questions": [
+        "Q1",
+        "Q2",
+        "Q8",
+        "Q14",
+        "Q18",
+        "Q24"
+      ],
+      "derived_from_followups": [
+        "Not sure responses",
+        "Awareness gaps"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "Narrative Engine",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_REFLECTION_HABIT",
+        "ATTR_LEARNING_ORIENTATION"
+      ],
+      "contradiction_links_text": "Not sure across critical questions",
+      "opportunity_links": [
+        "Awareness Friction",
+        "Clarity Friction"
+      ],
+      "narrative_keywords": [
+        "awareness",
+        "recognition",
+        "seeing the pattern"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Not sure responses are strong awareness signals.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 38
+      }
+    },
+    {
+      "attribute_id": "ATTR_WILLINGNESS",
+      "display_name": "Willingness",
+      "category": "Readiness",
+      "canonical_definition": "Readiness to engage with financial improvement and consider meaningful behavioural change.",
+      "why_it_matters": "Willingness determines whether the report can translate into action.",
+      "derived_from_questions": [
+        "Q13",
+        "Q18",
+        "Q23",
+        "Q24"
+      ],
+      "derived_from_followups": [
+        "Future preference inputs",
+        "Change barriers"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "Narrative Engine",
+        "Lead Qualification"
+      ],
+      "user_visible": false,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_OPENNESS",
+        "ATTR_ACCOUNTABILITY"
+      ],
+      "contradiction_links_text": "Sees gap + unwilling to act",
+      "opportunity_links": [
+        "Readiness Friction"
+      ],
+      "narrative_keywords": [
+        "willingness",
+        "ready to engage",
+        "open to change"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "May be inferred from answers and CTA behaviour.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 39
+      }
+    },
+    {
+      "attribute_id": "ATTR_OPENNESS",
+      "display_name": "Openness",
+      "category": "Readiness",
+      "canonical_definition": "Willingness to learn, seek support, revisit assumptions, and consider new approaches without defensiveness.",
+      "why_it_matters": "Openness affects coaching, advisory conversion, and improvement speed.",
+      "derived_from_questions": [
+        "Q15",
+        "Q17",
+        "Q19",
+        "Q23"
+      ],
+      "derived_from_followups": [
+        "Advisor/context module",
+        "Future preference inputs"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "Lead Qualification",
+        "Narrative Engine"
+      ],
+      "user_visible": false,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_LEARNING_ORIENTATION",
+        "ATTR_TRUST_FILTER"
+      ],
+      "contradiction_links_text": "Needs help + rejects all support",
+      "opportunity_links": [
+        "Trust Friction",
+        "Learning Friction"
+      ],
+      "narrative_keywords": [
+        "openness",
+        "receptive",
+        "willing to learn"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Do not confuse healthy skepticism with low openness.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 40
+      }
+    },
+    {
+      "attribute_id": "ATTR_CAPACITY_FOR_CHANGE",
+      "display_name": "Capacity for Change",
+      "category": "Readiness",
+      "canonical_definition": "Practical ability to act on insights given current time, money, emotional bandwidth, family support, and complexity.",
+      "why_it_matters": "Even willing users may lack capacity without the right support system.",
+      "derived_from_questions": [
+        "Q18",
+        "Q20",
+        "Q24",
+        "Q8"
+      ],
+      "derived_from_followups": [
+        "Execution barriers",
+        "Income/debt constraints"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "PFA Tracking",
+        "Narrative Engine"
+      ],
+      "user_visible": false,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": false,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_ACCOUNTABILITY",
+        "ATTR_CASHFLOW_AWARENESS"
+      ],
+      "contradiction_links_text": "High willingness + low capacity",
+      "opportunity_links": [
+        "Capacity Friction",
+        "Execution Friction"
+      ],
+      "narrative_keywords": [
+        "capacity",
+        "bandwidth",
+        "practical ability to act"
+      ],
+      "crm_value": "High",
+      "developer_notes": "Important for CTA segmentation and PFA pacing.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 41
+      }
+    },
+    {
+      "attribute_id": "ATTR_LEARNING_ORIENTATION",
+      "display_name": "Learning Orientation",
+      "category": "Financial Psychology",
+      "canonical_definition": "Tendency to improve financial understanding, ask better questions, and seek clarity before acting.",
+      "why_it_matters": "Learning orientation reduces dependence on blind trust and improves decision quality.",
+      "derived_from_questions": [
+        "Q11",
+        "Q15",
+        "Q17",
+        "Q19"
+      ],
+      "derived_from_followups": [
+        "Financial literacy barriers",
+        "Trust/confidence modules"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Readiness Engine",
+        "Narrative Engine"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_OPENNESS",
+        "ATTR_DECISION_FILTER"
+      ],
+      "contradiction_links_text": "Low knowledge + high confidence",
+      "opportunity_links": [
+        "Knowledge Friction",
+        "Decision Friction"
+      ],
+      "narrative_keywords": [
+        "learning",
+        "clarity",
+        "asks questions",
+        "understands money"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Low knowledge should be treated as developmental, not failure.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 42
+      }
+    },
+    {
+      "attribute_id": "ATTR_ADAPTABILITY",
+      "display_name": "Adaptability",
+      "category": "Financial Psychology",
+      "canonical_definition": "Ability to adjust plans or decisions thoughtfully when life, markets, income, or responsibilities change.",
+      "why_it_matters": "Adaptability prevents rigidity and supports long-term relevance.",
+      "derived_from_questions": [
+        "Q10",
+        "Q13",
+        "Q20",
+        "Q21"
+      ],
+      "derived_from_followups": [
+        "Market response",
+        "Life/family changes"
+      ],
+      "primary_engine": "Behaviour Engine",
+      "secondary_engines": [
+        "Financial Age",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_REVIEW_DISCIPLINE",
+        "ATTR_EXECUTION_DISCIPLINE"
+      ],
+      "contradiction_links_text": "Rigid plan + changing circumstances",
+      "opportunity_links": [
+        "Adaptability Friction",
+        "Review Friction"
+      ],
+      "narrative_keywords": [
+        "adaptable",
+        "adjusts thoughtfully",
+        "flexible without panic"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Adaptive change should be separated from inconsistency.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 43
+      }
+    },
+    {
+      "attribute_id": "ATTR_BEHAVIOUR_CONSISTENCY",
+      "display_name": "Behaviour Consistency",
+      "category": "Meta Construct",
+      "canonical_definition": "Consistency between stated intentions, beliefs, decisions, and repeated financial behaviours across the assessment.",
+      "why_it_matters": "Consistency strengthens trust in outputs and reveals when contradictions matter.",
+      "derived_from_questions": [
+        "Q5",
+        "Q9",
+        "Q18",
+        "Q20",
+        "Q24"
+      ],
+      "derived_from_followups": [
+        "Cross-question contradiction rules"
+      ],
+      "primary_engine": "Contradiction Engine",
+      "secondary_engines": [
+        "Narrative Engine",
+        "Financial Identity",
+        "PFA Tracking"
+      ],
+      "user_visible": false,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_EXECUTION_DISCIPLINE",
+        "ATTR_INTENTIONALITY"
+      ],
+      "contradiction_links_text": "Claims and behaviour diverge",
+      "opportunity_links": [
+        "Consistency Friction",
+        "Execution Friction"
+      ],
+      "narrative_keywords": [
+        "consistency",
+        "alignment between intention and action"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Derived from patterns, not a single question.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 44
+      }
+    },
+    {
+      "attribute_id": "ATTR_FINANCIAL_MATURITY",
+      "display_name": "Financial Maturity",
+      "category": "Meta Construct",
+      "canonical_definition": "Overall behavioural maturity across resilience, control, wealth creation, future readiness, decision-making, and stewardship.",
+      "why_it_matters": "Financial maturity supports Financial Age and overall development framing.",
+      "derived_from_questions": [
+        "All Q1–Q24"
+      ],
+      "derived_from_followups": [
+        "All modules where applicable"
+      ],
+      "primary_engine": "Financial Age Engine",
+      "secondary_engines": [
+        "Narrative Engine",
+        "PFA Tracking",
+        "Archetype Logic"
+      ],
+      "user_visible": true,
+      "stability": "Semi-Stable",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "High",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_FIN_RESILIENCE",
+        "ATTR_FINANCIAL_AGENCY",
+        "ATTR_STAKEHOLDER_ALIGNMENT"
+      ],
+      "contradiction_links_text": "High score + maturity gaps",
+      "opportunity_links": [
+        "Maturity Friction"
+      ],
+      "narrative_keywords": [
+        "financial maturity",
+        "growth stage",
+        "behavioural age"
+      ],
+      "crm_value": "High",
+      "developer_notes": "This is an aggregate construct, not a replacement for FFQ score.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 45
+      }
+    },
+    {
+      "attribute_id": "ATTR_GROWTH_ORIENTATION",
+      "display_name": "Growth Orientation",
+      "category": "Meta Construct",
+      "canonical_definition": "Orientation toward improvement, learning, and constructive action after receiving financial insight.",
+      "why_it_matters": "Growth orientation influences how the user should be guided after the report.",
+      "derived_from_questions": [
+        "Q18",
+        "Q20",
+        "Q23",
+        "Q24"
+      ],
+      "derived_from_followups": [
+        "Waitlist interest",
+        "Action preferences"
+      ],
+      "primary_engine": "Readiness Engine",
+      "secondary_engines": [
+        "Narrative Engine",
+        "CTA Logic",
+        "PFA Tracking"
+      ],
+      "user_visible": true,
+      "stability": "Dynamic",
+      "pfa_trackable": true,
+      "behavioural_influence_weight": "Medium",
+      "used_in_financial_identity": true,
+      "used_in_financial_age": true,
+      "used_in_readiness": true,
+      "used_in_contradictions": true,
+      "used_in_opportunities": true,
+      "related_attribute_ids": [
+        "ATTR_WILLINGNESS",
+        "ATTR_OPENNESS"
+      ],
+      "contradiction_links_text": "Sees opportunities + avoids action",
+      "opportunity_links": [
+        "Readiness Friction",
+        "Action Friction"
+      ],
+      "narrative_keywords": [
+        "growth",
+        "improvement",
+        "next step",
+        "momentum"
+      ],
+      "crm_value": "Medium",
+      "developer_notes": "Useful for CTA personalization and PFA onboarding.",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Canonical_Attributes",
+        "row": 46
+      }
+    }
+  ],
+  "governance_rules": [
+    {
+      "rule_id": "GOV_CANON_VOCAB",
+      "rule_name": "Canonical Vocabulary Principle",
+      "canonical_rule": "Every behavioural concept in the FFQ ecosystem shall have one canonical name and one canonical definition. User-facing narratives may use synonyms, but internal logic, configuration, analytics, scoring, persistence, APIs and PFA tracking must reference only canonical attributes.",
+      "implementation_impact": "All systems reference Attribute ID, not free-text labels.",
+      "complexity": "Low",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Governance_Rules",
+        "row": 2
+      }
+    },
+    {
+      "rule_id": "GOV_DERIVED_INTEL",
+      "rule_name": "Derived Intelligence Principle",
+      "canonical_rule": "All high-level intelligence including Financial Identity, Financial Age, Readiness, Contradictions, Opportunities and PFA insights should be derived from canonical behavioural attributes rather than directly from raw question responses.",
+      "implementation_impact": "Questions measure behaviour; attributes interpret behaviour; engines synthesize intelligence.",
+      "complexity": "Medium",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Governance_Rules",
+        "row": 3
+      }
+    },
+    {
+      "rule_id": "GOV_CONFIG_DRIVEN",
+      "rule_name": "Configuration-Driven Principle",
+      "canonical_rule": "All business logic that may reasonably evolve over time should reside in configuration rather than application code wherever practical.",
+      "implementation_impact": "Backend executes config rather than encoding business rules directly.",
+      "complexity": "Medium",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Governance_Rules",
+        "row": 4
+      }
+    },
+    {
+      "rule_id": "GOV_COMPONENT_REUSE",
+      "rule_name": "Component Reusability Principle",
+      "canonical_rule": "Every user-facing output should be designed as a reusable component rendered across web, PDF, share cards, advisor views and PFA modules from a single source.",
+      "implementation_impact": "Reusable report components reduce future build duplication.",
+      "complexity": "Medium",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Governance_Rules",
+        "row": 5
+      }
+    },
+    {
+      "rule_id": "GOV_IMPLEMENTATION_PRACTICALITY",
+      "rule_name": "Implementation Practicality Principle",
+      "canonical_rule": "New principles or enhancements should only be recommended when implementation complexity is proportionate to value.",
+      "implementation_impact": "Prevents elegant but expensive ideas from expanding scope unnecessarily.",
+      "complexity": "Low",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Governance_Rules",
+        "row": 6
+      }
+    }
+  ],
+  "attribute_categories": [
+    {
+      "category": "Financial Behaviour",
+      "description": "Observable patterns in money management, protection, cashflow and resource handling.",
+      "primary_use": "Scoring, Behaviour Engine, PFA tracking",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Attribute_Categories",
+        "row": 2
+      }
+    },
+    {
+      "category": "Decision & Execution",
+      "description": "How the respondent evaluates, decides, acts and follows through.",
+      "primary_use": "Behaviour Engine, Contradictions, Readiness",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Attribute_Categories",
+        "row": 3
+      }
+    },
+    {
+      "category": "Financial Psychology",
+      "description": "Mindsets, confidence sources, trust filters and emotional/cognitive behaviours.",
+      "primary_use": "Narrative, Readiness, Financial Identity",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Attribute_Categories",
+        "row": 4
+      }
+    },
+    {
+      "category": "Wealth Behaviour",
+      "description": "Investment, protection, risk, portfolio and goal-linked wealth creation behaviours.",
+      "primary_use": "Financial Age, Opportunity Engine",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Attribute_Categories",
+        "row": 5
+      }
+    },
+    {
+      "category": "Stewardship",
+      "description": "Family, continuity, legacy, communication and shared decision behaviours.",
+      "primary_use": "Financial Stewardship, CRM, PFA",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Attribute_Categories",
+        "row": 6
+      }
+    },
+    {
+      "category": "Readiness",
+      "description": "Attributes that determine capacity and likelihood of meaningful change.",
+      "primary_use": "Readiness Engine, CTA Logic",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Attribute_Categories",
+        "row": 7
+      }
+    },
+    {
+      "category": "Meta Construct",
+      "description": "Aggregate constructs derived from multiple attributes, not direct question responses.",
+      "primary_use": "Financial Age, Identity, UXRB",
+      "source": {
+        "workbook": "FFQ_DESIGN_V3_Canonical_Attribute_Dictionary_CAD_v1.xlsx",
+        "sheet": "Attribute_Categories",
+        "row": 8
+      }
+    }
+  ]
+}

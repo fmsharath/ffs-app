@@ -1,0 +1,74 @@
+{
+  "$schema_version": "1.0",
+  "artifact_id": "contradiction_conditions_v1",
+  "artifact_version": "1.0.0",
+  "state": "recovery_draft_pending_ac_review",
+  "phase": 1,
+  "recovery_provenance": {
+    "recovered_at": "2026-06-16",
+    "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
+    "governance_amendment": "Artifact Recovery Amendment 2026-06-16 (Forward Compatible)",
+    "constitutional_sources": [
+      {"source": "backend/v3/config/rules_engine.json § contradiction_rules", "usage": "98 rules verbatim (92 Question-Level + 6 Cross-Question) with contradiction_rule_id, rule_type, trigger_questions, condition (prose), contradiction_label, canonical_attribute_ids, severity, output_audience, narrative_template, score_impact, source"},
+      {"source": "memory/ffq_v3_contradiction_conditions_backlog.md", "usage": "Mapping-spec backlog documenting the 92 Q-level rules pending structural translation"},
+      {"source": "backend/v3/services/contradiction_evaluator.py", "usage": "Sprint 4 evaluator — currently emits 6 Cross-Question rules; 92 Q-Level rules marked not_executable_pending_structured_condition"},
+      {"source": "backend/v3/config/gvd.json", "usage": "50 CVCs with expected_reflection_gaps_ordered (higher-order gap labels 'X ≠ Y', distinct taxonomy per GAP_FLN_001)"}
+    ]
+  },
+  "governance": {
+    "compatibility_class_at_activation": "Forward Compatible",
+    "compatibility_rationale": "Currently 6/98 rules executable via existing Sprint 4 Cross-Question evaluator. Activation expands executable coverage from 6 to 98 rules. Historical rows continue to serve unchanged (write-once). Older runtimes see the current 6-rule subset; newer runtimes see full 98. Public-contract additive only.",
+    "dependencies": {
+      "governed_upstreams": ["rules_engine_v1", "cad_v1"],
+      "engine_dependencies": [],
+      "downstream": ["reflection_gap_fln_mapping_v1 (contradiction firings feed reflection gaps)", "archetype_conditions_v1 (secondary_conditions reference contradictions)", "narrative_spec_v1 Section 5 Reflection Gaps (full-coverage variant unlocks on activation)"]
+    }
+  },
+  "rule_type_summary": {
+    "Question-Level": {"count": 92, "current_status": "not_executable_pending_structured_condition", "translation_required": true},
+    "Cross-Question": {"count": 6, "current_status": "executable_via_sprint4_evaluator", "translation_required": false}
+  },
+  "severity_summary": {"Medium": 94, "High": 4},
+  "structural_translation_required": {
+    "status": "pending_ac_authorship",
+    "scope": "92 Question-Level rules have condition field as FREE-TEXT prose (e.g. 'High score + Borrowing or credit as first fallback' for C001). Per AC 2026-06-15: no free-text interpreter permitted. AC must translate each into structured atoms.",
+    "prose_preserved_verbatim": true,
+    "translation_by_recovery_agent": "NOT ATTEMPTED — would be synthesis",
+    "atom_grammar_reference": "Reuse fln_identity_mapping_v1 + archetype_conditions_v1 atom vocabulary (attr_id/band, qid/op/value, contradiction_rule_id/fired, pillar/op/value, logical composers). Extension for qid/band operator pending archetype normalisation (GAP_ARCH_005 shared)."
+  },
+  "constitutional_invariants": [
+    "no_free_text_interpreter (AC 2026-06-15)",
+    "each_contradiction_rule_deterministic (same inputs → same fired state)",
+    "narrative_template_preserved_for_ainc_consumption (never generated)",
+    "score_impact_deterministic_or_null (per rule certification)"
+  ],
+  "output_contract": {
+    "canonical_output_key": "contradictions",
+    "canonical_output_shape_per_fired_rule": {"contradiction_rule_id": "string", "contradiction_label": "string", "severity": "string in {High, Medium}", "narrative_template": "string (preserved for AINC)"},
+    "forbidden": ["free-text interpretation at runtime", "invented contradiction IDs"]
+  },
+  "boot_invariants": [
+    "exactly_98_rules_in_catalog",
+    "every_contradiction_rule_id_matches_rules_engine.contradiction_rules_row",
+    "every_trigger_question_exists_in_question_catalog",
+    "every_canonical_attribute_id_exists_in_cad",
+    "every_severity_in_{High, Medium}",
+    "structural_condition_present_for_every_rule_before_activation (once GAP_CON_001 resolved)"
+  ],
+  "pending_ac_authorship_summary": {
+    "gaps_requiring_ac_input": [
+      {"gap_id": "GAP_CON_001", "gap_title": "Structural translation of 92 Question-Level rules (free-text → atom grammar)", "detail": "The largest translation surface of any recovery. 92 rules each with prose condition. AC must translate each into atoms. Recommend batch approval per severity or per canonical_attribute cluster.", "blocking": true},
+      {"gap_id": "GAP_CON_002", "gap_title": "Taxonomy bridge to GVD reflection-gap labels", "detail": "Coupled with GAP_FLN_001. GVD reflection_gaps use labels like 'Success ≠ Clarity'; rules_engine contradictions use labels like 'Perception-Behaviour Gap'. Per AC 2026-06-16 (fln_identity_mapping_v1 decisions): preserve BOTH taxonomies; future crosswalk artifact bridges them. This artifact remains source-faithful to rules_engine taxonomy.", "blocking": false},
+      {"gap_id": "GAP_CON_003", "gap_title": "score_impact certification per rule", "detail": "Each rule has a score_impact field. Whether score_impact modifies the deterministic pipeline output (violates write-once for pillar_scores?) OR is purely diagnostic requires AC clarification. If it modifies scores, activation impacts historical determinism.", "blocking": true},
+      {"gap_id": "GAP_CON_004", "gap_title": "GVD coverage completeness", "detail": "GVD certifies 2-3 reflection-gap labels per CVC. rules_engine has 98 contradiction rules. AC to confirm: (a) do GVD reflection-gap labels correspond to top-K fired contradictions; (b) what's the K; (c) which of the 98 rules should GVD extend to certify explicitly?", "blocking": true},
+      {"gap_id": "GAP_CON_005", "gap_title": "Q-band operator grammar extension (shared with archetype)", "detail": "Some prose conditions reference Qn with band labels. Shared with GAP_ARCH_005. Resolution feeds both artifacts.", "blocking": true},
+      {"gap_id": "GAP_CON_006", "gap_title": "Cross-Question rule provenance vs Sprint 4 evaluator", "detail": "6 Cross-Question rules are currently executable via services/contradiction_evaluator.py. Recovery must confirm: (a) the evaluator's fired logic matches the certified rule intent verbatim; (b) whether activation replaces the code-based evaluator with data-driven dispatch or coexists. AC decision required.", "blocking": false},
+      {"gap_id": "GAP_CON_007", "gap_title": "Batch translation cadence", "detail": "AC to specify: activate all 98 in one PR OR staged (e.g. Cross-Question first, then Q-Level in severity/attribute batches). Governance-guardrail 2026-06-16 permits independent releases but this artifact is inherently monolithic per the workflow doc.", "blocking": false}
+    ]
+  },
+  "certification_readiness_notes": {
+    "structural_readiness": "READY — 98-rule catalog + all metadata (severity, audience, canonical_attribute_ids, narrative_template) verbatim from rules_engine.json.",
+    "operational_readiness": "PARTIAL — 6/98 (Cross-Question) already executable in Sprint 4. 92/98 (Question-Level) blocked on GAP_CON_001 structural translation.",
+    "activation_readiness": "PENDING AC ruling on 5 blocking gaps (001, 003, 004, 005, plus scope of 001). Recommended activation cadence: (1) confirm existing 6 Cross-Question rules are correct; (2) translate 92 Q-Level rules in AC-defined batches; (3) coordinate GVD extension with archetype (GAP_ARCH_003) so both artifacts gain empirical coverage together."
+  }
+}

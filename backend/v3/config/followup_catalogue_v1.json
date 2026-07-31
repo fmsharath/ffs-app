@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "version": "0.1.0-scaffold",
+  "status": "SCAFFOLD",
+  "generated_at": "2026-07-23T00:00:00Z",
+  "generator": "e1-scaffold-only",
+  "engine_key": "financial_age_confidence",
+  "source_file": null,
+  "source_sha256": null,
+  "followups": [],
+  "governance_notes": {
+    "purpose": "Follow-up catalogue for Financial Age Confidence (Model A: Follow-Up Enrichment Signal).",
+    "activation_precondition_specs": [
+      "/app/memory/ffq_v3_financial_age_confidence_rule_spec.md",
+      "/app/memory/recovery_drafts/confidence_engine_spec_v1.draft.md"
+    ],
+    "authorship_required": [
+      "For each follow-up: applicable_when predicate (boolean over primary responses)",
+      "For each follow-up: completion_predicate (boolean over signal_value/signal_label)"
+    ],
+    "activation_status": "NOT_CERTIFIED",
+    "activation_reason": "Awaiting AC-authored follow-up catalogue and Confidence threshold table",
+    "downstream_blockers_when_active": {
+      "requires_thresholds_at": "financial_age_confidence_rule_v1.json (or rules_engine.json §confidence_rules) — not authored",
+      "requires_gvd_extension_r05": "GVD followup_snapshot per CVC — not authored"
+    }
+  },
+  "expected_followup_schema_example": {
+    "followup_id": "FU_Q1_S1",
+    "question_id": "Q1",
+    "slot": 1,
+    "applicable_when": {
+      "note": "boolean predicate over primary response snapshot; grammar per q_band_grammar_spec_v1"
+    },
+    "completion_predicate": {
+      "note": "boolean predicate over FollowupResponse.signal_value / signal_label"
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "$schema_version": "1.0",
+  "artifact_id": "narrative_spec_v1",
+  "narrative_spec_version": "1.0.0",
+  "state": "recovery_draft_ac_approved_certification_ready",
+  "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Approved as Recovery Draft only. FROZEN STATE remains until runtime activation.",
+    "conditions": [
+      "Compatibility class confirmed: Forward Compatible",
+      "Supersession of 7-block AINC scaffold approved; scaffold preserved for backward compatibility until activation",
+      "Mechanical derivations approved as 'recovered_derivation' — deterministic recovery decisions, NOT new constitutional rules; replaceable if certified constitutional source later defines them",
+      "All prose templates remain pending_ac_authorship — do not generate narrative wording",
+      "Structure, ordering, placeholders, dependencies, metadata may activate independently from prose",
+      "Runtime activation must wait until required prose content is certified",
+      "Final narrative reconciliation pass required after engine artifact recoveries complete"
+    ]
+  },
+  "recovery_provenance": {
+    "recovered_at": "2026-06-16",
+    "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
+    "governance_amendment": "Artifact Recovery Amendment 2026-06-16 (Forward Compatible)",
+    "constitutional_sources": [
+      {
+        "source": "ffq_v3_decisions.md",
+        "section": "K2. Section order — SPRINT 6 CANONICAL",
+        "usage": "9-section canonical result-page order (verbatim)"
+      },
+      {
+        "source": "ffq_v3_decisions.md",
+        "section": "K3. FFQ Score — DEMOTED TO SUPPORTING METRIC",
+        "usage": "Score visibility guardrails per section"
+      },
+      {
+        "source": "ffq_v3_decisions.md",
+        "section": "K1. Lead capture — post-value",
+        "usage": "CTA section positioning + gating semantics"
+      },
+      {
+        "source": "ffq_v3_decisions.md",
+        "section": "J3. Invariant tests — 5 layers",
+        "usage": "CRP integrity + AI boundary invariants (no AI-authored facts)"
+      },
+      {
+        "source": "ffq_v3_master_review.md",
+        "section": "5-layer architecture / Narrative Layer",
+        "usage": "AINC v2 receives CRP only; generates narrative artefacts; never modifies deterministic truth"
+      },
+      {
+        "source": "ffq_v3_master_review.md",
+        "section": "Sprint 6 pillar row",
+        "usage": "Confirms '10 narrative artefacts from CRP'; 9 sections + 1 identity-first share card = 10"
+      },
+      {
+        "source": "backend/v3/routes/ainc.py",
+        "section": "_NARRATIVE_BLOCKS scaffold (block taxonomy)",
+        "usage": "Existing block→canonical_output_keys wiring; retained where consistent with K2; superseded where K2 is canonical"
+      },
+      {
+        "source": "backend/v3/services/canonical_hash.py",
+        "section": "CANONICAL_OUTPUT_KEYS tuple",
+        "usage": "Authoritative list of canonical_outputs fields available for verbalisation"
+      }
+    ],
+    "supersession_notes": [
+      "Existing AINC scaffold in backend/v3/routes/ainc.py declares 7 blocks (opening/age_and_readiness/strengths/growth_edges/primary_fln/opportunities/closing). K2 mandates 9 sections. This recovery draft supersedes the scaffold's 7-block taxonomy with the K2 9-section canonical order. Scaffold block_keys are retained as internal aliases for backward-comparison during activation.",
+      "AINC scaffold was authored as a placeholder BEFORE K2 was located as constitutional. K2 supersedes."
+    ]
+  },
+  "governance": {
+    "compatibility_class_at_activation": "Forward Compatible",
+    "compatibility_rationale": "narrative_spec_v1 introduces a new set of AINC narrative-layer outputs. No historical canonical_outputs row is mutated. Older runtimes without AINC activation continue to serve fail-closed narrative (executable=false).",
+    "dependencies": {
+      "governed_upstreams": [
+        "cad_v1 (CANONICAL_OUTPUT_KEYS field authority)",
+        "rules_engine_v1 (deterministic canonical_outputs producer)"
+      ],
+      "engine_dependencies_for_full_prose": [
+        "financial_age_confidence_rule_v1 (for Section 4 Financial Age confidence label)",
+        "readiness_composite_rule_v1 (for Section 8 Behavioural Readiness composite state)",
+        "reflection_gap_fln_mapping_v1 (for Section 2 Financial Life Narrative Primary-FLN driver)",
+        "fln_identity_mapping_v1 (for Section 3 Financial Identity)",
+        "archetype_conditions_v1 (for Section 1 Mirror Statement archetype tag)",
+        "contradiction_conditions_v1 (for Section 5 Reflection Gaps full coverage)"
+      ],
+      "effective_class_note": "If ANY upstream engine is not yet activated, the corresponding narrative section MUST render its prose slot as pending_reason='dependency_unmet:<upstream>'. This is the fail-closed cascade rule inherited from the Hard Rules section of the workflow doc."
+    },
+    "post_activation_status_transition": "pending_artifact:narrative_spec → active (only on side-effect-free certification PASS)"
+  },
+  "canonical_render_payload_input": {
+    "declared_input": "v3_pipeline_runs.canonical_outputs (write-once, content-addressable via canonical_outputs_hash)",
+    "verification_contract": "Every AINC render call MUST verify canonical_outputs_hash via services.integrity_verifier.verify_pipeline_run_or_fail BEFORE emitting any prose. On mismatch, fail closed — no partial narrative.",
+    "ai_boundary_invariant": "AINC receives CRP only. Never modifies canonical_outputs. Never derives behavioural truth. Verbalisation only.",
+    "score_visibility_guardrail_K3": "FFQ Score MUST NOT appear in Section 1 (Mirror Statement), hero card, share card, primary takeaway, lead page, or primary CTA. Allowed only in Sections 2 (Financial Life Narrative), 6 (Strengths), 8 (Behavioural Readiness) as supporting metric context."
+  },
+  "artefacts": [
+    {
+      "artefact_id": "section_1_mirror_statement",
+      "block_key": "mirror_statement",
+      "section_position": 1,
+      "canonical_output_keys": ["financial_identity", "primary_fln", "archetype"],
+      "purpose_from_K2": "'This understands me' before 'This classified me.' Empathic mirror of the respondent's self, drawn from Identity + Primary FLN + Archetype tag.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "No verbatim mirror-statement prose template exists in constitutional sources. K2 states the purpose but does not provide the prose skeleton. AC must author 1..N templates keyed by (financial_identity_label × primary_fln_label × archetype_label). Recommended minimum coverage: full cartesian product of Identity × Primary FLN buckets."
+      },
+      "guardrails": [
+        "MUST NOT mention FFQ Score, pillar scores, or numeric outputs (K3).",
+        "MUST NOT use classification language ('you are a X'). Use mirroring language.",
+        "MUST render only if all three upstreams (financial_identity, primary_fln, archetype) are executable AND canonical_outputs_hash verifies. Otherwise: fail-closed with pending_reason='dependency_unmet:<earliest_unmet_upstream>'."
+      ]
+    },
+    {
+      "artefact_id": "section_2_financial_life_narrative",
+      "block_key": "financial_life_narrative",
+      "section_position": 2,
+      "canonical_output_keys": ["overall_ffq", "pillar_scores", "score_band", "behaviour_labels", "primary_fln"],
+      "purpose_from_K2": "The respondent's financial life described as a narrative arc — behavioural pattern + primary need + trajectory.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "No verbatim narrative-arc template exists. AC must author templates keyed by (score_band × primary_fln_label × top_pillar × bottom_pillar). K3 permits score reference in this section as supporting context, but not as the headline."
+      },
+      "guardrails": [
+        "FFQ Score allowed as supporting context; NEVER as headline.",
+        "MUST fold behaviour_labels into prose without listing them raw."
+      ]
+    },
+    {
+      "artefact_id": "section_3_financial_identity",
+      "block_key": "financial_identity",
+      "section_position": 3,
+      "canonical_output_keys": ["financial_identity"],
+      "purpose_from_K2": "Direct rendering of the canonical Financial Identity label + its constitutional description.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author 1 description per certified financial_identity label. The set of possible labels is defined by fln_identity_mapping_v1 (also pending recovery). Descriptions must be constitutional (drawn from Identity taxonomy in CAD/Constitution) — NOT synthesised."
+      },
+      "guardrails": [
+        "MUST render the exact canonical_outputs.financial_identity value verbatim as label.",
+        "MUST NOT invent alternative labels or synonyms.",
+        "MUST fail-closed if financial_identity output is executable=false."
+      ]
+    },
+    {
+      "artefact_id": "section_4_financial_age",
+      "block_key": "financial_age",
+      "section_position": 4,
+      "canonical_output_keys": ["financial_age", "financial_age_confidence"],
+      "purpose_from_K2": "Numeric Financial Age + confidence label (H/M/L). Framed as insight, not judgement.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author confidence-conditioned prose skeletons (H/M/L). Numeric age itself is rendered verbatim from canonical_outputs.financial_age. Prose contextualises the number based on confidence and age-vs-chronological delta if available."
+      },
+      "guardrails": [
+        "MUST render the exact age integer from canonical_outputs.financial_age.",
+        "MUST render the exact confidence label from canonical_outputs.financial_age_confidence.",
+        "MUST NOT compute or transform the age.",
+        "Fail-closed cascade: if financial_age_confidence engine is not activated, section renders pending_reason='dependency_unmet:financial_age_confidence_rule_v1'."
+      ]
+    },
+    {
+      "artefact_id": "section_5_reflection_gaps",
+      "block_key": "reflection_gaps",
+      "section_position": 5,
+      "canonical_output_keys": ["reflection_gaps", "contradictions"],
+      "purpose_from_K2": "Max 3 reflection gaps — surface areas where self-perception and behavioural evidence diverge.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author one prose skeleton per reflection_gap_type. reflection_gaps output shape from scoring_pipeline provides {gap_id, evidence, magnitude}. Contradictions supplement gaps. AC must author severity-conditioned framing."
+      },
+      "mechanically_derivable_constraints": {
+        "max_gaps_shown": 3,
+        "source": "K2 verbatim: 'Reflection Gaps (max 3)'"
+      },
+      "guardrails": [
+        "MUST cap displayed gaps at 3 (mechanically derived from K2).",
+        "MUST rank by magnitude descending.",
+        "MUST use non-judgmental framing (per J3 AI-boundaries).",
+        "Fail-closed cascade: if contradiction_conditions_v1 not yet activated, section renders 'partial coverage' variant (surface only reflection_gaps, omit contradictions)."
+      ]
+    },
+    {
+      "artefact_id": "section_6_strengths",
+      "block_key": "strengths",
+      "section_position": 6,
+      "canonical_output_keys": ["pillar_scores", "behaviour_labels", "score_band"],
+      "purpose_from_K2": "Strengths surfaced from top-performing pillars + positive behaviour labels.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author strength-framing prose keyed by top-pillar identity. Deterministic pillar ranking is available from pillar_scores; prose selection is templated by top-pillar name."
+      },
+      "mechanically_derivable_constraints": {
+        "top_n_pillars": 2,
+        "recovered_derivation": true,
+        "derivation_rationale": "K2 uses singular 'Strengths' section; existing scoring_pipeline emits 6 pillar_scores. Standard practice: surface top 2. Marked as mechanically derived from 'positive framing balance vs Section 5 Reflection Gaps (max 3)'.",
+        "ac_note_2026_06_16": "Approved as recovered_derivation, NOT elevated to constitutional rule. Replaceable if certified constitutional source later defines the top-N pillar count for Section 6."
+      },
+      "guardrails": [
+        "FFQ Score allowed as supporting context.",
+        "MUST surface at least 1 strength even at lowest score_band (behaviour_labels provide fallback)."
+      ]
+    },
+    {
+      "artefact_id": "section_7_opportunity_stack",
+      "block_key": "opportunity_stack",
+      "section_position": 7,
+      "canonical_output_keys": ["opportunities"],
+      "purpose_from_K2": "Opportunity Stack laid out as Immediate / Next / Later — 3 tiers.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author prose per opportunity_id + tier. Existing opportunity_engine emits opportunities with (opportunity_id, tier, rationale). AINC verbalises the tier framing + human-readable descriptor."
+      },
+      "mechanically_derivable_constraints": {
+        "tier_labels": ["Immediate", "Next", "Later"],
+        "source": "K2 verbatim: 'Opportunity Stack (Immediate / Next / Later)'"
+      },
+      "guardrails": [
+        "MUST render tier labels verbatim from K2.",
+        "MUST NOT invent new tiers or re-order.",
+        "Empty tier is rendered as pending_reason='no_opportunity_at_this_tier' (not fabricated)."
+      ]
+    },
+    {
+      "artefact_id": "section_8_behavioural_readiness",
+      "block_key": "behavioural_readiness",
+      "section_position": 8,
+      "canonical_output_keys": ["readiness", "behavioural_readiness", "behaviour_labels"],
+      "purpose_from_K2": "Behavioural Readiness — the respondent's readiness composite state as verbalised context.",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author prose per readiness composite state (states defined by readiness_composite_rule_v1). Behaviour_labels supplement the composite state with specific behavioural markers."
+      },
+      "guardrails": [
+        "MUST render exact readiness composite label from canonical_outputs.",
+        "Fail-closed cascade: if readiness_composite_rule_v1 not yet activated, section renders pending_reason='dependency_unmet:readiness_composite_rule_v1'.",
+        "FFQ Score allowed as supporting context."
+      ]
+    },
+    {
+      "artefact_id": "section_9_call_to_action",
+      "block_key": "call_to_action",
+      "section_position": 9,
+      "canonical_output_keys": ["lead_signals", "opportunities", "primary_fln"],
+      "purpose_from_K2": "CTA — post-value lead capture (K1: gating removed; CTA is post-value, always after Section 8).",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author CTA copy variants keyed by (primary_fln_label × lead_signal_severity). Sprint 6 K1 mandates 'always after value delivery' — CTA prose must reference specific value already delivered (recap 1..2 elements from Sections 3-7)."
+      },
+      "guardrails": [
+        "MUST NOT contain FFQ Score (K3 forbids in primary CTA).",
+        "MUST NOT gate content behind lead capture (K1: post-value, never pre-value).",
+        "MUST reference the respondent's Identity or Primary FLN in the CTA framing (K2 principle: 'this understands me')."
+      ]
+    },
+    {
+      "artefact_id": "share_card",
+      "block_key": "share_card",
+      "section_position": null,
+      "recovered_derivation": true,
+      "recovered_derivation_note": "share_card as the 10th artefact is mechanically derived from Sprint 6 mandate of '10 narrative artefacts' and K2's 9 sections (residual = 1). AC-approved 2026-06-16 as recovered_derivation, NOT constitutional rule. Replaceable if certified source later enumerates the 10 artefacts explicitly.",
+      "surface": "share_card_prose",
+      "canonical_output_keys": ["financial_identity", "primary_fln", "archetype"],
+      "purpose_from_master_review": "Sprint 6 mandate: 'Identity-first share card'. 10th narrative artefact per Sprint 6 pillar row ('10 narrative artefacts from CRP').",
+      "template_prose_slot": {
+        "status": "pending_ac_authorship",
+        "gap_description": "AC must author shareable prose (2-4 sentences) rendering the respondent's Identity + Primary FLN + Archetype. Distinct from Section 1 Mirror Statement — share card is outward-facing (viewable by third parties); Mirror Statement is inward-facing (for the respondent)."
+      },
+      "guardrails": [
+        "MUST NOT contain FFQ Score (K3 forbids on share card).",
+        "MUST NOT contain any PII.",
+        "MUST render the exact canonical_outputs.financial_identity label verbatim as hero.",
+        "MUST fail-closed if any of the three upstreams is executable=false."
+      ]
+    }
+  ],
+  "global_guardrails": [
+    "no_prose_substitution_on_fail_closed: If any block's underlying canonical_output is executable=false or missing, the block renders pending_reason with NO prose. NEVER fabricate.",
+    "verify_before_read: Every AINC render call verifies canonical_outputs_hash first (services.integrity_verifier). Mismatch = fail-closed 500 with canonical_outputs_integrity_violation.",
+    "no_ai_authored_facts: AINC MUST NOT compute, transform, or infer any canonical_output value. Verbalisation ONLY (J3 invariant).",
+    "score_visibility_K3: FFQ Score prohibited in Section 1, hero card, share card, primary takeaway, lead page, primary CTA. Permitted as supporting context in Sections 2, 6, 8 only.",
+    "deterministic_selection: When multiple prose variants match, selection MUST be deterministic — hashed on canonical_outputs_hash, not random."
+  ],
+  "pending_ac_authorship_summary": {
+    "total_prose_templates_needed": 10,
+    "by_artefact": {
+      "section_1_mirror_statement": "1..N templates by (identity × primary_fln × archetype); recommended: full cartesian",
+      "section_2_financial_life_narrative": "1..N templates by (score_band × primary_fln × top_pillar × bottom_pillar)",
+      "section_3_financial_identity": "1 description per certified Identity label (label set defined by fln_identity_mapping_v1)",
+      "section_4_financial_age": "3 confidence-conditioned skeletons (H / M / L)",
+      "section_5_reflection_gaps": "1 skeleton per reflection_gap_type + severity-conditioned framing",
+      "section_6_strengths": "1 prose skeleton per top-pillar label (6 pillar labels)",
+      "section_7_opportunity_stack": "1 prose per (opportunity_id × tier)",
+      "section_8_behavioural_readiness": "1 prose per readiness composite state (state set defined by readiness_composite_rule_v1)",
+      "section_9_call_to_action": "1 CTA variant per (primary_fln × lead_signal_severity)",
+      "share_card": "1 shareable prose per (identity × primary_fln)"
+    },
+    "cross_dependency_note": "5 of 10 artefacts have prose that depends on the certified label sets of yet-unrecovered engine artifacts (fln_identity_mapping_v1, readiness_composite_rule_v1, contradiction_conditions_v1). Full prose authorship can only complete AFTER those engines have their own recovered-and-certified label sets. narrative_spec_v1 can still be activated Phase 2 with block-level structure + guardrails locked; specific prose is added incrementally as upstream engines activate."
+  }
+}

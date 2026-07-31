@@ -30,7 +30,7 @@ export default function Header({ minimal = false }) {
           <Link
             to="/leaderboard"
             data-testid="header-leaderboard-link"
-            className="hidden sm:inline-flex items-center text-[#606D71] hover:text-[#0F1E47] font-medium transition-colors"
+            className="hidden sm:inline-flex items-center text-[#606D71] hover:text-[#C6A052] font-medium transition-colors"
           >
             Leaderboard
           </Link>
@@ -38,7 +38,7 @@ export default function Header({ minimal = false }) {
             <Link
               to="/quiz"
               data-testid="header-start-quiz"
-              className="inline-flex items-center rounded-full bg-[#0F1E47] text-white px-4 md:px-5 py-2 md:py-2.5 text-sm font-medium hover:bg-[#0F1E47]/90 transition-colors whitespace-nowrap"
+              className="inline-flex items-center rounded-full bg-[#0F1E47] text-[#C6A052] hover:text-[#0F1E47] hover:bg-[#C6A052] border border-[#C6A052] px-4 md:px-5 py-2 md:py-2.5 text-sm font-bold tracking-wide transition-colors whitespace-nowrap"
             >
               Take the test
             </Link>

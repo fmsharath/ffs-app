@@ -61,50 +61,91 @@ export default function Landing() {
     <div className="min-h-screen bg-[#F9F8F6]" data-testid="landing-page">
       <Header />
 
-      {/* HERO */}
-      <section className="relative px-6 md:px-12 pt-8 pb-24 md:pb-32 overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-[640px] h-[640px] rounded-full opacity-30 blur-3xl"
+      {/* HERO — luxury navy + gold flowing backdrop with glassmorphic content panel */}
+      <section className="relative px-5 sm:px-6 md:px-12 pt-6 sm:pt-8 pb-20 md:pb-32 overflow-hidden">
+        {/* Luxury flowing-curves backdrop (CSS-only, no AI image) */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden
+          style={{
+            zIndex: 0,
+            background:
+              "radial-gradient(140% 90% at 85% 15%, rgba(198,160,82,0.18) 0%, transparent 55%), radial-gradient(120% 80% at 5% 85%, rgba(15,30,71,0.12) 0%, transparent 60%), #F9F8F6",
+          }}
+        />
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.32] pointer-events-none"
+          style={{ zIndex: 0 }}
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="none"
+          aria-hidden
+        >
+          <defs>
+            <linearGradient id="ff-gold-flow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#C6A052" stopOpacity="0" />
+              <stop offset="55%" stopColor="#C6A052" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#C6A052" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="ff-navy-flow" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#0F1E47" stopOpacity="0" />
+              <stop offset="55%" stopColor="#0F1E47" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#0F1E47" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M -50 220 C 280 80, 620 360, 980 200 S 1500 420, 1600 280" stroke="url(#ff-gold-flow)" strokeWidth="1.4" fill="none" />
+          <path d="M -50 360 C 320 220, 680 520, 1040 340 S 1520 560, 1600 420" stroke="url(#ff-gold-flow)" strokeWidth="1" fill="none" />
+          <path d="M -50 560 C 360 420, 720 720, 1080 560 S 1520 760, 1600 620" stroke="url(#ff-navy-flow)" strokeWidth="1.2" fill="none" />
+          <path d="M -50 720 C 280 600, 640 880, 1020 720 S 1520 900, 1600 780" stroke="url(#ff-gold-flow)" strokeWidth="0.8" fill="none" />
+        </svg>
+        <div className="absolute -top-32 -right-32 w-[420px] sm:w-[640px] h-[420px] sm:h-[640px] rounded-full opacity-25 sm:opacity-30 blur-3xl"
              style={{ background: "radial-gradient(circle, #C6A052 0%, transparent 60%)" }} aria-hidden />
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 max-w-7xl mx-auto relative">
+        <div className="absolute -bottom-40 -left-32 w-[420px] sm:w-[560px] h-[420px] sm:h-[560px] rounded-full opacity-20 blur-3xl"
+             style={{ background: "radial-gradient(circle, #0F1E47 0%, transparent 60%)" }} aria-hidden />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 max-w-7xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="md:col-span-7"
+            className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#EFECE5] border border-[#D8D6D0] px-4 py-2 mb-8">
-              <Sparkles className="h-4 w-4 text-[#0F1E47]" strokeWidth={1.5} />
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#606D71]">
-                A Sharath Mascarenhas initiative
-              </span>
-            </div>
-            {/* HOOK — Option C: declarative, on-brand */}
+            {/* HOOK — bigger, brand-led (no personal name in hero) */}
             <h1
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-[#0F1E47] leading-[0.95]"
+              className="font-display font-black tracking-tight text-[#0F1E47] leading-[0.92]"
+              style={{ fontSize: "clamp(2.6rem, 8vw, 5.5rem)" }}
               data-testid="hero-heading"
             >
               Your income doesn't determine your financial
               {" "}
-              <em className="text-[#C6A052] not-italic" style={{ fontFamily: "Caveat, cursive", fontWeight: 600, fontSize: "1.15em", lineHeight: 0.9 }}>fitness</em>.
+              <em
+                className="text-[#C6A052] not-italic"
+                style={{ fontFamily: "Caveat, cursive", fontWeight: 600, fontSize: "1.12em", lineHeight: 0.9 }}
+              >
+                fitness
+              </em>.
               <br className="hidden sm:block" />
               {" "}Your habits do.
             </h1>
-            <p className="font-script text-xl md:text-2xl text-[#606D71] mt-3 italic">…from financial stress to financial success.</p>
+            <p className="font-script text-xl sm:text-2xl text-[#606D71] mt-3 italic">…from financial stress to financial success.</p>
 
-            {/* Curiosity strip — rotating tension line, sits between hero and CTA */}
+            {/* Curiosity strip — bigger, gold-led, centre-rail layout, taller pill */}
             <div
-              className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#0F1E47] text-[#F9F8F6] pl-4 pr-5 py-2.5 max-w-full"
+              className="mt-7 sm:mt-8 max-w-2xl rounded-2xl bg-[#0F1E47] text-[#F9F8F6] px-4 sm:px-5 py-3.5 sm:py-4 flex items-start sm:items-center gap-3 sm:gap-4 overflow-hidden"
               data-testid="curiosity-strip"
               aria-live="polite"
             >
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C6A052] shrink-0" />
-              <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#C6A052] shrink-0">Did you know</span>
+              <span className="hidden sm:inline-block text-[10px] uppercase tracking-[0.22em] font-black text-[#C6A052] shrink-0 self-center">
+                Did you know
+              </span>
+              <span className="sm:hidden inline-block text-[10px] uppercase tracking-[0.22em] font-black text-[#C6A052] shrink-0">
+                ★
+              </span>
+              <span className="hidden sm:block h-6 w-px bg-[#C6A052]/40 self-center" />
               <motion.span
                 key={curiosityIdx}
-                initial={{ opacity: 0, y: 4 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-sm md:text-[15px] font-medium truncate"
+                transition={{ duration: 0.55, ease: "easeOut" }}
+                className="text-[15px] sm:text-base md:text-lg font-semibold leading-snug flex-1"
                 data-testid="curiosity-line"
               >
                 {CURIOSITY_LINES[curiosityIdx]}
@@ -114,23 +155,35 @@ export default function Landing() {
             <p className="mt-6 md:mt-7 text-base md:text-xl text-[#606D71] max-w-xl leading-relaxed">
               The Financial Fitness Quotient is a 6-minute audit of how your money <em className="not-italic font-semibold text-[#0F1E47]">actually behaves</em> — across <span className="text-[#0F1E47] font-semibold">four dimensions</span>. Small blind spots compound silently; knowing yours is the cheapest fix you'll make this year.
             </p>
-            <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4">
+
+            <div className="mt-8 md:mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
               <Link
                 to="/quiz"
                 data-testid="hero-cta-start"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1E47] text-white px-7 md:px-8 py-3.5 md:py-4 font-medium hover:bg-[#0F1E47]/90 transition-colors"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0F1E47] text-[#C6A052] hover:bg-[#C6A052] hover:text-[#0F1E47] border-2 border-[#C6A052] px-7 md:px-9 py-3.5 md:py-4 font-bold tracking-wide transition-colors"
               >
                 Reveal My Score
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              <div className="inline-flex items-center gap-2 text-sm text-[#A1A39D]">
-                <Clock className="h-4 w-4" strokeWidth={1.5} />
-                6 minutes · No credit card · No bank access
+              {/* Trust badges — bold + gold-iconed, NOT greyed out */}
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5" data-testid="hero-trust-badges">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECE5] border border-[#D8D6D0] px-3 py-1.5 text-[11px] sm:text-xs font-bold text-[#0F1E47]">
+                  <Clock className="h-3.5 w-3.5 text-[#C6A052]" strokeWidth={2.2} />
+                  6 minutes
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECE5] border border-[#D8D6D0] px-3 py-1.5 text-[11px] sm:text-xs font-bold text-[#0F1E47]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#C6A052]" strokeWidth={2.2} />
+                  No bank access
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECE5] border border-[#D8D6D0] px-3 py-1.5 text-[11px] sm:text-xs font-bold text-[#0F1E47]">
+                  <Lock className="h-3.5 w-3.5 text-[#C6A052]" strokeWidth={2.2} />
+                  No credit card
+                </span>
               </div>
             </div>
 
             {/* Live social-proof strip */}
-            <div className="mt-10 md:mt-12 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] px-5 md:px-6 py-4" data-testid="social-proof-strip">
+            <div className="mt-10 md:mt-12 inline-flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3 rounded-2xl bg-[#EFECE5] border border-[#D8D6D0] px-4 sm:px-5 md:px-6 py-4 max-w-full" data-testid="social-proof-strip">
               <div>
                 <div className="font-display text-2xl md:text-3xl font-black text-[#0F1E47] leading-none">
                   {stats ? stats.total_assessments.toLocaleString() : "—"}
@@ -155,27 +208,59 @@ export default function Landing() {
             </div>
           </motion.div>
 
+          {/* RIGHT VISUAL — abstract brand panel (no photo background, no nationalist tones) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="md:col-span-5 relative"
+            className="lg:col-span-5 relative order-first lg:order-last"
           >
-            <div className="relative rounded-3xl overflow-hidden border border-[#D8D6D0] bg-[#EFECE5] aspect-[4/5]">
-              <img
-                src={HERO_BG_URL}
-                alt="Organic abstract"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#0F1E47]/40 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#F9F8F6]/95 backdrop-blur px-5 py-4 border border-[#D8D6D0]">
-                <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#A1A39D]">Sample score</div>
-                <div className="flex items-end justify-between mt-2">
-                  <div className="font-display text-5xl font-black text-[#0F1E47]">73<span className="text-2xl text-[#A1A39D]">/100</span></div>
-                  <div className="text-right">
-                    <div className="text-xs uppercase tracking-widest text-[#0F1E47] font-bold">Financially Fit</div>
-                    <div className="text-xs text-[#A1A39D] mt-1">+12 pts vs avg</div>
+            <div
+              className="relative rounded-3xl overflow-hidden border border-[#0F1E47]/20 aspect-[5/4] sm:aspect-[4/5] flex items-end p-5 sm:p-6"
+              style={{
+                background: "radial-gradient(120% 90% at 10% 10%, #1B2E5E 0%, #0F1E47 55%, #0A1430 100%)",
+              }}
+            >
+              {/* Decorative gold rings */}
+              <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full border border-[#C6A052]/30" aria-hidden />
+              <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full border border-[#C6A052]/20" aria-hidden />
+              <div className="absolute -bottom-20 -left-20 w-48 h-48 rounded-full opacity-25"
+                   style={{ background: "radial-gradient(circle, #C6A052 0%, transparent 60%)" }} aria-hidden />
+
+              {/* Sample score panel */}
+              <div className="relative rounded-2xl bg-[#F9F8F6]/95 backdrop-blur px-5 py-5 border border-[#C6A052]/30 w-full shadow-2xl shadow-[#0A1430]/40">
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C6A052]" />
+                  <div className="text-[10px] uppercase tracking-[0.22em] font-black text-[#C6A052]">Sample score</div>
+                </div>
+                <div className="flex items-end justify-between mt-3">
+                  <div className="font-display text-6xl sm:text-7xl font-black text-[#0F1E47] leading-none">
+                    73<span className="text-2xl text-[#A1A39D]">/100</span>
                   </div>
+                  <div className="text-right">
+                    <div className="text-[10px] uppercase tracking-[0.18em] text-[#0F1E47] font-black">Financially Fit</div>
+                    <div className="text-[11px] text-[#C6A052] font-bold mt-1">+12 pts vs avg</div>
+                  </div>
+                </div>
+                <div className="mt-5 grid grid-cols-2 gap-2">
+                  {[
+                    { label: "Habits", value: 88, tone: "gold" },
+                    { label: "Preparedness", value: 75, tone: "navy" },
+                    { label: "Investing", value: 84, tone: "gold" },
+                    { label: "Mindset", value: 79, tone: "navy" },
+                  ].map((t) => (
+                    <div
+                      key={t.label}
+                      className={`rounded-lg px-3 py-2 text-xs flex items-center justify-between font-display font-bold ${
+                        t.tone === "gold"
+                          ? "bg-[#C6A052] text-[#0F1E47]"
+                          : "bg-[#0F1E47] text-[#C6A052]"
+                      }`}
+                    >
+                      <span>{t.label}</span>
+                      <span className="text-base">{t.value}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -205,8 +290,8 @@ export default function Landing() {
                 data-testid={`category-card-${c.label.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 <div className="flex items-start gap-5">
-                  <div className="h-14 w-14 rounded-2xl bg-[#0F1E47] flex items-center justify-center shrink-0">
-                    <c.icon className="h-7 w-7 text-[#F9F8F6]" strokeWidth={1.5} />
+                  <div className="h-14 w-14 rounded-2xl bg-[#0F1E47] flex items-center justify-center shrink-0 border border-[#C6A052]/40 shadow-[inset_0_0_0_1px_rgba(198,160,82,0.18)]">
+                    <c.icon className="h-7 w-7 text-[#C6A052]" strokeWidth={1.6} />
                   </div>
                   <div>
                     <h3 className="font-display text-2xl font-bold text-[#0F1E47]">{c.label}</h3>
@@ -229,10 +314,10 @@ export default function Landing() {
             <h2 className="font-display text-3xl md:text-5xl tracking-tight text-[#0F1E47] leading-tight">
               Built on proven<br />financial principles.
             </h2>
-            <p className="mt-6 text-base md:text-lg text-[#606D71] leading-relaxed">
+            <p className="mt-8 text-base md:text-lg text-[#606D71] leading-[1.8]">
               Behavioural finance. Emergency-planning frameworks. Long-term wealth resilience. We adapted the rigour of institutional financial planning into a 32-signal personal audit — calibrated for Indian household realities.
             </p>
-            <p className="mt-4 text-sm text-[#A1A39D] leading-relaxed">
+            <p className="mt-5 text-sm text-[#A1A39D] leading-[1.85]">
               The composite score is computed across four pillars, each weighted at 25%. Within each pillar, 8 questions probe distinct behavioural and structural signals. Every result includes the assumptions, the answer-grounded observations, and the confidence rating behind the number.
             </p>
           </motion.div>
@@ -274,11 +359,11 @@ export default function Landing() {
             <h2 className="font-display text-3xl md:text-5xl tracking-tight">
               The trust list.
             </h2>
-            <p className="mt-5 text-base md:text-lg text-[#EFECE5]/80 max-w-2xl leading-relaxed">
+            <p className="mt-3 text-base md:text-lg text-[#EFECE5]/80 max-w-2xl leading-relaxed">
               Most fintech tools become quietly extractive — your data becomes their product. We're built on the opposite premise.
             </p>
           </motion.div>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
             {[
               { icon: Lock,   title: "We don't ask for your bank login",                desc: "Not via Account Aggregator, not via screen-scraping. Period." },
               { icon: EyeOff, title: "We don't sell your data",                          desc: "Not to brokers, not to advertisers, not to insurance lead-gen networks." },
@@ -291,7 +376,7 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.07 }}
-                className="rounded-xl bg-[#F9F8F6]/[0.06] border border-[#F9F8F6]/15 px-5 py-5 backdrop-blur"
+                className="h-full rounded-xl bg-[#F9F8F6]/[0.06] border border-[#F9F8F6]/15 px-5 py-5 backdrop-blur flex"
                 data-testid={`trust-promise-${i}`}
               >
                 <div className="flex items-start gap-3.5">
@@ -409,18 +494,18 @@ export default function Landing() {
       </section>
 
       {/* FAQ / FINAL CTA */}
-      <section className="px-6 md:px-12 py-24 md:py-32" data-testid="final-cta">
+      <section className="px-6 md:px-12 py-20 md:py-24" data-testid="final-cta">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-display text-4xl md:text-6xl font-black tracking-tight text-[#0F1E47]">
             Ready to find out?
           </h2>
-          <p className="mt-6 text-lg text-[#606D71]">
+          <p className="mt-5 text-lg text-[#606D71]">
             Six minutes. No credit card. No bank access. Just a clear picture of where you actually stand — and where to go from here.
           </p>
           <Link
             to="/quiz"
             data-testid="final-cta-start"
-            className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#0F1E47] text-white px-10 py-5 text-lg font-medium hover:bg-[#0F1E47]/90 transition-colors"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0F1E47] text-white px-10 py-5 text-lg font-medium hover:bg-[#0F1E47]/90 transition-colors"
           >
             Reveal My Score
             <ArrowRight className="h-5 w-5" />
@@ -428,12 +513,17 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="px-6 md:px-12 py-10 border-t border-[#D8D6D0] flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#A1A39D]">
-        <div>© {new Date().getFullYear()} The Financial Fitness Quotient · A Sharath Mascarenhas initiative.</div>
-        <div className="flex items-center gap-4 md:gap-6">
-          <Link to="/privacy" className="hover:text-[#0F1E47]" data-testid="footer-privacy-link">Privacy & DPDP</Link>
-          <Link to="/leaderboard" className="hover:text-[#0F1E47]" data-testid="footer-leaderboard-link">Leaderboard</Link>
-          <Link to="/admin/login" className="hover:text-[#0F1E47]" data-testid="footer-admin-link">Admin</Link>
+      <footer className="px-6 md:px-12 pt-10 pb-8 border-t border-[#D8D6D0] text-sm text-[#A1A39D]" data-testid="site-footer">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>© {new Date().getFullYear()} The Financial Fitness Quotient · A Sharath Mascarenhas initiative.</div>
+          <div className="flex items-center gap-4 md:gap-6">
+            <Link to="/privacy" className="hover:text-[#0F1E47]" data-testid="footer-privacy-link">Privacy &amp; DPDP</Link>
+            <Link to="/leaderboard" className="hover:text-[#0F1E47]" data-testid="footer-leaderboard-link">Leaderboard</Link>
+            <Link to="/admin/login" className="hover:text-[#0F1E47]" data-testid="footer-admin-link">Admin</Link>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto mt-6 pt-5 border-t border-[#D8D6D0]/70 text-[11px] tracking-wide text-[#A1A39D]/90 text-center md:text-left" data-testid="footer-amfi-disclaimer">
+          MishMash Finserve · An AMFI Registered Mutual Fund Distributor. Mutual fund investments are subject to market risks; please read all scheme-related documents carefully.
         </div>
       </footer>
     </div>

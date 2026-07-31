@@ -1,0 +1,94 @@
+{
+  "$schema_version": "1.0",
+  "artifact_id": "financial_age_confidence_rule_v1",
+  "artifact_version": "1.0.0",
+  "state": "recovery_draft_pending_ac_review",
+  "phase": 1,
+  "recovery_provenance": {
+    "recovered_at": "2026-06-16",
+    "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
+    "governance_amendment": "Artifact Recovery Amendment 2026-06-16 (Forward Compatible)",
+    "constitutional_sources": [
+      {"source": "memory/ffq_v3_financial_age_confidence_rule_spec.md", "usage": "Full spec — problem statement, constitutional invariants, proposed rule schema, evidence-metric vocabulary, boot invariants"},
+      {"source": "backend/v3/config/rules_engine.json § financial_age_rules", "usage": "6 age-maturity components (AGE_RULE_001..006) + source_questions verbatim"},
+      {"source": "backend/v3/config/gvd.json", "usage": "4 certified age bands (AGE_001, AGE_002, AGE_003, AGE_005) with distribution 5/30/10/5; confidence distribution 30 HIGH / 20 MEDIUM; per-band 3-HIGH/2-MEDIUM pattern"},
+      {"source": "AC ruling 2026-06-15 (via spec doc)", "usage": "Age contract: {age: int, confidence: str} single integer + label, never range"}
+    ]
+  },
+  "governance": {
+    "compatibility_class_at_activation": "Forward Compatible",
+    "compatibility_rationale": "Enriches existing financial_age canonical output with confidence field (Sprint 3 already emits age score). No historical row mutated. Older runtimes see fail-closed stub for confidence.",
+    "dependencies": {
+      "governed_upstreams": ["rules_engine_v1.financial_age_rules (6 components)", "cad_v1 (ATTR definitions)", "Sprint 3 scoring_pipeline (age score + overall_ffq.valid_pillar_ratio)"],
+      "engine_dependencies": [],
+      "downstream_engines_this_unblocks": ["fln_identity_mapping_v1 confidence model (shared confidence semantics per AC 2026-06-16)", "narrative_spec_v1 Section 4 Financial Age"]
+    }
+  },
+  "age_component_catalog_from_rules_engine": {
+    "AGE_RULE_001": {"component": "Resilience Maturity", "canonical_attribute_ids": ["ATTR_FIN_RESILIENCE"], "source_questions": ["Q1","Q2","Q3","Q4"]},
+    "AGE_RULE_002": {"component": "Control Maturity", "canonical_attribute_ids": ["ATTR_FINANCIAL_MATURITY"], "source_questions": ["Q5","Q6","Q7","Q8"]},
+    "AGE_RULE_003": {"component": "Wealth Creation Maturity", "canonical_attribute_ids": ["ATTR_FINANCIAL_MATURITY"], "source_questions": ["Q9","Q10","Q11","Q12"]},
+    "AGE_RULE_004": {"component": "Future Readiness Maturity", "canonical_attribute_ids": ["ATTR_FINANCIAL_MATURITY"], "source_questions": ["Q13","Q14","Q15","Q16"]},
+    "AGE_RULE_005": {"component": "Decision Maturity", "canonical_attribute_ids": ["ATTR_DECISION_FILTER"], "source_questions": ["Q17","Q18","Q19","Q20"]},
+    "AGE_RULE_006": {"component": "Stewardship Maturity", "canonical_attribute_ids": ["ATTR_FINANCIAL_MATURITY"], "source_questions": ["Q21","Q22","Q23","Q24"]}
+  },
+  "age_band_catalog_from_gvd": {
+    "AGE_001": {"label": "Early", "gvd_cvc_count": 5, "confidence_distribution": {"HIGH": 3, "MEDIUM": 2}},
+    "AGE_002": {"label": "Developing", "gvd_cvc_count": 30, "confidence_distribution": {"HIGH": 18, "MEDIUM": 12}, "gvd_note": "Modal band — 60% of CVCs"},
+    "AGE_003": {"label": "Established", "gvd_cvc_count": 10, "confidence_distribution": {"HIGH": 6, "MEDIUM": 4}},
+    "AGE_004_missing": {"label_status": "MISSING FROM GVD", "gap_reference": "GAP_AGE_001 — AGE_004 band is unaccounted for; GVD skips from AGE_003 to AGE_005"},
+    "AGE_005": {"label": "Highly Intentional", "gvd_cvc_count": 5, "confidence_distribution": {"HIGH": 3, "MEDIUM": 2}}
+  },
+  "constitutional_invariants": [
+    "exactly_1_financial_age_and_exactly_1_confidence_label_per_assessment (spec doc L14)",
+    "confidence_describes_certainty_never_age_range (spec doc L15)",
+    "deterministic (spec doc L16 — same evidence snapshot → same confidence, always)",
+    "age_score_already_deterministic (Sprint 3; this artifact only adds confidence)"
+  ],
+  "rules_recovered_derivation_from_spec_doc": {
+    "recovery_note": "Rule structure is taken from the spec doc's PROPOSED schema (spec doc L22-49). Thresholds (0.83, 1.0) are candidate values from the spec, NOT verbatim-certified. Marked as recovered_derivation until AC confirms.",
+    "rules": [
+      {"confidence": "High", "condition_candidate": {"all_of": [{"evidence_metric": "valid_pillar_ratio", "op": ">=", "value": 1.0}, {"evidence_metric": "all_age_components_present", "op": "==", "value": true}]}, "status": "candidate_threshold_pending_ac_confirmation"},
+      {"confidence": "Medium", "condition_candidate": {"all_of": [{"evidence_metric": "valid_pillar_ratio", "op": ">=", "value": 0.83}]}, "status": "candidate_threshold_pending_ac_confirmation"},
+      {"confidence": "Low", "condition_candidate": "default", "status": "candidate_pending_gap_age_002_resolution"}
+    ],
+    "evaluation_order_candidate": ["High", "Medium", "Low"]
+  },
+  "evidence_metric_vocabulary": {
+    "verbatim_from_spec_doc_L52_58": {
+      "valid_pillar_ratio": "valid_pillar_count / total_pillar_count from Sprint 3 overall_ffq output",
+      "valid_age_component_count": "Count of financial_age_rules components with at least one non-N/A contributing question",
+      "all_age_components_present": "Boolean — every age component has ≥1 valid response",
+      "min_pillar_status": "Worst pillar status across all 6 pillars (VALID / INSUFFICIENT_INFORMATION)",
+      "na_count": "Total number of N/A responses in the snapshot"
+    }
+  },
+  "boot_invariants": [
+    "exactly_3_rules (one per confidence label)",
+    "last_rule_is_default",
+    "evaluation_order_is_permutation_of_High_Medium_Low",
+    "every_evidence_metric_referenced_exists_in_vocabulary",
+    "canonical_output_shape_matches_ac_contract"
+  ],
+  "output_contract": {
+    "canonical_output_key": "financial_age",
+    "canonical_output_shape": {"age_id": "string (e.g. 'AGE_002')", "age_label": "string (e.g. 'Developing')", "age_score": "int (from Sprint 3 deterministic)", "confidence": "string in {High, Medium, Low}"},
+    "note": "Age score + band already deterministic pre-activation; this artifact ADDS confidence."
+  },
+  "pending_ac_authorship_summary": {
+    "gaps_requiring_ac_input": [
+      {"gap_id": "GAP_AGE_001", "gap_title": "AGE_004 band missing from GVD", "detail": "GVD certifies AGE_001, AGE_002, AGE_003, AGE_005 (skips AGE_004). Rules_engine.financial_age_bands may define AGE_004; but GVD has 0 CVCs for it. AC must (a) extend GVD to include AGE_004 CVCs, (b) confirm AGE_004 is an intentional gap in the band ladder, or (c) drop AGE_004 from the band set.", "blocking": true},
+      {"gap_id": "GAP_AGE_002", "gap_title": "LOW confidence never certified in GVD", "detail": "0 LOW occurrences across 50 CVCs. Same pattern as Identity engine (GAP_IDENTITY_002). AC must confirm LOW as fallback default OR declare it unreachable/fail-closed. AC 2026-06-16 flagged this as the shared confidence model — this artifact is the OWNER per AC directive.", "blocking": true},
+      {"gap_id": "GAP_AGE_003", "gap_title": "Threshold values 0.83 and 1.0 not certified", "detail": "Spec doc proposes valid_pillar_ratio ≥ 1.0 → HIGH and ≥ 0.83 → MEDIUM. These are candidate values, not certified. AC must confirm or amend.", "blocking": true},
+      {"gap_id": "GAP_AGE_004", "gap_title": "Follow-up enrichment in confidence calculation", "detail": "Spec doc open Q1: 'Should confidence consider FOLLOW-UP enrichment evidence quality, or only score-path evidence?' AC selection required.", "blocking": true},
+      {"gap_id": "GAP_AGE_005", "gap_title": "AGE_005 auto-High rule", "detail": "Spec doc open Q2: 'Does AGE_005 (Highly Intentional) require confidence:High by definition?' GVD shows AGE_005 has same 3-HIGH/2-MEDIUM split as other bands, suggesting NO auto-High rule. AC to confirm.", "blocking": false},
+      {"gap_id": "GAP_AGE_006", "gap_title": "confidence:null vs LOW for very partial evidence", "detail": "Spec doc open Q3: floor is 'Low' vs engine emits null for insufficient evidence. AC selection required. Coupled with GAP_AGE_002.", "blocking": false},
+      {"gap_id": "GAP_AGE_007", "gap_title": "Shared confidence model authority", "detail": "AC 2026-06-16 assigned this artifact as owner of the shared confidence model. Identity engine (GAP_IDENTITY_001/002/006) defers to this artifact. On approval, this artifact's confidence output shape becomes the reference for Identity confidence too (or Identity remains confidence-free per AC decision on fln_identity_mapping_v1). AC to confirm scope.", "blocking": false}
+    ]
+  },
+  "certification_readiness_notes": {
+    "structural_readiness": "READY — 6 age components verbatim; 4 age bands from GVD (with AGE_004 gap); confidence distribution empirically observed; rule schema + evidence-metric vocabulary from spec doc verbatim.",
+    "operational_readiness": "BLOCKED — 4 blocking gaps (GAP_AGE_001, 002, 003, 004). GAP_AGE_002/007 coordinate with fln_identity_mapping_v1 which is already AC-approved.",
+    "activation_readiness": "PENDING AC resolution of 4 blocking gaps + confirmation of Forward Compatible class. On approval, this becomes the FIRST engine in the activation sequence (per revised recovery order 2026-06-16 and original locked activation order Age Confidence → Readiness → FLN → Identity → Archetype → Contradiction Conditions)."
+  }
+}

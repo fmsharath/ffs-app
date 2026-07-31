@@ -1,0 +1,220 @@
+{
+  "$schema_version": "1.0",
+  "artifact_id": "archetype_conditions_v1",
+  "artifact_version": "1.0.0",
+  "state": "recovery_accepted_activation_blocked_pending_structural_normalization_and_gvd_extension",
+  "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Phase 1 recovery approved. Activation deferred until (a) structural normalisation is certified, (b) GVD contains archetype-certified cases, (c) exactly-one resolution is empirically validated.",
+    "compatibility_class_confirmed": "Forward Compatible",
+    "governance_clarification_bound_2026_06_16": "Archetype is a PRESENTATION-LAYER engine only. Dependency chain: Readiness → Primary FLN → Identity → Archetype. Archetype never alters Identity, FLN, scores, or canonical behavioural truth. Consumes deterministic upstream outputs only.",
+    "gap_decisions": {
+      "GAP_ARCH_001_primary_conditions_translation": "Do NOT translate during recovery. Preserve prose verbatim as canonical source material. Structural atomisation is a SEPARATE governed normalisation step before activation.",
+      "GAP_ARCH_002_secondary_conditions_translation": "Same as GAP_ARCH_001. No inference or NLP translation permitted.",
+      "GAP_ARCH_003_no_gvd_coverage": "Option (c) approved: do NOT activate Archetype until GVD is extended with certified archetype outputs. Recovery may complete; activation remains blocked.",
+      "GAP_ARCH_004_tie_break": "First recover structural rule set. Tie-break policy becomes its OWN governed artifact/appendix if multiple rules can legitimately fire. Until then, ambiguous evaluation MUST fail closed with reason='ambiguous_archetype_resolution'.",
+      "GAP_ARCH_005_q_band_semantics": "Extend atom grammar rather than interpreting prose. Introduce a governed band operator (or equivalent normalised representation) during structural normalisation. This is normalisation, not behavioural invention.",
+      "GAP_ARCH_006_multi_rule_firing": "Preserve constitutional principle: exactly ONE Archetype per assessment. If multiple rules fire before a certified resolver exists, fail closed. Do NOT invent precedence."
+    }
+  },
+  "recovery_provenance": {
+    "recovered_at": "2026-06-16",
+    "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
+    "governance_amendment": "Artifact Recovery Amendment 2026-06-16 (Forward Compatible)",
+    "constitutional_sources": [
+      {
+        "source": "memory/ffq_v3_archetype_conditions_spec.md",
+        "content_used": "8-archetype target, atom grammar reference, constitutional invariants, boot invariants, output contract",
+        "usage": "Structural skeleton — used AS-IS"
+      },
+      {
+        "source": "backend/v3/config/rules_engine.json § archetype_rules",
+        "content_used": "8 archetype rules: archetype_rule_id + archetype label + canonical_attribute_ids + primary_conditions (free-text) + secondary_conditions (free-text) + narrative_direction + crm_use + source",
+        "usage": "IDs + labels + canonical_attribute_ids extracted VERBATIM. primary/secondary_conditions are FREE-TEXT PROSE requiring structural translation (see GAP_ARCH_001)."
+      },
+      {
+        "source": "backend/v3/config/gvd.json",
+        "content_used": "expected_crp keys: primary_fln, secondary_flns, financial_identity, financial_age, readiness, behavioural_momentum, opportunity_stack, lead_signal, cta, mirror_theme, confidence",
+        "usage": "ZERO archetype coverage in GVD. NO CVC certifies archetype output. Surfaced as GAP_ARCH_003 — the largest gap of any recovery so far."
+      },
+      {
+        "source": "AC ruling 2026-06-15 (via spec doc L11 + L27)",
+        "content_used": "'No free-text interpreter is permitted'; 'Identity always wins over Archetype when forced to choose'",
+        "usage": "Verbatim governance rules"
+      }
+    ]
+  },
+  "governance": {
+    "compatibility_class_at_activation": "Forward Compatible",
+    "compatibility_rationale": "Introduces new canonical output `archetype`. No historical row mutated. Older runtimes see fail-closed stub. Public-contract addition only.",
+    "dependencies": {
+      "governed_upstreams": [
+        "cad_v1 (ATTR definitions used in structural conditions)",
+        "rules_engine_v1 (archetype_rules provenance; contradiction references in secondary_conditions)"
+      ],
+      "engine_dependencies": [
+        "fln_identity_mapping_v1 — Archetype coexists with Identity but does NOT consume Identity as input. On conflict, Identity wins (per AC 2026-06-15). Archetype and Identity engines run independently in parallel."
+      ]
+    }
+  },
+  "archetype_catalog": {
+    "ARCH_RULE_001": {"archetype_rule_id": "ARCH_RULE_001", "archetype_label": "Intentional Builder", "canonical_attribute_ids": ["ATTR_PURPOSE_ORIENTATION", "ATTR_FINANCIAL_AGENCY", "ATTR_EXECUTION_DISCIPLINE"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[0]"},
+    "ARCH_RULE_002": {"archetype_rule_id": "ARCH_RULE_002", "archetype_label": "Structured Wealth Builder", "canonical_attribute_ids": ["ATTR_RESOURCE_ALLOCATION", "ATTR_INVESTMENT_DISCIPLINE", "ATTR_PORTFOLIO_STRUCTURE"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[1]"},
+    "ARCH_RULE_003": {"archetype_rule_id": "ARCH_RULE_003", "archetype_label": "Prepared Guardian", "canonical_attribute_ids": ["ATTR_FIN_RESILIENCE", "ATTR_FINANCIAL_CONTINUITY", "ATTR_LEGACY_AWARENESS"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[2]"},
+    "ARCH_RULE_004": {"archetype_rule_id": "ARCH_RULE_004", "archetype_label": "Thoughtful Delegator", "canonical_attribute_ids": ["ATTR_DELEGATION_QUALITY", "ATTR_DECISION_GOVERNANCE", "ATTR_TRUST_FILTER"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[3]"},
+    "ARCH_RULE_005": {"archetype_rule_id": "ARCH_RULE_005", "archetype_label": "Overwhelmed Optimist", "canonical_attribute_ids": ["ATTR_FINANCIAL_CONFIDENCE", "ATTR_EXECUTION_DISCIPLINE", "ATTR_FINANCIAL_AGENCY"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[4]"},
+    "ARCH_RULE_006": {"archetype_rule_id": "ARCH_RULE_006", "archetype_label": "Reactive Navigator", "canonical_attribute_ids": ["ATTR_SPENDING_CONTROL", "ATTR_DECISION_FILTER", "ATTR_SELF_REGULATION"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[5]"},
+    "ARCH_RULE_007": {"archetype_rule_id": "ARCH_RULE_007", "archetype_label": "Direction Seeker", "canonical_attribute_ids": ["ATTR_PURPOSE_ORIENTATION", "ATTR_WILLINGNESS"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[6]"},
+    "ARCH_RULE_008": {"archetype_rule_id": "ARCH_RULE_008", "archetype_label": "Financial Isolate", "canonical_attribute_ids": ["ATTR_STAKEHOLDER_ENGAGEMENT", "ATTR_FINANCIAL_CONTINUITY", "ATTR_LEGACY_AWARENESS"], "gvd_cvc_count": 0, "source": "rules_engine.archetype_rules[7]"}
+  },
+  "constitutional_invariants": [
+    "exactly_1_archetype_per_assessment (spec doc L25)",
+    "identity_wins_over_archetype_on_conflict (AC 2026-06-15)",
+    "archetype_and_identity_may_coexist_when_not_conflicting (spec doc L26)",
+    "tie_break_policy_mandatory (spec doc L28)",
+    "no_free_text_interpreter (AC 2026-06-15 — matches C001-C092 governance wall)"
+  ],
+  "rules": [
+    {
+      "archetype_rule_id": "ARCH_RULE_001",
+      "archetype_label": "Intentional Builder",
+      "canonical_attribute_ids": ["ATTR_PURPOSE_ORIENTATION", "ATTR_FINANCIAL_AGENCY", "ATTR_EXECUTION_DISCIPLINE"],
+      "primary_conditions_prose": "High Purpose + High Agency + Medium/High Execution",
+      "primary_conditions_structured": {"status": "pending_ac_authorship", "gap_description": "Requires AC structural translation from free-text to atom grammar. Candidate translation preserved in prose field for AC reference."},
+      "secondary_conditions_prose": "No major contradiction in Q23/Q24",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"},
+      "narrative_direction_source": "rules_engine.archetype_rules[0].narrative_direction (preserved verbatim in rules_engine, not extracted here — AINC domain)"
+    },
+    {
+      "archetype_rule_id": "ARCH_RULE_002",
+      "archetype_label": "Structured Wealth Builder",
+      "canonical_attribute_ids": ["ATTR_RESOURCE_ALLOCATION", "ATTR_INVESTMENT_DISCIPLINE", "ATTR_PORTFOLIO_STRUCTURE"],
+      "primary_conditions_prose": "High Q9/Q11/Q12 + Medium/High Q10",
+      "primary_conditions_structured": {"status": "pending_ac_authorship"},
+      "secondary_conditions_prose": "Low allocation or decision friction absent",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"}
+    },
+    {
+      "archetype_rule_id": "ARCH_RULE_003",
+      "archetype_label": "Prepared Guardian",
+      "canonical_attribute_ids": ["ATTR_FIN_RESILIENCE", "ATTR_FINANCIAL_CONTINUITY", "ATTR_LEGACY_AWARENESS"],
+      "primary_conditions_prose": "High Resilience + High Continuity + High Stewardship",
+      "primary_conditions_structured": {"status": "pending_ac_authorship"},
+      "secondary_conditions_prose": "Strong Q1–Q4 and Q16/Q22",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"}
+    },
+    {
+      "archetype_rule_id": "ARCH_RULE_004",
+      "archetype_label": "Thoughtful Delegator",
+      "canonical_attribute_ids": ["ATTR_DELEGATION_QUALITY", "ATTR_DECISION_GOVERNANCE", "ATTR_TRUST_FILTER"],
+      "primary_conditions_prose": "Advisor involved + High engagement/decision governance",
+      "primary_conditions_structured": {"status": "pending_ac_authorship"},
+      "secondary_conditions_prose": "Low disengagement contradictions",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"}
+    },
+    {
+      "archetype_rule_id": "ARCH_RULE_005",
+      "archetype_label": "Overwhelmed Optimist",
+      "canonical_attribute_ids": ["ATTR_FINANCIAL_CONFIDENCE", "ATTR_EXECUTION_DISCIPLINE", "ATTR_FINANCIAL_AGENCY"],
+      "primary_conditions_prose": "Medium confidence + Low execution or agency",
+      "primary_conditions_structured": {"status": "pending_ac_authorship"},
+      "secondary_conditions_prose": "Several cause-discovery barriers selected",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"}
+    },
+    {
+      "archetype_rule_id": "ARCH_RULE_006",
+      "archetype_label": "Reactive Navigator",
+      "canonical_attribute_ids": ["ATTR_SPENDING_CONTROL", "ATTR_DECISION_FILTER", "ATTR_SELF_REGULATION"],
+      "primary_conditions_prose": "Low control + Low decision filter + Low execution",
+      "primary_conditions_structured": {"status": "pending_ac_authorship"},
+      "secondary_conditions_prose": "High social/emotional triggers",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"}
+    },
+    {
+      "archetype_rule_id": "ARCH_RULE_007",
+      "archetype_label": "Direction Seeker",
+      "canonical_attribute_ids": ["ATTR_PURPOSE_ORIENTATION", "ATTR_WILLINGNESS"],
+      "primary_conditions_prose": "Low Q14/Q23 + Medium willingness",
+      "primary_conditions_structured": {"status": "pending_ac_authorship"},
+      "secondary_conditions_prose": "Purpose and goal clarity gaps",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"}
+    },
+    {
+      "archetype_rule_id": "ARCH_RULE_008",
+      "archetype_label": "Financial Isolate",
+      "canonical_attribute_ids": ["ATTR_STAKEHOLDER_ENGAGEMENT", "ATTR_FINANCIAL_CONTINUITY", "ATTR_LEGACY_AWARENESS"],
+      "primary_conditions_prose": "Low Q21/Q22/Q16",
+      "primary_conditions_structured": {"status": "pending_ac_authorship"},
+      "secondary_conditions_prose": "Stakeholder exclusion or no continuity",
+      "secondary_conditions_structured": {"status": "pending_ac_authorship"}
+    }
+  ],
+  "tie_break_policy": {
+    "status": "pending_ac_authorship",
+    "gap_description": "Spec doc L28/L38 mandate deterministic tie-break. Candidates: (A) lowest archetype_rule_id wins; (B) secondary_conditions strictness; (C) rank by count of primary_conditions atoms fired. AC selection required."
+  },
+  "atom_grammar_reference": "Reuse contradiction_conditions vocabulary + fln_identity_mapping_v1 atom table (attr_id/band, qid/op/value, contradiction_rule_id/fired, pillar/op/value, logical composers).",
+  "boot_invariants": [
+    "exactly_8_rules (spec doc L65)",
+    "every_archetype_rule_id_matches_rules_engine.archetype_rules_row (provenance preservation, spec doc L66)",
+    "every_attr_id_exists_in_cad (spec doc L67)",
+    "every_contradiction_rule_id_referenced_exists_in_rules_engine.contradiction_rules (spec doc L68)",
+    "tie_break_policy_non_empty (spec doc L69)",
+    "snapshot_produces_exactly_one_archetype_or_fail_closed (spec doc L70)"
+  ],
+  "output_contract": {
+    "canonical_output_key": "archetype",
+    "canonical_output_shape": {
+      "archetype_rule_id": "string (e.g. 'ARCH_RULE_001')",
+      "archetype_label": "string (e.g. 'Intentional Builder')"
+    },
+    "canonical_over_identity_rule": "REVERSED: Identity wins over Archetype on conflict (AC 2026-06-15). Archetype is the communication layer; Identity is the canonical behavioural truth.",
+    "forbidden": ["multiple archetypes", "zero archetype (fail-closed instead)", "tied archetype (deterministic tie-break required)", "free-text interpretation"]
+  },
+  "pending_ac_authorship_summary": {
+    "gaps_requiring_ac_input": [
+      {
+        "gap_id": "GAP_ARCH_001",
+        "gap_title": "Structural translation of 8 primary_conditions (free-text → atom grammar)",
+        "detail": "All 8 archetype rules have primary_conditions as free-text prose (e.g. 'High Purpose + High Agency + Medium/High Execution'). Per AC 2026-06-15 no free-text interpreter permitted. AC must translate each into structured atoms. Prose preserved verbatim in draft for AC reference during translation.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_ARCH_002",
+        "gap_title": "Structural translation of 8 secondary_conditions",
+        "detail": "Same as GAP_ARCH_001 for secondary_conditions.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_ARCH_003",
+        "gap_title": "GVD coverage = 0 (no CVC certifies archetype output)",
+        "detail": "This is the largest coverage gap of any recovery. GVD `expected_crp` does not include an archetype field across 50 CVCs. AC must decide: (a) author GVD extensions (add archetype to CVCs — governed CVC extension), (b) proceed to activate archetype without empirical validation (risk: silent drift), (c) defer archetype activation until GVD is extended. Recommend (a) or (c).",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_ARCH_004",
+        "gap_title": "Tie-break policy specification",
+        "detail": "Same pattern as prior artifacts. Candidates A/B/C enumerated.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_ARCH_005",
+        "gap_title": "Q-question band semantics (e.g. 'High Q9/Q11/Q12')",
+        "detail": "Some primary_conditions reference raw Q-scores (Q9, Q10, Q11, Q12, Q14, Q16, Q21, Q22, Q23, Q24) with band labels ('High'/'Medium'/'Low'). The atom grammar supports qid/op/value (numeric), not qid/band. AC must decide: (a) extend atom grammar to accept qid/band, (b) require translation via ATTR mapping (Qn → ATTR_X band), (c) hybrid.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_ARCH_006",
+        "gap_title": "Multi-rule firing semantics",
+        "detail": "Spec doc L75 open question: 'if 2+ archetypes pass primary_conditions, does secondary_conditions discriminate, then tie_break_policy?' AC selection required.",
+        "blocking": false
+      }
+    ]
+  },
+  "certification_readiness_notes": {
+    "structural_readiness": "READY — 8-rule catalog + labels + canonical_attribute_ids + prose primary/secondary conditions all recovered from rules_engine.json verbatim.",
+    "operational_readiness": "BLOCKED — 5 blocking gaps. GAP_ARCH_001+002+005 require AC translation of 16 free-text conditions. GAP_ARCH_003 (0 GVD coverage) is unique to this artifact and materially weakens the empirical validation surface.",
+    "activation_readiness": "PENDING AC ruling on all 5 blocking gaps + confirmation of Forward Compatible class + approval of this draft. Note: unlike FLN and Identity, activation lacks GVD signal — post-activation regression will not surface archetype-specific drift automatically."
+  }
+}

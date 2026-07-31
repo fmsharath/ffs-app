@@ -1,147 +1,70 @@
-# The Financial Fitness Quotient
-A Sharath Mascarenhas initiative · Tagline: "Measure the strength of your financial life."
+# FFQ V3 — Product Requirements Document
 
-## Stack
-FastAPI + React (CRA) + MongoDB. Resend for lead emails. JWT cookie auth (admin). jsPDF + html2canvas for downloadable artifacts.
+> ## 🧊 RC-1 FEATURE FREEZE · ACTIVE (Product Validation Mode)
+> **Effective 2026-07-24 · lifts on the exit criteria in `memory/rc1/RC1_48HR_MONITORING.md §6`.**
+>
+> **Scope during freeze:** production deployment, env configuration, Resend SPF/DKIM/DMARC verification, 48-hour production monitoring, feedback capture in `RC1_FEEDBACK_LOG.md`, **internal validation dashboard at `GET /api/v3/dashboard`** (operational instrumentation only).
+>
+> **NOT permitted during freeze:** RC-2, Financial Age Confidence activation, FLN, Archetypes, Timeline, CRM integrations, user-facing UX enhancements. All requests get logged in `RC1_FEEDBACK_LOG.md §5-6` and deferred.
+>
+> **Emergency-patch triggers (integrity, data loss, security, deliverability collapse, boot failure, non-determinism) — see `RC1_48HR_MONITORING.md §5`.**
 
-## Implemented (Dec 2025 → Feb 2026)
+## Original problem statement
 
-### Feb 2026 — "No-paid-deps" feature pass (iter 6)
-Built every brainstorm-list item that doesn't require new paid third-party services:
-- **Cost-of-Status-Quo Calculator** on Results — projected lakhs of wealth lost over 10–25y horizon (age-bracket-aware) if user doesn't act on their top gaps. Pure SIP FV math at 12% CAGR. Loss-aversion conversion lever.
-- **Advisor Brief PDF** — 1-page jsPDF download labelled "Bring this to your advisor". Lean summary: client + score + level + 4 pillars + top 3 gaps + cost-of-status-quo + strength/blocker. Designed as a hand-off artefact.
-- **Public Archetype pages** — new `/archetype/:slug` route (visionary, steady_builder, cautious_saver, bold_investor, aspirant, drifter). SEO-friendly with hero, live aggregate stats (population %, avg score, count), famous traits, common habits, growth edge, CTA. Compounding organic-search asset.
-- **Archetype Twin Match card** on Results — anonymised closest peer by Euclidean distance on the 4-pillar score vector. Lazy-loaded after main result. Privacy-stripped output: age + profession + score + archetype + similarity %.
-- **Personality-driven UI theming** — subtle archetype-specific background tint on Results page root (`data-archetype` attribute + CSS gradient). Calm, never loud.
-- **Foundation Trust on Landing** (Cluster 🅰 finally landed):
-  - "Built on proven financial principles" methodology section with 4 pillar weight cards (each 25%)
-  - "What we don't do" trust list (4 promises: no bank login, no data sale, no commissions, DPDP deletion)
-  - **Founder Note from Sharath Mascarenhas** (Cluster 🅲 partial) — personal "why I built this"
-- New endpoints: `GET /api/v1/archetypes`, `GET /api/v1/archetypes/{id}`, `GET /api/v1/results/{id}/twin`
-- New client event: `advisor_brief_downloaded` (whitelisted)
-- Fix: derive_cost_of_status_quo age-bracket horizon mapping (was using broken startswith()) → now explicit set membership with en-dash + ASCII hyphen normalisation
+Re-platform the "Financial Fitness Quotient" (FFQ) app to a deterministic, governed system (FFQ-DESIGN-V3). App functions as a viral acquisition engine for an advisory practice. V3 requires strict separation of concerns: Truth Layer (CAD), Compute Layer (Rules Engine), and Narrative Layer (AINC). AI is ONLY allowed to verbalize pre-calculated deterministic outputs, never to derive behavioural truth. V3 builds alongside live V1 under `/v3/*` namespaces (zero disruption).
 
-### Feb 2026 — Conversion polish pass (Landing hook + CTA microcopy + live social proof)
-Light copy / 1 new endpoint. Sits on existing data — no schema changes.
-- **Hero hook** (option C, on-brand declarative): "Your income doesn't determine your financial fitness. Your habits do." Caveat-script accent on the word *fitness*.
-- **Rotating curiosity strip** above the body copy — "Did you know · High earners often score lower than expected" (rotates through 6 lines every 4.5s with fade-in motion).
-- **Live social-proof strip** — "77+ dossiers generated · 68/100 avg · +73 this week". Pulled from new `GET /api/v1/stats/public` endpoint (total_assessments + average_score + this_week_count).
-- **CTA microcopy upgrade** — `Start the free test` → **Reveal My Score** (hero + final CTA); `Begin the test` → **Reveal My Score** (Quiz name step); `Get my score` → **Generate My Financial Dossier** (profile submit); `Get your score` (share section) → **Analyze My Financial Fitness**.
-- **Stakes / loss-aversion thread** — body copy reframed: "audit of how your money *actually behaves*", "Small blind spots compound silently — knowing yours is the cheapest fix you'll make this year."
-- **Profile step reframe** — "Where should we send your scorecard?" → "Where should we send your dossier?" with body explaining the dossier contents.
+## Governance rules
 
-### Feb 2026 — Viral hooks pass (4 high-virality identity surfaces + 4th Wrapped slide)
-All five additions sit on top of existing scoring data — no new inputs from users:
-- **Rarity badge** on the score card — `Pioneer` (with disclaimer) when <50 leads; `~X% share your profile` (archetype + age-bracket combo) when ≥50.
-- **Wealth Superpower** card (gold) — branded label per highest-scoring pillar ≥60: Cashflow Conductor · Compounding Engine · Long-Term Compounder · Debt Sniper · Resilience Architect · Steady Hand · Future Cartographer. Null if no pillar ≥60 (we don't fabricate strengths).
-- **Hidden Wealth Blocker** card (navy) — re-frames the #1 `gap`-severity Specific Observation as "What's secretly slowing your wealth".
-- **Behavioural Contradictions** card — detects up to 2 cross-pillar mismatches (e.g. "You spend with discipline daily — but invest cautiously long-term"). 8 detection rules. Sticky because each captures a strength + gap in one observation.
-- **Wrapped 4th slide** — "Insight Trifecta" bundling Superpower + Hidden Blocker + Contradiction. Wrapped download badge updated to "4 slides".
-- **Referral tier scaffold** (no UI) — `referral_tier` field on results. free → bronze (2+) → silver (5+) → gold (10+). Uses unbounded `count_documents` for accurate gold detection. Foundation for future entitlements/unlocks.
-- **Backfill block** in GET /results enriches legacy leads with the 3 new derivation fields on-the-fly so existing leads benefit without DB writes.
+- **NO invented behavioural conclusions** — ALL prose from certified deterministic engines.
+- **FROZEN STATE** — engine drafts stay in `/memory/recovery_drafts/` until AC commands Phase 2 activation.
+- **Backward compatibility** — additive canonical outputs; historical rows verify unchanged.
+- **8-step atomic activation loop** per `memory/ffq_v3_engine_activation_workflow.md`.
 
-### Feb 2026 — Retention foundation (Phase 1: identity + visible MVP)
-Architecture for the "assessment → journey" shift. Light surface area today, but unlocks #1, #2, #5, #6, #7, #11, #15, #18, #19 from the retention roadmap with no schema migration later.
-- **`users` collection** — one row per email. Quiz submission auto-upserts (skipped for admin rows to protect role/password_hash). All assessments by the same email now share a `user_id`. Stamps current_score, current_archetype, current_level, assessment_count.
-- **Financial Level (6, calm/zen)** — Awareness · Foundation · Momentum · Discipline · Mastery · Sovereignty. Mapped to score bands 0-19 / 20-39 / 40-59 / 60-74 / 75-89 / 90-100. Returned on every result with `progress_to_next` and `next_threshold`.
-- **Next Best Action** — single highest-leverage move on every result, derived from top_improvements. Prominent navy card with Compass icon + focus area + scenario lift pill.
-- **Score Delta** — top-level field on GET /results, populated only when the user has a prior assessment ≥7 days old. Shows delta + direction + previous→current + "N days ago" with up/down/flat arrows.
-- **Re-assess in 30 days reminder** — dashed-gold card near the bottom of Results, sets the journey expectation.
-- **5 future-feature collections scaffolded (indexes + Pydantic models, no endpoints yet)**: `goals`, `streaks`, `check_ins`, `actions`, `notifications`. Drops in for streaks, monthly check-ins, weekly pulse, challenges, AI coach nudges, Wrapped, etc.
+## Current state (2026-07-24 · RC-1 Stabilization Mode complete — launch-ready)
 
-### Feb 2026 — Trust pass (Cluster 🅱: specific intelligence)
-On Results, makes the score feel rigorous & analytical rather than generic:
-- **Specific Observations** — up to 6 number-driven, answer-grounded statements (e.g. "EMIs at ~30% of income is the borderline. A single rate hike pushes it into the danger zone…"), sorted gaps → watches → strengths. Severity is rendered via colour band + `data-severity` attribute.
-- **Confidence indicator** — pill on score card ("Confidence · High"). Composite of completion %, answer-letter variety, and behavioural-spread variance.
-- **Pillar peer benchmarks** — under each of the 7 fitness rings: "Top X% · age 30-44" (aggregated against same-age-bracket peers; only shown when ≥3 peers).
-- **Scenario impact** — on each Top-3 Improvement: "Fix this → overall +N pts (current → new)". Computed by recomputing the score with the question set to its max option.
-- **Methodology card** — collapsed `<details>` on Results: pillar weights (4 × 25%), one-paragraph plain-language summary, plus the confidence breakdown.
-- Backend: new functions `derive_specific_observations`, `derive_confidence`, `derive_scenario_impacts`, `_overall_with_override`; GET `/results/{id}` adds `pillar_benchmarks[]`.
+**Baseline:** 271 passed / 45 strict xfailed (+42 new tests in this session, no regressions).
 
-### Feb 2026 — Monetization-ready architecture scaffolding (no UI changes)
-- **Append-only `events` collection** with stable taxonomy (`backend/events.py`):
-  - Server-fired: `quiz_submitted`, `result_viewed`, `referral_signup`, `couple_started`, `couple_completed`, `admin_export`
-  - Client-fired (whitelisted via `POST /api/v1/events`): `quiz_started`, `section_completed`, `reveal_completed`, `share_clicked`, `wrapped_downloaded`, `card_downloaded`, `story_downloaded`, `pdf_downloaded`, `referral_copied`
-  - Fire-and-forget writes, indexed on `(event_type, created_at)` + `(result_id|lead_id, created_at)`
-  - Foundation for: AI Coach memory, retention/funnel analytics, B2B aggregate dashboards, Score-API behavioural signals, A/B testing
-- **`/api/v1` namespace** — transparent path-rewrite alias for all `/api/*` routes. Frontend client is on `/api/v1` from this commit. Lets us evolve a public/B2B Score-API surface later without forking handlers.
-- **Frontend `logEvent()` helper** in `src/lib/api.js` with auto session_id (`sessionStorage.ffq_sid`). Never throws.
+**Active engines:** Sprint 3 (`overall_ffq`, `pillar_scores`, `financial_age`) + Sprint 5 (`behavioural_readiness`, CERTIFIED). AINC v0.1.0-scaffold rendering 4 active blocks + 4 truthful pending diagnostics.
 
-### Feb 2026 — Dopamine UX pass
-- **Quiz milestone transitions**: between each section a "Milestone unlocked" screen plays for 1.7s with the section's "milestone" label (e.g. "Spending Behaviour Mapped", "Resilience Layer Calibrated", "Wealth Velocity Measured", "Money Psychology Decoded").
-- **Results reveal sequence** (3 stages, ~7.5s total, then auto-transitions to full results):
-  - Step 01 — "Analysing your financial behaviour…" with spinner
-  - Step 02 — "We found N patterns affecting your future wealth."
-  - Step 03 · Your dossier — counting score (ease-out cubic, 1.6s) + verdict + archetype reveal
-  - Skips on reload via `sessionStorage.ffq_revealed_{resultId}`
-- **Wrapped 3-slide downloads** (`download-wrapped-button`) — Spotify-Wrapped style: navy SCORE slide → gold PERSONALITY slide → navy ACTIONS slide. Each is 1080×1920 PNG (captured at 540×960 @ scale=2).
-- **Premium "Dossier" WhatsApp copy** — share text reframed as an intelligence dossier ("🗂  My Financial Fitness Dossier just dropped. Score: *X/100*…") instead of a casual brag.
+**Governance artifacts:**
+- `readiness_composite_rule_v1.json` — **CERTIFIED**
+- `followup_catalogue_v1.json` — **SCAFFOLD** (Financial Age Confidence fail-closed)
 
-### Brand
-- Renamed FynFit → "The Financial Fitness Quotient"
-- Wealthfront-tone hero copy, signed "A Sharath Mascarenhas initiative"
+**RC-1 Stabilization additions (this session):**
+- **Admin auth** — `backend/v3/security.py::require_admin` on every `/api/v3/admin/*` endpoint. Constant-time bearer compare (`hmac.compare_digest`). Fail-closed 503 when `V3_ADMIN_TOKEN` unset.
+- **Rate limiting** — per-IP sliding window on 7 public POST endpoints. `V3_RATELIMIT_BYPASS` header hatch for ops load tests.
+- **Sentry** — backend + frontend, env-gated. Backend: `send_default_pii=False`. Frontend: `beforeSend` strips request bodies, cookies, query strings.
+- **Env validator** — `backend/v3/env_validator.py::validate_or_die` runs at startup; fails fast on missing production env vars (respects `APP_ENV=production` or `V3_STRICT_ENV=1`); rejects wildcard CORS in production.
+- **Deployment docs** — `RC1_DEPLOYMENT_GUIDE.md` gained sections on SPF/DKIM/DMARC verification for Resend, admin-token setup, rate-limit table, Sentry init + source-map upload.
+- **`RC1_FINAL_CHECKLIST.md`** — terminal readiness document across 10 dimensions (operational, security, deployment, monitoring, rollback, accessibility, smoke tests, governance, test baseline, deploy-time config).
 
-### Quiz
-- 32 questions (4 sections × 8) sourced from user's Google Sheet
-- **Options randomly shuffled** per session (prevents pattern-gaming / lazy clicking)
-- **Per-question AI Coach explainer** (32 pre-authored static notes shown above options, dismissible)
-- 4 section intro screens
-- **Partial-reveal teaser** after Q32 — shows blurred score + lock, prompts profile/email to unlock
-- Profile form: email, phone, age bracket, profession, family status, multi-select challenges, webinar opt-in
-- **DPDP + GDPR consent** checkboxes (required privacy consent + optional marketing)
-- Accepts `?ref=CODE` (referral) and `?couple=ID` (couple invite) params
+**V3 route tree:**
+`/` (RC-1 canonical entry → V3Landing, restored 2026-07-31 P0 routing fix), `/v3` (alias), `/v3/assess`, `/v3/assess/q`, `/v3/done`, `/v3/results/:assessmentId`, `/v3/share/:shareToken`. Legacy V1 kept reachable at `/v1`, `/quiz`, `/results/:resultId`, `/couples/:coupleId`, `/leaderboard`, `/privacy`, `/archetype/:slug`, `/admin/*`.
 
-### Results
-- Score card (score + verdict + archetype + "Top X%")
-- Archetype (1 of 6), Risk profile, **Finance Age** card (chrono vs finance age with verdict)
-- **Couple compatibility CTA** — generates invite link to share with partner
-- Radar chart + radial gauges + Top 3 improvements with prescriptive actions
-- Downloads: square card PNG, 9:16 Story PNG (Instagram), multi-page PDF report
-- Share: WhatsApp, X, LinkedIn, Facebook, Instagram (Story download), Copy link
+**2026-07-31 · P0 production routing fix (permitted under freeze — restores intended behaviour, no new features):** Root `/` was mapping to V1 `<Landing />`; 8 real users hit V1 `/quiz` and produced 0 V3 analytics events. `frontend/src/App.js` flipped `/` → `<V3Landing />`, added explicit `/v1` for legacy access, retained `/v3` alias and all V1 paths. Verified by `testing_agent_v3_fork` (iteration_11): V3 landing renders at `/`, V3 assessment flow reachable, `questionnaire_started` analytics counter increments in `/api/v3/admin/analytics/summary`, legacy `/v1` and `/quiz` intact. Backend baseline 295 passed / 45 xfailed / 0 failed unchanged.
 
-### Couple Compatibility
-- `POST /api/couples/start/:result_id` → couple_id
-- Partner takes quiz with `?couple=ID`
-- `GET /api/couples/:id` returns side-by-side scores + compatibility analysis + archetype pair
-- `/couples/:id` page: waiting state (invite link + WhatsApp share) → comparison view (compatibility score + section-by-section gaps + joint verdict)
+**Endpoints (all RC-1.1+ endpoints preserved; admin subset now bearer-gated):**
+- Public: `POST /api/v3/assessments`, `POST /api/v3/assessments/{id}/responses`, `POST /api/v3/assessments/{id}/finalize`, `GET /api/v3/assessments/{id}/share-card`, `GET /api/v3/assessments/{id}/narrative`, `POST /api/v3/assessments/{id}/share-links`, `GET/POST /api/v3/share/{token}/*`, `POST /api/v3/assessments/{id}/reminders`, `GET /api/v3/assessments/{id}/reminders`, `POST /api/v3/analytics/event`, `GET /api/v3/health/config`
+- Admin (bearer-gated): `GET /api/v3/admin/integrity-audit`, `GET /api/v3/admin/observability`, `GET /api/v3/admin/analytics/summary`, `GET /api/v3/admin/reminders/pending`, `POST /api/v3/admin/reminders/dispatch`
 
-### Privacy / Compliance
-- `/privacy` page (DPDP 2023 + GDPR plain-language)
-- Sticky **cookie banner** (Accept / Essentials only)
-- `/api/privacy/delete-request` — self-serve data erasure
+**Deploy-time configuration remaining (11 items in `RC1_FINAL_CHECKLIST.md §10`):** `V3_ADMIN_TOKEN`, `PUBLIC_APP_URL`, `SENDER_EMAIL`, `RESEND_API_KEY`, `CORS_ORIGINS`, `APP_ENV=production`, `SENTRY_DSN`, `REACT_APP_SENTRY_DSN`, Resend domain DNS records verified, `RC1_ENV_REFERENCE.md` updated, post-deploy smoke archived.
 
-### Admin
-- `/admin/login`, `/admin/leads` (with search + 4 stat cards), `/admin/analytics`
-- Analytics dashboard: leads over time line chart, score distribution bar, archetype pie, age + profession lists
-- **CSV export** at `/api/admin/leads.csv`
-- All admin endpoints behind JWT cookie auth
+**Stub engines (governance-blocked):** `financial_identity`, `primary_fln`, `archetype`, contradiction 92-rule expansion. `financial_age_confidence` scaffolded but fail-closed. **7 confidence-activation xfail tripwires remain armed.**
 
-### Public
-- `/leaderboard` — Top 20 fittest + Top inviters (anonymised first-name + last-initial)
-- Footer Privacy + Leaderboard links
+## Roadmap
 
-### Backend endpoints
-- `GET /api/quiz/questions` (returns shuffled options + explainers + sections + profile options)
-- `POST /api/leads` (requires `consent_privacy=true`)
-- `GET /api/results/:id` (with percentile, friends, referral_code)
-- `GET /api/leaderboard`
-- `POST /api/couples/start/:result_id`, `GET /api/couples/:id`
-- `POST /api/privacy/delete-request`
-- `GET /api/admin/leads`, `/admin/stats`, `/admin/analytics`, `/admin/leads.csv`
-- `POST /api/auth/login`, `/logout`, `/me`
+**RC-1 (launch-ready · this session):** All operational P0s satisfied in code. 11 deploy-time env items remain (see §10 of final checklist).
+**Post-launch (RC-1.2):** a11y polish (focus-visible rings, Esc-to-close on modal), mobile tap-targets, async-load of PostHog + Emergent scripts.
+**RC-2 Path A activation gates (still AC-authored, governance-blocked):** follow-up catalogue rules, threshold table, GVD extension (R05).
+**RC-3:** sequential Sprint 5 activations.
 
-## Config / Credentials
-- Admin: admin@fynfit.com / FynFit@2025 (override via ADMIN_EMAIL / ADMIN_PASSWORD env)
-- Resend: env vars RESEND_API_KEY, SENDER_EMAIL, LEAD_NOTIFICATION_EMAIL (empty by default → emails skipped without error)
-- MongoDB collections: leads, users, couples
+## Documents
 
-## Deferred to backlog (call out)
-- **AI Coach as chatbot** (current implementation: pre-authored static text per question — sufficient for explanations as user requested)
-- **Admin: edit questions / change scoring weights in UI** — requires moving Qs from code → DB, significant work (P1 next)
-- **Webhook / HMAC handoff** to secondary personal-finance app (P1, awaiting user kick-off)
-- **Resend API key** still empty in `.env` — emails silently skipped. Add a real key to enable lead notifications.
-- **Refactor**: extract `WrappedSlide1/2/3` and `RevealSequence` from `Results.jsx` (now 1080+ lines) into `/components` for maintainability
-- **Multilingual (i18n)** — Hindi / regional Indian languages
-- **Weekly drip email sequence** — Resend wiring exists; templates + scheduler TBD
-- **UTM / paid-ads attribution** dashboard
-- **Scale infra tuning** (Mongo connection pool, indexes already added for leads/couples)
+- `memory/ffq_v3_engine_activation_workflow.md` — 8-step atomic activation contract
+- `memory/PRODUCTION_READINESS_REPORT.md` — full production readiness assessment
+- `memory/recovery_drafts/_ac_decisions_ledger.md` — provisional AC verdicts
+- `memory/recovery_drafts/_cross_artifact_gaps.md` — 16 decision groups
+- `memory/recovery_drafts/readiness_engine_spec_v1.draft.md` — active engine spec
+- `memory/recovery_drafts/readiness_thresholds_v1.draft.md` — active engine thresholds
+- `memory/recovery_drafts/confidence_engine_spec_v1.draft.md` — Model A axis (not yet validated)
+- `memory/readiness_composite_rule_v1.activation_spot_audit.md` — activation audit

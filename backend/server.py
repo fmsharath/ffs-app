@@ -2474,6 +2474,12 @@ async def export_leads_csv(request: Request, admin: Dict[str, Any] = Depends(get
 
 app.include_router(api_router)
 
+# ---- V3 router (Sprint 1: infrastructure-only, no behavioural logic) -------
+# Mounted ABOVE the /api/v1 alias middleware so v3 paths pass through cleanly.
+# The middleware below only rewrites /api/v1/* → /api/*, so /api/v3/* is safe.
+from v3.routes import v3_router  # noqa: E402
+app.include_router(v3_router)
+
 # ---- /api/v1 alias --------------------------------------------------------
 # Mirrors every /api/* route at /api/v1/* via a zero-overhead path rewrite.
 # Lets us evolve a versioned public surface (SDK / B2B Score-API in future)
@@ -2498,6 +2504,51 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_event():
+    # FFQ-DESIGN-V3 · RC-1 Stabilization · fail-fast env validation.
+    # Runs BEFORE the config loader so misconfigured production pods refuse
+    # to serve V3 traffic outright.
+    try:
+        from v3.env_validator import validate_or_die as _v3_env_validate
+        _v3_env_validate()
+    except Exception as e:  # noqa: BLE001
+        logger.error("[ffq.v3] ENV_VALIDATION_FAILED — refusing to boot V3: %s", e)
+        # Re-raise ONLY in production (APP_ENV=production or V3_STRICT_ENV=1)
+        # so preview/dev pods can keep serving the legacy V1 surface.
+        if (os.environ.get("APP_ENV") or "").lower() == "production" \
+                or (os.environ.get("V3_STRICT_ENV") or "") == "1":
+            raise
+
+    # FFQ-DESIGN-V3 · optional Sentry backend init (env-gated).
+    try:
+        _dsn = (os.environ.get("SENTRY_DSN") or "").strip()
+        if _dsn:
+            import sentry_sdk  # type: ignore
+            from sentry_sdk.integrations.fastapi import FastApiIntegration  # type: ignore
+            sentry_sdk.init(
+                dsn=_dsn,
+                environment=(os.environ.get("APP_ENV") or "preview").lower(),
+                release=(os.environ.get("SENTRY_RELEASE") or "ffq-v3-rc1"),
+                traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE") or "0.0"),
+                send_default_pii=False,   # never send request bodies / headers with PII
+                integrations=[FastApiIntegration()],
+            )
+            logger.info("[ffq.v3] Sentry backend initialised env=%s",
+                        os.environ.get("APP_ENV", "preview"))
+    except Exception as e:  # noqa: BLE001
+        logger.warning("[ffq.v3] Sentry backend init skipped: %s", e)
+
+    # FFQ-DESIGN-V3 fail-closed config boot (DCP-042 + DCP-046).
+    # Any failure here MUST propagate — the app refuses to serve assessments
+    # if the manifest/config validation fails.
+    try:
+        from v3.config import loader as v3_loader
+        v3_loader.load_or_die()
+        logger.info("[ffq.v3] config boot OK")
+    except Exception as e:  # noqa: BLE001 — we want broad capture + abort.
+        logger.error("[ffq.v3] BOOT FAILED — V3 assessments will refuse to serve: %s", e)
+        # We deliberately do NOT re-raise so the legacy /api/v1 surface stays
+        # alive. V3 routes will return 503 via their own guards.
+
     admin_email = os.environ.get("ADMIN_EMAIL", "admin@fynfit.com").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "FynFit@2025")
     existing = await db.users.find_one({"email": admin_email})

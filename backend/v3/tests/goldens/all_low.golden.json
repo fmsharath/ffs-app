@@ -1,0 +1,71 @@
+{
+  "financial_age_band_id": "AGE_BAND_006",
+  "financial_age_score": 0.0,
+  "overall_ffq": {
+    "overall_ffq_score": 0.0,
+    "status": "VALID",
+    "total_pillar_count": 6,
+    "valid_pillar_count": 6
+  },
+  "pillars": [
+    {
+      "p": "FINANCIAL RESILIENCE",
+      "s": "VALID",
+      "v": 0.0
+    },
+    {
+      "p": "FINANCIAL CONTROL",
+      "s": "VALID",
+      "v": 0.0
+    },
+    {
+      "p": "Intentional Wealth Creation",
+      "s": "VALID",
+      "v": 0.0
+    },
+    {
+      "p": "FUTURE READINESS",
+      "s": "VALID",
+      "v": 0.0
+    },
+    {
+      "p": "Financial Confidence",
+      "s": "VALID",
+      "v": 0.0
+    },
+    {
+      "p": "FINANCIAL STEWARDSHIP",
+      "s": "VALID",
+      "v": 0.0
+    }
+  ],
+  "readiness": [
+    {
+      "b": "Low",
+      "d": "Awareness",
+      "v": 0.0
+    },
+    {
+      "b": "Low",
+      "d": "Willingness",
+      "v": 0.0
+    },
+    {
+      "b": "Low",
+      "d": "Openness",
+      "v": 0.0
+    },
+    {
+      "b": "Low",
+      "d": "Accountability",
+      "v": 0.0
+    },
+    {
+      "b": "Low",
+      "d": "Capacity for Change",
+      "v": 0.0
+    }
+  ],
+  "replay_fingerprint": "58ab408c11fa20c5b8b9c770857a66c47d4e591be9d1610f84ce18ca9b90ce49",
+  "score_band_id": "SCORE_BAND_007"
+}

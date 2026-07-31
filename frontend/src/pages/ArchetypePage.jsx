@@ -127,7 +127,7 @@ export default function ArchetypePage() {
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
               {data.famous_traits.map((t, i) => (
                 <motion.div
-                  key={i}
+                  key={t}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -157,7 +157,7 @@ export default function ArchetypePage() {
             <div className="mt-8 space-y-3">
               {data.common_habits.map((h, i) => (
                 <motion.div
-                  key={i}
+                  key={h}
                   initial={{ opacity: 0, x: -10 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}

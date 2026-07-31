@@ -5,8 +5,12 @@ import pytest
 
 BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://money-fit-assessment.preview.emergentagent.com').rstrip('/')
 API = f"{BASE_URL}/api"
-ADMIN_EMAIL = "admin@fynfit.com"
-ADMIN_PASSWORD = "FynFit@2025"
+# Test admin credentials — read from env so secrets never live in source.
+# Defaults match the local seed in server.py startup_event (also env-driven).
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'admin@fynfit.com')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD')
+if not ADMIN_PASSWORD:
+    pytest.skip("ADMIN_PASSWORD env var not set — skipping admin-gated tests", allow_module_level=True)
 
 
 @pytest.fixture

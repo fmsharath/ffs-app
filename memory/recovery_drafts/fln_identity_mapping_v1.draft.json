@@ -1,0 +1,183 @@
+{
+  "$schema_version": "1.0",
+  "artifact_id": "fln_identity_mapping_v1",
+  "artifact_version": "1.0.0",
+  "state": "recovery_accepted_activation_blocked_pending_upstream_and_shared_confidence",
+  "phase": 1,
+  "ac_approval": {
+    "approved_at": "2026-06-16",
+    "verdict": "Recovery accepted. Synthetic IDs approved as implementation detail. No further recovery work required for this artifact. Activation blocked until (a) reflection_gap_fln_mapping_v1 activates, and (b) financial_age_confidence_rule_v1 is finalised (shared confidence model).",
+    "compatibility_class_confirmed": "Forward Compatible",
+    "governance_clarification_bound_2026_06_16": "Identity remains a PURE LOOKUP engine: Primary FLN → deterministic lookup → exactly one Identity. No scoring. No weighting. No heuristics. No probabilistic selection. No behavioural derivation beyond the certified mapping.",
+    "gap_decisions": {
+      "GAP_IDENTITY_001_confidence_split": "Identity does NOT define confidence. Ownership moved to financial_age_confidence_rule_v1 (or future dedicated confidence artifact). Identity returns identity_label only.",
+      "GAP_IDENTITY_002_low_confidence": "Identity NEVER emits LOW. If prerequisite evidence is insufficient, fail closed with executable=false, reason='dependency_unmet' or 'insufficient_evidence'. LOW is not emitted by this artifact.",
+      "GAP_IDENTITY_003_many_to_one": "Accept the faithful GVD mapping exactly as recovered. No discriminator rules added. Future refinement = separate governed artifact.",
+      "GAP_IDENTITY_004_tie_break": "Tie-breaks belong to upstream FLN engine. Identity accepts exactly one Primary FLN. If FLN cannot resolve deterministically, Identity fails closed with dependency_unmet:primary_fln.",
+      "GAP_IDENTITY_005_id_naming": "Synthetic IDs (IDENTITY_00N) accepted as internal stable identifiers. Identity labels remain canonical public contract. IDs immutable once frozen.",
+      "GAP_IDENTITY_006_confidence_model": "Deferred entirely until financial_age_confidence_rule_v1. No confidence field emitted by this artifact."
+    }
+  },
+  "recovery_provenance": {
+    "recovered_at": "2026-06-16",
+    "recovered_by": "emergent_e1_agent under AC directive 2026-06-16",
+    "governance_amendment": "Artifact Recovery Amendment 2026-06-16 (Forward Compatible)",
+    "constitutional_sources": [
+      {
+        "source": "memory/ffq_v3_fln_identity_mapping_spec.md",
+        "content_used": "Full proposed schema, atom grammar, 7-identity target, constitutional invariants, boot invariants",
+        "usage": "Structural skeleton — used AS-IS"
+      },
+      {
+        "source": "backend/v3/config/gvd.json (50 CVCs, expected_crp.primary_fln + financial_identity + identity_confidence)",
+        "content_used": "Complete certified 10 FLN → 7 Identity mapping + 3-High/2-Medium confidence distribution per FLN",
+        "usage": "Verbatim extraction — every (fln, identity, confidence-distribution) triple is derived from GVD"
+      },
+      {
+        "source": "Project Constitution v2.0 Frozen Principles (via spec doc L26-28)",
+        "content_used": "Exactly 1 Identity, never zero/multiple/tied, deterministic tie-break required",
+        "usage": "Verbatim invariants"
+      },
+      {
+        "source": "Architecture Council 2026-06-15 directive (via spec doc L28)",
+        "content_used": "When Archetype and Identity disagree, Identity wins",
+        "usage": "Verbatim canonical resolution rule"
+      },
+      {
+        "source": "Spec doc L29 invariant #4",
+        "content_used": "Identity includes confidence label {High|Medium|Low} — same shape as Financial Age",
+        "usage": "Verbatim output-shape contract"
+      }
+    ]
+  },
+  "governance": {
+    "compatibility_class_at_activation": "Forward Compatible",
+    "compatibility_rationale": "Introduces new canonical output `financial_identity`. No historical row mutated. Older runtimes see fail-closed stub. Public-contract addition only.",
+    "dependencies": {
+      "governed_upstreams": [
+        "reflection_gap_fln_mapping_v1 (Primary FLN input — sprint5_engines.py declares Identity has HARD runtime dependency on primary_fln)",
+        "cad_v1 (ATTR definitions for confidence logic)",
+        "rules_engine_v1 (contradiction references in confidence atoms)"
+      ],
+      "hard_runtime_dependency": "reflection_gap_fln_mapping_v1 MUST be activated before Identity engine can execute. Per sprint5_engines catalogue, Identity transitions from dependency_unmet:primary_fln → pending_artifact:fln_identity_mapping_v1 when FLN engine activates.",
+      "downstream_engines_this_unblocks": [
+        "None (Identity is a leaf canonical output; consumed by AINC narrative + share card only)"
+      ]
+    }
+  },
+  "identity_catalog": {
+    "IDENTITY_001": {"identity_id": "IDENTITY_001", "identity_label": "Calm Architect", "gvd_cvc_count": 5, "source": "gvd.expected_crp.financial_identity"},
+    "IDENTITY_002": {"identity_id": "IDENTITY_002", "identity_label": "Delegated Steward", "gvd_cvc_count": 5, "source": "gvd.expected_crp.financial_identity"},
+    "IDENTITY_003": {"identity_id": "IDENTITY_003", "identity_label": "Disciplined Executor", "gvd_cvc_count": 5, "source": "gvd.expected_crp.financial_identity"},
+    "IDENTITY_004": {"identity_id": "IDENTITY_004", "identity_label": "Emerging Organizer", "gvd_cvc_count": 10, "gvd_cvc_note": "Higher coverage: 2 FLNs (FLN_004, FLN_006) both map here", "source": "gvd.expected_crp.financial_identity"},
+    "IDENTITY_005": {"identity_id": "IDENTITY_005", "identity_label": "Fragmented Accumulator", "gvd_cvc_count": 10, "gvd_cvc_note": "Higher coverage: 2 FLNs (FLN_001, FLN_003) both map here", "source": "gvd.expected_crp.financial_identity"},
+    "IDENTITY_006": {"identity_id": "IDENTITY_006", "identity_label": "Reactive Operator", "gvd_cvc_count": 10, "gvd_cvc_note": "Higher coverage: 2 FLNs (FLN_007, FLN_009) both map here", "source": "gvd.expected_crp.financial_identity"},
+    "IDENTITY_007": {"identity_id": "IDENTITY_007", "identity_label": "Thoughtful Learner", "gvd_cvc_count": 5, "source": "gvd.expected_crp.financial_identity"}
+  },
+  "identity_id_note": "The IDENTITY_00N ids above are draft synthetic labels for internal cross-referencing. GVD uses the identity_label directly (no numeric id in GVD payloads). AC may either (a) adopt these draft ids as canonical, (b) supply canonical ids, or (c) drop numeric ids and use identity_label as the sole key. Flagged as GAP_IDENTITY_005.",
+  "constitutional_invariants": [
+    "exactly_1_identity_per_assessment (Project Constitution v2.0)",
+    "never_zero_never_multiple_never_tied (spec doc L27)",
+    "identity_wins_over_archetype_on_conflict (AC ruling 2026-06-15)",
+    "identity_output_includes_confidence_label (spec doc invariant #4)",
+    "deterministic (same FLN + evidence → same Identity + same confidence, always)",
+    "tie_break_policy_mandatory_non_empty_string"
+  ],
+  "rules": [
+    {"rule_id": "FI_RULE_001", "fln_id": "FLN_001", "identity_label": "Fragmented Accumulator", "gvd_evidence": "5/5 CVCs certify this mapping (3 HIGH, 2 MEDIUM confidence)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition", "note": "GVD certifies FLN_001 → Fragmented Accumulator with no additional condition needed. Mapping is pure FLN-derivable. AC may add gating conditions."}},
+    {"rule_id": "FI_RULE_002", "fln_id": "FLN_002", "identity_label": "Thoughtful Learner", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}},
+    {"rule_id": "FI_RULE_003", "fln_id": "FLN_003", "identity_label": "Fragmented Accumulator", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}, "many_to_one_note": "Both FLN_001 and FLN_003 map to Fragmented Accumulator. GVD provides no discriminator — AC may (a) accept many-to-one, or (b) add a discriminator condition. Currently the mapping is faithful to GVD: many-to-one, no discriminator."},
+    {"rule_id": "FI_RULE_004", "fln_id": "FLN_004", "identity_label": "Emerging Organizer", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}},
+    {"rule_id": "FI_RULE_005", "fln_id": "FLN_005", "identity_label": "Delegated Steward", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}},
+    {"rule_id": "FI_RULE_006", "fln_id": "FLN_006", "identity_label": "Emerging Organizer", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}, "many_to_one_note": "Both FLN_004 and FLN_006 map to Emerging Organizer."},
+    {"rule_id": "FI_RULE_007", "fln_id": "FLN_007", "identity_label": "Reactive Operator", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}},
+    {"rule_id": "FI_RULE_008", "fln_id": "FLN_008", "identity_label": "Disciplined Executor", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}},
+    {"rule_id": "FI_RULE_009", "fln_id": "FLN_009", "identity_label": "Reactive Operator", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}, "many_to_one_note": "Both FLN_007 and FLN_009 map to Reactive Operator."},
+    {"rule_id": "FI_RULE_010", "fln_id": "FLN_010", "identity_label": "Calm Architect", "gvd_evidence": "5/5 CVCs (3 HIGH, 2 MEDIUM)", "additional_conditions": {"status": "recovered_derivation", "value": "empty_precondition"}}
+  ],
+  "confidence_logic": {
+    "status": "pending_ac_authorship",
+    "gap_description": "GVD certifies a consistent 3-HIGH / 2-MEDIUM split per (FLN, Identity) pair for ALL 10 pairs. LOW is theoretically defined in spec doc L50 ('low: default') but NEVER certified in GVD (0 occurrences across 50 CVCs). This means: (a) the confidence-splitting rule discriminates within each FLN pair based on evidence that IS NOT the FLN itself (candidates: ATTR bands, contradiction firings, pillar scores); (b) LOW confidence is a theoretically-reachable fallback but empirically untested. AC MUST author the confidence-splitting rule using the atom grammar.",
+    "gvd_signal_available_for_ac": "For each (FLN, Identity) pair, 5 CVCs exist — 3 HIGH + 2 MEDIUM. If AC provides atom candidates (e.g. 'HIGH iff ATTR_EXECUTION_DISCIPLINE band == High'), the recovery agent can validate the candidate against the 50-CVC signal for AC review."
+  },
+  "tie_break_policy": {
+    "status": "pending_ac_authorship",
+    "gap_description": "Spec doc L27 mandates deterministic tie-break. GVD has no ties (each FLN → single Identity). But tie-break is required for safety (future FLN additions might introduce ambiguity). Candidates: (A) lowest fln_id wins, (B) alphabetical identity_label, (C) rule-order priority. AC selection required per governance."
+  },
+  "atom_grammar": {
+    "supported_atoms": [
+      {"atom": "{ \"attr_id\": \"ATTR_X\", \"band\": \"High|Medium|Low\" }", "meaning": "ATTR Store band check"},
+      {"atom": "{ \"qid\": \"Qn\", \"op\": \">=|<=|>|<|==|!=\", \"value\": int }", "meaning": "Q-score comparison"},
+      {"atom": "{ \"contradiction_rule_id\": \"C0nn\", \"fired\": true|false }", "meaning": "Contradiction firing"},
+      {"atom": "{ \"pillar\": \"<name>\", \"op\": \"...\", \"value\": float }", "meaning": "Pillar score comparison"},
+      {"atom": "Logical: all_of / any_of / not", "meaning": "Composition"}
+    ],
+    "source": "spec doc L60-66 verbatim"
+  },
+  "boot_invariants": [
+    "exactly_7_identity_labels_in_catalog (per GVD certified set)",
+    "every_identity_label_in_rules_exists_in_catalog",
+    "every_identity_label_in_catalog_is_used_by_at_least_one_rule",
+    "every_fln_id_in_rules_exists_in_reflection_gap_fln_mapping_v1.fln_catalog (cross-artifact resolution)",
+    "every_certified_fln_has_at_least_one_rule (10 FLNs → 10 rules minimum)",
+    "tie_break_policy_present_and_non_empty",
+    "canonical_invariant_exactly_one_identity_per_assessment",
+    "confidence_label_present_in_output_and_in_{High,Medium,Low}_set"
+  ],
+  "output_contract": {
+    "canonical_output_key": "financial_identity",
+    "canonical_output_shape_post_ac_2026_06_16": {
+      "identity_id": "string (synthetic e.g. 'IDENTITY_001'; immutable once frozen)",
+      "identity_label": "string (canonical public contract, e.g. 'Calm Architect')"
+    },
+    "confidence_field_removed_note": "AC 2026-06-16: confidence field is NOT emitted by this artifact. Ownership moved to financial_age_confidence_rule_v1.",
+    "fail_closed_semantics": "If prerequisite evidence is insufficient OR upstream FLN is not deterministically resolved, engine returns executable=false with reason='dependency_unmet:primary_fln' or 'insufficient_evidence'. Never emits a low-confidence label.",
+    "canonical_over_archetype_rule": "When financial_identity and archetype disagree, financial_identity is canonical (AC ruling 2026-06-15). Archetype engine consumes financial_identity as an input.",
+    "forbidden": ["multiple identities", "zero identity (fail-closed instead)", "tied identity (upstream FLN engine responsibility)", "confidence field on output"]
+  },
+  "pending_ac_authorship_summary": {
+    "gaps_requiring_ac_input": [
+      {
+        "gap_id": "GAP_IDENTITY_001",
+        "gap_title": "Confidence-splitting rule (HIGH vs MEDIUM)",
+        "detail": "GVD certifies 3-HIGH / 2-MEDIUM split per (FLN, Identity) pair for all 10 pairs. The splitting condition is not defined. AC must author confidence_logic atoms. Once authored, recovery agent can validate against the 50-CVC signal.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_IDENTITY_002",
+        "gap_title": "LOW confidence — never certified but theoretically defined",
+        "detail": "Spec doc L50 says 'low: default'. GVD has 0 LOW occurrences across 50 CVCs. AC must (a) confirm LOW as the default fallback when no HIGH/MEDIUM atom fires, or (b) declare LOW unreachable and remove from output enum. Coupled with GAP_IDENTITY_001.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_IDENTITY_003",
+        "gap_title": "Many-to-one discriminators (FLN_001+FLN_003; FLN_004+FLN_006; FLN_007+FLN_009)",
+        "detail": "3 identity labels (Fragmented Accumulator, Emerging Organizer, Reactive Operator) each receive 2 FLNs. GVD provides no discriminator condition — mapping is pure FLN-derivable. AC decides: (a) accept faithful many-to-one from GVD (current draft state), (b) add ATTR/contradiction discriminators. If AC picks (b), draft agent will re-analyse GVD to see if a signal exists.",
+        "blocking": false
+      },
+      {
+        "gap_id": "GAP_IDENTITY_004",
+        "gap_title": "Tie-break policy specification",
+        "detail": "Spec doc L27 mandates deterministic tie-break. Currently no ties in GVD but policy is safety-required. AC picks from A/B/C candidates.",
+        "blocking": true
+      },
+      {
+        "gap_id": "GAP_IDENTITY_005",
+        "gap_title": "identity_id naming convention",
+        "detail": "GVD uses identity_label as key (no numeric id). Recovery draft assigns synthetic IDENTITY_00N ids for internal cross-referencing. AC decides: (a) adopt draft ids as canonical, (b) supply canonical ids, (c) drop numeric ids entirely.",
+        "blocking": false
+      },
+      {
+        "gap_id": "GAP_IDENTITY_006",
+        "gap_title": "Confidence semantic model consistency (informational)",
+        "detail": "GAP_FLN_006 (deferred) asked whether FLN confidence is exposed. Identity confidence IS exposed per spec doc invariant #4. Per AC 2026-06-16 principle: 'Do NOT expose confidence until Identity and Financial Age recoveries establish a consistent confidence model.' Identity confidence should be aligned with Financial Age confidence semantics. Financial Age recovery is later in sequence; coupling flagged here.",
+        "blocking": false
+      }
+    ]
+  },
+  "certification_readiness_notes": {
+    "structural_readiness": "READY — 7-identity catalog, 10-rule FLN→Identity mapping, output contract, invariants all recovered from GVD + spec doc verbatim.",
+    "operational_readiness": "PARTIALLY BLOCKED — 3 blocking gaps (GAP_IDENTITY_001, 002, 004). The 10-rule FLN→Identity mapping itself is complete; only the confidence-splitting rule + tie-break policy are missing.",
+    "activation_readiness": "PENDING AC ruling on blocking gaps + confirmation of Forward Compatible class + approval of this draft. Note: Identity engine hard-depends on reflection_gap_fln_mapping_v1 activation; both must activate together or Identity remains in dependency_unmet:primary_fln."
+  }
+}

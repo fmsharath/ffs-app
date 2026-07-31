@@ -24,7 +24,11 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          {/* RC-1: V3 is the live product. Root `/` renders V3 landing so real
+              traffic reaches the governed V3 flow and V3 analytics fire. */}
+          <Route path="/" element={<V3Landing />} />
+          {/* Legacy V1 kept reachable at explicit paths for old bookmarks/links */}
+          <Route path="/v1" element={<Landing />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/results/:resultId" element={<Results />} />
           <Route path="/couples/:coupleId" element={<Couple />} />
@@ -34,7 +38,7 @@ function App() {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/leads" element={<AdminLeads />} />
           <Route path="/admin/analytics" element={<AdminAnalytics />} />
-          {/* FFQ-DESIGN-V3 — parallel namespace, no touch to live build */}
+          {/* FFQ-DESIGN-V3 — canonical V3 namespace retained as alias */}
           <Route path="/v3" element={<V3Landing />} />
           <Route path="/v3/assess" element={<V3AssessStart />} />
           <Route path="/v3/assess/q" element={<V3AssessShell />} />

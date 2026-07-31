@@ -38,8 +38,10 @@ Re-platform the "Financial Fitness Quotient" (FFQ) app to a deterministic, gover
 - **Deployment docs** — `RC1_DEPLOYMENT_GUIDE.md` gained sections on SPF/DKIM/DMARC verification for Resend, admin-token setup, rate-limit table, Sentry init + source-map upload.
 - **`RC1_FINAL_CHECKLIST.md`** — terminal readiness document across 10 dimensions (operational, security, deployment, monitoring, rollback, accessibility, smoke tests, governance, test baseline, deploy-time config).
 
-**V3 route tree (unchanged from RC-1.1):**
-`/v3`, `/v3/assess`, `/v3/assess/q`, `/v3/done`, `/v3/results/:assessmentId`, `/v3/share/:shareToken`.
+**V3 route tree:**
+`/` (RC-1 canonical entry → V3Landing, restored 2026-07-31 P0 routing fix), `/v3` (alias), `/v3/assess`, `/v3/assess/q`, `/v3/done`, `/v3/results/:assessmentId`, `/v3/share/:shareToken`. Legacy V1 kept reachable at `/v1`, `/quiz`, `/results/:resultId`, `/couples/:coupleId`, `/leaderboard`, `/privacy`, `/archetype/:slug`, `/admin/*`.
+
+**2026-07-31 · P0 production routing fix (permitted under freeze — restores intended behaviour, no new features):** Root `/` was mapping to V1 `<Landing />`; 8 real users hit V1 `/quiz` and produced 0 V3 analytics events. `frontend/src/App.js` flipped `/` → `<V3Landing />`, added explicit `/v1` for legacy access, retained `/v3` alias and all V1 paths. Verified by `testing_agent_v3_fork` (iteration_11): V3 landing renders at `/`, V3 assessment flow reachable, `questionnaire_started` analytics counter increments in `/api/v3/admin/analytics/summary`, legacy `/v1` and `/quiz` intact. Backend baseline 295 passed / 45 xfailed / 0 failed unchanged.
 
 **Endpoints (all RC-1.1+ endpoints preserved; admin subset now bearer-gated):**
 - Public: `POST /api/v3/assessments`, `POST /api/v3/assessments/{id}/responses`, `POST /api/v3/assessments/{id}/finalize`, `GET /api/v3/assessments/{id}/share-card`, `GET /api/v3/assessments/{id}/narrative`, `POST /api/v3/assessments/{id}/share-links`, `GET/POST /api/v3/share/{token}/*`, `POST /api/v3/assessments/{id}/reminders`, `GET /api/v3/assessments/{id}/reminders`, `POST /api/v3/analytics/event`, `GET /api/v3/health/config`
